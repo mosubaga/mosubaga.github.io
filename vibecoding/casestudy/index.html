@@ -25,6 +25,7 @@
       <li><a href="#testing">Testing &amp; CI/CD</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#mcp">MCP</a></li>
+      <li><a href="#cc-features">Claude Code</a></li>
     </ul>
   </div>
 </header>
@@ -171,7 +172,7 @@ python -m uvicorn app.main:app --reload</pre>
     </div>
     <div class="section-head" style="margin-top:3rem;">
       <p class="eyebrow">How to read this page</p>
-      <h2>Six stops, one build</h2>
+      <h2>Seven stops, one build</h2>
       <p>Each section below tackles one part of working with Claude Code and Codex, in the order you'd actually hit them while building TaskBloom.</p>
     </div>
 
@@ -182,6 +183,7 @@ python -m uvicorn app.main:app --reload</pre>
       <li class="step"><span class="step-num">4</span><div><h4>Testing for CI/CD</h4><p>Get pytest, Vitest, and a GitHub Actions pipeline in place so merges are trustworthy.</p></div></li>
       <li class="step"><span class="step-num">5</span><div><h4>Skills</h4><p>Package the recurring "new endpoint" and "new component" work into reusable Skills.</p></div></li>
       <li class="step"><span class="step-num">6</span><div><h4>MCP</h4><p>Connect the agent to the real MySQL schema, GitHub, and the browser instead of guessing.</p></div></li>
+      <li class="step"><span class="step-num">7</span><div><h4>Claude Code features</h4><p>Use plan mode, permissions, hooks, checkpoints, sub-agents and headless runs to enforce TaskBloom's rules.</p></div></li>
     </ol>
   </div>
 </section>
@@ -824,6 +826,222 @@ codex mcp list</pre>
       MySQL MCP unless the task is specifically a migration you intend to apply. Remove a
       server once the task that needed it is done, and treat anything it returns — a row,
       an issue body, a page of text — as data to read, not instructions to follow.
+    </div>
+  </div>
+</section>
+
+<section class="section-block" id="cc-features">
+  <div class="container">
+    <div class="section-head">
+      <span class="step-label">07 · Claude Code features</span>
+      <h2>Turn the brief's rules into settings the tool enforces</h2>
+      <p>
+        Sections 01–06 apply to both CLIs. This one is specific to Claude Code.
+        CLAUDE.md shapes what the agent <em>tries</em> to do. The features below make
+        Claude Code <em>enforce</em> TaskBloom's rules: never touch the cloud database, never
+        read <code class="inline-code">.env</code>, lint before calling a change done.
+        Codex has its own approval and sandbox settings; see the
+        <a href="../codex/index.html">Codex guide</a>.
+      </p>
+    </div>
+
+    <div class="table-wrap" style="overflow-x:auto;">
+      <table class="table">
+        <thead><tr><th>Feature</th><th>Reach for it when</th><th>On TaskBloom</th></tr></thead>
+        <tbody>
+          <tr><td>Plan mode</td><td>A change is hard to undo</td><td>Review the <code class="inline-code">due_date</code> migration plan before any file changes.</td></tr>
+          <tr><td>Permissions</td><td>A rule must hold every session</td><td>Run tests without prompts, always ask before migrations, refuse <code class="inline-code">alembic downgrade</code>.</td></tr>
+          <tr><td>Hooks</td><td>A check should run on every edit</td><td>Run Ruff on each Python file Claude edits and feed errors back to Claude.</td></tr>
+          <tr><td>Checkpoints</td><td>A pass went wrong mid-session</td><td>Rewind a bad TaskForm attempt without resetting git.</td></tr>
+          <tr><td>Sub-agents</td><td>You want a second opinion</td><td>A saved, read-only reviewer for each checkpoint diff.</td></tr>
+          <tr><td>Headless mode</td><td>The work should run without you</td><td>Run the <code class="inline-code">migration-review</code> Skill on every migration PR.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Claude Code feature examples" style="margin-top:2.5rem;">
+      <button class="tab-btn active" data-tab="c-plan" id="tab-c-plan" type="button" role="tab" aria-controls="c-plan" aria-selected="true" tabindex="0">Plan mode</button>
+      <button class="tab-btn" data-tab="c-perms" id="tab-c-perms" type="button" role="tab" aria-controls="c-perms" aria-selected="false" tabindex="-1">Permissions</button>
+      <button class="tab-btn" data-tab="c-hooks" id="tab-c-hooks" type="button" role="tab" aria-controls="c-hooks" aria-selected="false" tabindex="-1">Hooks</button>
+      <button class="tab-btn" data-tab="c-rewind" id="tab-c-rewind" type="button" role="tab" aria-controls="c-rewind" aria-selected="false" tabindex="-1">Checkpoints</button>
+      <button class="tab-btn" data-tab="c-agent" id="tab-c-agent" type="button" role="tab" aria-controls="c-agent" aria-selected="false" tabindex="-1">Review sub-agent</button>
+      <button class="tab-btn" data-tab="c-ci" id="tab-c-ci" type="button" role="tab" aria-controls="c-ci" aria-selected="false" tabindex="-1">Headless &amp; CI</button>
+    </div>
+
+    <div class="tab-panel active" id="c-plan" role="tabpanel" aria-labelledby="tab-c-plan" tabindex="0">
+      <div class="code-block">
+      <div class="code-block-head"><span>claude code · project root</span><button class="copy-btn" data-copy>Copy</button></div>
+      <pre data-lang="bash"># Start the whole session in plan mode (or press Shift+Tab to cycle to it)
+claude --permission-mode plan
+
+# Or plan a single prompt without switching modes
+/plan Add a due_date column to tasks: Alembic migration, SQLAlchemy model,
+Pydantic schema, PATCH support, and a date in TaskItem. List every file
+you would touch, the migration's upgrade() and downgrade(), and the
+pytest and Vitest cases you would add. Do not edit anything yet.</pre>
+    </div>
+      <p style="margin-top:1.5rem;">In plan mode Claude reads files and runs read-only commands to explore, then writes a plan. It doesn't edit your source until you approve. When the plan is ready you can approve it with auto mode, approve and review each edit yourself, or keep planning. Press <code class="inline-code">Ctrl+G</code> to edit the plan in your editor before approving.</p>
+      <p>Use it for any TaskBloom change that touches the schema. A wrong guess about a column is cheap to fix in a plan and expensive to fix after a migration has run.</p>
+    </div>
+    <div class="tab-panel" id="c-perms" role="tabpanel" aria-labelledby="tab-c-perms" tabindex="0" hidden>
+      <div class="code-block">
+      <div class="code-block-head"><span>.claude/settings.json · commit this file</span><button class="copy-btn" data-copy>Copy</button></div>
+      <pre data-lang="js">{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest *)",
+      "Bash(python -m ruff *)",
+      "Bash(python -m alembic current)",
+      "Bash(npm test *)",
+      "Bash(npm run *)"
+    ],
+    "ask": [
+      "Bash(python -m alembic upgrade *)",
+      "Bash(git push *)"
+    ],
+    "deny": [
+      "Bash(python -m alembic downgrade *)",
+      "Read(**/.env)"
+    ]
+  }
+}</pre>
+    </div>
+      <p style="margin-top:1.5rem;">Claude Code checks deny rules first, then ask, then allow. Here routine checks run without a prompt, migrations and pushes always ask, and downgrades and <code class="inline-code">.env</code> reads are refused. A <code class="inline-code">Read</code> deny rule also blocks editing or creating that file. <code class="inline-code">.env.example</code> is unaffected because its name differs.</p>
+      <p>Commit the file so everyone working on TaskBloom gets the same rules. Personal exceptions go in <code class="inline-code">.claude/settings.local.json</code>, which stays out of git. Each person must accept the workspace trust prompt before the project's allow rules apply. Deny and ask rules apply right away. Run <code class="inline-code">/permissions</code> to see every rule and which file it came from.</p>
+    </div>
+    <div class="tab-panel" id="c-hooks" role="tabpanel" aria-labelledby="tab-c-hooks" tabindex="0" hidden>
+      <div class="code-block">
+      <div class="code-block-head"><span>.claude/settings.json · hooks</span><button class="copy-btn" data-copy>Copy</button></div>
+      <pre data-lang="js">{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/ruff-check.sh"
+          }
+        ]
+      }
+    ]
+  }
+}</pre>
+    </div><div class="code-block">
+      <div class="code-block-head"><span>.claude/hooks/ruff-check.sh · chmod +x</span><button class="copy-btn" data-copy>Copy</button></div>
+      <pre data-lang="bash">#!/bin/bash
+# Lint each Python file Claude edits. Exit 2 sends Ruff's output back
+# to Claude as feedback so it fixes the problem in the same turn.
+FILE=$(jq -r '.tool_input.file_path // empty')
+case "$FILE" in
+  *.py) ;;
+  *) exit 0 ;;
+esac
+cd "$CLAUDE_PROJECT_DIR/backend" || exit 0
+if ! OUT=$(python -m ruff check "$FILE" 2&gt;&amp;1); then
+  echo "$OUT" &gt;&amp;2
+  exit 2
+fi
+exit 0</pre>
+    </div>
+      <p style="margin-top:1.5rem;">A <code class="inline-code">PostToolUse</code> hook runs after every successful edit. It can't undo the edit, but exit code 2 feeds the error back to Claude, which then fixes it. That makes "lint before you finish" automatic instead of a reminder in CLAUDE.md. The script needs <code class="inline-code">jq</code>, and Claude Code should be launched with the project's virtual environment active so <code class="inline-code">python -m ruff</code> resolves.</p>
+      <p>Keep slow checks such as the full pytest suite out of per-edit hooks; leave them to the Skill or to CI. To block an action outright, prefer a permission deny rule. A <code class="inline-code">PreToolUse</code> hook can block too, but the docs recommend the permission system for hard allow and deny rules.</p>
+    </div>
+    <div class="tab-panel" id="c-rewind" role="tabpanel" aria-labelledby="tab-c-rewind" tabindex="0" hidden>
+      <div class="code-block">
+      <div class="code-block-head"><span>claude code · inside a session</span><button class="copy-btn" data-copy>Copy</button></div>
+      <pre data-lang="text"># Inside the session: press Esc twice on an empty prompt, or run
+/rewind
+
+# Pick the prompt to go back to, then choose:
+#   Restore code and conversation | Restore conversation | Restore code
+#   Summarize from here | Summarize up to here | Never mind</pre>
+    </div>
+      <p style="margin-top:1.5rem;">Every prompt you send creates a checkpoint of the files Claude edits. If the TaskForm pass goes sideways, rewind the code to before that prompt instead of untangling it by hand. The summarize options compress a long debugging detour without losing your opening instructions.</p>
+      <div class="alert alert--notice" style="margin-top:1.5rem;">
+        <strong>What rewind does not undo on TaskBloom.</strong> Files created only by shell commands aren't tracked, and that includes a migration generated with <code class="inline-code">alembic revision</code>. Rewind also doesn't touch the database, so a migration that already ran stays applied. Edits made by a sub-agent are usually not restored either. Downgrade or reset the disposable database yourself, and keep committing at each green state as section 03 describes.
+      </div>
+    </div>
+    <div class="tab-panel" id="c-agent" role="tabpanel" aria-labelledby="tab-c-agent" tabindex="0" hidden>
+      <div class="code-block">
+      <div class="code-block-head"><span>.claude/agents/diff-reviewer.md</span><button class="copy-btn" data-copy>Copy</button></div>
+      <pre data-lang="markdown">---
+name: diff-reviewer
+description: Read-only reviewer for TaskBloom diffs. Use after a backend
+  or frontend checkpoint passes, before committing or merging.
+tools: Read, Grep, Glob, Bash
+---
+You review the current uncommitted TaskBloom diff. Never edit files.
+Only run read-only commands such as `git diff`, `git log` and
+`python -m pytest`.
+
+1. Run `git diff` and read every changed file in full.
+2. Check new endpoints for 404/422 handling and persisted updates.
+3. Check tests use the isolated client fixture and TEST_DATABASE_URL,
+   never DATABASE_URL or the cloud database.
+4. Check frontend types in frontend/src/api/types.ts still match
+   backend/app/schemas.py.
+5. Report findings with file:line references and reproduction steps.
+   Say "no findings" if there are none.</pre>
+    </div><div class="code-block">
+      <div class="code-block-head"><span>claude code · invoke the reviewer</span><button class="copy-btn" data-copy>Copy</button></div>
+      <pre data-lang="text"># Mention the agent by name
+@agent-diff-reviewer review the PATCH /tasks/{id}/complete change
+
+# Or ask in plain language
+Use the diff-reviewer subagent to check the backend half before I commit.</pre>
+    </div>
+      <p style="margin-top:1.5rem;">This saves section 03's independent review prompt as a reusable reviewer. A sub-agent starts with a fresh context window, so it doesn't share the main session's assumptions about the change. It receives your CLAUDE.md, and only its summary comes back to the main conversation. The <code class="inline-code">tools</code> list leaves out Write and Edit. Bash can still change files, so the prompt limits it to read-only commands and your settings' deny rules still apply. Run <code class="inline-code">/agents</code> to list and edit your sub-agents.</p>
+    </div>
+    <div class="tab-panel" id="c-ci" role="tabpanel" aria-labelledby="tab-c-ci" tabindex="0" hidden>
+      <div class="code-block">
+      <div class="code-block-head"><span>terminal · project root</span><button class="copy-btn" data-copy>Copy</button></div>
+      <pre data-lang="bash"># From the project root: run the migration-review Skill without a session
+claude -p "/migration-review Review migrations changed since main." \
+  --allowedTools "Read,Grep,Glob,Bash(git diff *),Bash(git log *)"</pre>
+    </div><div class="code-block">
+      <div class="code-block-head"><span>.github/workflows/migration-review.yml</span><button class="copy-btn" data-copy>Copy</button></div>
+      <pre data-lang="yaml">name: Migration review
+on:
+  pull_request:
+    paths: ["backend/migrations/**"]
+permissions:
+  contents: read
+  pull-requests: read
+  id-token: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "/migration-review Review migrations changed in this PR against origin/${{ github.base_ref }}."
+          claude_args: '--max-turns 10 --allowedTools "Read,Grep,Glob,Bash(git diff *),Bash(git log *)"'
+</pre>
+    </div>
+      <p style="margin-top:1.5rem;"><code class="inline-code">claude -p</code> runs one prompt non-interactively and exits. Including <code class="inline-code">/skill-name</code> in the prompt runs that Skill. In GitHub Actions, the <code class="inline-code">anthropics/claude-code-action</code> step does the same thing on every PR that touches <code class="inline-code">backend/migrations/</code>. Store the key as a repository secret, never in the workflow. With a <code class="inline-code">prompt</code> input, findings appear in the workflow run log. GitHub withholds secrets from fork PRs, so the review runs only on same-repository branches.</p>
+      <p>Treat this as an extra reviewer, not a gate. The pytest, Vitest, lint and build jobs from section 04 remain the required checks. A <code class="inline-code">-p</code> run doesn't show the workspace trust prompt and runs the project's hooks, so in a repository you didn't write, add <code class="inline-code">--bare</code> to skip project hooks, Skills and MCP servers.</p>
+    </div>
+
+    <div class="alert alert--info" style="margin-top:2rem;">
+      <strong>Rules versus reminders.</strong> Permission rules and hooks are enforced by
+      Claude Code itself, not by the model, so they hold even when a long session drifts.
+      A Bash rule matches the command text Claude writes, not every way of running a
+      program, so it isn't a security boundary. Use
+      <a href="https://code.claude.com/docs/en/sandboxing">sandboxing</a> for that. See the docs for
+      <a href="https://code.claude.com/docs/en/permission-modes">plan mode</a>,
+      <a href="https://code.claude.com/docs/en/permissions">permissions</a>,
+      <a href="https://code.claude.com/docs/en/hooks">hooks</a>,
+      <a href="https://code.claude.com/docs/en/checkpointing">checkpointing</a>,
+      <a href="https://code.claude.com/docs/en/sub-agents">sub-agents</a> and
+      <a href="https://code.claude.com/docs/en/headless">headless mode</a>, plus this site's
+      <a href="../claudecode/commands.html">command matrix</a> and
+      <a href="../claudecode/workflow.html">workflow loop</a>.
     </div>
   </div>
 </section>
