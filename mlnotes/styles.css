@@ -24,6 +24,7 @@
   --line-l:          #e6dcec;
   --text-l:          #1f1b24;
   --text-muted-l:    #67646a;   /* 5.8:1 on white */
+  --header-l:        rgba(231, 221, 238, 0.88);  /* tinted, so the bar reads apart from the page */
   --accent-strong-l: #6f4b80;   /* >= 4.2:1 on every pale tone */
   --control-line-l:  #8a7795;   /* >= 3.8:1 on every pale tone */
   --code-bg-l:       #fbf8fd;
@@ -39,6 +40,7 @@
   --line-d:          #342c3c;
   --text-d:          #ece7ef;
   --text-muted-d:    #b3abb9;   /* 8.2:1 on the dark canvas */
+  --header-d:        rgba(29, 25, 38, 0.88);
   --accent-strong-d: #d9b8ea;   /* >= 6.8:1 on every dark tone */
   --control-line-d:  #7d6c8a;   /* >= 3.4:1 on every dark tone */
   --code-bg-d:       #1d1a23;
@@ -59,6 +61,7 @@
   --text-muted:    light-dark(var(--text-muted-l),    var(--text-muted-d));
 
   /* Carries enough contrast (>= 3:1) to mark links, state and focus */
+  --header-bg:     light-dark(var(--header-l),         var(--header-d));
   --accent-strong: light-dark(var(--accent-strong-l), var(--accent-strong-d));
   /* Boundary colour for real controls: inputs, buttons */
   --control-line:  light-dark(var(--control-line-l),  var(--control-line-d));
@@ -122,7 +125,10 @@ hr { border: 0; height: 2px; margin: 2.5rem 0; background: linear-gradient(90deg
 
 /* ---------- Header / Nav ---------- */
 .site-header {
-  background: rgba(255, 255, 255, 0.75);
+  /* Was a hardcoded translucent white, which in dark mode left near-white
+     nav text on a pale bar at 1.4:1. Tinted and scheme-aware: 13:1 light,
+     14:1 dark, and visibly darker than the page in both. */
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);

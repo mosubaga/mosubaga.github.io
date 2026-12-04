@@ -10,7 +10,9 @@
   --canvas-l: #f8f8f4;
   --ink-l: #4c4a4d;
   --muted-l: #696572;          /* 5.3:1 on the page canvas (was #7f7b80, 3.9:1) */
-  --heading-l: #52706f;        /* 5.1:1 (was #b7caca, 1.6:1) */
+  --heading-l: #496765;        /* 5.8:1 on the page, 4.8:1 on the tinted nav bar */
+  --header-l: rgba(229, 223, 227, 0.93);   /* nav bar, a step darker than the page */
+  --header-solid-l: #e6e1e4;               /* the same tone, opaque, for the drop-down */
   --line-l: rgba(76, 74, 77, 0.1);
   --control-line-l: #8a8590;   /* 3.2:1 - real control boundaries */
   --focus-l: #6f4b80;          /* 6.6:1 on the page canvas */
@@ -28,6 +30,8 @@
   --ink-d: #e6e3e7;
   --muted-d: #aaa5b0;
   --heading-d: #9fc3c3;
+  --header-d: rgba(27, 27, 32, 0.93);
+  --header-solid-d: #1b1b20;
   --line-d: rgba(230, 227, 231, 0.14);
   --control-line-d: #7d6c8a;
   --focus-d: #d9b8ea;
@@ -45,6 +49,8 @@
   --ink:   light-dark(var(--ink-l),   var(--ink-d));
   --muted: light-dark(var(--muted-l), var(--muted-d));
   --heading: light-dark(var(--heading-l), var(--heading-d));
+  --header-bg: light-dark(var(--header-l), var(--header-d));
+  --header-solid: light-dark(var(--header-solid-l), var(--header-solid-d));
   --line:  light-dark(var(--line-l),  var(--line-d));
   --control-line: light-dark(var(--control-line-l), var(--control-line-d));
   --focus: light-dark(var(--focus-l), var(--focus-d));
@@ -268,7 +274,7 @@ code {
 
 /* ---- Sticky nav ---- */
 .site-nav {
-  background: color-mix(in oklab, var(--white) 94%, transparent);
+  background: var(--header-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
@@ -312,7 +318,7 @@ code {
   border-radius: 999px;
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--ink);
   transition: background 0.18s, color 0.18s;
   white-space: nowrap;
 }
@@ -579,7 +585,7 @@ pre.hljs, pre code.hljs {
     top: 62px;
     left: 0;
     right: 0;
-    background: var(--white);
+    background: var(--header-solid);
     border-bottom: 1px solid var(--line);
     padding: 12px 20px 20px;
     gap: 4px;
