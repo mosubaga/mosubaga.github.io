@@ -13,28 +13,28 @@
 </head>
 <body>
 
-<nav class="site-nav">
+<a class="skip-link" href="#content">Skip to content</a>
+
+<nav class="site-nav" aria-label="Topics">
   <div class="container">
     <ul>
       <li><a href="index.html">Deep Learning Overview</a></li>
       <li><a href="timeseries.html">Time Series Forecasting</a></li>
       <li><a href="nlp.html">Natural Language Processing</a></li>
-      <li><a href="dljs.html">Deep Learning in JS</a></li>
-      <li><a href="mljs.html">ml5.js in the Browser</a></li>
-      <li><a href="tensorflow.html" class="active">TensorFlow</a></li>
+      <li><a href="tensorflow.html" aria-current="page">TensorFlow</a></li>
       <li><a href="pytorch.html">PyTorch</a></li>
       <li><a href="transformers.html">Transformers</a></li>
+      <li><a href="dljs/">JavaScript ML notes</a></li>
     </ul>
   </div>
 </nav>
 
 <div class="container">
-  <header class="page-header">
-    <h1>TensorFlow for Neural Networks</h1>
-    <p class="lead">TensorFlow is an open-source machine learning framework from Google Brain with a comprehensive ecosystem for building, training, and deploying deep learning models across CPUs, GPUs, and TPUs.</p>
-  </header>
-
   <main>
+    <header class="page-header">
+      <h1 id="content" tabindex="-1">TensorFlow for Neural Networks</h1>
+      <p class="lead">TensorFlow is an open-source machine learning framework from Google Brain with a comprehensive ecosystem for building, training, and deploying deep learning models across CPUs, GPUs, and TPUs.</p>
+    </header>
 
     <section class="page-section">
       <h2>1. What Is TensorFlow?</h2>

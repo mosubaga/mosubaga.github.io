@@ -12,18 +12,19 @@
   <meta property="og:url" content="">
   <meta property="og:image" content="">
   <meta property="og:image:alt" content="Deep Learning in Python">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script defer src="js/app.js"></script>
 </head>
 <body>
 
-<nav class="site-nav">
+<a class="skip-link" href="#content">Skip to content</a>
+
+<nav class="site-nav" aria-label="Topics">
   <div class="container">
     <ul>
-      <li><a href="index.html" class="active">Deep Learning Overview</a></li>
+      <li><a href="index.html" aria-current="page">Deep Learning Overview</a></li>
       <li><a href="timeseries.html">Time Series Forecasting</a></li>
       <li><a href="nlp.html">Natural Language Processing</a></li>
-      <li><a href="dljs.html">Deep Learning in JS</a></li>
-      <li><a href="mljs.html">ml5.js in the Browser</a></li>
       <li><a href="tensorflow.html">TensorFlow</a></li>
       <li><a href="pytorch.html">PyTorch</a></li>
       <li><a href="transformers.html">Transformers</a></li>
@@ -33,17 +34,17 @@
 
 <div class="container">
 
-  <header class="page-header">
-    <h1>Deep Learning in Python</h1>
-    <p class="lead">
-      Deep learning is a subfield of machine learning that uses multi-layered neural networks to learn complex patterns
-      from data. Python has become the dominant language for deep learning because of its simple syntax and rich
-      ecosystem of libraries.
-    </p>
-    <div id="canvas-container" style="max-width: 800px; margin: var(--space-6) auto 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--primary); border: 1px solid var(--line);"></div>
-  </header>
-
   <main>
+    <header class="page-header">
+      <h1 id="content" tabindex="-1">Deep Learning in Python</h1>
+      <p class="lead">
+        Deep learning is a subfield of machine learning that uses multi-layered neural networks to learn complex patterns
+        from data. Python has become the dominant language for deep learning because of its simple syntax and rich
+        ecosystem of libraries.
+      </p>
+      <div id="canvas-container" aria-hidden="true"></div>
+      <button id="network-toggle" class="utility-button" type="button" hidden>Pause animation</button>
+    </header>
 
     <!-- 1. Types of Neural Networks -->
     <section id="types-of-neural-networks" class="page-section">
@@ -426,12 +427,11 @@
   </main>
 
   <footer class="site-footer">
+    <p><a href="dljs/">JavaScript ML notes</a></p>
     <p>&copy; 2025 Deep Learning Notes. All rights reserved.</p>
   </footer>
 
 </div>
 
-<script src="js/app.js"></script>
-<script src="js/copy.js"></script>
 </body>
 </html>

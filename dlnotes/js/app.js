@@ -1,22 +1,47 @@
 let nodes = [];
 let layers = [5, 8, 8, 4]; // Configuration of neurons per layer
 let signals = [];
+const networkHeight = 300;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let animationPaused = false;
 
 function setup() {
-  // Attach to the specific container
   const container = document.getElementById('canvas-container');
-  const w = container.offsetWidth;
-  const h = 300; // Fixed height for the visualization
-  const canvas = createCanvas(w, h);
-  canvas.parent('canvas-container');
-
+  const canvas = createCanvas(container.clientWidth, networkHeight);
+  canvas.parent(container);
   initNodes();
+
+  const toggle = document.getElementById('network-toggle');
+  toggle.hidden = reducedMotion.matches;
+  if (reducedMotion.matches) noLoop();
+
+  toggle.addEventListener('click', () => {
+    animationPaused = !animationPaused;
+    toggle.textContent = animationPaused ? 'Play animation' : 'Pause animation';
+    updateNetworkMotion();
+  });
+
+  reducedMotion.addEventListener('change', () => {
+    toggle.hidden = reducedMotion.matches;
+    updateNetworkMotion();
+  });
+}
+
+function updateNetworkMotion() {
+  if (animationPaused || reducedMotion.matches) {
+    noLoop();
+    signals = [];
+    redraw();
+  } else {
+    loop();
+  }
 }
 
 function windowResized() {
   const container = document.getElementById('canvas-container');
-  resizeCanvas(container.offsetWidth, 300);
+  resizeCanvas(container.clientWidth, networkHeight, true);
   initNodes();
+  if (!isLooping()) redraw();
 }
 
 function initNodes() {
@@ -42,8 +67,9 @@ function initNodes() {
 
 function draw() {
   clear(); // Transparent background — blends with the --primary container
+  const animateSignals = isLooping() && frameCount % 5 === 0;
 
-  // Draw connections (Synapses) — --accent-soft tint
+  // Draw faint rose connections between layers.
   stroke(194, 93, 123, 50);
   strokeWeight(1);
 
@@ -56,7 +82,7 @@ function draw() {
         line(n1.x, n1.y, n2.x, n2.y);
 
         // Randomly spawn a signal traveling this connection
-        if (frameCount % 5 === 0 && random() < 0.01) {
+        if (animateSignals && random() < 0.01) {
           signals.push({
             x: n1.x,
             y: n1.y,
@@ -70,7 +96,7 @@ function draw() {
     }
   }
 
-  // Update and draw signals (Data Flow) — --accent rose
+  // Update and draw the moving signals.
   noStroke();
   fill(194, 93, 123);
   for (let i = signals.length - 1; i >= 0; i--) {
@@ -95,7 +121,7 @@ function draw() {
     fill(248, 232, 232); // --primary pale rose
     ellipse(n.x, n.y, 14, 14);
 
-    // Inner core — --lavender
+    // Add a lavender center to each neuron.
     noStroke();
     fill(142, 127, 160);
     ellipse(n.x, n.y, 8, 8);

@@ -1,34 +1,52 @@
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('pre').forEach(pre => {
-    const btn = document.createElement('button');
-    btn.className = 'copy-btn';
-    btn.textContent = 'Copy';
-    btn.setAttribute('aria-label', 'Copy code to clipboard');
-    pre.appendChild(btn);
+  document.querySelectorAll('pre > code').forEach((code, index) => {
+    code.id ||= `code-snippet-${index + 1}`;
 
-    btn.addEventListener('click', async () => {
-      const code = pre.querySelector('code');
-      const text = (code ? code.textContent : pre.textContent).trim();
+    const actions = document.createElement('div');
+    actions.className = 'snippet-actions';
 
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'utility-button copy-btn';
+    button.textContent = 'Copy code';
+    button.setAttribute('command', '--copy');
+    button.setAttribute('commandfor', code.id);
+
+    const status = document.createElement('span');
+    status.className = 'snippet-status';
+    status.setAttribute('role', 'status');
+    actions.append(status, button);
+    code.parentElement.before(actions);
+
+    let resetStatus;
+    let copyAttempt = 0;
+
+    async function copy() {
+      const attempt = ++copyAttempt;
+      clearTimeout(resetStatus);
+      status.textContent = '';
+
+      let message;
       try {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(code.textContent);
+        message = 'Copied!';
       } catch {
-        // Fallback for browsers without Clipboard API
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
+        message = 'Copy failed. Select the code to copy it manually.';
       }
 
-      btn.textContent = 'Copied!';
-      btn.classList.add('copy-btn--success');
-      setTimeout(() => {
-        btn.textContent = 'Copy';
-        btn.classList.remove('copy-btn--success');
-      }, 2000);
-    });
+      if (attempt !== copyAttempt) return;
+      status.textContent = message;
+      resetStatus = setTimeout(() => {
+        status.textContent = '';
+      }, 5000);
+    }
+
+    if ('CommandEvent' in window) {
+      code.addEventListener('command', event => {
+        if (event.command === '--copy') copy();
+      });
+    } else {
+      button.addEventListener('click', copy);
+    }
   });
 });

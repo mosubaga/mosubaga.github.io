@@ -13,28 +13,28 @@
 </head>
 <body>
 
-<nav class="site-nav">
+<a class="skip-link" href="#content">Skip to content</a>
+
+<nav class="site-nav" aria-label="Topics">
   <div class="container">
     <ul>
       <li><a href="index.html">Deep Learning Overview</a></li>
       <li><a href="timeseries.html">Time Series Forecasting</a></li>
-      <li><a href="nlp.html" class="active">Natural Language Processing</a></li>
-      <li><a href="dljs.html">Deep Learning in JS</a></li>
-      <li><a href="mljs.html">ml5.js in the Browser</a></li>
+      <li><a href="nlp.html" aria-current="page">Natural Language Processing</a></li>
       <li><a href="tensorflow.html">TensorFlow</a></li>
       <li><a href="pytorch.html">PyTorch</a></li>
       <li><a href="transformers.html">Transformers</a></li>
+      <li><a href="dljs/">JavaScript ML notes</a></li>
     </ul>
   </div>
 </nav>
 
 <div class="container">
-  <header class="page-header">
-    <h1>Natural Language Processing (NLP) with Deep Learning</h1>
-    <p class="lead">NLP sits at the intersection of computer science, artificial intelligence, and linguistics. Deep Learning has revolutionized NLP, enabling models to perform tasks like translation, sentiment analysis, and text generation with near-human accuracy.</p>
-  </header>
-
   <main>
+    <header class="page-header">
+      <h1 id="content" tabindex="-1">Natural Language Processing (NLP) with Deep Learning</h1>
+      <p class="lead">NLP sits at the intersection of computer science, artificial intelligence, and linguistics. Deep Learning has revolutionized NLP, enabling models to perform tasks like translation, sentiment analysis, and text generation with near-human accuracy.</p>
+    </header>
 
     <section class="page-section">
       <h2>1. Why Deep Learning for NLP?</h2>
