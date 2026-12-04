@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Declared before render so the canvas starts in the right scheme -->
+    <meta name="color-scheme" content="light dark">
     <title>Machine Learning with Python | ML Notes</title>
     <meta name="description" content="A practical guide to choosing machine learning algorithms and the Python libraries that implement them.">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -190,8 +193,8 @@
 
 <h2>Try It: Compare Algorithms Fairly</h2>
 <p>Theory helps narrow the options; experiments decide. The script below evaluates seven of the algorithms above on the same dataset with the same 5-fold cross-validation. Notice that the simplest model, scaled logistic regression, comes out on top here. Always include a simple baseline.</p>
-<div class="code-block" data-lang="shell"><pre><code class="language-bash">pip install scikit-learn</code></pre></div>
-<div class="code-block" data-lang="python"><pre><code class="language-python">from sklearn.datasets import load_breast_cancer
+<div class="code-block" data-lang="shell"><pre tabindex="0" role="region" aria-label="Shell code: Try It: Compare Algorithms Fairly"><code class="language-bash">pip install scikit-learn</code></pre></div>
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Try It: Compare Algorithms Fairly"><code class="language-python">from sklearn.datasets import load_breast_cancer
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import cross_val_score
@@ -249,9 +252,15 @@ for name, model in candidates.items():
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
-    <script src="./copy.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"
+            integrity="sha384-MXybTpajaBV0AkcBaCPT4KIvo0FzoCiWXgcihYsw4FUkEz0Pv3JGV6tk2G8vJtDc"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"
+            integrity="sha384-WJdEkJKrbsqw0evQ4GB6mlsKe5cGTxBOw4KAEIa52ZLB7DDpliGkwdme/HMa5n1m"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"
+            integrity="sha384-9WmlN8ABpoFSSHvBGGjhvB3E/D8UkNB9HpLJjBQFC2VSQsM1odiQDv4NbEo+7l15"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="./copy.js"></script>
 </body>
 </html>

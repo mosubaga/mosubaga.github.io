@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Declared before render so the canvas starts in the right scheme -->
+    <meta name="color-scheme" content="light dark">
     <title>Scikit-Learn Guide | ML Notes</title>
     <meta name="description" content="Scikit-learn estimators, pipelines, evaluation, tuning and persistence with runnable examples.">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -40,7 +43,7 @@
         <div class="container page">
 <p>Scikit-Learn (sklearn) is the most widely used library for classical machine learning in Python, providing simple and efficient tools for predictive data analysis. Built on NumPy and SciPy, it offers a consistent interface to a wide variety of algorithms, and it is designed for both beginners and experts.</p>
 
-<div class="code-block" data-lang="shell"><pre><code class="language-bash">pip install scikit-learn pandas</code></pre></div>
+<div class="code-block" data-lang="shell"><pre tabindex="0" role="region" aria-label="Shell code: Scikit-Learn"><code class="language-bash">pip install scikit-learn pandas</code></pre></div>
 
 <h2>Why Scikit-Learn is the Go-To ML Library</h2>
 
@@ -56,7 +59,7 @@
 </div>
 
 <h3>Quick start: fit, predict, score</h3>
-<div class="code-block" data-lang="python"><pre><code class="language-python">from sklearn.datasets import load_iris
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Quick start: fit, predict, score"><code class="language-python">from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
@@ -118,7 +121,7 @@ print(model.predict_proba(X_test.head(3)).round(2))</code></pre></div>
 </div>
 
 <p>Transformers return NumPy arrays by default. Call <code>.set_output(transform="pandas")</code> to keep DataFrames and column names:</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">import pandas as pd
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: PCA / PolynomialFeatures"><code class="language-python">import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
 df = pd.DataFrame({"height_cm": [150, 165, 180], "weight_kg": [50, 65, 90]})
@@ -130,7 +133,7 @@ print(scaled.round(3))</code></pre></div>
 
 <h3>3. Pipelines and ColumnTransformer</h3>
 <p>Pipelines chain preprocessing and a model into a single estimator, so every step is fitted on training data only. This prevents data leakage and makes deployment a one-object affair. <code>ColumnTransformer</code> applies different preprocessing to numeric and categorical columns.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">import numpy as np
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: 3. Pipelines and ColumnTransformer"><code class="language-python">import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
@@ -256,7 +259,7 @@ print(classification_report(y_test, clf.predict(X_test)))</code></pre></div>
     </div>
 </div>
 <p>Use <code>root_mean_squared_error</code> for RMSE; the old <code>mean_squared_error(..., squared=False)</code> option has been removed. The comparison below also shows why a simple baseline matters: on this small dataset, regularised linear regression beats gradient boosting.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">from sklearn.datasets import load_diabetes
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Step 4: Model evaluation"><code class="language-python">from sklearn.datasets import load_diabetes
 from sklearn.linear_model import RidgeCV
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import train_test_split
@@ -284,7 +287,7 @@ for name, model in models.items():
         <li>All of them cross-validate every candidate. Keep a separate test set for the final score.</li>
     </ul>
 </div>
-<div class="code-block" data-lang="python"><pre><code class="language-python">from sklearn.datasets import load_breast_cancer
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Step 5: Hyperparameter tuning"><code class="language-python">from sklearn.datasets import load_breast_cancer
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import (GridSearchCV, StratifiedKFold,
                                      cross_val_score, train_test_split)
@@ -313,7 +316,7 @@ print(f"test ROC AUC: {grid.score(X_test, y_test):.3f}")</code></pre></div>
 
 <h3>Step 6: Model persistence</h3>
 <p>Save the whole pipeline (preprocessing + model) with <code>joblib</code>. Load models only from sources you trust, because pickle-based files can execute code. For a safer format, look at the <code>skops</code> library.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">import joblib
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Step 6: Model persistence"><code class="language-python">import joblib
 from sklearn.datasets import load_iris
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
@@ -340,7 +343,7 @@ print(loaded.predict([[5.1, 3.5, 1.4, 0.2]]))</code></pre></div>
 
 <h3>Clustering: choosing k</h3>
 <p>For unsupervised problems there is no label to score against, so use internal metrics such as the silhouette score. The blobs below were generated with 4 centres, and the score peaks at <code>k=4</code>.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">from sklearn.cluster import KMeans
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Clustering: choosing k"><code class="language-python">from sklearn.cluster import KMeans
 from sklearn.datasets import make_blobs
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
@@ -429,9 +432,15 @@ for k in range(2, 7):
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
-    <script src="./copy.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"
+            integrity="sha384-MXybTpajaBV0AkcBaCPT4KIvo0FzoCiWXgcihYsw4FUkEz0Pv3JGV6tk2G8vJtDc"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"
+            integrity="sha384-WJdEkJKrbsqw0evQ4GB6mlsKe5cGTxBOw4KAEIa52ZLB7DDpliGkwdme/HMa5n1m"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"
+            integrity="sha384-9WmlN8ABpoFSSHvBGGjhvB3E/D8UkNB9HpLJjBQFC2VSQsM1odiQDv4NbEo+7l15"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="./copy.js"></script>
 </body>
 </html>

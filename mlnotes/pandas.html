@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Declared before render so the canvas starts in the right scheme -->
+    <meta name="color-scheme" content="light dark">
     <title>Pandas for Machine Learning | ML Notes</title>
     <meta name="description" content="Load, clean, transform and aggregate tabular data with pandas 3 before handing it to a model.">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -40,7 +43,7 @@
         <div class="container page">
 <p>Pandas is a data manipulation and analysis library built on top of NumPy. It provides high-level data structures and tools for working with structured data, making it indispensable for data preprocessing in machine learning projects. Pandas excels at tabular data, time series and complex transformations. For very large datasets or multi-core speed, also look at <a href="polars.html">Polars</a>.</p>
 
-<div class="code-block" data-lang="shell"><pre><code class="language-bash">pip install pandas</code></pre></div>
+<div class="code-block" data-lang="shell"><pre tabindex="0" role="region" aria-label="Shell code: Pandas"><code class="language-bash">pip install pandas</code></pre></div>
 
 <h2>Why Pandas is Critical for Machine Learning</h2>
 
@@ -112,7 +115,7 @@
         </ul>
     </div>
 </div>
-<div class="code-block" data-lang="python"><pre><code class="language-python">import io
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Step 1: Load and explore"><code class="language-python">import io
 import pandas as pd
 
 csv_data = """order_id,date,customer,region,product,quantity,unit_price
@@ -144,7 +147,7 @@ print(df.isna().sum())</code></pre></div>
     <div class="card"><strong>Type conversion</strong><p><code>astype()</code>, <code>pd.to_datetime()</code>, <code>pd.to_numeric()</code></p></div>
     <div class="card"><strong>String cleanup</strong><p><code>.str.strip()</code>, <code>.str.lower()</code>, <code>.str.replace()</code></p></div>
 </div>
-<div class="code-block" data-lang="python"><pre><code class="language-python"># Remove exact duplicate rows (order 1007 was recorded twice)
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Step 2: Clean and preprocess"><code class="language-python"># Remove exact duplicate rows (order 1007 was recorded twice)
 df = df.drop_duplicates()
 
 # Normalise messy text: "Alice " and "alice" become "Alice"
@@ -171,7 +174,7 @@ print(df)</code></pre></div>
         <li><strong>Group statistics:</strong> <code>groupby(...).transform()</code> to add per-group aggregates to every row</li>
     </ul>
 </div>
-<div class="code-block" data-lang="python"><pre><code class="language-python">df["revenue"] = df["quantity"] * df["unit_price"]
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Step 3: Feature engineering"><code class="language-python">df["revenue"] = df["quantity"] * df["unit_price"]
 df["day_of_week"] = df["date"].dt.day_name()
 df["is_weekend"] = df["date"].dt.day_of_week &gt;= 5
 df["order_size"] = pd.cut(
@@ -192,7 +195,7 @@ print(df[["order_id", "revenue", "day_of_week", "order_size"]])</code></pre></di
         <li><strong>Query strings:</strong> <code>df.query('age &gt; 25 and city == "Boston"')</code></li>
     </ul>
 </div>
-<div class="code-block" data-lang="python"><pre><code class="language-python"># Boolean filtering: wrap each condition in parentheses, combine with &amp; or |
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Step 4: Select and filter"><code class="language-python"># Boolean filtering: wrap each condition in parentheses, combine with &amp; or |
 big_east = df.loc[(df["region"] == "East") &amp; (df["revenue"] &gt; 500),
                   ["customer", "product", "revenue"]]
 print(big_east)
@@ -205,7 +208,7 @@ print(df.iloc[:3, :4])</code></pre></div>
 
 <h3>Step 5: Group and aggregate</h3>
 <p><code>groupby</code> splits data into groups, applies functions and combines the results. Named aggregation (<code>new_name=("column", "func")</code>) keeps the output readable.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">summary = (
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Step 5: Group and aggregate"><code class="language-python">summary = (
     df.groupby("region")
       .agg(orders=("order_id", "count"),
            revenue=("revenue", "sum"),
@@ -223,7 +226,7 @@ print(pivot)</code></pre></div>
 
 <h3>Step 6: Time series</h3>
 <p>With a datetime index you can resample to any frequency and compute rolling statistics, common features for forecasting models.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">daily = (
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Step 6: Time series"><code class="language-python">daily = (
     df.set_index("date")["revenue"]
       .resample("D").sum()          # one row per calendar day (gaps become 0)
 )
@@ -233,7 +236,7 @@ print(pd.DataFrame({"daily": daily, "3_day_avg": rolling.round(1)}))</code></pre
 
 <h3>Step 7: Hand the data to a model</h3>
 <p>Most scikit-learn estimators accept DataFrames directly. When you need plain arrays, use <code>.to_numpy()</code>. For more robust preprocessing inside a model pipeline, see <code>ColumnTransformer</code> on the <a href="scikit.html">Scikit-Learn page</a>.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python"># One-hot encode categoricals and hand the result to scikit-learn
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Step 7: Hand the data to a model"><code class="language-python"># One-hot encode categoricals and hand the result to scikit-learn
 features = pd.get_dummies(
     df[["quantity", "unit_price", "is_weekend", "region", "product"]],
     columns=["region", "product"],
@@ -308,9 +311,15 @@ print(X.shape, y)</code></pre></div>
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
-    <script src="./copy.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"
+            integrity="sha384-MXybTpajaBV0AkcBaCPT4KIvo0FzoCiWXgcihYsw4FUkEz0Pv3JGV6tk2G8vJtDc"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"
+            integrity="sha384-WJdEkJKrbsqw0evQ4GB6mlsKe5cGTxBOw4KAEIa52ZLB7DDpliGkwdme/HMa5n1m"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"
+            integrity="sha384-9WmlN8ABpoFSSHvBGGjhvB3E/D8UkNB9HpLJjBQFC2VSQsM1odiQDv4NbEo+7l15"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="./copy.js"></script>
 </body>
 </html>

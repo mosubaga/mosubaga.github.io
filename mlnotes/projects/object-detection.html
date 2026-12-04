@@ -4,43 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Object Detection – ML with scikit-learn</title>
+  <!-- Declared before render so the canvas starts in the right scheme -->
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Detect faces in video with the Viola-Jones cascade classifier, with a full runnable Python script." />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Parisienne&family=Varela+Round&display=swap" />
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Split by scheme so each browser downloads only the theme it will use -->
+  <link rel="stylesheet" media="(prefers-color-scheme: light)"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+        integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" media="(prefers-color-scheme: dark)"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+        integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
 
-<nav class="site-nav">
+<nav class="site-nav" aria-label="Primary">
   <div class="nav-inner">
-    <a class="site-brand" href="index.html"><i class="fa-solid fa-brain"></i> ML with scikit-learn</a>
+    <a class="site-brand" href="index.html"><i aria-hidden="true" class="fa-solid fa-brain"></i> ML with scikit-learn</a>
     <ul class="nav-links-center" id="nav-menu">
-      <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
-      <li><a href="real-estate.html"><i class="fa-solid fa-house-chimney"></i> Real Estate</a></li>
-      <li><a href="fraud-detection.html"><i class="fa-solid fa-shield-halved"></i> Fraud Detection</a></li>
-      <li><a href="image-recognition.html"><i class="fa-solid fa-image"></i> Image Recognition</a></li>
-      <li><a href="customer-churn.html"><i class="fa-solid fa-users"></i> Customer Churn</a></li>
-      <li><a href="object-detection.html" class="active"><i class="fa-solid fa-eye"></i> Object Detection</a></li>
+      <li><a href="index.html"><i aria-hidden="true" class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="real-estate.html"><i aria-hidden="true" class="fa-solid fa-house-chimney"></i> Real Estate</a></li>
+      <li><a href="fraud-detection.html"><i aria-hidden="true" class="fa-solid fa-shield-halved"></i> Fraud Detection</a></li>
+      <li><a href="image-recognition.html"><i aria-hidden="true" class="fa-solid fa-image"></i> Image Recognition</a></li>
+      <li><a href="customer-churn.html"><i aria-hidden="true" class="fa-solid fa-users"></i> Customer Churn</a></li>
+      <li><a href="object-detection.html" class="active" aria-current="page"><i aria-hidden="true" class="fa-solid fa-eye"></i> Object Detection</a></li>
     </ul>
-    <button class="nav-hamburger" onclick="document.getElementById('nav-menu').classList.toggle('open')">
-      <i class="fa-solid fa-bars"></i>
+    <button class="nav-hamburger" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <i aria-hidden="true" class="fa-solid fa-bars" aria-hidden="true"></i>
+      <span class="visually-hidden">Menu</span>
     </button>
   </div>
 </nav>
 
 <div class="hero">
   <div class="page-hero hero-content">
-    <span class="eyebrow"><i class="fa-solid fa-eye"></i> Computer Vision</span>
+    <span class="eyebrow"><i aria-hidden="true" class="fa-solid fa-eye"></i> Computer Vision</span>
     <h1>Object Detection</h1>
     <p class="lead">Detect and locate faces in images and live video using the Viola-Jones Haar Cascade algorithm — a landmark in real-time object detection that laid the groundwork for modern computer vision.</p>
   </div>
 </div>
 
 <main>
-  <div class="canvas-wrapper" id="det-canvas"></div>
+  <div class="canvas-wrapper" id="det-canvas" role="img" aria-label="Animation: a detection window scanning a frame and marking the faces it finds."></div>
 
   <div class="section">
     <div class="section-header">
-      <div class="section-icon"><i class="fa-solid fa-circle-info"></i></div>
+      <div class="section-icon"><i aria-hidden="true" class="fa-solid fa-circle-info"></i></div>
       <h2>How Viola-Jones Works</h2>
     </div>
     <p>The Viola-Jones algorithm (2001) uses <strong>Haar-like features</strong> — rectangular regions in an image where the difference in pixel intensity encodes edges, lines, and centre-surround patterns characteristic of faces. An integral image precomputation lets any rectangular feature be evaluated in O(1) time.</p>
@@ -49,18 +65,18 @@
 
     <div class="info-grid">
       <div class="info-card">
-        <div class="card-icon"><i class="fa-solid fa-gauge-high" style="color:#9fb7b8"></i></div>
-        <h4>Real-time Speed</h4>
+        <div class="card-icon"><i aria-hidden="true" class="fa-solid fa-gauge-high icon-teal"></i></div>
+        <h3>Real-time Speed</h3>
         <p>Integral image trick evaluates thousands of windows per second, even on CPU.</p>
       </div>
       <div class="info-card">
-        <div class="card-icon"><i class="fa-solid fa-layer-group" style="color:#c9a0b4"></i></div>
-        <h4>Cascade Architecture</h4>
+        <div class="card-icon"><i aria-hidden="true" class="fa-solid fa-layer-group icon-rose"></i></div>
+        <h3>Cascade Architecture</h3>
         <p>Early rejection stages discard 99%+ of windows before expensive tests run.</p>
       </div>
       <div class="info-card">
-        <div class="card-icon"><i class="fa-solid fa-cubes" style="color:#9fb7b8"></i></div>
-        <h4>Multi-scale Detection</h4>
+        <div class="card-icon"><i aria-hidden="true" class="fa-solid fa-cubes icon-teal"></i></div>
+        <h3>Multi-scale Detection</h3>
         <p>Image pyramid rescaling detects faces of any size in a single pass.</p>
       </div>
     </div>
@@ -68,19 +84,23 @@
 
   <div class="section">
     <div class="section-header">
-      <div class="section-icon"><i class="fa-brands fa-python"></i></div>
+      <div class="section-icon"><i aria-hidden="true" class="fa-brands fa-python"></i></div>
       <h2>Full Python Script</h2>
     </div>
     <p>Requires <code>pip install opencv-python matplotlib numpy</code>. The Haar cascade XML files are bundled with OpenCV.</p>
 
     <div class="code-block-wrapper">
       <div class="code-block-header">
-        <span class="lang-label"><i class="fa-brands fa-python"></i> Python</span>
-        <button class="copy-btn" onclick="copyCode(this)">
-          <i class="fa-regular fa-copy"></i> Copy
-        </button>
+        <span class="lang-label"><i aria-hidden="true" class="fa-brands fa-python"></i> Python</span>
+        <span class="copy">
+          <button class="copy-btn" type="button" command="--copy" commandfor="main-script"
+                  aria-label="Copy Python code: Object Detection">
+            <i aria-hidden="true" class="fa-regular fa-copy"></i> Copy
+          </button>
+          <span class="copy-tip" role="status"></span>
+        </span>
       </div>
-      <pre><code class="language-python">import cv2
+      <pre tabindex="0" role="region" aria-label="Python code: Object Detection"><code id="main-script" class="language-python">import cv2
 import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
@@ -290,7 +310,7 @@ plt.show()
 
   <div class="section">
     <div class="section-header">
-      <div class="section-icon"><i class="fa-solid fa-lightbulb"></i></div>
+      <div class="section-icon"><i aria-hidden="true" class="fa-solid fa-lightbulb"></i></div>
       <h2>Interpreting the Results</h2>
     </div>
     <p><strong>scaleFactor</strong> controls the image pyramid step. A value of 1.05 means the image is shrunk 5% between each level, giving finer multi-scale resolution at the cost of speed. 1.1–1.3 is typical for real-time use.</p>
@@ -299,23 +319,98 @@ plt.show()
   </div>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.3/p5.min.js"></script>
-<script src="js/detection-sketch.js"></script>
-<script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+        integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.3/p5.min.js"
+        integrity="sha384-f0yxPojt7RcD8oiNbarUEFxtiJSO0JsM8feWy2U/tviNhVNEoWaihiZHqJrRlkb2" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="js/detection-sketch.js"></script>
+<!-- type="module" is deferred by default, so it runs after the libraries above -->
+<script type="module">
   hljs.highlightAll();
 
-  function copyCode(btn) {
-    const code = btn.closest('.code-block-wrapper').querySelector('code').innerText;
-    navigator.clipboard.writeText(code).then(() => {
-      btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-      btn.classList.add('copied');
-      setTimeout(() => {
-        btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
-        btn.classList.remove('copied');
-      }, 2200);
+  /* ---- Navigation disclosure ---- */
+  const menuButton = document.querySelector('.nav-hamburger');
+  const menu = document.getElementById('nav-menu');
+  menuButton?.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(open));
+  });
+
+  /* ---- Copy button ----
+     Feedback goes to a sibling role="status" bubble: a live region inside a
+     button is not reliably announced, and swapping the label would break
+     "Label in Name". */
+  const timers = new WeakMap();
+
+  function report(button, ok) {
+    const tip = button.nextElementSibling;
+    const icon = button.querySelector('i');
+    clearTimeout(timers.get(button));
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    tip.textContent = '';
+    button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    icon?.classList.toggle('fa-check', ok);
+    icon?.classList.toggle('fa-copy', !ok);
+    requestAnimationFrame(() => { tip.textContent = ok ? 'Copied' : 'Copy failed'; });
+    timers.set(button, setTimeout(() => {
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      icon?.classList.remove('fa-check');
+      icon?.classList.add('fa-copy');
+      tip.textContent = '';
+    }, 2200));
+  }
+
+  async function copy(button, target) {
+    const text = target.innerText.replace(/\s+$/, '');
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      report(button, true);
+    } catch {
+      report(button, false);   // denied or insecure context: say so, don't fail silently
+    }
+  }
+
+  if ('CommandEvent' in window) {
+    // command events do not bubble, so listen in the capture phase
+    document.addEventListener('command', (event) => {
+      if (event.command === '--copy') copy(event.source, event.target);
+    }, true);
+  } else {
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented) return;
+      const button = event.target.closest('button[command="--copy"]');
+      if (!button) return;
+      const target = document.getElementById(button.getAttribute('commandfor'));
+      if (target) copy(button, target);
     });
   }
+
+  /* ---- The p5 sketch: honour reduced motion, and stop while off screen ---- */
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const stage = document.querySelector('.canvas-wrapper');
+  let offScreen = false;
+
+  function sync() {
+    if (typeof window.noLoop !== 'function') return;
+    if (reduceMotion.matches || offScreen) window.noLoop();
+    else window.loop();
+  }
+
+  // content-visibility: auto on .canvas-wrapper makes the browser report when
+  // it stops rendering the sketch; the event does not bubble, so listen on it.
+  stage?.addEventListener('contentvisibilityautostatechange', (event) => {
+    offScreen = event.skipped;
+    sync();
+  });
+  reduceMotion.addEventListener('change', sync);
+  // p5 starts the loop on window load, so settle the state after it does.
+  addEventListener('load', () => {
+    sync();
+    if (reduceMotion.matches && typeof window.redraw === 'function') window.redraw();
+  });
 </script>
 </body>
 </html>

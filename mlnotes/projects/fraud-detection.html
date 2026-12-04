@@ -4,43 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fraud Detection – ML with scikit-learn</title>
+  <!-- Declared before render so the canvas starts in the right scheme -->
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Identify fraudulent card transactions with scikit-learn&#x27;s logistic regression, with a full runnable Python script." />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Parisienne&family=Varela+Round&display=swap" />
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Split by scheme so each browser downloads only the theme it will use -->
+  <link rel="stylesheet" media="(prefers-color-scheme: light)"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+        integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" media="(prefers-color-scheme: dark)"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+        integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
 
-<nav class="site-nav">
+<nav class="site-nav" aria-label="Primary">
   <div class="nav-inner">
-    <a class="site-brand" href="index.html"><i class="fa-solid fa-brain"></i> ML with scikit-learn</a>
+    <a class="site-brand" href="index.html"><i aria-hidden="true" class="fa-solid fa-brain"></i> ML with scikit-learn</a>
     <ul class="nav-links-center" id="nav-menu">
-      <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
-      <li><a href="real-estate.html"><i class="fa-solid fa-house-chimney"></i> Real Estate</a></li>
-      <li><a href="fraud-detection.html" class="active"><i class="fa-solid fa-shield-halved"></i> Fraud Detection</a></li>
-      <li><a href="image-recognition.html"><i class="fa-solid fa-image"></i> Image Recognition</a></li>
-      <li><a href="customer-churn.html"><i class="fa-solid fa-users"></i> Customer Churn</a></li>
-      <li><a href="object-detection.html"><i class="fa-solid fa-eye"></i> Object Detection</a></li>
+      <li><a href="index.html"><i aria-hidden="true" class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="real-estate.html"><i aria-hidden="true" class="fa-solid fa-house-chimney"></i> Real Estate</a></li>
+      <li><a href="fraud-detection.html" class="active" aria-current="page"><i aria-hidden="true" class="fa-solid fa-shield-halved"></i> Fraud Detection</a></li>
+      <li><a href="image-recognition.html"><i aria-hidden="true" class="fa-solid fa-image"></i> Image Recognition</a></li>
+      <li><a href="customer-churn.html"><i aria-hidden="true" class="fa-solid fa-users"></i> Customer Churn</a></li>
+      <li><a href="object-detection.html"><i aria-hidden="true" class="fa-solid fa-eye"></i> Object Detection</a></li>
     </ul>
-    <button class="nav-hamburger" onclick="document.getElementById('nav-menu').classList.toggle('open')">
-      <i class="fa-solid fa-bars"></i>
+    <button class="nav-hamburger" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <i aria-hidden="true" class="fa-solid fa-bars" aria-hidden="true"></i>
+      <span class="visually-hidden">Menu</span>
     </button>
   </div>
 </nav>
 
 <div class="hero">
   <div class="page-hero hero-content">
-    <span class="eyebrow"><i class="fa-solid fa-shield-halved"></i> Binary Classification</span>
+    <span class="eyebrow"><i aria-hidden="true" class="fa-solid fa-shield-halved"></i> Binary Classification</span>
     <h1>Fraud Detection</h1>
     <p class="lead">Identify fraudulent credit-card transactions in a highly imbalanced dataset using Logistic Regression — a fast, interpretable model that outputs calibrated probabilities.</p>
   </div>
 </div>
 
 <main>
-  <div class="canvas-wrapper" id="fraud-canvas"></div>
+  <div class="canvas-wrapper" id="fraud-canvas" role="img" aria-label="Animation: logistic regression drawing a decision boundary between legitimate and fraudulent transactions."></div>
 
   <div class="section">
     <div class="section-header">
-      <div class="section-icon"><i class="fa-solid fa-circle-info"></i></div>
+      <div class="section-icon"><i aria-hidden="true" class="fa-solid fa-circle-info"></i></div>
       <h2>Why Logistic Regression?</h2>
     </div>
     <p>Logistic Regression models the probability that a transaction is fraudulent using the sigmoid function applied to a linear combination of features. Despite its simplicity, it is highly effective for fraud detection because it produces <em>calibrated probabilities</em> — essential when the cost of false negatives (missed fraud) far outweighs false positives (flagged legitimate transactions).</p>
@@ -48,18 +64,18 @@
 
     <div class="info-grid">
       <div class="info-card">
-        <div class="card-icon"><i class="fa-solid fa-percent" style="color:#9fb7b8"></i></div>
-        <h4>Probability Output</h4>
+        <div class="card-icon"><i aria-hidden="true" class="fa-solid fa-percent icon-teal"></i></div>
+        <h3>Probability Output</h3>
         <p>Returns a fraud probability per transaction, enabling flexible threshold tuning.</p>
       </div>
       <div class="info-card">
-        <div class="card-icon"><i class="fa-solid fa-magnifying-glass-chart" style="color:#c9a0b4"></i></div>
-        <h4>Interpretable</h4>
+        <div class="card-icon"><i aria-hidden="true" class="fa-solid fa-magnifying-glass-chart icon-rose"></i></div>
+        <h3>Interpretable</h3>
         <p>Feature coefficients directly show which signals increase fraud likelihood.</p>
       </div>
       <div class="info-card">
-        <div class="card-icon"><i class="fa-solid fa-bolt" style="color:#9fb7b8"></i></div>
-        <h4>Blazing Fast</h4>
+        <div class="card-icon"><i aria-hidden="true" class="fa-solid fa-bolt icon-teal"></i></div>
+        <h3>Blazing Fast</h3>
         <p>Trains on millions of transactions in seconds — critical for real-time systems.</p>
       </div>
     </div>
@@ -67,19 +83,23 @@
 
   <div class="section">
     <div class="section-header">
-      <div class="section-icon"><i class="fa-brands fa-python"></i></div>
+      <div class="section-icon"><i aria-hidden="true" class="fa-brands fa-python"></i></div>
       <h2>Full Python Script</h2>
     </div>
     <p>Requires <code>pip install scikit-learn pandas matplotlib seaborn</code>.</p>
 
     <div class="code-block-wrapper">
       <div class="code-block-header">
-        <span class="lang-label"><i class="fa-brands fa-python"></i> Python</span>
-        <button class="copy-btn" onclick="copyCode(this)">
-          <i class="fa-regular fa-copy"></i> Copy
-        </button>
+        <span class="lang-label"><i aria-hidden="true" class="fa-brands fa-python"></i> Python</span>
+        <span class="copy">
+          <button class="copy-btn" type="button" command="--copy" commandfor="main-script"
+                  aria-label="Copy Python code: Fraud Detection">
+            <i aria-hidden="true" class="fa-regular fa-copy"></i> Copy
+          </button>
+          <span class="copy-tip" role="status"></span>
+        </span>
       </div>
-      <pre><code class="language-python">import numpy as np
+      <pre tabindex="0" role="region" aria-label="Python code: Fraud Detection"><code id="main-script" class="language-python">import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val_score
@@ -206,7 +226,7 @@ print(f"\nNew transaction fraud probability: {prob:.1%}  →  {'FRAUD' if prob >
 
   <div class="section">
     <div class="section-header">
-      <div class="section-icon"><i class="fa-solid fa-lightbulb"></i></div>
+      <div class="section-icon"><i aria-hidden="true" class="fa-solid fa-lightbulb"></i></div>
       <h2>Interpreting the Results</h2>
     </div>
     <p><strong>ROC-AUC</strong> measures the model's ability to rank fraudulent transactions higher than legitimate ones, regardless of threshold. Values above 0.90 indicate an excellent fraud detector.</p>
@@ -215,23 +235,98 @@ print(f"\nNew transaction fraud probability: {prob:.1%}  →  {'FRAUD' if prob >
   </div>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.3/p5.min.js"></script>
-<script src="js/fraud-sketch.js"></script>
-<script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+        integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.3/p5.min.js"
+        integrity="sha384-f0yxPojt7RcD8oiNbarUEFxtiJSO0JsM8feWy2U/tviNhVNEoWaihiZHqJrRlkb2" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="js/fraud-sketch.js"></script>
+<!-- type="module" is deferred by default, so it runs after the libraries above -->
+<script type="module">
   hljs.highlightAll();
 
-  function copyCode(btn) {
-    const code = btn.closest('.code-block-wrapper').querySelector('code').innerText;
-    navigator.clipboard.writeText(code).then(() => {
-      btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-      btn.classList.add('copied');
-      setTimeout(() => {
-        btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
-        btn.classList.remove('copied');
-      }, 2200);
+  /* ---- Navigation disclosure ---- */
+  const menuButton = document.querySelector('.nav-hamburger');
+  const menu = document.getElementById('nav-menu');
+  menuButton?.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(open));
+  });
+
+  /* ---- Copy button ----
+     Feedback goes to a sibling role="status" bubble: a live region inside a
+     button is not reliably announced, and swapping the label would break
+     "Label in Name". */
+  const timers = new WeakMap();
+
+  function report(button, ok) {
+    const tip = button.nextElementSibling;
+    const icon = button.querySelector('i');
+    clearTimeout(timers.get(button));
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    tip.textContent = '';
+    button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    icon?.classList.toggle('fa-check', ok);
+    icon?.classList.toggle('fa-copy', !ok);
+    requestAnimationFrame(() => { tip.textContent = ok ? 'Copied' : 'Copy failed'; });
+    timers.set(button, setTimeout(() => {
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      icon?.classList.remove('fa-check');
+      icon?.classList.add('fa-copy');
+      tip.textContent = '';
+    }, 2200));
+  }
+
+  async function copy(button, target) {
+    const text = target.innerText.replace(/\s+$/, '');
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      report(button, true);
+    } catch {
+      report(button, false);   // denied or insecure context: say so, don't fail silently
+    }
+  }
+
+  if ('CommandEvent' in window) {
+    // command events do not bubble, so listen in the capture phase
+    document.addEventListener('command', (event) => {
+      if (event.command === '--copy') copy(event.source, event.target);
+    }, true);
+  } else {
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented) return;
+      const button = event.target.closest('button[command="--copy"]');
+      if (!button) return;
+      const target = document.getElementById(button.getAttribute('commandfor'));
+      if (target) copy(button, target);
     });
   }
+
+  /* ---- The p5 sketch: honour reduced motion, and stop while off screen ---- */
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const stage = document.querySelector('.canvas-wrapper');
+  let offScreen = false;
+
+  function sync() {
+    if (typeof window.noLoop !== 'function') return;
+    if (reduceMotion.matches || offScreen) window.noLoop();
+    else window.loop();
+  }
+
+  // content-visibility: auto on .canvas-wrapper makes the browser report when
+  // it stops rendering the sketch; the event does not bubble, so listen on it.
+  stage?.addEventListener('contentvisibilityautostatechange', (event) => {
+    offScreen = event.skipped;
+    sync();
+  });
+  reduceMotion.addEventListener('change', sync);
+  // p5 starts the loop on window load, so settle the state after it does.
+  addEventListener('load', () => {
+    sync();
+    if (reduceMotion.matches && typeof window.redraw === 'function') window.redraw();
+  });
 </script>
 </body>
 </html>

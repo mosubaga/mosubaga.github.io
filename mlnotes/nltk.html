@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Declared before render so the canvas starts in the right scheme -->
+    <meta name="color-scheme" content="light dark">
     <title>NLTK and Machine Learning | ML Notes</title>
     <meta name="description" content="Natural language processing with NLTK and how to combine it with machine learning for real-world text applications.">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -40,11 +43,11 @@
         <div class="container page">
 <p>NLTK (the Natural Language Toolkit) is one of the oldest and most complete Python libraries for working with human language. It provides tokenisers, stemmers, lemmatisers, part-of-speech taggers, a rule-based sentiment analyser, classic classifiers, and more than 50 corpora and lexical resources such as WordNet. It is an excellent way to learn NLP and a practical tool for preparing text for machine learning.</p>
 
-<div class="code-block" data-lang="shell"><pre><code class="language-bash">pip install nltk scikit-learn</code></pre></div>
+<div class="code-block" data-lang="shell"><pre tabindex="0" role="region" aria-label="Shell code: NLTK"><code class="language-bash">pip install nltk scikit-learn</code></pre></div>
 
-<h3>One-time setup: download the data</h3>
+<h2>One-time setup: download the data</h2>
 <p>NLTK keeps its models and corpora separate from the code. Run this once to download everything used on this page (about 100 MB on disk).</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">import nltk
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: One-time setup: download the data"><code class="language-python">import nltk
 
 # One-time download of the data used on this page (saved to ~/nltk_data)
 resources = ["punkt_tab", "stopwords", "wordnet", "omw-1.4",
@@ -76,7 +79,7 @@ print("NLTK", nltk.__version__, "- missing:" if failed else "- all resources rea
 
 <h3>1. Tokenisation</h3>
 <p>Tokenisation splits raw text into sentences and words. NLTK's Punkt sentence tokeniser knows that "Dr." and "Nov." usually do not end a sentence, and the word tokeniser separates punctuation and contractions.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">from nltk.tokenize import sent_tokenize, word_tokenize
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: 1. Tokenisation"><code class="language-python">from nltk.tokenize import sent_tokenize, word_tokenize
 
 text = ("Dr. Tanaka ordered 3 laptops on Nov. 3rd. They arrived late, "
         "and the screen on one wasn't working! Can I get a refund?")
@@ -101,7 +104,7 @@ print(tokens)
         <p>Looks words up in WordNet to return real dictionary forms. Pass <code>pos="v"</code> for verbs.</p>
     </div>
 </div>
-<div class="code-block" data-lang="python"><pre><code class="language-python">from nltk.corpus import stopwords
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: 2. Stopwords, stemming and lemmatisation"><code class="language-python">from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer, WordNetLemmatizer
 from nltk.tokenize import word_tokenize
 
@@ -121,7 +124,7 @@ print("verbs:  ", [lemmatizer.lemmatize(t, pos="v") for t in ["dying", "running"
 
 <h3>3. Part-of-speech tagging and named entities</h3>
 <p>POS tags (<code>NN</code> noun, <code>VBD</code> past-tense verb, <code>JJ</code> adjective ...) let you keep only certain word types, for example nouns for topic extraction. <code>ne_chunk</code> groups tokens into named entities such as people, organisations and places (<code>GPE</code>).</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">import nltk
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: 3. Part-of-speech tagging and named entities"><code class="language-python">import nltk
 from nltk.tokenize import word_tokenize
 
 sentence = "Apple opened a new office in Tokyo, and Tim Cook visited Japan in March."
@@ -141,7 +144,7 @@ for subtree in tree:
 
 <h3>4. Word frequencies, n-grams and collocations</h3>
 <p>Frequency analysis quickly shows what customers talk about. Collocations find word pairs that occur together more often than chance, such as "customer service" and "battery life".</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">from nltk import FreqDist, bigrams
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: 4. Word frequencies, n-grams and collocations"><code class="language-python">from nltk import FreqDist, bigrams
 from nltk.collocations import BigramAssocMeasures, BigramCollocationFinder
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
@@ -163,7 +166,7 @@ print(finder.nbest(BigramAssocMeasures.pmi, 3))      # phrases that belong toget
 
 <h3>5. Sentiment analysis with VADER</h3>
 <p>VADER is a lexicon- and rule-based sentiment analyser tuned for short, informal text. It understands capitalisation ("NEVER"), punctuation ("!!!"), emoticons and negation ("not bad"), and it needs no training data. The <code>compound</code> score ranges from -1 (very negative) to +1 (very positive).</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">from nltk.sentiment import SentimentIntensityAnalyzer
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: 5. Sentiment analysis with VADER"><code class="language-python">from nltk.sentiment import SentimentIntensityAnalyzer
 
 sia = SentimentIntensityAnalyzer()
 
@@ -184,7 +187,7 @@ for review in reviews:
 
 <h3>Approach A: NLTK's own classifier</h3>
 <p>NLTK includes classic learners such as <code>NaiveBayesClassifier</code> and <code>DecisionTreeClassifier</code>. They take feature <em>dictionaries</em>, which makes the features easy to read. This example trains a sentiment model on 2,000 labelled movie reviews and shows which words are most informative.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">import random
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Approach A: NLTK&#x27;s own classifier"><code class="language-python">import random
 import nltk
 from nltk.corpus import movie_reviews, stopwords
 
@@ -212,7 +215,7 @@ classifier.show_most_informative_features(8)</code></pre></div>
 
 <h3>Approach B: NLTK preprocessing + scikit-learn models (recommended)</h3>
 <p>For production-quality models, combine NLTK's linguistic tools with scikit-learn's fast vectorisers and classifiers. Pass an NLTK-based function as the <code>tokenizer</code> of <code>TfidfVectorizer</code>, and the whole thing becomes one <code>Pipeline</code> that you can cross-validate, tune and save. On the same movie reviews, this typically improves accuracy from about 80% to the high 80s.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">import re
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Approach B: NLTK preprocessing + scikit-learn models (recommended)"><code class="language-python">import re
 from nltk.corpus import movie_reviews, stopwords
 from nltk.stem import WordNetLemmatizer
 from nltk.tokenize import word_tokenize
@@ -262,7 +265,7 @@ print(pipeline.predict(["A moving story with brilliant acting.",
 
 <h3>Approach C: Combine rules and learning</h3>
 <p>Real systems often blend a trained model with lexicon-based signals. The help-desk example below uses a scikit-learn classifier with an NLTK stemmer to <strong>route tickets</strong> to the right team, and VADER sentiment to <strong>flag angry customers</strong> as urgent.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">from nltk.corpus import stopwords
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Approach C: Combine rules and learning"><code class="language-python">from nltk.corpus import stopwords
 from nltk.sentiment import SentimentIntensityAnalyzer
 from nltk.stem import SnowballStemmer
 from nltk.tokenize import word_tokenize
@@ -344,10 +347,11 @@ for ticket in incoming:
 </div>
 
 <h2>NLTK in the Modern NLP Landscape</h2>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-labelledby="nltk-landscape-caption">
     <table>
+        <caption id="nltk-landscape-caption">Choosing between NLTK and newer NLP libraries</caption>
         <thead>
-            <tr><th>Need</th><th>Good choice</th><th>Why</th></tr>
+            <tr><th scope="col">Need</th><th scope="col">Good choice</th><th scope="col">Why</th></tr>
         </thead>
         <tbody>
             <tr><td>Learning NLP, teaching, quick text analysis</td><td>NLTK</td><td>Transparent algorithms, rich corpora and documentation</td></tr>
@@ -388,9 +392,15 @@ for ticket in incoming:
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
-    <script src="./copy.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"
+            integrity="sha384-MXybTpajaBV0AkcBaCPT4KIvo0FzoCiWXgcihYsw4FUkEz0Pv3JGV6tk2G8vJtDc"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"
+            integrity="sha384-WJdEkJKrbsqw0evQ4GB6mlsKe5cGTxBOw4KAEIa52ZLB7DDpliGkwdme/HMa5n1m"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"
+            integrity="sha384-9WmlN8ABpoFSSHvBGGjhvB3E/D8UkNB9HpLJjBQFC2VSQsM1odiQDv4NbEo+7l15"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="./copy.js"></script>
 </body>
 </html>

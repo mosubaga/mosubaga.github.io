@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Declared before render so the canvas starts in the right scheme -->
+    <meta name="color-scheme" content="light dark">
     <title>TensorFlow for Classical ML | ML Notes</title>
     <meta name="description" content="Use TensorFlow and Keras 3 for linear regression, logistic regression and K-Means with tf.data pipelines.">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -40,14 +43,14 @@
         <div class="container page">
 <p>TensorFlow is often associated with deep learning, but it is also a solid toolkit for traditional machine learning. With the Keras API you can build linear regression, logistic regression and even clustering using the same training loop, optimisers and data pipelines. This page focuses on classic ML tasks and keeps neural networks to a minimum.</p>
 
-<div class="code-block" data-lang="shell"><pre><code class="language-bash">pip install tensorflow scikit-learn</code></pre></div>
+<div class="code-block" data-lang="shell"><pre tabindex="0" role="region" aria-label="Shell code: TensorFlow"><code class="language-bash">pip install tensorflow scikit-learn</code></pre></div>
 
 <div class="alert alert-lavender">
     <p><strong>Quick link:</strong> for the scikit-learn way of doing the same tasks, visit the <a href="scikit.html">Scikit-Learn page</a>.</p>
 </div>
 
 <div class="alert alert-ice">
-    <h3>Updated for TensorFlow 2.16+ and Keras 3</h3>
+    <h2>Updated for TensorFlow 2.16+ and Keras 3</h2>
     <ul>
         <li>TensorFlow now ships with <strong>Keras 3</strong>. Declare inputs with <code>tf.keras.Input(shape=(n,))</code> as the first layer; passing <code>input_shape=</code> to a layer is deprecated.</li>
         <li><code>model.save()</code> requires a <code>.keras</code> (or <code>.h5</code>) file name. To export a TensorFlow <strong>SavedModel</strong> for TF Serving or mobile, use <code>model.export(path)</code>.</li>
@@ -98,7 +101,7 @@
 
 <h2>Linear Regression with Keras</h2>
 <p>Linear regression is a single linear unit trained with mean squared error. The <code>Normalization</code> layer learns feature means and variances from the training data, so the saved model standardises new inputs automatically.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">import numpy as np
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Linear Regression with Keras"><code class="language-python">import numpy as np
 import tensorflow as tf
 
 # Synthetic housing data: price depends linearly on 3 features
@@ -138,7 +141,7 @@ print(f"test MAE: {mae:.2f}")</code></pre></div>
 
 <h2>Logistic Regression with Keras</h2>
 <p>Logistic regression is a linear model with a sigmoid output (binary) or softmax output (multi-class). Adding an L2 <code>kernel_regularizer</code> gives you the same regularisation as scikit-learn's default.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">import numpy as np
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Logistic Regression with Keras"><code class="language-python">import numpy as np
 import tensorflow as tf
 from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
@@ -176,7 +179,7 @@ print("P(benign):", probs.round(3))</code></pre></div>
 
 <h2>Efficient Input Pipelines with tf.data</h2>
 <p>For datasets that do not fit in memory, or to overlap data loading with training, wrap your data in a <code>tf.data.Dataset</code>.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">import numpy as np
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Efficient Input Pipelines with tf.data"><code class="language-python">import numpy as np
 import tensorflow as tf
 
 rng = np.random.default_rng(1)
@@ -199,7 +202,7 @@ print("final accuracy:", round(history.history["accuracy"][-1], 3))</code></pre>
 
 <h2>K-Means Clustering with TensorFlow</h2>
 <p>TensorFlow can run classic K-Means with fully vectorised tensor operations. This version samples initial centres from the data, computes all distances at once, updates centres with <code>unsorted_segment_mean</code>, handles empty clusters, and stops when the centres no longer move.</p>
-<div class="code-block" data-lang="python"><pre><code class="language-python">import numpy as np
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: K-Means Clustering with TensorFlow"><code class="language-python">import numpy as np
 import tensorflow as tf
 
 rng = np.random.default_rng(3)
@@ -237,7 +240,7 @@ print(np.round(centers.numpy(), 2))</code></pre></div>
 </div>
 
 <h2>Saving and Deploying Models</h2>
-<div class="code-block" data-lang="python"><pre><code class="language-python">import numpy as np
+<div class="code-block" data-lang="python"><pre tabindex="0" role="region" aria-label="Python code: Saving and Deploying Models"><code class="language-python">import numpy as np
 import tensorflow as tf
 
 model = tf.keras.Sequential([tf.keras.Input(shape=(3,)), tf.keras.layers.Dense(1)])
@@ -307,9 +310,15 @@ model.export("linear_model_savedmodel")               # SavedModel for TF Servin
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
-    <script src="./copy.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"
+            integrity="sha384-MXybTpajaBV0AkcBaCPT4KIvo0FzoCiWXgcihYsw4FUkEz0Pv3JGV6tk2G8vJtDc"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"
+            integrity="sha384-WJdEkJKrbsqw0evQ4GB6mlsKe5cGTxBOw4KAEIa52ZLB7DDpliGkwdme/HMa5n1m"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"
+            integrity="sha384-9WmlN8ABpoFSSHvBGGjhvB3E/D8UkNB9HpLJjBQFC2VSQsM1odiQDv4NbEo+7l15"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="./copy.js"></script>
 </body>
 </html>

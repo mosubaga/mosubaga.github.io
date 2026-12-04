@@ -1,14 +1,76 @@
-@import url("https://fonts.googleapis.com/css2?family=Varela+Round&display=swap");
-
 :root {
-  --rose: #E8D4DC;
-  --blue: #D4E2E2;
-  --gray: #E2E2E2;
-  --shell: #F2E6E6;
-  --white: #F5F2F2;
-  --ink: #4c4a4d;
-  --muted: #7f7b80;
-  --line: rgba(76, 74, 77, 0.1);
+  color-scheme: light dark;
+
+  /* ---- Light ---- */
+  --rose-l: #E8D4DC;
+  --blue-l: #D4E2E2;
+  --gray-l: #E2E2E2;
+  --shell-l: #F2E6E6;
+  --white-l: #F5F2F2;
+  --canvas-l: #f8f8f4;
+  --ink-l: #4c4a4d;
+  --muted-l: #696572;          /* 5.3:1 on the page canvas (was #7f7b80, 3.9:1) */
+  --heading-l: #52706f;        /* 5.1:1 (was #b7caca, 1.6:1) */
+  --line-l: rgba(76, 74, 77, 0.1);
+  --control-line-l: #8a8590;   /* 3.2:1 - real control boundaries */
+  --focus-l: #6f4b80;          /* 6.6:1 on the page canvas */
+  --code-canvas-l: #f8f8f4;
+  --ok-bg-l: #dff0e0;
+  --ok-ink-l: #1e6b36;
+
+  /* ---- Dark ---- */
+  --rose-d: #4a3a41;
+  --blue-d: #33494a;
+  --gray-d: #3a3a3e;
+  --shell-d: #3d3337;
+  --white-d: #1f1f24;
+  --canvas-d: #17171a;
+  --ink-d: #e6e3e7;
+  --muted-d: #aaa5b0;
+  --heading-d: #9fc3c3;
+  --line-d: rgba(230, 227, 231, 0.14);
+  --control-line-d: #7d6c8a;
+  --focus-d: #d9b8ea;
+  --code-canvas-d: #1c1c20;
+  --ok-bg-d: #23402c;
+  --ok-ink-d: #8fdca8;
+
+  /* ---- Scheme-aware ---- */
+  --rose:  light-dark(var(--rose-l),  var(--rose-d));
+  --blue:  light-dark(var(--blue-l),  var(--blue-d));
+  --gray:  light-dark(var(--gray-l),  var(--gray-d));
+  --shell: light-dark(var(--shell-l), var(--shell-d));
+  --white: light-dark(var(--white-l), var(--white-d));
+  --canvas: light-dark(var(--canvas-l), var(--canvas-d));
+  --ink:   light-dark(var(--ink-l),   var(--ink-d));
+  --muted: light-dark(var(--muted-l), var(--muted-d));
+  --heading: light-dark(var(--heading-l), var(--heading-d));
+  --line:  light-dark(var(--line-l),  var(--line-d));
+  --control-line: light-dark(var(--control-line-l), var(--control-line-d));
+  --focus: light-dark(var(--focus-l), var(--focus-d));
+  --code-canvas: light-dark(var(--code-canvas-l), var(--code-canvas-d));
+
+  accent-color: var(--focus);
+}
+
+/* Hides content visually but keeps it in the accessibility tree. */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* One visible focus ring for everything interactive, at >= 3:1 on every surface. */
+:where(a[href], button, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 * { box-sizing: border-box; }
@@ -17,13 +79,13 @@ body {
   margin: 0;
   font-family: "Varela Round", system-ui, sans-serif;
   color: var(--ink);
-  background-color: #f8f8f4;
+  background-color: var(--canvas);
   background-image:
     radial-gradient(circle, rgba(212, 226, 226, .22) 0 1px, transparent 1.5px),
     radial-gradient(circle, rgba(232, 212, 220, .16) 0 1px, transparent 1.5px);
   background-size: 46px 46px, 64px 64px;
   background-position: 0 0, 22px 18px;
-  min-height: 100vh;
+  min-height: 100dvh;   /* dvh accounts for mobile browser chrome */
 }
 
 body::after {
@@ -47,7 +109,7 @@ a { color: inherit; text-decoration: none; }
 .brand {
   font-family: "Parisienne", cursive;
   font-size: 2.2rem;
-  color: #9fb7b8;
+  color: var(--heading);
 }
 
 .nav-links {
@@ -60,7 +122,7 @@ a { color: inherit; text-decoration: none; }
 
 .pill, .button, .card, .feature {
   border: 1px solid var(--line);
-  background: rgba(245, 242, 242, .78);
+  background: color-mix(in oklab, var(--white) 78%, transparent);
 }
 
 .pill {
@@ -88,7 +150,7 @@ h1 {
   line-height: .92;
   font-family: "Parisienne", cursive;
   font-weight: 400;
-  color: #b7caca;
+  color: var(--heading);
 }
 
 .lead {
@@ -152,9 +214,9 @@ main { padding-bottom: 80px; }
   padding: 30px;
 }
 
-.feature.blush { background: rgba(232, 212, 220, .58); }
-.feature.blue { background: rgba(212, 226, 226, .68); }
-.feature.pearl { background: rgba(226, 226, 226, .58); }
+.feature.blush { background: color-mix(in oklab, var(--rose) 58%, transparent); }
+.feature.blue { background: color-mix(in oklab, var(--blue) 68%, transparent); }
+.feature.pearl { background: color-mix(in oklab, var(--gray) 58%, transparent); }
 
 .icon {
   display: inline-grid;
@@ -162,9 +224,9 @@ main { padding-bottom: 80px; }
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, .45);
+  background: color-mix(in oklab, var(--white) 45%, transparent);
   font-weight: 800;
-  color: var(--muted);
+  color: var(--ink);
 }
 
 .feature h3 { margin: 24px 0 8px; font-size: 1.35rem; }
@@ -204,11 +266,9 @@ code {
    Scikit-Learn pages – supplemental styles
    ========================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Parisienne&display=swap");
-
 /* ---- Sticky nav ---- */
 .site-nav {
-  background: rgba(245, 242, 242, 0.94);
+  background: color-mix(in oklab, var(--white) 94%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
@@ -229,7 +289,7 @@ code {
 .site-brand {
   font-family: "Parisienne", cursive;
   font-size: 1.46rem;
-  color: #9fb7b8;
+  color: var(--heading);
   white-space: nowrap;
   flex-shrink: 0;
   text-decoration: none;
@@ -262,20 +322,21 @@ code {
   background: var(--blue);
   color: var(--ink);
 }
+.nav-links-center a[aria-current="page"] { font-weight: 800; box-shadow: inset 0 -2px 0 var(--focus); }
 
 .nav-links-center a i { margin-right: 4px; }
 
 .nav-hamburger {
   display: none;
   background: none;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   border-radius: 8px;
-  width: 38px;
-  height: 38px;
+  min-inline-size: 38px;
+  min-block-size: 38px;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: var(--muted);
+  color: var(--ink);
   font-size: 1.1rem;
   margin-left: auto;
   flex-shrink: 0;
@@ -302,9 +363,17 @@ code {
   border-radius: 22px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: rgba(248, 248, 244, 0.82);
+  /* The sketch paints its own light palette from JavaScript, so this panel is
+     an illustration designed for a light background: pin it to light in both
+     schemes rather than letting a dark page frame a bright canvas. */
+  color-scheme: only light;
+  background: var(--canvas);
   margin: 28px 0 48px;
   line-height: 0;
+  /* Skips layout and paint while off screen, and fires
+     contentvisibilityautostatechange so the sketch can pause with it. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 360px;
 }
 
 .canvas-wrapper canvas { display: block; width: 100% !important; }
@@ -334,7 +403,8 @@ code {
 
 .section h2 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.9rem); }
 
-.section p { color: var(--muted); line-height: 1.85; margin-bottom: 16px; }
+.section p { color: var(--muted); line-height: 1.85; margin-bottom: 16px; max-inline-size: 72ch; }
+.section h2 { text-wrap: balance; }
 .section p:last-child { margin-bottom: 0; }
 
 /* ---- Code block ---- */
@@ -350,45 +420,73 @@ code {
   align-items: center;
   justify-content: space-between;
   padding: 10px 18px;
-  background: rgba(76, 74, 77, 0.05);
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
   border-bottom: 1px solid var(--line);
 }
 
 .lang-label {
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--muted);
+  color: var(--ink);
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
+
+/* The button and its live region share one row. */
+.copy { display: inline-flex; align-items: center; gap: 8px; }
 
 .copy-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
+  min-block-size: 32px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(245, 242, 242, 0.9);
+  border: 1px solid var(--control-line);
+  background: color-mix(in oklab, var(--white) 90%, transparent);
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--ink);
   transition: background 0.18s, color 0.18s;
   font-family: "Varela Round", sans-serif;
 }
 
 .copy-btn:hover { background: var(--blue); color: var(--ink); }
-.copy-btn.copied { background: #dff0e0; color: #1e6b36; border-color: #a8d5b2; }
+.copy-btn[data-copied] {
+  background: light-dark(var(--ok-bg-l), var(--ok-bg-d));
+  color: light-dark(var(--ok-ink-l), var(--ok-ink-d));
+  border-color: currentColor;
+}
+.copy-btn[data-failed] { background: var(--rose); color: var(--ink); border-color: var(--control-line); }
+
+/* role="status": kept in the accessibility tree, revealed with opacity. */
+.copy-tip {
+  font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap;
+  color: var(--ink);
+  opacity: 0; transition: opacity 0.18s;
+}
+.copy-tip:not(:empty) { opacity: 1; }
+
+/* The <pre> is the scroll container, so it is the element that takes focus
+   and carries the region name; highlight.js styles the <code> inside it. */
+.code-block-wrapper pre {
+  margin: 0;
+  max-height: 560px;
+  overflow: auto;
+  background: var(--code-canvas);
+  border-radius: 0;
+}
+
+.code-block-wrapper pre:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
 
 pre.hljs, pre code.hljs {
+  display: block;
   margin: 0 !important;
   padding: 22px 24px !important;
-  max-height: 560px;
-  overflow-y: auto;
   font-size: 0.875rem !important;
   line-height: 1.72 !important;
-  background: #f8f8f4 !important;
+  background: transparent !important;
   border-radius: 0 !important;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace !important;
 }
@@ -405,12 +503,17 @@ pre.hljs, pre code.hljs {
   border-radius: 20px;
   padding: 22px;
   border: 1px solid var(--line);
-  background: rgba(245, 242, 242, 0.7);
+  background: color-mix(in oklab, var(--white) 70%, transparent);
 }
 
 .info-card .card-icon { font-size: 1.6rem; }
-.info-card h4 { margin: 10px 0 6px; font-size: 1rem; }
+.info-card h3 { margin: 10px 0 6px; font-size: 1rem; }
 .info-card p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+/* Decorative card icons (aria-hidden), previously set with inline styles. */
+.icon-teal  { color: var(--heading); }
+.icon-rose  { color: light-dark(#a8718c, #c9a0b4); }
+.icon-pearl { color: var(--muted); }
 
 /* ---- Use-case cards (home page) ---- */
 .use-case-grid {
@@ -424,7 +527,7 @@ pre.hljs, pre code.hljs {
   border-radius: 24px;
   padding: 28px;
   border: 1px solid var(--line);
-  background: rgba(245, 242, 242, 0.7);
+  background: color-mix(in oklab, var(--white) 70%, transparent);
   transition: transform 0.2s, box-shadow 0.2s;
   display: block;
   color: inherit;
@@ -432,17 +535,24 @@ pre.hljs, pre code.hljs {
 
 .use-case-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 34px rgba(76, 74, 77, 0.09);
+  box-shadow: light-dark(0 14px 34px rgba(76, 74, 77, 0.09), 0 14px 34px rgba(0, 0, 0, 0.5));
 }
 
 .use-case-card .uc-icon {
   font-size: 1.9rem;
   margin-bottom: 12px;
-  color: var(--muted);
+  color: var(--heading);
 }
 
 .use-case-card h3 { margin: 0 0 8px; font-size: 1.12rem; }
 .use-case-card p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+.use-case-card-static {
+  background: color-mix(in oklab, var(--blue) 28%, transparent);
+  cursor: default;
+}
+
+.algo-tag-neutral { background: var(--gray); }
 
 .algo-tag {
   display: inline-block;
@@ -469,7 +579,7 @@ pre.hljs, pre code.hljs {
     top: 62px;
     left: 0;
     right: 0;
-    background: rgba(245, 242, 242, 0.98);
+    background: var(--white);
     border-bottom: 1px solid var(--line);
     padding: 12px 20px 20px;
     gap: 4px;
@@ -479,5 +589,32 @@ pre.hljs, pre code.hljs {
   .info-grid, .use-case-grid { grid-template-columns: 1fr; }
   .page-hero { padding: 28px 0 20px; }
   pre.hljs, pre code.hljs { font-size: 0.8rem !important; padding: 16px !important; }
+  .code-block-wrapper pre { max-height: 420px; }
 }
 
+
+
+/* =========================================================
+   Motion preferences
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .use-case-card, .copy-btn, .nav-links-center a { transition: none; }
+  .use-case-card:hover { transform: none; }
+  .copy-tip { transition: opacity 0.18s; }
+}
+
+/* =========================================================
+   Forced Colors Mode (Windows High Contrast)
+   Background images, gradients and shadows are dropped there, so every
+   boundary and state indicator falls back to a system colour.
+   ========================================================= */
+@media (forced-colors: active) {
+  body { background-image: none; }
+  .site-nav, .card, .feature, .info-card, .use-case-card,
+  .code-block-wrapper, .canvas-wrapper, .copy-btn, .pill, .button {
+    border: 1px solid CanvasText;
+  }
+  .nav-links-center a[aria-current="page"] { box-shadow: none; outline: 2px solid Highlight; }
+  :where(a[href], button, [tabindex]):focus-visible { outline: 2px solid Highlight; }
+  .copy-btn[data-copied], .copy-btn[data-failed] { border-width: 2px; }
+}

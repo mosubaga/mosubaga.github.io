@@ -9,23 +9,65 @@
    ========================================================= */
 
 :root {
-  --lavender:      #d7c4dd;
-  --pink:          #f0d6e5;
-  --white:         #ffffff;
-  --ice-blue:      #e0effb;
+  /* Both schemes are supported, so native UI (scrollbars, form controls,
+     the initial canvas) follows the user's system preference. */
+  color-scheme: light dark;
+
+  /* ---- Raw tokens: light (pale Dreamy tones) ---- */
+  --lavender-l:      #d7c4dd;
+  --pink-l:          #f0d6e5;
+  --surface-l:       #ffffff;
+  --ice-blue-l:      #e0effb;
+  --lavender-dark-l: #bfa3c9;
+  --pink-dark-l:     #e2b6cf;
+  --ice-dark-l:      #b9d6ef;
+  --line-l:          #e6dcec;
+  --text-l:          #1f1b24;
+  --text-muted-l:    #67646a;   /* 5.8:1 on white */
+  --accent-strong-l: #6f4b80;   /* >= 4.2:1 on every pale tone */
+  --control-line-l:  #8a7795;   /* >= 3.8:1 on every pale tone */
+  --code-bg-l:       #fbf8fd;
+
+  /* ---- Raw tokens: dark (the same hues, deepened) ---- */
+  --lavender-d:      #3b2f47;
+  --pink-d:          #44303c;
+  --surface-d:       #201c28;
+  --ice-blue-d:      #23394b;
+  --lavender-dark-d: #4e3f5e;
+  --pink-dark-d:     #573c4c;
+  --ice-dark-d:      #2e4a61;
+  --line-d:          #342c3c;
+  --text-d:          #ece7ef;
+  --text-muted-d:    #b3abb9;   /* 8.2:1 on the dark canvas */
+  --accent-strong-d: #d9b8ea;   /* >= 6.8:1 on every dark tone */
+  --control-line-d:  #7d6c8a;   /* >= 3.4:1 on every dark tone */
+  --code-bg-d:       #1d1a23;
+
+  /* ---- Scheme-aware tokens used by the rest of the sheet ---- */
+  --lavender:      light-dark(var(--lavender-l),      var(--lavender-d));
+  --pink:          light-dark(var(--pink-l),          var(--pink-d));
+  --white:         light-dark(var(--surface-l),       var(--surface-d));
+  --ice-blue:      light-dark(var(--ice-blue-l),      var(--ice-blue-d));
 
   /* Slightly deeper shades for hover, borders and focus */
-  --lavender-dark: #bfa3c9;
-  --pink-dark:     #e2b6cf;
-  --ice-dark:      #b9d6ef;
-  --line:          #e6dcec;
+  --lavender-dark: light-dark(var(--lavender-dark-l), var(--lavender-dark-d));
+  --pink-dark:     light-dark(var(--pink-dark-l),     var(--pink-dark-d));
+  --ice-dark:      light-dark(var(--ice-dark-l),      var(--ice-dark-d));
+  --line:          light-dark(var(--line-l),          var(--line-d));
 
-  --text:          #1f1b24;
-  --text-muted:    rgba(31, 27, 36, 0.68);
+  --text:          light-dark(var(--text-l),          var(--text-d));
+  --text-muted:    light-dark(var(--text-muted-l),    var(--text-muted-d));
+
+  /* Carries enough contrast (>= 3:1) to mark links, state and focus */
+  --accent-strong: light-dark(var(--accent-strong-l), var(--accent-strong-d));
+  /* Boundary colour for real controls: inputs, buttons */
+  --control-line:  light-dark(var(--control-line-l),  var(--control-line-d));
+
+  accent-color: var(--accent-strong);
 
   --radius:        16px;
   --radius-sm:     10px;
-  --shadow:        0 6px 24px rgba(160, 130, 180, 0.18);
+  --shadow:        light-dark(0 6px 24px rgba(160, 130, 180, 0.18), 0 6px 24px rgba(0, 0, 0, 0.45));
   --font-sans: "Avenir Next", "Helvetica Neue", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", Arial, sans-serif;
   --font-serif: "Didot", "Bodoni 72", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
 }
@@ -42,6 +84,7 @@ body {
     radial-gradient(circle at 90% 20%, var(--ice-blue) 0, transparent 45%),
     radial-gradient(circle at 50% 100%, var(--lavender) 0, transparent 50%);
   background-attachment: fixed;
+  background-color: light-dark(var(--surface-l), #17141b);
   font-family: var(--font-sans);
   line-height: 1.8;
   letter-spacing: 0.03em;
@@ -50,16 +93,18 @@ body {
 
 /* ---------- Typography ---------- */
 h1, h2, h3, h4 { color: var(--text); font-weight: 500; letter-spacing: 0.1em; line-height: 1.35; margin: 0 0 0.6em; }
-h1 { font-family: var(--font-serif); font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: 0.25em; }
+h1 { font-family: var(--font-serif); font-size: clamp(2.2rem, 1.2rem + 4vw, 3.6rem); letter-spacing: 0.25em; }
 h2 { font-size: 1.7rem; }
 h3 { font-size: 1.2rem; }
 p  { margin: 0 0 1em; }
 small, .muted { color: var(--text-muted); }
 .eyebrow { text-transform: uppercase; letter-spacing: 0.3em; font-size: 0.78rem; color: var(--text-muted); }
 
-a { color: var(--text); text-decoration: underline; text-decoration-color: var(--lavender-dark); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-a:hover { text-decoration-color: var(--pink-dark); }
+a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent-strong); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { text-decoration-color: var(--text); }
 
+/* The gradient is decoration; the forced-colors and print blocks below
+   restore a real border, which a background-image never survives. */
 hr { border: 0; height: 2px; margin: 2.5rem 0; background: linear-gradient(90deg, var(--pink), var(--lavender), var(--ice-blue)); }
 ::selection { background: var(--lavender); color: var(--text); }
 
@@ -87,7 +132,7 @@ hr { border: 0; height: 2px; margin: 2.5rem 0; background: linear-gradient(90deg
 .logo { font-family: var(--font-serif); font-size: 1.3rem; letter-spacing: 0.3em; }
 .nav { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
 .nav a { text-decoration: none; padding: 0.2rem 0; border-bottom: 2px solid transparent; }
-.nav a:hover, .nav a.active { border-bottom-color: var(--lavender-dark); }
+.nav a:hover, .nav a.active { border-bottom-color: var(--accent-strong); }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -109,9 +154,9 @@ hr { border: 0; height: 2px; margin: 2.5rem 0; background: linear-gradient(90deg
 .btn-pink:hover     { background: var(--pink-dark); }
 .btn-ice      { background: var(--ice-blue); }
 .btn-ice:hover      { background: var(--ice-dark); }
-.btn-white    { background: var(--white); border-color: var(--lavender); }
-.btn-white:hover    { border-color: var(--lavender-dark); box-shadow: var(--shadow); }
-.btn:focus-visible { outline: 2px solid var(--lavender-dark); outline-offset: 3px; }
+.btn-white    { background: var(--white); border-color: var(--control-line); }
+.btn-white:hover    { border-color: var(--accent-strong); box-shadow: var(--shadow); }
+.btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ---------- Cards ---------- */
@@ -145,7 +190,9 @@ hr { border: 0; height: 2px; margin: 2.5rem 0; background: linear-gradient(90deg
 /* ---------- Tables ---------- */
 .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
 table { width: 100%; border-collapse: collapse; background: var(--white); }
+caption { caption-side: top; text-align: left; padding: 0.6rem 1rem; font-weight: 600; letter-spacing: 0.06em; background: var(--white); border-bottom: 1px solid var(--line); }
 th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--line); }
+th { text-wrap: balance; }
 thead th { background: var(--lavender); font-weight: 600; letter-spacing: 0.08em; }
 tbody tr:nth-child(even) { background: var(--ice-blue); }
 tbody tr:hover { background: var(--pink); }
@@ -154,15 +201,15 @@ tbody tr:hover { background: var(--pink); }
 label { display: block; margin-bottom: 0.35rem; font-size: 0.9rem; letter-spacing: 0.05em; }
 input, select, textarea {
   width: 100%; font: inherit; color: var(--text);
-  background: var(--white); border: 1px solid var(--lavender);
+  background: var(--white); border: 1px solid var(--control-line);
   border-radius: var(--radius-sm); padding: 0.65rem 0.9rem; margin-bottom: 1rem;
 }
 input::placeholder, textarea::placeholder { color: var(--text-muted); }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--lavender-dark); box-shadow: 0 0 0 4px var(--pink); }
-input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--lavender-dark); margin: 0 0.4rem 0 0; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; border-color: var(--accent-strong); }
+input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--accent-strong); margin: 0 0.4rem 0 0; }
 
 /* ---------- Blockquote ---------- */
-blockquote { margin: 0; padding: 1.25rem 1.5rem; border-radius: var(--radius-sm); border-left: 4px solid var(--lavender-dark); background: var(--ice-blue); font-family: var(--font-serif); font-style: italic; }
+blockquote { margin: 0; padding: 1.25rem 1.5rem; border-radius: var(--radius-sm); border-left: 4px solid var(--accent-strong); background: var(--ice-blue); font-family: var(--font-serif); font-style: italic; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: linear-gradient(90deg, var(--ice-blue), var(--lavender), var(--pink)); padding: 2rem 0; text-align: center; }
@@ -173,7 +220,7 @@ blockquote { margin: 0; padding: 1.25rem 1.5rem; border-radius: var(--radius-sm)
    ========================================================= */
 :root {
   --font-mono: "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
-  --code-bg:   #fbf8fd;
+  --code-bg:   light-dark(var(--code-bg-l), var(--code-bg-d));
   --header-h:  64px;
 }
 
@@ -188,8 +235,8 @@ img  { max-width: 100%; height: auto; }
 .logo { text-decoration: none; white-space: nowrap; }
 .site-header nav { max-width: 100%; }
 .nav li { margin: 0; }
-.nav a[aria-current="page"] { border-bottom-color: var(--lavender-dark); font-weight: 600; }
-.nav a:focus-visible, .logo:focus-visible, a:focus-visible { outline: 2px solid var(--lavender-dark); outline-offset: 3px; border-radius: 4px; }
+.nav a[aria-current="page"] { border-bottom-color: var(--accent-strong); font-weight: 600; }
+.nav a:focus-visible, .logo:focus-visible, a:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; border-radius: 4px; }
 
 /* ---------- Hero additions ---------- */
 .hero h1 { margin-bottom: 0.35em; }
@@ -201,11 +248,19 @@ img  { max-width: 100%; height: auto; }
 .page h2:first-child { margin-top: 0; }
 .page h3 { margin-top: 2rem; }
 .card h3, .alert h3, .card h4 { margin-top: 0; }
+/* An alert may open with an h2 to keep the document outline sequential;
+   it should still read as a card heading, not a page section. */
+.page .alert h2 { margin-top: 0; font-size: 1.2rem; padding-bottom: 0; border-bottom: 0; }
 .card > :last-child, .alert > :last-child, .card li:last-child { margin-bottom: 0; }
 .card p, .card ul, .card ol { overflow-wrap: anywhere; }
 ul, ol { padding-left: 1.4rem; margin: 0 0 1em; }
 li { margin-bottom: 0.35em; }
 .muted-note { font-size: 0.92rem; color: var(--text-muted); }
+
+/* Cap running prose near 70 characters; grids, tables and code stay full width */
+.page > p, .page > ul, .page > ol, .page > .muted-note, .page > blockquote { max-inline-size: 70ch; }
+.hero .lead { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
 
 /* Grids: never wider than the viewport, even on small screens */
 .grid      { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin: 1.25rem 0 1.75rem; }
@@ -223,6 +278,9 @@ code { font-family: var(--font-mono); font-size: 0.88em; letter-spacing: 0; back
 .code-block { position: relative; margin: 1.25rem 0 1.75rem; }
 .code-block::before {
   content: attr(data-lang);
+  /* The visible label is decoration: the language is already on <code class="language-*">
+     and in the block's accessible name, so keep it out of the accessibility tree. */
+  content: attr(data-lang) / "";
   position: absolute; top: 0.7rem; left: 1.1rem;
   font-size: 0.7rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted);
 }
@@ -235,30 +293,47 @@ code { font-family: var(--font-mono); font-size: 0.88em; letter-spacing: 0; back
   line-height: 1.6; letter-spacing: 0; tab-size: 4;
 }
 .code-block pre code { display: block; background: none; padding: 0; font-size: 0.86rem; white-space: pre; overflow-wrap: normal; color: var(--text); }
+.code-block pre:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
 .card .code-block:last-child { margin-bottom: 0; }
 
+/* The button and its status bubble share one positioning context. */
+.copy { position: absolute; top: 0.45rem; right: 0.45rem; display: flex; align-items: center; gap: 0.4rem; }
+
 .copy-btn {
-  position: absolute; top: 0.45rem; right: 0.45rem;
   font: inherit; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
-  min-height: 34px; padding: 0.3rem 0.95rem;
+  min-inline-size: 34px; min-block-size: 34px; padding: 0.3rem 0.95rem;
   color: var(--text); background: var(--white);
-  border: 1px solid var(--lavender); border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--control-line); border-radius: 999px; cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
-.copy-btn:hover { border-color: var(--lavender-dark); box-shadow: var(--shadow); }
-.copy-btn:focus-visible { outline: 2px solid var(--lavender-dark); outline-offset: 2px; }
-.copy-btn.copied { background: var(--pink); border-color: var(--pink-dark); }
+.copy-btn:hover { border-color: var(--accent-strong); box-shadow: var(--shadow); }
+.copy-btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+/* State is carried by background AND the bubble's text, never colour alone. */
+.copy-btn[data-copied] { background: var(--pink); border-color: var(--accent-strong); }
+.copy-btn[data-failed] { background: var(--ice-blue); border-color: var(--accent-strong); }
 
-/* ---------- Syntax highlighting (Prism tokens, light Dreamy theme) ----------
-   Every colour meets WCAG AA (≥ 4.5:1) on --code-bg. */
+/* role="status" live region: shown with opacity so it stays in the a11y tree. */
+.copy-tip {
+  order: -1; pointer-events: none;
+  font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; white-space: nowrap;
+  color: var(--text); background: var(--white);
+  border: 1px solid var(--control-line); border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  opacity: 0; transition: opacity 0.15s;
+}
+.copy-tip:not(:empty) { opacity: 1; }
+
+/* ---------- Syntax highlighting (Prism tokens, Dreamy theme) ----------
+   Every colour meets WCAG AA (≥ 4.5:1) on --code-bg, in both schemes:
+   light 4.96-6.77:1, dark 6.50-9.23:1. */
 :root {
-  --syn-comment:  #736880;
-  --syn-keyword:  #8a3ea6;   /* deep lavender */
-  --syn-string:   #2f7a4f;   /* sage green    */
-  --syn-number:   #b0386a;   /* deep pink     */
-  --syn-function: #2b64a0;   /* ice blue, deepened */
-  --syn-builtin:  #9a5410;   /* warm amber    */
-  --syn-punct:    #5c5566;
+  --syn-comment:  light-dark(#736880, #a79bb0);
+  --syn-keyword:  light-dark(#8a3ea6, #d79cf0);   /* deep lavender */
+  --syn-string:   light-dark(#2f7a4f, #7ecf9e);   /* sage green    */
+  --syn-number:   light-dark(#b0386a, #f08bb0);   /* deep pink     */
+  --syn-function: light-dark(#2b64a0, #7fb8ee);   /* ice blue      */
+  --syn-builtin:  light-dark(#9a5410, #e0a86a);   /* warm amber    */
+  --syn-punct:    light-dark(#5c5566, #b8b0c0);
 }
 .code-block .token.comment,
 .code-block .token.shebang     { color: var(--syn-comment); font-style: italic; }
@@ -288,6 +363,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; letter-spacing: 0; back
 
 /* ---------- Tables ---------- */
 .table-wrap { margin: 1.25rem 0 1.75rem; -webkit-overflow-scrolling: touch; }
+.table-wrap:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
 .table-wrap table { min-width: 560px; }
 td code, th code { white-space: nowrap; }
 
@@ -330,10 +406,32 @@ td code, th code { white-space: nowrap; }
   html { scroll-behavior: auto; }
   a.card, .btn, .copy-btn { transition: none; }
   a.card:hover { transform: none; }
+  /* Keep the fade only: no movement for the status bubble. */
+  .copy-tip { transition: opacity 0.15s; }
+}
+
+/* =========================================================
+   Forced Colors Mode (Windows High Contrast)
+   Gradients, shadows and background images are dropped there, so anything
+   that carried a boundary or a separator needs a real border or outline.
+   ========================================================= */
+@media (forced-colors: active) {
+  hr { border-top: 2px solid CanvasText; height: 0; background: none; }
+  .hero, .site-footer, .bg-dreamy { background: Canvas; border-block: 1px solid CanvasText; }
+  .card, .alert, .code-block pre, .table-wrap, .copy-btn, .copy-tip { border: 1px solid CanvasText; }
+  .card.pink, .card.lavender, .card.ice { border-top-width: 3px; }
+  .nav a[aria-current="page"], .nav a:hover { border-bottom: 2px solid Highlight; }
+  a:focus-visible, .copy-btn:focus-visible, .code-block pre:focus-visible,
+  .table-wrap:focus-visible, .btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  /* Syntax colour is information here, so it is kept — with an explicit
+     background/text pair, since a transparent one would show the system Canvas. */
+  .code-block pre { forced-color-adjust: none; background: #fbf8fd; color: #1f1b24; }
+  .code-block pre code { color: #1f1b24; }
 }
 
 @media print {
-  .site-header, .copy-btn, .skip-link { display: none; }
+  .site-header, .copy, .skip-link { display: none; }
+  hr { border-top: 2px solid #000; height: 0; background: none; }
   body { background: var(--white); }
   .code-block pre { white-space: pre-wrap; }
 }
