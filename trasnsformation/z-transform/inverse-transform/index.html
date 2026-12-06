@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Inverse Z-transform — Mathematical Transform Methods</title>
+<meta name="description" content="Inspection, partial fractions, power series and long division, and the contour integral.">
+<script>document.documentElement.className = 'js';</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f9d6e2'/%3E%3Cpath d='M8 40 L18 40 L18 22 L30 22 L30 40 L42 40 L42 22 L56 22' fill='none' stroke='%23a8584a' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/site.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script><script defer src="../../js/diagrams.js"></script><script defer src="../../js/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../../"><i class="fa-solid fa-wave-square" aria-hidden="true"></i><span>Mathematical Transform Methods<small>Theory, Proofs, Applications, and Problem Solving</small></span></a>
+<nav class="main-nav" id="main-nav" aria-label="Main">
+<form class="mobile-search" action="../../search/" role="search"><label class="visually-hidden" for="q-m">Search the site</label><input id="q-m" type="search" name="q" placeholder="Search…"></form>
+<ul><li><div class="nav-item"><a href="../../"><i class="fa-solid fa-house" aria-hidden="true"></i> <span>Home</span></a></div></li><li><div class="nav-item"><a href="../../foundations/">Foundations</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-foundations"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Foundations pages</span></button></div><ul class="submenu" id="sub-foundations"><li><a href="../../foundations/">Overview</a></li><li><a href="../../foundations/complex-numbers/">Complex numbers</a></li><li><a href="../../foundations/integration-and-convergence/">Integration & convergence</a></li><li><a href="../../foundations/linear-systems/">Linear systems</a></li><li><a href="../../foundations/complex-analysis/">Complex analysis</a></li></ul></li><li><div class="nav-item"><a href="../../fourier/">Fourier</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-fourier"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Fourier pages</span></button></div><ul class="submenu" id="sub-fourier"><li><a href="../../fourier/">Overview</a></li><li><a href="../../fourier/fourier-series/">Fourier series</a></li><li><a href="../../fourier/definition-and-inversion/">Definition & inversion</a></li><li><a href="../../fourier/properties-and-proofs/">Properties & proofs</a></li><li><a href="../../fourier/worked-examples/">Worked examples</a></li><li><a href="../../fourier/applications/">Applications</a></li><li><a href="../../fourier/dft-and-fft/">DFT & FFT</a></li><li><a href="../../fourier/advanced-topics/">Advanced topics</a></li><li><a href="../../fourier/exercises/">Exercises</a></li></ul></li><li><div class="nav-item"><a href="../../laplace/">Laplace</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-laplace"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Laplace pages</span></button></div><ul class="submenu" id="sub-laplace"><li><a href="../../laplace/">Overview</a></li><li><a href="../../laplace/definition-and-convergence/">Definition & convergence</a></li><li><a href="../../laplace/properties-and-proofs/">Properties & proofs</a></li><li><a href="../../laplace/inverse-transform/">Inverse transform</a></li><li><a href="../../laplace/worked-examples/">Worked examples</a></li><li><a href="../../laplace/applications/">Applications</a></li><li><a href="../../laplace/advanced-topics/">Advanced topics</a></li><li><a href="../../laplace/exercises/">Exercises</a></li></ul></li><li><div class="nav-item is-section"><a href="../../z-transform/">Z-transform</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-z-transform"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Z-transform pages</span></button></div><ul class="submenu" id="sub-z-transform"><li><a href="../../z-transform/">Overview</a></li><li><a href="../../z-transform/definition-and-roc/">Definition & ROC</a></li><li><a href="../../z-transform/properties-and-proofs/">Properties & proofs</a></li><li><a href="../../z-transform/inverse-transform/" aria-current="page">Inverse transform</a></li><li><a href="../../z-transform/worked-examples/">Worked examples</a></li><li><a href="../../z-transform/applications/">Applications</a></li><li><a href="../../z-transform/advanced-topics/">Advanced topics</a></li><li><a href="../../z-transform/exercises/">Exercises</a></li></ul></li><li><div class="nav-item"><a href="../../connections/">Connections</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-connections"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Connections pages</span></button></div><ul class="submenu" id="sub-connections"><li><a href="../../connections/">Overview</a></li><li><a href="../../connections/comparison/">Comparison</a></li><li><a href="../../connections/continuous-and-discrete/">Continuous & discrete</a></li><li><a href="../../connections/choosing-a-transform/">Choosing a transform</a></li></ul></li><li><div class="nav-item"><a href="../../reference/">Reference</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-reference"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Reference pages</span></button></div><ul class="submenu" id="sub-reference"><li><a href="../../reference/">Overview</a></li><li><a href="../../reference/transform-tables/">Transform tables</a></li><li><a href="../../reference/notation/">Notation</a></li><li><a href="../../reference/glossary/">Glossary</a></li><li><a href="../../reference/bibliography/">Bibliography</a></li></ul></li><li><div class="nav-item"><a href="../../exercises/">Exercises</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-exercises"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Exercises pages</span></button></div><ul class="submenu" id="sub-exercises"><li><a href="../../exercises/">Overview</a></li><li><a href="../../exercises/mixed-problems/">Mixed problems</a></li><li><a href="../../exercises/solutions/">Solutions index</a></li></ul></li></ul></nav>
+<form class="header-search" action="../../search/" role="search"><label class="visually-hidden" for="q">Search the site</label><input id="q" type="search" name="q" placeholder="Search…"></form>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i> Menu</button>
+</div></header>
+<div class="layout">
+<aside class="section-nav" aria-label="Z-transform section"><details open><summary><i class="fa-solid fa-braille" aria-hidden="true"></i> Z-transform</summary><nav aria-label="Z-transform lessons"><ol><li class="nav-parent"><a href="../../z-transform/"><i class="fa-solid fa-braille" aria-hidden="true"></i> Z-transform — overview</a></li><li><a href="../../z-transform/definition-and-roc/"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Definition & ROC</a></li><li><a href="../../z-transform/properties-and-proofs/"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Properties & proofs</a></li><li><a href="../../z-transform/inverse-transform/" aria-current="page"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Inverse transform</a></li><li><a href="../../z-transform/worked-examples/"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Worked examples</a></li><li><a href="../../z-transform/applications/"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Applications</a></li><li><a href="../../z-transform/advanced-topics/"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Advanced topics</a></li><li><a href="../../z-transform/exercises/"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Exercises</a></li></ol></nav><p class="nav-note"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Formulas: <a href="../../reference/transform-tables/">transform tables</a> · <a href="../../reference/notation/">notation</a></p></details></aside>
+<main id="main" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../z-transform/">Z-transform</a></li><li><span aria-current="page">The Inverse Z-transform</span></li></ol></nav>
+<article class="lesson">
+<header><p class="kicker"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Z-transform</p><h1>The Inverse Z-transform</h1><p class="lede">Inspection, partial fractions, power series and long division, and the contour integral.</p></header>
+<section aria-label="Lesson overview" class="lesson-guide"><p class="motivating"><strong>Motivating question.</strong> Given X(z), how do you recover the sequence — and why do you need to know the ROC first?</p><div><h2><i aria-hidden="true" class="fa-solid fa-bullseye"></i> Learning objectives</h2><ul><li>Invert by inspection and partial fractions of X(z)/z</li><li>Expand in power series / long division for the first few samples</li><li>Derive the contour-integral formula from Laurent coefficients</li><li>Choose the inverse consistent with a given ROC</li></ul></div><div><h2><i aria-hidden="true" class="fa-solid fa-route"></i> Prerequisites</h2><ul><li><a href="../../z-transform/properties-and-proofs/">Z-transform — Properties and Proofs</a></li><li><a href="../../foundations/complex-analysis/">A Taste of Complex Analysis</a></li></ul></div></section><div class="box box--heads-up"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-triangle-exclamation"></i> <strong>Heads up</strong> · Rule zero</p>
+<p>To invert a bilateral Z-transform you need <strong>the formula and the ROC</strong>. A rational \(X(z)\) on its own does not determine \(x[n]\). We'll see exactly why at the end of this page.</p>
+</div>
+<h2 id="1-inspection">1. Inspection</h2>
+<p>If \(X\) is already in the table, read it off — choosing the right-sided or left-sided pair according to the ROC.</p>
+<div aria-label="Table: 1. Inspection" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>\(X(z)\)</th>
+<th>ROC</th>
+<th>\(x[n]\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(\dfrac{z}{z-a}\)</td>
+<td>\(\lvert z\rvert&gt;\lvert a\rvert\)</td>
+<td>\(a^nu[n]\)</td>
+</tr>
+<tr>
+<td>\(\dfrac{z}{z-a}\)</td>
+<td>\(\lvert z\rvert&lt;\lvert a\rvert\)</td>
+<td>\(-a^nu[-n-1]\)</td>
+</tr>
+<tr>
+<td>\(\dfrac{az}{(z-a)^2}\)</td>
+<td>\(\lvert z\rvert&gt;\lvert a\rvert\)</td>
+<td>\(na^nu[n]\)</td>
+</tr>
+<tr>
+<td>\(\dfrac{az}{(z-a)^2}\)</td>
+<td>\(\lvert z\rvert&lt;\lvert a\rvert\)</td>
+<td>\(-na^nu[-n-1]\)</td>
+</tr>
+<tr>
+<td>\(z^{-k}\)</td>
+<td>\(z\ne0\) (\(k&gt;0\))</td>
+<td>\(\delta[n-k]\)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-partial-fractions">2. Partial fractions</h2>
+<p>Rational \(X(z)\) is easiest to split in the form \(\frac{X(z)}{z}\), because then every piece \(\frac{A}{z-p}\) multiplies back to \(\frac{Az}{z-p}\) — a table entry.</p>
+<div class="box box--example"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-flask"></i> <strong>Example</strong> · Two real poles, right-sided</p>
+<p>\[X(z)=\frac{1}{(1-\tfrac12z^{-1})(1-\tfrac14z^{-1})}=\frac{z^2}{(z-\tfrac12)(z-\tfrac14)},\qquad\lvert z\rvert&gt;\tfrac12.\]
+Then \(\frac{X(z)}{z}=\frac{z}{(z-\frac12)(z-\frac14)}=\frac{A}{z-\frac12}+\frac{B}{z-\frac14}\) with
+\(A=\frac{1/2}{1/4}=2\) and \(B=\frac{1/4}{-1/4}=-1\). So
+\[X(z)=\frac{2z}{z-\frac12}-\frac{z}{z-\frac14}.\]
+The ROC \(\lvert z\rvert&gt;\frac12\) lies outside <strong>both</strong> poles, so both terms are right-sided:
+\[x[n]=\Big(2\big(\tfrac12\big)^n-\big(\tfrac14\big)^n\Big)u[n].\]
+Check: \(x[0]=1=\lim_{z\to\infty}X(z)\) ✓.</p>
+</div>
+<p><strong>General rule for each pole \(p\):</strong> if the ROC is <em>outside</em> \(\lvert z\rvert=\lvert p\rvert\), that term is right-sided; if <em>inside</em>, left-sided. For a ring-shaped ROC between poles, you get a mixture.</p>
+<div class="box box--example"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-flask"></i> <strong>Example</strong> · Repeated pole</p>
+<p>\(X(z)=\dfrac{z}{(z-1)(z-2)^2}\), ROC \(\lvert z\rvert&gt;2\). Then
+\[\frac{X}{z}=\frac{1}{(z-1)(z-2)^2}=\frac{1}{z-1}-\frac{1}{z-2}+\frac{1}{(z-2)^2}\]
+(cover-up for the simple pole and the top-order term; then the \(\frac{1}{z-2}\) coefficient from matching, e.g. at \(z=0\): \(-\frac14=-1-\frac12B+\frac14\) gives \(B=-1\)). So
+\[X=\frac{z}{z-1}-\frac{z}{z-2}+\frac12\cdot\frac{2z}{(z-2)^2}\ \Longrightarrow\ x[n]=\Big(1-2^n+\tfrac12n2^n\Big)u[n].\]
+Check: \(x[0]=0\) ✓ (\(X\to0\) as \(z\to\infty\)), \(x[1]=1-2+1=0\), \(x[2]=1-4+4=1\), matching the expansion \(X=z^{-2}+\dots\) ✓.</p>
+</div>
+<p>Complex conjugate poles \(re^{\pm i\Omega_0}\) give conjugate coefficients and combine into \(r^n\cos(\Omega_0n+\varphi)\) terms.</p>
+<h2 id="3-power-series-and-long-division">3. Power series and long division</h2>
+<p>Since \(X\) <em>is</em> a Laurent series, you can expand it directly.</p><figure class="diagram" id="fig-long-division"><div aria-label="Stem plot of the first coefficients of the power series in z inverse, which match a decaying oscillating closed form." class="diagram-canvas" data-diagram="long-division" role="img"></div><div aria-label="Diagram controls" class="diagram-controls"></div><noscript><p>Interactive diagram (requires JavaScript). Description: Stem plot of the first coefficients of the power series in z inverse, which match a decaying oscillating closed form.</p></noscript><figcaption><strong><i aria-hidden="true" class="fa-solid fa-chart-area"></i> Inversion by long division.</strong> \(X(z)=\frac{1+2z^{-1}}{1-z^{-1}+\frac12z^{-2}}\), \(\lvert z\rvert&gt;1/\sqrt2\) (exercise ZT-06). Long division produces \(x[0],x[1],\dots\) one at a time via the recursion shown; they agree with the closed form from the complex poles \(\tfrac{1}{\sqrt2}e^{\pm i\pi/4}\).</figcaption></figure>
+<ul><li>For a <strong>right-sided</strong> sequence (ROC outside a circle) expand in powers of \(z^{-1}\): divide numerator by denominator, both written in <strong>decreasing</strong> powers of \(z\).</li><li>For a <strong>left-sided</strong> sequence (ROC inside a circle) expand in powers of \(z\): divide with both written in <strong>increasing</strong> powers of \(z\).</li></ul>
+<div class="box box--example"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-flask"></i> <strong>Example</strong> · Long division, both ways</p>
+<p>\(X(z)=\frac{z}{z-a}\).</p>
+<p>ROC \(\lvert z\rvert&gt;\lvert a\rvert\): \(z\div(z-a)=1+az^{-1}+a^2z^{-2}+\cdots\), so \(x[n]=a^n\) for \(n\ge0\) ✓.</p>
+<p>ROC \(\lvert z\rvert&lt;\lvert a\rvert\): write \(X=\frac{z}{-a+z}\) and divide in increasing powers: \(z\div(-a+z)=-\frac{z}{a}-\frac{z^2}{a^2}-\cdots\). The coefficient of \(z^{m}\) (\(m\ge1\)) is \(-a^{-m}\), i.e. \(x[-m]=-a^{-m}\): so \(x[n]=-a^nu[-n-1]\) ✓.</p>
+</div>
+<p>Long division is great for a few terms (or for non-rational \(X\)), but it rarely gives a closed form. Also handy: known series, e.g. \(X(z)=e^{1/z}=\sum_n\frac{z^{-n}}{n!}\) on \(z\ne0\), so \(x[n]=\frac{1}{n!}u[n]\).</p>
+<h2 id="4-the-contour-integral">4. The contour integral</h2>
+<div class="box box--theorem"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-landmark"></i> <strong>Theorem</strong> · Inversion integral</p>
+<p>If \(X(z)=\sum_nx[n]z^{-n}\) converges absolutely on the annulus \(r_1&lt;\lvert z\rvert&lt;r_2\) and \(C\) is the circle \(\lvert z\rvert=\rho\) (with \(r_1&lt;\rho&lt;r_2\)) traversed once anticlockwise, then for every \(n\)
+\[x[n]=\frac{1}{2\pi i}\oint_CX(z)\,z^{n-1}\,dz.\]</p>
+</div>
+<div class="box box--proof"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-feather-pointed"></i> <strong>Proof</strong></p>
+<p>This is the Laurent coefficient formula. On \(C\) the series \(\sum_kx[k]z^{-k}\) converges uniformly (it's dominated by the convergent \(\sum_k\lvert x[k]\rvert\rho^{-k}\)), so we may integrate term by term:
+\[\frac{1}{2\pi i}\oint_CX(z)z^{n-1}dz=\sum_kx[k]\cdot\frac{1}{2\pi i}\oint_Cz^{n-k-1}dz=x[n],\]
+because \(\oint_Cz^{m}dz=2\pi i\) if \(m=-1\) and \(0\) otherwise (<a href="../../foundations/complex-analysis/#contours-and-the-residue-theorem">see here</a>). Only \(k=n\) survives.</p>
+</div>
+<p>For rational \(X\), the <a href="../../foundations/complex-analysis/#contours-and-the-residue-theorem">residue theorem</a> evaluates it:
+\[x[n]=\sum_{\text{poles }p\text{ inside }C}\Res_{z=p}\Big[X(z)z^{n-1}\Big].\]
+Careful for \(n\le0\): \(z^{n-1}\) itself has a pole at \(z=0\), which must be included if \(0\) is inside \(C\). (Alternatively, use the residues <em>outside</em> \(C\), with a minus sign, including the point at infinity.)</p>
+<div class="box box--example"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-flask"></i> <strong>Example</strong></p>
+<p>\(X=\frac{z}{z-a}\), ROC \(\lvert z\rvert&gt;\lvert a\rvert\), so \(C\) encloses \(a\). For \(n\ge0\): \(X z^{n-1}=\frac{z^n}{z-a}\) has a single pole at \(a\), residue \(a^n\). For \(n&lt;0\): \(\frac{z^n}{z-a}\) also has a pole of order \(-n\) at \(0\), whose residue is \(-a^n\) (expand \(\frac{1}{z-a}=-\frac1a\sum_j(z/a)^j\) and pick the coefficient of \(z^{-n-1}\)). Total: \(a^n-a^n=0\) ✓. So \(x[n]=a^nu[n]\).</p>
+</div>
+<h2 id="why-the-roc-is-not-optional">Why the ROC is not optional</h2>
+<div class="box box--theorem"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-landmark"></i> <strong>Theorem</strong> · Non-uniqueness without the ROC</p>
+<p>Let \(X\) be rational with poles at distinct radii \(0&lt;\rho_1&lt;\rho_2&lt;\dots&lt;\rho_K\). Then each of the regions \(\lvert z\rvert&lt;\rho_1\), \(\ \rho_1&lt;\lvert z\rvert&lt;\rho_2\), …, \(\ \lvert z\rvert&gt;\rho_K\) is a possible ROC, and each gives a <strong>different</strong> sequence \(x[n]\) with the same formula \(X(z)\).</p>
+</div>
+<div class="box box--proof"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-feather-pointed"></i> <strong>Proof</strong></p>
+<p>On each annulus \(A_j\) free of poles, \(X\) is holomorphic and has a Laurent expansion; its coefficients are a sequence whose transform converges on \(A_j\) and equals \(X\) there. Different annuli give different expansions: in the partial-fraction form, a term \(\frac{c\,z}{z-p}\) expands as \(c\,p^nu[n]\) on annuli outside \(\lvert p\rvert\) and as \(-c\,p^nu[-n-1]\) on annuli inside it. Since at least one term flips between any two choices, the sequences differ.</p>
+</div>
+<p>So \(\frac{z}{(z-\frac12)(z-2)}\), for example, stands for three different sequences: right-sided (\(\lvert z\rvert&gt;2\)), two-sided (\(\frac12&lt;\lvert z\rvert&lt;2\)), and left-sided (\(\lvert z\rvert&lt;\frac12\)). Only the middle one is absolutely summable. Worked out in full on the <a href="../../z-transform/worked-examples/#same-formula-different-roc">worked examples page</a>.</p>
+<p>For the <strong>unilateral</strong> transform there's no ambiguity: \(x[n]\) for \(n\ge0\) is always the right-sided expansion.</p>
+<section class="lesson-wrap"><h2 id="common-mistakes"><i aria-hidden="true" class="fa-solid fa-triangle-exclamation"></i> Common mistakes</h2><ul><li>Expanding in powers of z⁻¹ for a left-sided ROC (you need powers of z).</li><li>Doing partial fractions on \(X(z)\) instead of \(X(z)/z\) and ending up with awkward \(\delta\)-terms.</li><li>Choosing the contour outside the ROC.</li></ul><h2 id="summary"><i aria-hidden="true" class="fa-solid fa-list-check"></i> Summary</h2><ul><li>Partial fractions on X(z)/z turn every term into a table entry.</li><li>Long division gives samples one by one (right-sided: powers of z⁻¹).</li><li>\(x[n]=\frac1{2\pi i}\oint_C X(z)z^{n-1}dz\), \(C\) a circle inside the ROC.</li></ul><h2 id="related"><i aria-hidden="true" class="fa-solid fa-link"></i> Related lessons and practice</h2><ul class="related-grid"><li><a href="../../z-transform/worked-examples/"><i aria-hidden="true" class="fa-solid fa-calculator"></i> Z-transform — Worked Examples</a></li><li><a href="../../laplace/inverse-transform/"><i aria-hidden="true" class="fa-solid fa-arrow-rotate-left"></i> The Inverse Laplace Transform</a></li><li><a href="../../foundations/complex-analysis/"><i aria-hidden="true" class="fa-solid fa-circle-nodes"></i> A Taste of Complex Analysis</a></li><li><a href="../../z-transform/exercises/"><i aria-hidden="true" class="fa-solid fa-pen-to-square"></i> Z-transform — Exercises</a></li></ul></section>
+</article>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="../../z-transform/properties-and-proofs/" rel="prev"><small><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</small>Z-transform — Properties and Proofs</a><a class="next" href="../../z-transform/worked-examples/" rel="next"><small>Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>Z-transform — Worked Examples</a></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-inner"><nav aria-label="Footer"><ul><li><a href="../../about/">About</a></li><li><a href="../../reference/notation/">Notation</a></li><li><a href="../../reference/transform-tables/">Transform tables</a></li><li><a href="../../reference/bibliography/">Bibliography</a></li><li><a href="../../exercises/solutions/">Solutions index</a></li><li><a href="../../search/">Search</a></li></ul></nav><p><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Mathematical Transform Methods · Math by KaTeX · Diagrams by p5.js · Icons by Font Awesome Free</p></div></footer>
+</body>
+</html>

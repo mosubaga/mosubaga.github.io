@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fourier Transform — Definition and Inversion — Mathematical Transform Methods</title>
+<meta name="description" content="From series to integral (heuristically), the L¹ definition, spectra, inversion theorems and other conventions.">
+<script>document.documentElement.className = 'js';</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f9d6e2'/%3E%3Cpath d='M8 40 L18 40 L18 22 L30 22 L30 40 L42 40 L42 22 L56 22' fill='none' stroke='%23a8584a' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/site.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script><script defer src="../../js/diagrams.js"></script><script defer src="../../js/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../../"><i class="fa-solid fa-wave-square" aria-hidden="true"></i><span>Mathematical Transform Methods<small>Theory, Proofs, Applications, and Problem Solving</small></span></a>
+<nav class="main-nav" id="main-nav" aria-label="Main">
+<form class="mobile-search" action="../../search/" role="search"><label class="visually-hidden" for="q-m">Search the site</label><input id="q-m" type="search" name="q" placeholder="Search…"></form>
+<ul><li><div class="nav-item"><a href="../../"><i class="fa-solid fa-house" aria-hidden="true"></i> <span>Home</span></a></div></li><li><div class="nav-item"><a href="../../foundations/">Foundations</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-foundations"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Foundations pages</span></button></div><ul class="submenu" id="sub-foundations"><li><a href="../../foundations/">Overview</a></li><li><a href="../../foundations/complex-numbers/">Complex numbers</a></li><li><a href="../../foundations/integration-and-convergence/">Integration & convergence</a></li><li><a href="../../foundations/linear-systems/">Linear systems</a></li><li><a href="../../foundations/complex-analysis/">Complex analysis</a></li></ul></li><li><div class="nav-item is-section"><a href="../../fourier/">Fourier</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-fourier"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Fourier pages</span></button></div><ul class="submenu" id="sub-fourier"><li><a href="../../fourier/">Overview</a></li><li><a href="../../fourier/fourier-series/">Fourier series</a></li><li><a href="../../fourier/definition-and-inversion/" aria-current="page">Definition & inversion</a></li><li><a href="../../fourier/properties-and-proofs/">Properties & proofs</a></li><li><a href="../../fourier/worked-examples/">Worked examples</a></li><li><a href="../../fourier/applications/">Applications</a></li><li><a href="../../fourier/dft-and-fft/">DFT & FFT</a></li><li><a href="../../fourier/advanced-topics/">Advanced topics</a></li><li><a href="../../fourier/exercises/">Exercises</a></li></ul></li><li><div class="nav-item"><a href="../../laplace/">Laplace</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-laplace"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Laplace pages</span></button></div><ul class="submenu" id="sub-laplace"><li><a href="../../laplace/">Overview</a></li><li><a href="../../laplace/definition-and-convergence/">Definition & convergence</a></li><li><a href="../../laplace/properties-and-proofs/">Properties & proofs</a></li><li><a href="../../laplace/inverse-transform/">Inverse transform</a></li><li><a href="../../laplace/worked-examples/">Worked examples</a></li><li><a href="../../laplace/applications/">Applications</a></li><li><a href="../../laplace/advanced-topics/">Advanced topics</a></li><li><a href="../../laplace/exercises/">Exercises</a></li></ul></li><li><div class="nav-item"><a href="../../z-transform/">Z-transform</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-z-transform"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Z-transform pages</span></button></div><ul class="submenu" id="sub-z-transform"><li><a href="../../z-transform/">Overview</a></li><li><a href="../../z-transform/definition-and-roc/">Definition & ROC</a></li><li><a href="../../z-transform/properties-and-proofs/">Properties & proofs</a></li><li><a href="../../z-transform/inverse-transform/">Inverse transform</a></li><li><a href="../../z-transform/worked-examples/">Worked examples</a></li><li><a href="../../z-transform/applications/">Applications</a></li><li><a href="../../z-transform/advanced-topics/">Advanced topics</a></li><li><a href="../../z-transform/exercises/">Exercises</a></li></ul></li><li><div class="nav-item"><a href="../../connections/">Connections</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-connections"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Connections pages</span></button></div><ul class="submenu" id="sub-connections"><li><a href="../../connections/">Overview</a></li><li><a href="../../connections/comparison/">Comparison</a></li><li><a href="../../connections/continuous-and-discrete/">Continuous & discrete</a></li><li><a href="../../connections/choosing-a-transform/">Choosing a transform</a></li></ul></li><li><div class="nav-item"><a href="../../reference/">Reference</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-reference"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Reference pages</span></button></div><ul class="submenu" id="sub-reference"><li><a href="../../reference/">Overview</a></li><li><a href="../../reference/transform-tables/">Transform tables</a></li><li><a href="../../reference/notation/">Notation</a></li><li><a href="../../reference/glossary/">Glossary</a></li><li><a href="../../reference/bibliography/">Bibliography</a></li></ul></li><li><div class="nav-item"><a href="../../exercises/">Exercises</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-exercises"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Exercises pages</span></button></div><ul class="submenu" id="sub-exercises"><li><a href="../../exercises/">Overview</a></li><li><a href="../../exercises/mixed-problems/">Mixed problems</a></li><li><a href="../../exercises/solutions/">Solutions index</a></li></ul></li></ul></nav>
+<form class="header-search" action="../../search/" role="search"><label class="visually-hidden" for="q">Search the site</label><input id="q" type="search" name="q" placeholder="Search…"></form>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i> Menu</button>
+</div></header>
+<div class="layout">
+<aside class="section-nav" aria-label="Fourier section"><details open><summary><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Fourier</summary><nav aria-label="Fourier lessons"><ol><li class="nav-parent"><a href="../../fourier/"><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Fourier — overview</a></li><li><a href="../../fourier/fourier-series/"><i class="fa-solid fa-water" aria-hidden="true"></i> Fourier series</a></li><li><a href="../../fourier/definition-and-inversion/" aria-current="page"><i class="fa-solid fa-right-left" aria-hidden="true"></i> Definition & inversion</a></li><li><a href="../../fourier/properties-and-proofs/"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Properties & proofs</a></li><li><a href="../../fourier/worked-examples/"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Worked examples</a></li><li><a href="../../fourier/applications/"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> Applications</a></li><li><a href="../../fourier/dft-and-fft/"><i class="fa-solid fa-microchip" aria-hidden="true"></i> DFT & FFT</a></li><li><a href="../../fourier/advanced-topics/"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Advanced topics</a></li><li><a href="../../fourier/exercises/"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Exercises</a></li></ol></nav><p class="nav-note"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Formulas: <a href="../../reference/transform-tables/">transform tables</a> · <a href="../../reference/notation/">notation</a></p></details></aside>
+<main id="main" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../fourier/">Fourier</a></li><li><span aria-current="page">The Fourier Transform — Definition and Inversion</span></li></ol></nav>
+<article class="lesson">
+<header><p class="kicker"><i class="fa-solid fa-right-left" aria-hidden="true"></i> Fourier</p><h1>The Fourier Transform — Definition and Inversion</h1><p class="lede">From series to integral (heuristically), the L¹ definition, spectra, inversion theorems and other conventions.</p></header>
+<section aria-label="Lesson overview" class="lesson-guide"><p class="motivating"><strong>Motivating question.</strong> What replaces the discrete list of harmonics when a signal is not periodic?</p><div><h2><i aria-hidden="true" class="fa-solid fa-bullseye"></i> Learning objectives</h2><ul><li>Motivate the transform from Fourier series (and label the argument as heuristic)</li><li>Define \(F(\omega)\) for \(f\in L^1\) and list its basic properties</li><li>Interpret magnitude and phase spectra</li><li>State an inversion theorem with sufficient hypotheses and convert between conventions</li></ul></div><div><h2><i aria-hidden="true" class="fa-solid fa-route"></i> Prerequisites</h2><ul><li><a href="../../fourier/fourier-series/">Fourier Series</a></li><li><a href="../../foundations/integration-and-convergence/">Integration and Convergence</a></li></ul></div></section><p>Fourier series handle periodic signals. Most signals — a single clap, a pulse, a decaying vibration — aren't periodic. The Fourier transform is what you get when you let the period run off to infinity.</p>
+<h2 id="motivation-stretching-the-period-heuristic">Motivation: stretching the period (heuristic!)</h2>
+<div class="box box--heads-up"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-triangle-exclamation"></i> <strong>Heads up</strong> · This section is a heuristic, not a proof</p>
+<p>The limit below involves swapping limits and integrals without justification. It's here to explain <em>where the formula comes from</em>. The actual theorems come after.</p>
+</div>
+<p>Take a nice function \(f\) that vanishes outside \([-L,L]\), and make it \(T\)-periodic with \(T&gt;2L\). Its Fourier series gives, for \(\lvert t\rvert&lt;T/2\),
+\[f(t)=\sum_n c_ne^{in\omega_0t},\qquad c_n=\frac1T\int_{-T/2}^{T/2}f(\tau)e^{-in\omega_0\tau}d\tau=\frac1T F(n\omega_0),\]
+where we've <em>defined</em> \(F(\omega)=\int_{-\infty}^\infty f(\tau)e^{-i\omega\tau}d\tau\) (fine, since \(f\) vanishes outside \([-L, L]\)). With \(\Delta\omega=\omega_0=2\pi/T\),
+\[f(t)=\frac{1}{2\pi}\sum_n F(n\,\Delta\omega)\,e^{in\Delta\omega\,t}\,\Delta\omega.\]
+That's a Riemann sum! As \(T\to\infty\), \(\Delta\omega\to0\) and it "should" become \(\frac{1}{2\pi}\int F(\omega)e^{i\omega t}d\omega\). The harmonics \(n\omega_0\) get packed so densely that the line spectrum becomes a continuous spectrum.</p>
+<h2 id="the-definition">The definition</h2>
+<div class="box box--definition"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-book"></i> <strong>Definition</strong> · Fourier transform</p>
+<p>For \(f\in L^1(\R)\), i.e. \(\int_{-\infty}^\infty\lvert f(t)\rvert\,dt&lt;\infty\), the Fourier transform is
+\[\F f(\omega)=F(\omega)=\int_{-\infty}^{\infty}f(t)\,e^{-i\omega t}\,dt,\qquad\omega\in\R.\]
+Here \(t\) is time (s) and \(\omega\) is angular frequency (rad/s). If \(f\) has units of volts, \(F\) has units of volt-seconds (V·s), i.e. "volts per unit frequency" up to a factor \(2\pi\).</p>
+</div>
+<p>The integral converges absolutely for every \(\omega\), because \(\lvert f(t)e^{-i\omega t}\rvert=\lvert f(t)\rvert\).</p>
+<div class="box box--theorem"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-landmark"></i> <strong>Theorem</strong> · Basic properties for \(L^1\) functions</p>
+<p>If \(f\in L^1(\R)\), then</p>
+<ol><li>\(\lvert F(\omega)\rvert\le\lVert f\rVert_1\) for all \(\omega\) (so \(F\) is bounded);</li><li>\(F\) is (uniformly) continuous;</li><li><strong>Riemann–Lebesgue lemma:</strong> \(F(\omega)\to0\) as \(\lvert\omega\rvert\to\infty\).</li></ol>
+</div>
+<div class="box box--proof"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-feather-pointed"></i> <strong>Proof</strong></p>
+<p>(1) Take absolute values inside. (2) \(\lvert F(\omega+h)-F(\omega)\rvert\le\int\lvert f(t)\rvert\,\lvert e^{-iht}-1\rvert\,dt\), which doesn't depend on \(\omega\) and tends to \(0\) as \(h\to0\) by dominated convergence (dominating function \(2\lvert f\rvert\)). (3) For a step function \(\mathbf 1_{[a,b]}\), \(F(\omega)=\frac{e^{-i\omega a}-e^{-i\omega b}}{i\omega}\to0\). Step functions are dense in \(L^1\): given \(\varepsilon\), pick a step function \(g\) with \(\lVert f-g\rVert_1&lt;\varepsilon\); then \(\lvert F(\omega)\rvert\le\varepsilon+\lvert G(\omega)\rvert\), and \(G(\omega)\to0\).</p>
+</div>
+<div class="box box--heads-up"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-triangle-exclamation"></i> <strong>Heads up</strong> · Not every nice function is in \(L^1\)</p>
+<p>\(\sin t/t\), constants, \(\cos\omega_0t\) and the step \(u(t)\) are not absolutely integrable, so the formula above doesn't directly apply. They get Fourier transforms in the \(L^2\) or distributional senses — see <a href="../../fourier/advanced-topics/">advanced topics</a> and the delta/sinusoid pairs on the <a href="../../fourier/properties-and-proofs/#distributional-pairs-delta-and-sinusoids">properties page</a>.</p>
+</div>
+<h2 id="spectrum-magnitude-and-phase">Spectrum, magnitude and phase</h2>
+<p>\(F(\omega)\) is complex. Write \(F(\omega)=\lvert F(\omega)\rvert e^{i\phi(\omega)}\):</p><figure class="diagram" id="fig-rect-sinc"><div aria-label="Left: a rectangular pulse of half-width A. Right: its Fourier transform two sine of A omega over omega, with zeros at multiples of pi over A." class="diagram-canvas" data-diagram="rect-sinc" role="img"></div><div aria-label="Diagram controls" class="diagram-controls"></div><noscript><p>Interactive diagram (requires JavaScript). Description: Left: a rectangular pulse of half-width A. Right: its Fourier transform two sine of A omega over omega, with zeros at multiples of pi over A.</p></noscript><figcaption><strong><i aria-hidden="true" class="fa-solid fa-chart-area"></i> Rectangular pulse and its spectrum.</strong> \(f=1\) on \(\lvert t\rvert&lt;A\) and \(F(\omega)=\frac{2\sin A\omega}{\omega}\) (real, because \(f\) is real and even; \(F(0)=2A\)). Widening the pulse narrows the main lobe: zeros sit at \(\omega=k\pi/A\). The magnitude (dotted) decays only like \(1/\lvert\omega\rvert\), so \(F\notin L^1\) even though \(f\in L^1\).</figcaption></figure>
+<ul><li>\(\lvert F(\omega)\rvert\) is the <strong>amplitude spectrum</strong> — how much of frequency \(\omega\) is present;</li><li>\(\phi(\omega)=\arg F(\omega)\) is the <strong>phase spectrum</strong> — how those components are lined up in time;</li><li>\(\lvert F(\omega)\rvert^2\) is the <strong>energy spectral density</strong> (by Plancherel, \(\frac1{2\pi}\int\lvert F\rvert^2d\omega\) is the total energy \(\int\lvert f\rvert^2dt\)).</li></ul>
+<p>For <strong>real</strong> \(f\) we get <strong>Hermitian symmetry</strong> \(F(-\omega)=\overline{F(\omega)}\), so \(\lvert F\rvert\) is even and \(\phi\) is odd. Plots of real signals' spectra usually show only \(\omega\ge0\) for this reason.</p>
+<div class="box box--intuition"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-lightbulb"></i> <strong>Intuition</strong> · Phase matters</p>
+<p>Two signals can have the same \(\lvert F\rvert\) and look nothing alike: a click at \(t=0\) and the same click at \(t=1\) s have identical amplitude spectra; only the phase \(-\omega\cdot1\) differs. Swap the phase spectra of two photos and each starts to look like the <em>other</em> one — the edges live in the phase.</p>
+</div>
+<h2 id="inversion">Inversion</h2>
+<p>The inverse formula is
+\[f(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}F(\omega)\,e^{i\omega t}\,d\omega.\]
+But careful — even for \(f\in L^1\), \(F\) need not be in \(L^1\) (the rectangular pulse has \(F(\omega)\sim 1/\omega\)), so this integral might not converge absolutely. Here are honest statements.</p>
+<div class="box box--theorem"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-landmark"></i> <strong>Theorem</strong> · Inversion theorem (\(L^1\) with \(L^1\) transform)</p>
+<p>If \(f\in L^1(\R)\) <strong>and</strong> \(F\in L^1(\R)\), then
+\[f(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}F(\omega)e^{i\omega t}\,d\omega\]
+for almost every \(t\), and for every \(t\) at which \(f\) is continuous. (The right side is a continuous function, so \(f\) agrees a.e. with a continuous function.)</p>
+</div>
+<div class="box box--theorem"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-landmark"></i> <strong>Theorem</strong> · Inversion at jumps (piecewise smooth case)</p>
+<p>If \(f\in L^1(\R)\) is piecewise smooth (finitely many pieces on each bounded interval, with one-sided limits of \(f\) and \(f'\)), then for every \(t\)
+\[\lim_{R\to\infty}\frac{1}{2\pi}\int_{-R}^{R}F(\omega)e^{i\omega t}\,d\omega=\frac{f(t^+)+f(t^-)}{2}.\]
+Note the symmetric limit \(\int_{-R}^R\) — a principal value.</p>
+</div>
+<p>We prove the first theorem for Schwartz functions (via Gaussian regularisation) on the <a href="../../fourier/advanced-topics/#a-proof-of-inversion-for-schwartz-functions">advanced page</a>; the general \(L^1\) version follows the same regularisation idea with an approximation argument. The second is the continuous analogue of Dirichlet's theorem and is proved like it, using the "Dirichlet kernel" \(\frac{\sin R\tau}{\pi\tau}\). We don't claim more than this: <strong>the bare hypothesis \(f\in L^1\) is not enough for the inverse integral to converge.</strong></p>
+<div class="box box--try"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-pencil"></i> <strong>Quick check</strong></p>
+<p>Inversion says \(F\) determines \(f\). True or false: if \(f,g\in L^1\) and \(F=G\), then \(f=g\) almost everywhere?</p>
+</div>
+<details class="reveal reveal--answer"><summary><i aria-hidden="true" class="fa-solid fa-circle-check"></i> Answer</summary><div class="reveal-body"><p>True. \(f-g\in L^1\) has transform \(0\in L^1\), so the inversion theorem gives \(f-g=0\) a.e. This <strong>uniqueness</strong> is what justifies using transform tables backwards.</p>
+</div></details>
+<h2 id="other-conventions-spoiler-same-idea">Other conventions (spoiler: same idea)</h2>
+<div aria-label="Table: Other conventions (spoiler: same idea)" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Convention</th>
+<th>Forward</th>
+<th>Inverse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Angular, non-unitary (<strong>this site</strong>)</td>
+<td>\(\int f(t)e^{-i\omega t}dt\)</td>
+<td>\(\frac{1}{2\pi}\int F(\omega)e^{i\omega t}d\omega\)</td>
+</tr>
+<tr>
+<td>Angular, unitary</td>
+<td>\(\frac{1}{\sqrt{2\pi}}\int f(t)e^{-i\omega t}dt\)</td>
+<td>\(\frac{1}{\sqrt{2\pi}}\int \hat f(\omega)e^{i\omega t}d\omega\)</td>
+</tr>
+<tr>
+<td>Ordinary frequency \(\nu\) (Hz)</td>
+<td>\(\int f(t)e^{-2\pi i\nu t}dt\)</td>
+<td>\(\int \hat f(\nu)e^{2\pi i\nu t}d\nu\)</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are related by \(F(\omega)=\hat f_{\text{Hz}}(\omega/2\pi)=\sqrt{2\pi}\,\hat f_{\text{unitary}}(\omega)\). Physicists sometimes flip the sign of the exponent too. When reading another source, check the convention before using its tables!</p>
+<section class="lesson-wrap"><h2 id="common-mistakes"><i aria-hidden="true" class="fa-solid fa-triangle-exclamation"></i> Common mistakes</h2><ul><li>Assuming \(F\in L^1\) whenever \(f\in L^1\) (the rectangular pulse is a counterexample: its transform is a sinc, not integrable).</li><li>Mixing conventions: with angular frequency the inverse carries \(1/2\pi\); with ordinary frequency \(\nu\) there is no prefactor but \(2\pi\) moves into the exponent.</li><li>Presenting the 'period \(\to\infty\)' limit as a proof.</li></ul><h2 id="summary"><i aria-hidden="true" class="fa-solid fa-list-check"></i> Summary</h2><ul><li>\(F(\omega)=\int_{-\infty}^{\infty}f(t)e^{-i\omega t}dt\); for \(f\in L^1\), \(F\) is bounded, continuous and \(\to0\) (Riemann–Lebesgue).</li><li>Inversion \(f(t)=\frac1{2\pi}\int F(\omega)e^{i\omega t}d\omega\) holds e.g. when \(f,F\in L^1\) and \(f\) is continuous.</li><li>\(\lvert F(\omega)\rvert\) is the amplitude spectrum; \(\arg F(\omega)\) the phase.</li></ul><h2 id="related"><i aria-hidden="true" class="fa-solid fa-link"></i> Related lessons and practice</h2><ul class="related-grid"><li><a href="../../fourier/properties-and-proofs/"><i aria-hidden="true" class="fa-solid fa-scroll"></i> Fourier Transform — Properties and Proofs</a></li><li><a href="../../fourier/advanced-topics/"><i aria-hidden="true" class="fa-solid fa-graduation-cap"></i> Fourier — Advanced Topics</a></li><li><a href="../../reference/notation/"><i aria-hidden="true" class="fa-solid fa-font"></i> Notation and Conventions</a></li></ul></section>
+</article>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="../../fourier/fourier-series/" rel="prev"><small><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</small>Fourier Series</a><a class="next" href="../../fourier/properties-and-proofs/" rel="next"><small>Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>Fourier Transform — Properties and Proofs</a></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-inner"><nav aria-label="Footer"><ul><li><a href="../../about/">About</a></li><li><a href="../../reference/notation/">Notation</a></li><li><a href="../../reference/transform-tables/">Transform tables</a></li><li><a href="../../reference/bibliography/">Bibliography</a></li><li><a href="../../exercises/solutions/">Solutions index</a></li><li><a href="../../search/">Search</a></li></ul></nav><p><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Mathematical Transform Methods · Math by KaTeX · Diagrams by p5.js · Icons by Font Awesome Free</p></div></footer>
+</body>
+</html>

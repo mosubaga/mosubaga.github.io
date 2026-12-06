@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z-transform — Applications — Mathematical Transform Methods</title>
+<meta name="description" content="Causality and stability, FIR and IIR filters, recurrences, discrete-time control and sampled signals.">
+<script>document.documentElement.className = 'js';</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f9d6e2'/%3E%3Cpath d='M8 40 L18 40 L18 22 L30 22 L30 40 L42 40 L42 22 L56 22' fill='none' stroke='%23a8584a' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/site.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script><script defer src="../../js/diagrams.js"></script><script defer src="../../js/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../../"><i class="fa-solid fa-wave-square" aria-hidden="true"></i><span>Mathematical Transform Methods<small>Theory, Proofs, Applications, and Problem Solving</small></span></a>
+<nav class="main-nav" id="main-nav" aria-label="Main">
+<form class="mobile-search" action="../../search/" role="search"><label class="visually-hidden" for="q-m">Search the site</label><input id="q-m" type="search" name="q" placeholder="Search…"></form>
+<ul><li><div class="nav-item"><a href="../../"><i class="fa-solid fa-house" aria-hidden="true"></i> <span>Home</span></a></div></li><li><div class="nav-item"><a href="../../foundations/">Foundations</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-foundations"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Foundations pages</span></button></div><ul class="submenu" id="sub-foundations"><li><a href="../../foundations/">Overview</a></li><li><a href="../../foundations/complex-numbers/">Complex numbers</a></li><li><a href="../../foundations/integration-and-convergence/">Integration & convergence</a></li><li><a href="../../foundations/linear-systems/">Linear systems</a></li><li><a href="../../foundations/complex-analysis/">Complex analysis</a></li></ul></li><li><div class="nav-item"><a href="../../fourier/">Fourier</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-fourier"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Fourier pages</span></button></div><ul class="submenu" id="sub-fourier"><li><a href="../../fourier/">Overview</a></li><li><a href="../../fourier/fourier-series/">Fourier series</a></li><li><a href="../../fourier/definition-and-inversion/">Definition & inversion</a></li><li><a href="../../fourier/properties-and-proofs/">Properties & proofs</a></li><li><a href="../../fourier/worked-examples/">Worked examples</a></li><li><a href="../../fourier/applications/">Applications</a></li><li><a href="../../fourier/dft-and-fft/">DFT & FFT</a></li><li><a href="../../fourier/advanced-topics/">Advanced topics</a></li><li><a href="../../fourier/exercises/">Exercises</a></li></ul></li><li><div class="nav-item"><a href="../../laplace/">Laplace</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-laplace"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Laplace pages</span></button></div><ul class="submenu" id="sub-laplace"><li><a href="../../laplace/">Overview</a></li><li><a href="../../laplace/definition-and-convergence/">Definition & convergence</a></li><li><a href="../../laplace/properties-and-proofs/">Properties & proofs</a></li><li><a href="../../laplace/inverse-transform/">Inverse transform</a></li><li><a href="../../laplace/worked-examples/">Worked examples</a></li><li><a href="../../laplace/applications/">Applications</a></li><li><a href="../../laplace/advanced-topics/">Advanced topics</a></li><li><a href="../../laplace/exercises/">Exercises</a></li></ul></li><li><div class="nav-item is-section"><a href="../../z-transform/">Z-transform</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-z-transform"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Z-transform pages</span></button></div><ul class="submenu" id="sub-z-transform"><li><a href="../../z-transform/">Overview</a></li><li><a href="../../z-transform/definition-and-roc/">Definition & ROC</a></li><li><a href="../../z-transform/properties-and-proofs/">Properties & proofs</a></li><li><a href="../../z-transform/inverse-transform/">Inverse transform</a></li><li><a href="../../z-transform/worked-examples/">Worked examples</a></li><li><a href="../../z-transform/applications/" aria-current="page">Applications</a></li><li><a href="../../z-transform/advanced-topics/">Advanced topics</a></li><li><a href="../../z-transform/exercises/">Exercises</a></li></ul></li><li><div class="nav-item"><a href="../../connections/">Connections</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-connections"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Connections pages</span></button></div><ul class="submenu" id="sub-connections"><li><a href="../../connections/">Overview</a></li><li><a href="../../connections/comparison/">Comparison</a></li><li><a href="../../connections/continuous-and-discrete/">Continuous & discrete</a></li><li><a href="../../connections/choosing-a-transform/">Choosing a transform</a></li></ul></li><li><div class="nav-item"><a href="../../reference/">Reference</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-reference"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Reference pages</span></button></div><ul class="submenu" id="sub-reference"><li><a href="../../reference/">Overview</a></li><li><a href="../../reference/transform-tables/">Transform tables</a></li><li><a href="../../reference/notation/">Notation</a></li><li><a href="../../reference/glossary/">Glossary</a></li><li><a href="../../reference/bibliography/">Bibliography</a></li></ul></li><li><div class="nav-item"><a href="../../exercises/">Exercises</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-exercises"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Exercises pages</span></button></div><ul class="submenu" id="sub-exercises"><li><a href="../../exercises/">Overview</a></li><li><a href="../../exercises/mixed-problems/">Mixed problems</a></li><li><a href="../../exercises/solutions/">Solutions index</a></li></ul></li></ul></nav>
+<form class="header-search" action="../../search/" role="search"><label class="visually-hidden" for="q">Search the site</label><input id="q" type="search" name="q" placeholder="Search…"></form>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i> Menu</button>
+</div></header>
+<div class="layout">
+<aside class="section-nav" aria-label="Z-transform section"><details open><summary><i class="fa-solid fa-braille" aria-hidden="true"></i> Z-transform</summary><nav aria-label="Z-transform lessons"><ol><li class="nav-parent"><a href="../../z-transform/"><i class="fa-solid fa-braille" aria-hidden="true"></i> Z-transform — overview</a></li><li><a href="../../z-transform/definition-and-roc/"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Definition & ROC</a></li><li><a href="../../z-transform/properties-and-proofs/"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Properties & proofs</a></li><li><a href="../../z-transform/inverse-transform/"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Inverse transform</a></li><li><a href="../../z-transform/worked-examples/"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Worked examples</a></li><li><a href="../../z-transform/applications/" aria-current="page"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Applications</a></li><li><a href="../../z-transform/advanced-topics/"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Advanced topics</a></li><li><a href="../../z-transform/exercises/"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Exercises</a></li></ol></nav><p class="nav-note"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Formulas: <a href="../../reference/transform-tables/">transform tables</a> · <a href="../../reference/notation/">notation</a></p></details></aside>
+<main id="main" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../z-transform/">Z-transform</a></li><li><span aria-current="page">Z-transform — Applications</span></li></ol></nav>
+<article class="lesson">
+<header><p class="kicker"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Z-transform</p><h1>Z-transform — Applications</h1><p class="lede">Causality and stability, FIR and IIR filters, recurrences, discrete-time control and sampled signals.</p></header>
+<section aria-label="Lesson overview" class="lesson-guide"><p class="motivating"><strong>Motivating question.</strong> How do digital filters and recurrences become pole-placement problems?</p><div><h2><i aria-hidden="true" class="fa-solid fa-bullseye"></i> Learning objectives</h2><ul><li>Use transfer functions, causality and BIBO stability in discrete time</li><li>Design and compare simple FIR and IIR filters</li><li>Solve recurrences from combinatorics and finance</li><li>Model sampled-data and discrete-time control systems</li></ul></div><div><h2><i aria-hidden="true" class="fa-solid fa-route"></i> Prerequisites</h2><ul><li><a href="../../z-transform/worked-examples/">Z-transform — Worked Examples</a></li><li><a href="../../foundations/linear-systems/">Linear Systems and Convolution</a></li></ul></div></section><h2 id="systems-causality-and-stability">Systems, causality and stability</h2>
+<p>A discrete-time LTI system is \(y=h*x\), so \(Y(z)=H(z)X(z)\) with <strong>transfer function</strong> \(H=\Zt\{h\}\). A linear constant-coefficient difference equation
+\[\sum_{k=0}^{N}a_k\,y[n-k]=\sum_{k=0}^{M}b_k\,x[n-k]\qquad(a_0\ne0)\]
+gives, by the bilateral shift rule,
+\[H(z)=\frac{b_0+b_1z^{-1}+\dots+b_Mz^{-M}}{a_0+a_1z^{-1}+\dots+a_Nz^{-N}}.\]
+The <em>same</em> \(H\) can describe several different systems — one per possible ROC. Which one you mean depends on causality. Here are the precise relationships.</p><figure class="diagram" id="fig-z-pole-response"><div aria-label="Draggable pole pair in the z-plane with the resulting impulse response." class="diagram-canvas" data-diagram="z-pole-response" role="img"></div><div aria-label="Diagram controls" class="diagram-controls"></div><noscript><p>Interactive diagram (requires JavaScript). Description: Draggable pole pair in the z-plane with the resulting impulse response.</p></noscript><figcaption><strong><i aria-hidden="true" class="fa-solid fa-chart-area"></i> Stability from pole radius.</strong> A causal system is BIBO stable exactly when all its poles (after cancellation) are inside the unit circle — drag the pole across the circle to watch \(h[n]\) switch from decaying to growing.</figcaption></figure>
+<div class="box box--theorem"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-landmark"></i> <strong>Theorem</strong> · Stability ⟺ the unit circle is in the ROC</p>
+<p>An LTI system with impulse response \(h\) is BIBO stable if and only if the unit circle \(\lvert z\rvert=1\) lies in the ROC of \(H(z)\).</p>
+</div>
+<div class="box box--proof"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-feather-pointed"></i> <strong>Proof</strong></p>
+<p>We <a href="../../foundations/linear-systems/#causality-and-stability">showed</a> that BIBO stability is equivalent to \(\sum_n\lvert h[n]\rvert&lt;\infty\). For \(\lvert z\rvert=1\), \(\sum_n\lvert h[n]z^{-n}\rvert=\sum_n\lvert h[n]\rvert\). So the series for \(H\) converges absolutely at one (equivalently every) point of the unit circle iff \(\sum\lvert h\rvert&lt;\infty\) — which, by our definition of the ROC as the region of absolute convergence, is exactly "the unit circle is in the ROC".</p>
+</div>
+<div class="box box--theorem"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-landmark"></i> <strong>Theorem</strong> · Pole criterion (causal rational systems)</p>
+<p>Let \(H=P/Q\) be rational in lowest terms (no common factors) and let the system be <strong>causal</strong>. Then it is BIBO stable iff every pole of \(H\) satisfies \(\lvert p\rvert&lt;1\).</p>
+</div>
+<div class="box box--proof"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-feather-pointed"></i> <strong>Proof</strong></p>
+<p>A causal \(h\) is right-sided with \(h[n]=0\) for \(n&lt;0\), so its ROC is \(\lvert z\rvert&gt;r\) (including \(\infty\)), and for rational \(H\) the ROC can't contain a pole; so \(r=\max_p\lvert p\rvert\) (or \(r=0\) if there are no finite nonzero poles). The unit circle is in \(\{\lvert z\rvert&gt;r\}\) iff \(r&lt;1\), i.e. iff all poles are strictly inside the unit circle. Apply the previous theorem.</p>
+</div>
+<div class="box box--heads-up"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-triangle-exclamation"></i> <strong>Heads up</strong> · The fine print people skip</p>
+<ol><li><strong>Causality is an assumption.</strong> The same \(H\) with a different ROC can be stable with poles outside the unit circle (non-causally) — see <a href="../../z-transform/worked-examples/#same-formula-different-roc">same formula, different ROC</a>.</li><li><strong>Cancel first.</strong> \(H(z)=\frac{z-2}{(z-2)(z-\frac12)}\) looks like it has a pole at \(2\), but as an input–output map it's \(\frac{1}{z-\frac12}\), which is stable. However, if the cancellation is between two physical subsystems, the unstable internal mode \(2^n\) is still there, ready to be excited by any initial condition or round-off error.</li><li><strong>Poles on the circle</strong> (\(\lvert p\rvert=1\)) mean <em>not</em> BIBO stable: e.g. the accumulator \(H=\frac{z}{z-1}\) turns a bounded constant input into an unbounded ramp.</li></ol>
+</div>
+<p><strong>Impulse response from \(H\):</strong> invert \(H\) with the causal (outermost) ROC. <strong>Frequency response:</strong> for a stable system, \(H(e^{i\Omega})\) is the DTFT of \(h\); the steady-state response to \(\cos(\Omega n)\) is \(\lvert H(e^{i\Omega})\rvert\cos(\Omega n+\arg H(e^{i\Omega}))\).</p>
+<div class="box box--intuition"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-lightbulb"></i> <strong>Intuition</strong> · Reading \(\lvert H(e^{i\Omega})\rvert\) off the pole–zero plot</p>
+<p>\(\lvert H(e^{i\Omega})\rvert=\lvert c\rvert\,\dfrac{\prod_k\lvert e^{i\Omega}-z_k\rvert}{\prod_k\lvert e^{i\Omega}-p_k\rvert}\). Walk around the unit circle: the gain dips when you pass near a zero and peaks when you pass near a pole. Filter design is the art of placing poles and zeros to sculpt that walk.</p>
+</div>
+<h2 id="digital-filters-fir-and-iir">Digital filters: FIR and IIR</h2>
+<ul><li><strong>FIR</strong> (finite impulse response): no feedback, \(H\) is a polynomial in \(z^{-1}\), all poles at \(z=0\). Always stable, can have exactly linear phase. Example: the <a href="../../z-transform/worked-examples/#a-moving-average-fir-filter">moving average</a>.</li><li><strong>IIR</strong> (infinite impulse response): feedback (\(a_k\ne0\) for some \(k\ge1\)), poles away from \(0\). Much sharper responses for the same computational cost, but must be checked for stability, and their phase is nonlinear. Example: <a href="../../z-transform/worked-examples/#a-stable-first-order-iir-filter">exponential smoothing</a>.</li></ul>
+<div class="box box--example"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-flask"></i> <strong>Example</strong> · A notch filter for mains hum</p>
+<p>Recorded audio picks up 50 Hz hum. Sample rate \(f_s=1000\) Hz, so the hum is at \(\Omega_0=2\pi\cdot\frac{50}{1000}=0.1\pi\) rad/sample. Place <strong>zeros</strong> on the unit circle at \(e^{\pm i\Omega_0}\) (to kill \(\Omega_0\) exactly) and <strong>poles</strong> just inside, at \(re^{\pm i\Omega_0}\) with \(r=0.95\) (to restore the gain everywhere else):
+\[H(z)=\frac{1-2\cos\Omega_0\,z^{-1}+z^{-2}}{1-2r\cos\Omega_0\,z^{-1}+r^2z^{-2}}.\]
+As a difference equation, with \(c=\cos(0.1\pi)\approx0.9511\):
+\[y[n]=x[n]-2c\,x[n-1]+x[n-2]+2rc\,y[n-1]-r^2y[n-2].\]
+Causal, poles at radius \(0.95&lt;1\): stable ✓. \(H(e^{\pm i\Omega_0})=0\) exactly. Far from \(\Omega_0\), each zero and its nearby pole are at nearly equal distances from \(e^{i\Omega}\), so \(\lvert H\rvert\approx1\). Pushing \(r\) closer to \(1\) makes the notch narrower — and the filter rings longer.</p>
+</div>
+<section aria-label="Python example: FIR and IIR filters with SciPy" class="code-sample"><h3 id="code-digital-filters"><i aria-hidden="true" class="fa-brands fa-python"></i> Python: FIR and IIR filters with SciPy</h3><p>Run locally (no server needed): <code>python -m venv venv</code>, activate it, then <code>pip install numpy scipy sympy matplotlib</code> and <code>python digital_filters.py</code>. <code>scipy.signal.lfilter(b, a, x)</code> runs the difference equation \(\sum a_ky[n-k]=\sum b_kx[n-k]\); <code>freqz</code> evaluates \(H(e^{i\Omega})\). The printed values match the formulas on the <a href="../worked-examples/">worked-examples page</a>.</p><div class="code-block"><div class="code-head"><i aria-hidden="true" class="fa-solid fa-code"></i> digital_filters.py<button class="copy-btn" hidden="" type="button">Copy</button></div><pre><code class="language-python"># FIR moving average and first-order IIR low-pass: impulse response, frequency response, filtering.
+# Setup: pip install numpy scipy matplotlib
+import numpy as np
+from scipy import signal
+import matplotlib.pyplot as plt
+
+M, a = 4, 0.8
+b_fir, a_fir = np.ones(M) / M, [1.0]            # y[n] = (x[n] + ... + x[n-M+1]) / M
+b_iir, a_iir = [1 - a], [1.0, -a]               # y[n] = a y[n-1] + (1 - a) x[n]
+
+# Impulse responses (lfilter runs the difference equation with zero initial conditions)
+imp = np.zeros(12); imp[0] = 1
+print("FIR h[n]:", np.round(signal.lfilter(b_fir, a_fir, imp), 4))
+print("IIR h[n]:", np.round(signal.lfilter(b_iir, a_iir, imp)[:6], 4), "... = (1-a) a^n")
+
+# Poles/zeros and stability (causal: stable iff all poles inside the unit circle)
+z, p, k = signal.tf2zpk(b_iir, a_iir)
+print("IIR pole(s):", p, "-&gt; stable:", np.all(np.abs(p) &lt; 1))
+print("FIR zeros:", np.round(np.roots(b_fir), 4))
+
+# Frequency responses H(e^{i Omega}) on 0 &lt;= Omega &lt;= pi
+w, H_fir = signal.freqz(b_fir, a_fir, worN=512)
+_, H_iir = signal.freqz(b_iir, a_iir, worN=512)
+print(f"|H_fir| at Omega = pi/2: {abs(H_fir[256]):.4f} (exact 0 for M = 4)")
+print(f"|H_iir| at Omega = pi:   {abs(H_iir[-1]):.4f} (exact (1-a)/(1+a) = {(1 - a) / (1 + a):.4f})")
+
+# Filter a noisy step
+rng = np.random.default_rng(0)
+x = (np.arange(200) &gt;= 20).astype(float) + 0.3 * rng.standard_normal(200)
+plt.plot(x, ".", color="0.6", label="noisy input")
+plt.plot(signal.lfilter(b_fir, a_fir, x), label=f"FIR moving average, M = {M}")
+plt.plot(signal.lfilter(b_iir, a_iir, x), label=f"IIR low-pass, a = {a}")
+plt.legend(); plt.xlabel("n"); plt.show()</code></pre></div><p><strong>Expected output</strong> (verified with NumPy/SciPy/SymPy; plotting lines open a window):</p><div class="code-block"><div class="code-head"><i aria-hidden="true" class="fa-solid fa-terminal"></i> output</div><pre><code class="language-plaintext">FIR h[n]: [0.25 0.25 0.25 0.25 0.   0.   0.   0.   0.   0.   0.   0.  ]
+IIR h[n]: [0.2    0.16   0.128  0.1024 0.0819 0.0655] ... = (1-a) a^n
+IIR pole(s): [0.8] -&gt; stable: True
+FIR zeros: [-1.+0.j  0.+1.j  0.-1.j]
+|H_fir| at Omega = pi/2: 0.0000 (exact 0 for M = 4)
+|H_iir| at Omega = pi:   0.1111 (exact (1-a)/(1+a) = 0.1111)</code></pre></div></section><h2 id="recurrence-relations">Recurrence relations</h2>
+<p>Recurrences are difference equations by another name, and the unilateral transform handles initial conditions automatically.</p>
+<div class="box box--example"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-flask"></i> <strong>Example</strong> · Fibonacci numbers</p>
+<p>\(F[n+2]=F[n+1]+F[n]\), \(F[0]=0\), \(F[1]=1\). Using the advance rules \(x[n+2]\mapsto z^2X-z^2x[0]-zx[1]\) and \(x[n+1]\mapsto zX-zx[0]\):
+\[z^2X-z=zX+X\quad\Longrightarrow\quad X(z)=\frac{z}{z^2-z-1}=\frac{z}{(z-\varphi)(z-\psi)},\]
+with \(\varphi=\frac{1+\sqrt5}2\), \(\psi=\frac{1-\sqrt5}2\) (so \(\varphi-\psi=\sqrt5\)). Then \(\frac{X}{z}=\frac{1}{\sqrt5}\Big(\frac{1}{z-\varphi}-\frac{1}{z-\psi}\Big)\) and
+\[F[n]=\frac{\varphi^n-\psi^n}{\sqrt5}\qquad(n\ge0).\]
+That's <strong>Binet's formula</strong>. Since \(\lvert\psi\rvert&lt;1\), \(F[n]\) is the nearest integer to \(\varphi^n/\sqrt5\). (Unstable system, of course: \(\lvert\varphi\rvert&gt;1\) and the numbers grow.)</p>
+</div>
+<p>The same machinery gives closed forms for loan balances, population models, and the running time of divide-and-conquer algorithms (after a change of variable).</p>
+<h2 id="discrete-time-control">Discrete-time control</h2>
+<div class="box box--example"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-flask"></i> <strong>Example</strong> · Proportional control of a discrete integrator</p>
+<p>A stock level \(x[k]\) (units) changes by the order \(u[k]\) placed each day: \(x[k+1]=x[k]+u[k]\). A controller orders \(u[k]=K\,(r-x[k])\) to drive the stock to a target \(r\). The closed loop is
+\[x[k+1]=(1-K)\,x[k]+K\,r\quad\Longrightarrow\quad T(z)=\frac{X(z)}{R(z)}=\frac{K}{z-(1-K)}.\]</p>
+</div>
+<p>The single closed-loop pole is \(p=1-K\). Causal system, so stable iff \(\lvert1-K\rvert&lt;1\), i.e. \(0&lt;K&lt;2\).</p>
+<div aria-label="Table: Discrete-time control" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Gain \(K\)</th>
+<th>Pole</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(0.5\)</td>
+<td>\(0.5\)</td>
+<td>smooth exponential approach</td>
+</tr>
+<tr>
+<td>\(1\)</td>
+<td>\(0\)</td>
+<td><strong>deadbeat</strong>: reaches the target in one step</td>
+</tr>
+<tr>
+<td>\(1.5\)</td>
+<td>\(-0.5\)</td>
+<td>overshoots, alternating, converges</td>
+</tr>
+<tr>
+<td>\(2.5\)</td>
+<td>\(-1.5\)</td>
+<td>alternating and blowing up — unstable</td>
+</tr>
+</tbody>
+</table></div>
+<p>Final value for a step target (\(R=\frac{rz}{z-1}\)): for \(0&lt;K&lt;2\), \((z-1)X(z)=\frac{Krz}{z-(1-K)}\) has its pole inside the unit circle, so \(x[\infty]=\frac{Kr}{1-(1-K)}=r\) ✓. Zero steady-state error, thanks to the integrator in the plant — the discrete twin of the <a href="../../laplace/applications/#feedback-control">motor example</a>.</p>
+<h2 id="sampled-signals">Sampled signals</h2>
+<p>Sample \(x_c(t)=e^{-\alpha t}u(t)\) every \(T\) seconds: \(x[n]=(e^{-\alpha T})^nu[n]\), so
+\[X(z)=\frac{z}{z-e^{-\alpha T}},\qquad\lvert z\rvert&gt;e^{-\alpha T}.\]
+The continuous pole at \(s=-\alpha\) has become a discrete pole at \(z=e^{-\alpha T}\): poles map by \(z=e^{sT}\). Left half-plane ↦ inside the unit circle, imaginary axis ↦ the unit circle. This is the basis of the <strong>impulse-invariance</strong> method for turning analog filters into digital ones. The mapping has important limits — aliasing, and the fact that it says nothing about zeros — discussed on the <a href="../../z-transform/advanced-topics/#z-equals-e-st">advanced page</a> and in <a href="../../connections/continuous-and-discrete/">continuous vs discrete</a>.</p>
+<section class="lesson-wrap"><h2 id="common-mistakes"><i aria-hidden="true" class="fa-solid fa-triangle-exclamation"></i> Common mistakes</h2><ul><li>Assuming 'all poles inside the unit circle' implies stability for a non-causal system.</li><li>Ignoring pole–zero cancellations that hide an unstable internal mode.</li><li>Forgetting that the frequency response is periodic in Ω with period 2π.</li></ul><h2 id="summary"><i aria-hidden="true" class="fa-solid fa-list-check"></i> Summary</h2><ul><li>Causal rational \(H\) (after cancellation) is BIBO stable iff every pole has \(\lvert p\rvert&lt;1\).</li><li>FIR: always stable, can have exactly linear phase. IIR: fewer coefficients, needs pole checks.</li><li>Frequency response \(H(e^{i\Omega})\) exists when the unit circle lies in the ROC.</li></ul><h2 id="related"><i aria-hidden="true" class="fa-solid fa-link"></i> Related lessons and practice</h2><ul class="related-grid"><li><a href="../../z-transform/advanced-topics/"><i aria-hidden="true" class="fa-solid fa-graduation-cap"></i> Z-transform — Advanced Topics</a></li><li><a href="../../fourier/dft-and-fft/"><i aria-hidden="true" class="fa-solid fa-microchip"></i> The DFT and the FFT</a></li><li><a href="../../connections/continuous-and-discrete/"><i aria-hidden="true" class="fa-solid fa-stairs"></i> Continuous and Discrete</a></li><li><a href="../../z-transform/exercises/"><i aria-hidden="true" class="fa-solid fa-pen-to-square"></i> Z-transform — Exercises</a></li></ul></section>
+</article>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="../../z-transform/worked-examples/" rel="prev"><small><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</small>Z-transform — Worked Examples</a><a class="next" href="../../z-transform/advanced-topics/" rel="next"><small>Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>Z-transform — Advanced Topics</a></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-inner"><nav aria-label="Footer"><ul><li><a href="../../about/">About</a></li><li><a href="../../reference/notation/">Notation</a></li><li><a href="../../reference/transform-tables/">Transform tables</a></li><li><a href="../../reference/bibliography/">Bibliography</a></li><li><a href="../../exercises/solutions/">Solutions index</a></li><li><a href="../../search/">Search</a></li></ul></nav><p><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Mathematical Transform Methods · Math by KaTeX · Diagrams by p5.js · Icons by Font Awesome Free</p></div></footer>
+</body>
+</html>

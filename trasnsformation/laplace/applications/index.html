@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laplace — Applications — Mathematical Transform Methods</title>
+<meta name="description" content="Coupled ODEs, transfer functions, RLC circuits, stability and feedback control.">
+<script>document.documentElement.className = 'js';</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f9d6e2'/%3E%3Cpath d='M8 40 L18 40 L18 22 L30 22 L30 40 L42 40 L42 22 L56 22' fill='none' stroke='%23a8584a' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/site.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script><script defer src="../../js/diagrams.js"></script><script defer src="../../js/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../../"><i class="fa-solid fa-wave-square" aria-hidden="true"></i><span>Mathematical Transform Methods<small>Theory, Proofs, Applications, and Problem Solving</small></span></a>
+<nav class="main-nav" id="main-nav" aria-label="Main">
+<form class="mobile-search" action="../../search/" role="search"><label class="visually-hidden" for="q-m">Search the site</label><input id="q-m" type="search" name="q" placeholder="Search…"></form>
+<ul><li><div class="nav-item"><a href="../../"><i class="fa-solid fa-house" aria-hidden="true"></i> <span>Home</span></a></div></li><li><div class="nav-item"><a href="../../foundations/">Foundations</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-foundations"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Foundations pages</span></button></div><ul class="submenu" id="sub-foundations"><li><a href="../../foundations/">Overview</a></li><li><a href="../../foundations/complex-numbers/">Complex numbers</a></li><li><a href="../../foundations/integration-and-convergence/">Integration & convergence</a></li><li><a href="../../foundations/linear-systems/">Linear systems</a></li><li><a href="../../foundations/complex-analysis/">Complex analysis</a></li></ul></li><li><div class="nav-item"><a href="../../fourier/">Fourier</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-fourier"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Fourier pages</span></button></div><ul class="submenu" id="sub-fourier"><li><a href="../../fourier/">Overview</a></li><li><a href="../../fourier/fourier-series/">Fourier series</a></li><li><a href="../../fourier/definition-and-inversion/">Definition & inversion</a></li><li><a href="../../fourier/properties-and-proofs/">Properties & proofs</a></li><li><a href="../../fourier/worked-examples/">Worked examples</a></li><li><a href="../../fourier/applications/">Applications</a></li><li><a href="../../fourier/dft-and-fft/">DFT & FFT</a></li><li><a href="../../fourier/advanced-topics/">Advanced topics</a></li><li><a href="../../fourier/exercises/">Exercises</a></li></ul></li><li><div class="nav-item is-section"><a href="../../laplace/">Laplace</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-laplace"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Laplace pages</span></button></div><ul class="submenu" id="sub-laplace"><li><a href="../../laplace/">Overview</a></li><li><a href="../../laplace/definition-and-convergence/">Definition & convergence</a></li><li><a href="../../laplace/properties-and-proofs/">Properties & proofs</a></li><li><a href="../../laplace/inverse-transform/">Inverse transform</a></li><li><a href="../../laplace/worked-examples/">Worked examples</a></li><li><a href="../../laplace/applications/" aria-current="page">Applications</a></li><li><a href="../../laplace/advanced-topics/">Advanced topics</a></li><li><a href="../../laplace/exercises/">Exercises</a></li></ul></li><li><div class="nav-item"><a href="../../z-transform/">Z-transform</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-z-transform"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Z-transform pages</span></button></div><ul class="submenu" id="sub-z-transform"><li><a href="../../z-transform/">Overview</a></li><li><a href="../../z-transform/definition-and-roc/">Definition & ROC</a></li><li><a href="../../z-transform/properties-and-proofs/">Properties & proofs</a></li><li><a href="../../z-transform/inverse-transform/">Inverse transform</a></li><li><a href="../../z-transform/worked-examples/">Worked examples</a></li><li><a href="../../z-transform/applications/">Applications</a></li><li><a href="../../z-transform/advanced-topics/">Advanced topics</a></li><li><a href="../../z-transform/exercises/">Exercises</a></li></ul></li><li><div class="nav-item"><a href="../../connections/">Connections</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-connections"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Connections pages</span></button></div><ul class="submenu" id="sub-connections"><li><a href="../../connections/">Overview</a></li><li><a href="../../connections/comparison/">Comparison</a></li><li><a href="../../connections/continuous-and-discrete/">Continuous & discrete</a></li><li><a href="../../connections/choosing-a-transform/">Choosing a transform</a></li></ul></li><li><div class="nav-item"><a href="../../reference/">Reference</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-reference"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Reference pages</span></button></div><ul class="submenu" id="sub-reference"><li><a href="../../reference/">Overview</a></li><li><a href="../../reference/transform-tables/">Transform tables</a></li><li><a href="../../reference/notation/">Notation</a></li><li><a href="../../reference/glossary/">Glossary</a></li><li><a href="../../reference/bibliography/">Bibliography</a></li></ul></li><li><div class="nav-item"><a href="../../exercises/">Exercises</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-exercises"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">Exercises pages</span></button></div><ul class="submenu" id="sub-exercises"><li><a href="../../exercises/">Overview</a></li><li><a href="../../exercises/mixed-problems/">Mixed problems</a></li><li><a href="../../exercises/solutions/">Solutions index</a></li></ul></li></ul></nav>
+<form class="header-search" action="../../search/" role="search"><label class="visually-hidden" for="q">Search the site</label><input id="q" type="search" name="q" placeholder="Search…"></form>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i> Menu</button>
+</div></header>
+<div class="layout">
+<aside class="section-nav" aria-label="Laplace section"><details open><summary><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Laplace</summary><nav aria-label="Laplace lessons"><ol><li class="nav-parent"><a href="../../laplace/"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Laplace — overview</a></li><li><a href="../../laplace/definition-and-convergence/"><i class="fa-solid fa-border-all" aria-hidden="true"></i> Definition & convergence</a></li><li><a href="../../laplace/properties-and-proofs/"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Properties & proofs</a></li><li><a href="../../laplace/inverse-transform/"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Inverse transform</a></li><li><a href="../../laplace/worked-examples/"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Worked examples</a></li><li><a href="../../laplace/applications/" aria-current="page"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Applications</a></li><li><a href="../../laplace/advanced-topics/"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Advanced topics</a></li><li><a href="../../laplace/exercises/"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Exercises</a></li></ol></nav><p class="nav-note"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Formulas: <a href="../../reference/transform-tables/">transform tables</a> · <a href="../../reference/notation/">notation</a></p></details></aside>
+<main id="main" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../laplace/">Laplace</a></li><li><span aria-current="page">Laplace — Applications</span></li></ol></nav>
+<article class="lesson">
+<header><p class="kicker"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Laplace</p><h1>Laplace — Applications</h1><p class="lede">Coupled ODEs, transfer functions, RLC circuits, stability and feedback control.</p></header>
+<section aria-label="Lesson overview" class="lesson-guide"><p class="motivating"><strong>Motivating question.</strong> How can an engineer predict whether a circuit or controller will ring, settle or blow up — without solving the ODE?</p><div><h2><i aria-hidden="true" class="fa-solid fa-bullseye"></i> Learning objectives</h2><ul><li>Solve coupled linear ODE systems</li><li>Derive and use transfer functions</li><li>Analyse an RLC circuit and a feedback loop</li><li>Relate pole locations to stability and transient response</li></ul></div><div><h2><i aria-hidden="true" class="fa-solid fa-route"></i> Prerequisites</h2><ul><li><a href="../../laplace/worked-examples/">Laplace — Worked Examples</a></li><li><a href="../../foundations/linear-systems/">Linear Systems and Convolution</a></li></ul></div></section><h2 id="coupled-odes">Coupled ODEs</h2>
+<p>Systems of linear ODEs become systems of linear <em>algebraic</em> equations.</p>
+<div class="box box--example"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-flask"></i> <strong>Example</strong> · Two tanks exchanging fluid (or two coupled compartments)</p>
+<p class="display">\[x'=-2x+y,\qquad y'=x-2y,\qquad x(0)=1,\ y(0)=0.\]</p>
+</div>
+<p>Transforming: \(sX-1=-2X+Y\) and \(sY=X-2Y\). The second gives \(Y=\frac{X}{s+2}\); substituting into the first,
+\[\Big((s+2)-\frac1{s+2}\Big)X=1\quad\Longrightarrow\quad X=\frac{s+2}{(s+1)(s+3)},\qquad Y=\frac{1}{(s+1)(s+3)}.\]
+Partial fractions: \(X=\frac{1/2}{s+1}+\frac{1/2}{s+3}\), \(Y=\frac{1/2}{s+1}-\frac{1/2}{s+3}\), so
+\[x(t)=\tfrac12\big(e^{-t}+e^{-3t}\big),\qquad y(t)=\tfrac12\big(e^{-t}-e^{-3t}\big).\]
+The poles \(-1\) and \(-3\) are the eigenvalues of the coefficient matrix \(\begin{pmatrix}-2&amp;1\\1&amp;-2\end{pmatrix}\) — the slow mode (\(e^{-t}\)) is the two compartments decaying together, the fast mode (\(e^{-3t}\)) is them equalising. In general, for \(\mathbf x'=A\mathbf x+B\mathbf u\), \(\mathbf X(s)=(sI-A)^{-1}\big(\mathbf x(0)+B\mathbf U(s)\big)\), and the poles are eigenvalues of \(A\).</p>
+<h2 id="transfer-functions">Transfer functions</h2>
+<p>For an LTI system initially at rest, \(Y(s)=H(s)X(s)\), where the <strong>transfer function</strong> \(H(s)=\Lap[h](s)\) is the Laplace transform of the impulse response. For a system described by
+\[a_ny^{(n)}+\dots+a_1y'+a_0y=b_mx^{(m)}+\dots+b_0x\]
+with zero initial conditions, \(H(s)=\dfrac{b_ms^m+\dots+b_0}{a_ns^n+\dots+a_0}\) — a rational function you can read straight off the ODE.</p>
+<div class="box box--heads-up"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-triangle-exclamation"></i> <strong>Heads up</strong> · Transfer function vs. total response</p>
+<p>\(H(s)\) describes the <strong>zero-state response</strong> only (system starting from rest). With nonzero initial conditions, the full solution is zero-state response \(+\) <strong>zero-input response</strong>, and the latter comes from the initial-condition terms of the derivative rule, not from \(H\). Example: in the <a href="../../laplace/worked-examples/#a-second-order-ode-with-forcing-and-initial-conditions">forced ODE example</a>, \(Y=\underbrace{\tfrac{1}{(s+1)(s+2)}}_{\text{zero-input}}+\underbrace{H(s)\tfrac{6}{s-1}}_{\text{zero-state}}\) with \(H=\frac{1}{s^2+3s+2}\).</p>
+</div>
+<h2 id="a-series-rlc-circuit">A series RLC circuit</h2>
+<div class="box box--example"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-flask"></i> <strong>Example</strong> · Step response of an RLC low-pass</p>
+<p>A resistor \(R=100\ \Omega\), inductor \(L=10\) mH and capacitor \(C=1\ \mu\)F in series are driven by a voltage source that jumps from \(0\) to \(V_0=5\) V at \(t=0\). Find the capacitor voltage \(v(t)\), starting from rest.</p>
+</div><figure class="diagram" id="fig-rlc"><div aria-label="Left: capacitor voltage after a 5 volt step for adjustable resistance. Right: the poles of the transfer function in the s-plane." class="diagram-canvas" data-diagram="rlc" role="img"></div><div aria-label="Diagram controls" class="diagram-controls"></div><noscript><p>Interactive diagram (requires JavaScript). Description: Left: capacitor voltage after a 5 volt step for adjustable resistance. Right: the poles of the transfer function in the s-plane.</p></noscript><figcaption><strong><i aria-hidden="true" class="fa-solid fa-chart-area"></i> Series RLC step response.</strong> \(L=10\) mH, \(C=1\ \mu\)F, \(V_0=5\) V. \(\omega_n=10^4\) rad/s and \(\zeta=\frac R2\sqrt{C/L}\); the lesson's \(R=100\ \Omega\) gives \(\zeta=0.5\) and 16.3% overshoot. \(R=200\ \Omega\) is critical damping.</figcaption></figure>
+<p><strong>Model.</strong> The current is \(i=Cv'\); Kirchhoff's voltage law gives \(L\,i'+Ri+v=V_0u(t)\), i.e.
+\[LC\,v''+RC\,v'+v=V_0\,u(t),\qquad v(0)=0,\ v'(0)=0.\]
+<strong>Transfer function.</strong>
+\[H(s)=\frac{1}{LCs^2+RCs+1}=\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2},\qquad\omega_n=\frac{1}{\sqrt{LC}},\quad\zeta=\frac R2\sqrt{\frac CL}.\]
+Numbers: \(LC=10^{-8}\) s², so \(\omega_n=10^4\) rad/s; \(\zeta=50\sqrt{10^{-4}}=0.5\). So \(H(s)=\dfrac{10^8}{s^2+10^4s+10^8}\).</p>
+<p><strong>Response.</strong> \(V(s)=H(s)\dfrac{V_0}{s}\). For \(0&lt;\zeta&lt;1\), with \(\omega_d=\omega_n\sqrt{1-\zeta^2}\), partial fractions and completing the square give
+\[V(s)=V_0\Big[\frac1s-\frac{(s+\zeta\omega_n)+\zeta\omega_n}{(s+\zeta\omega_n)^2+\omega_d^2}\Big],\]
+\[v(t)=V_0\Big[1-e^{-\zeta\omega_nt}\Big(\cos\omega_dt+\frac{\zeta}{\sqrt{1-\zeta^2}}\sin\omega_dt\Big)\Big].\]
+Here \(\zeta\omega_n=5000\) s⁻¹ and \(\omega_d\approx8660\) rad/s.</p>
+<p><strong>Transient specs</strong> (standard second-order formulas, from differentiating \(v\)):</p>
+<div aria-label="Table: A series RLC circuit" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Value here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peak time</td>
+<td>\(t_p=\pi/\omega_d\)</td>
+<td>\(\approx0.363\) ms</td>
+</tr>
+<tr>
+<td>Overshoot</td>
+<td>\(\exp\!\big(-\pi\zeta/\sqrt{1-\zeta^2}\big)\)</td>
+<td>\(\approx16.3\%\), i.e. peak \(\approx5.82\) V</td>
+</tr>
+<tr>
+<td>2% settling time</td>
+<td>\(\approx4/(\zeta\omega_n)\)</td>
+<td>\(\approx0.8\) ms</td>
+</tr>
+<tr>
+<td>Final value</td>
+<td>\(V_0\,H(0)\)</td>
+<td>\(5\) V</td>
+</tr>
+</tbody>
+</table></div>
+<p>The final value is legitimate by the <a href="../../laplace/properties-and-proofs/#initial-and-final-value-theorems">pole test</a>: \(sV(s)=V_0H(s)\) has poles \(-5000\pm8660i\), both in the left half-plane.</p>
+<section aria-label="Python example: RLC step response with SciPy" class="code-sample"><h3 id="code-rlc-step"><i aria-hidden="true" class="fa-brands fa-python"></i> Python: RLC step response with SciPy</h3><p>Run locally (no server needed): <code>python -m venv venv</code>, activate it, then <code>pip install numpy scipy sympy matplotlib</code> and <code>python rlc_step.py</code>. Simulates the lesson circuit for under-, critically and over-damped resistances and compares the measured overshoot with \(e^{-\zeta\pi/\sqrt{1-\zeta^2}}\).</p><div class="code-block"><div class="code-head"><i aria-hidden="true" class="fa-solid fa-code"></i> rlc_step.py<button class="copy-btn" hidden="" type="button">Copy</button></div><pre><code class="language-python"># Step response of the series RLC circuit from the lesson: L = 10 mH, C = 1 uF, 5 V step.
+# H(s) = V(s)/V_in(s) = 1/(L C s^2 + R C s + 1).
+# Setup: pip install numpy scipy matplotlib
+import numpy as np
+from scipy import signal
+import matplotlib.pyplot as plt
+
+L, C, V0 = 10e-3, 1e-6, 5.0
+wn = 1 / np.sqrt(L * C)
+t = np.linspace(0, 2e-3, 4001)                       # 0 to 2 ms
+for R in (100.0, 200.0, 400.0):                      # ohms: under-, critically, over-damped
+    zeta = R / 2 * np.sqrt(C / L)
+    sys = signal.lti([V0], [L * C, R * C, 1.0])      # step of height V0
+    tout, v = signal.step(sys, T=t)
+    print(f"R = {R:5.0f} ohm: zeta = {zeta:.2f}, poles = {np.round(sys.poles, 0)}, "
+          f"peak v = {v.max():.3f} V, overshoot = {100 * max(v.max() / V0 - 1, 0):.1f} %")
+    plt.plot(tout * 1e3, v, label=f"R = {R:.0f} Ω (ζ = {zeta:.1f})")
+
+wd = wn * np.sqrt(1 - 0.5**2)
+print(f"wn = {wn:.0f} rad/s, wd = {wd:.0f} rad/s, peak time pi/wd = {1e3 * np.pi / wd:.3f} ms, "
+      f"predicted overshoot = {100 * np.exp(-0.5 * np.pi / np.sqrt(0.75)):.1f} %")
+plt.axhline(V0, color="gray", ls="--"); plt.xlabel("t (ms)"); plt.ylabel("v (V)"); plt.legend(); plt.show()</code></pre></div><p><strong>Expected output</strong> (verified with NumPy/SciPy/SymPy; plotting lines open a window):</p><div class="code-block"><div class="code-head"><i aria-hidden="true" class="fa-solid fa-terminal"></i> output</div><pre><code class="language-plaintext">R =   100 ohm: zeta = 0.50, poles = [-5000.+8660.j -5000.-8660.j], peak v = 5.815 V, overshoot = 16.3 %
+R =   200 ohm: zeta = 1.00, poles = [-10000.+0.j -10000.-0.j], peak v = 5.000 V, overshoot = 0.0 %
+R =   400 ohm: zeta = 2.00, poles = [-37321.  -2679.], peak v = 4.975 V, overshoot = 0.0 %
+wn = 10000 rad/s, wd = 8660 rad/s, peak time pi/wd = 0.363 ms, predicted overshoot = 16.3 %</code></pre></div></section><h2 id="stability-and-poles">Stability and poles</h2>
+<div class="box box--theorem"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-landmark"></i> <strong>Theorem</strong> · BIBO stability from poles</p>
+<p>Let \(H=P/Q\) be a rational transfer function in lowest terms with \(\deg P\le\deg Q\) (proper). The causal LTI system with transfer function \(H\) is BIBO stable if and only if every pole of \(H\) satisfies \(\operatorname{Re}p&lt;0\).</p>
+</div>
+<div class="box box--proof"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-feather-pointed"></i> <strong>Proof</strong></p>
+<p>If \(\deg P=\deg Q\), first write \(H=c+H_0\) with \(H_0\) strictly proper; the constant contributes \(c\,\delta\) to \(h\), which is harmless. By partial fractions, \(h_0\) is a finite sum of terms \(c_{p,k}\,t^ke^{pt}u(t)\) over the poles. If all \(\operatorname{Re}p&lt;0\), each term is absolutely integrable, so \(\int\lvert h_0\rvert&lt;\infty\) and the system is stable (<a href="../../foundations/linear-systems/#causality-and-stability">LTI stability criterion</a>, continuous version). If some pole has \(\operatorname{Re}p\ge0\), the corresponding terms don't decay, and by linear independence of the functions \(t^ke^{pt}\) they aren't cancelled by the others, so \(\int_0^\infty\lvert h_0\rvert=\infty\): unstable.</p>
+</div>
+<div class="box box--heads-up"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-triangle-exclamation"></i> <strong>Heads up</strong> · Cancellation matters</p>
+<p>"Lowest terms" is doing real work. \(H(s)=\frac{s-1}{(s-1)(s+2)}\) is really \(\frac{1}{s+2}\) as an input–output map — stable. But if that cancellation is between a plant and a controller, the unstable mode \(e^{t}\) is still <em>inside</em> the system, and any initial condition or disturbance will excite it. Never "cancel" a right-half-plane pole in a real design.</p>
+</div>
+<p><strong>Pole location ↔ transient behaviour</strong>: a pole at \(p=-\alpha\pm i\beta\) gives a mode \(e^{-\alpha t}\cos(\beta t+\varphi)\). Further left = faster decay. Further from the real axis = faster oscillation. Poles near the imaginary axis dominate the long-term response ("dominant poles").</p>
+<h2 id="feedback-control">Feedback control</h2>
+<div class="box box--example"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-flask"></i> <strong>Example</strong> · Proportional control of a motor</p>
+<p>A DC motor's shaft angle (radians) responds to input voltage roughly like \(G(s)=\dfrac{1}{s(s+2)}\) (an integrator in series with a first-order lag; time in seconds). We use unity feedback with a proportional gain \(K&gt;0\): the controller applies \(K(r-y)\), where \(r\) is the desired angle.</p>
+</div>
+<p>The closed loop: \(Y=GK(R-Y)\), so
+\[T(s)=\frac{Y}{R}=\frac{KG}{1+KG}=\frac{K}{s^2+2s+K}.\]</p>
+<ul><li><strong>Stability:</strong> the poles are \(s=-1\pm\sqrt{1-K}\). For every \(K&gt;0\) both have negative real part (real and negative if \(K\le1\), or \(-1\pm i\sqrt{K-1}\)). Stable.</li><li><strong>Steady-state error to a step:</strong> the error is \(E=\frac{1}{1+KG}R=\frac{s(s+2)}{s^2+2s+K}\cdot\frac1s\). Then \(sE(s)=\frac{s(s+2)}{s^2+2s+K}\) has its poles in the left half-plane, so the final value theorem applies: \(e(\infty)=0\). The integrator in the plant removes step error.</li><li><strong>Tuning:</strong> comparing with \(s^2+2\zeta\omega_ns+\omega_n^2\): \(\omega_n=\sqrt K\), \(\zeta=1/\sqrt K\). Choosing \(K=4\) gives \(\zeta=0.5\) — the same 16% overshoot as the RLC example — with \(\omega_n=2\) rad/s. Bigger \(K\) is faster but more oscillatory.</li></ul>
+<div class="box box--intuition"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-lightbulb"></i> <strong>Intuition</strong></p>
+<p>Feedback lets you <em>move poles</em>. The open-loop plant had a pole at \(0\) (marginal: it would drift forever). Closing the loop drags both poles into the left half-plane, and the gain decides where.</p>
+</div>
+<h2 id="quick-practice">Quick practice</h2>
+<div class="box box--try" id="la-1"><p class="box-label"><i aria-hidden="true" class="fa-solid fa-pencil"></i> <strong>Try it</strong> · Practice</p>
+<p>A first-order system \(\tau y'+y=x\) (\(\tau&gt;0\) seconds) starts at rest and gets a unit step input. Find \(y(t)\), its time constant, and \(H(s)\). When does \(y\) reach 95% of its final value?</p>
+</div>
+<details class="reveal reveal--solution"><summary><i aria-hidden="true" class="fa-solid fa-key"></i> Show solution</summary><div class="reveal-body"><p>\(H(s)=\frac{1}{\tau s+1}\). \(Y=\frac{1}{s(\tau s+1)}=\frac1s-\frac{1}{s+1/\tau}\), so \(y(t)=1-e^{-t/\tau}\). Time constant \(\tau\). \(y=0.95\) when \(e^{-t/\tau}=0.05\), i.e. \(t=\tau\ln20\approx3\tau\).</p>
+</div></details>
+<section class="lesson-wrap"><h2 id="common-mistakes"><i aria-hidden="true" class="fa-solid fa-triangle-exclamation"></i> Common mistakes</h2><ul><li>Calling a system stable because its step response looks fine on a short simulation; check the poles.</li><li>Cancelling an unstable pole with a zero and declaring the system stable (internal signals can still blow up).</li><li>Confusing the transfer function (zero initial conditions) with the full response (which includes initial-condition terms).</li></ul><h2 id="summary"><i aria-hidden="true" class="fa-solid fa-list-check"></i> Summary</h2><ul><li>Transfer function \(H(s)=Y(s)/X(s)\) with zero initial conditions; impulse response \(h=\Lap^{-1}H\).</li><li>Causal rational \(H\) (after cancellation) is BIBO stable iff all poles have \(\operatorname{Re}p&lt;0\).</li><li>Series RLC: \(\omega_n=1/\sqrt{LC}\), \(\zeta=\frac R2\sqrt{C/L}\).</li></ul><h2 id="related"><i aria-hidden="true" class="fa-solid fa-link"></i> Related lessons and practice</h2><ul class="related-grid"><li><a href="../../laplace/advanced-topics/"><i aria-hidden="true" class="fa-solid fa-graduation-cap"></i> Laplace — Advanced Topics</a></li><li><a href="../../z-transform/applications/"><i aria-hidden="true" class="fa-solid fa-sliders"></i> Z-transform — Applications</a></li><li><a href="../../connections/choosing-a-transform/"><i aria-hidden="true" class="fa-solid fa-signs-post"></i> Choosing a Transform</a></li><li><a href="../../laplace/exercises/"><i aria-hidden="true" class="fa-solid fa-pen-to-square"></i> Laplace — Exercises</a></li></ul></section>
+</article>
+<nav class="pager" aria-label="Previous and next lesson"><a class="prev" href="../../laplace/worked-examples/" rel="prev"><small><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</small>Laplace — Worked Examples</a><a class="next" href="../../laplace/advanced-topics/" rel="next"><small>Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small>Laplace — Advanced Topics</a></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-inner"><nav aria-label="Footer"><ul><li><a href="../../about/">About</a></li><li><a href="../../reference/notation/">Notation</a></li><li><a href="../../reference/transform-tables/">Transform tables</a></li><li><a href="../../reference/bibliography/">Bibliography</a></li><li><a href="../../exercises/solutions/">Solutions index</a></li><li><a href="../../search/">Search</a></li></ul></nav><p><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Mathematical Transform Methods · Math by KaTeX · Diagrams by p5.js · Icons by Font Awesome Free</p></div></footer>
+</body>
+</html>
