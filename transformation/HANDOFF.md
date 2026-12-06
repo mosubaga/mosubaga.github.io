@@ -2,8 +2,8 @@
 
 *Theory, Proofs, Applications, and Problem Solving.* A static HTML/CSS/JS site covering the Fourier, Laplace and Z-transforms ("Zeta" = the Z-transform throughout), migrated from the WordPress draft at `http://localhost/wordpress` and extended.
 
-- **Local URL:** http://localhost:8899/trasnsformation/ (the repo's existing `.claude/launch.json` "site" server)
-- **Published URL once pushed:** https://mosubaga.github.io/trasnsformation/ (all links are relative, so the folder works at any path)
+- **Local URL:** http://localhost:8899/transformation/ (the repo's existing `.claude/launch.json` "site" server)
+- **Published URL once pushed:** https://mosubaga.github.io/transformation/ (all links are relative, so the folder works at any path)
 - **Status:** built and verified locally; **nothing committed or pushed**.
 
 ## Totals
@@ -111,7 +111,7 @@
 
 ## Assumptions and deviations
 
-- **Static site, not WordPress.** The task says all work stays inside `trasnsformation/`, so the content was migrated out of WordPress, not edited in place. The WordPress-specific instructions in §11 are therefore answered for this static build (see below).
+- **Static site, not WordPress.** The task says all work stays inside `transformation/`, so the content was migrated out of WordPress, not edited in place. The WordPress-specific instructions in §11 are therefore answered for this static build (see below).
 - **Palette:** your Sakura colours from `css/style.css`, not the navy/teal the brief suggested, because the task says to use the existing CSS.
 - **Diagrams:** interactive p5.js canvases instead of static PNG/SVG files, as the task asked, each with a written description as the fallback. Every plot is computed from its formula.
 - **Equation labels:** used where a derivation refers back to itself, e.g. the aligned Parseval proof tagged (P). Most pages need none.
@@ -122,7 +122,7 @@
 The generator lives in `_build/`. Generated HTML is overwritten on every build, so make edits in `_build/`, not in the HTML.
 
 ```bash
-cd trasnsformation
+cd transformation
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r _build/requirements.txt
 python _build/build.py        # prints page / diagram / exercise totals
@@ -162,4 +162,4 @@ python _build/build.py        # prints page / diagram / exercise totals
 - [x] 1440 / 768 / 375 px: no page-wide overflow (checked on all pages, Chromium only).
 - [~] Keyboard, focus, headings, contrast, diagram descriptions and disclosure controls: contrast and structure were audited, keyboard behaviour was scripted, and no screen-reader pass was done.
 - [x] Console errors, network errors and external links checked.
-- [x] No secrets, paid services or changes outside `trasnsformation/`, and no claims of testing that was not done.
+- [x] No secrets, paid services or changes outside `transformation/`, and no claims of testing that was not done.
