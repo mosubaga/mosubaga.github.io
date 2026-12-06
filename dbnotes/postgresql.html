@@ -5,25 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PostgreSQL on Linux — DB Notes</title>
   <meta name="description" content="Install and manage PostgreSQL on Ubuntu/Debian and Fedora/RHEL: initdb, systemctl service control, the postgres user, psql and meta-commands.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("dbnotes-color-scheme")??"light dark"}catch(e){}</script>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300..900;1,300..900&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/site.css">
-  <script>(function(){if(localStorage.getItem("dbnotes-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");})();</script>
 </head>
 <body>
 
   <header class="site-header">
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="sidebar">
       <span></span><span></span><span></span>
     </button>
     <a href="index.html" class="brand">DB<span>Notes</span></a>
     <span class="header-tag">MySQL &amp; PostgreSQL on Linux</span>
     <span class="header-spacer"></span>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    <button type="button" class="theme-toggle" id="themeToggle">
+      <span class="if-light"><span aria-hidden="true">🌙</span><span class="visually-hidden">Switch to dark theme</span></span>
+      <span class="if-dark"><span aria-hidden="true">☀️</span><span class="visually-hidden">Switch to light theme</span></span>
+    </button>
   </header>
 
   <div class="layout">
-    <button class="nav-backdrop" id="navBackdrop" aria-label="Close navigation" tabindex="-1"></button>
     <nav class="sidebar" id="sidebar" aria-label="Main navigation">
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu"><span aria-hidden="true">✕</span></button>
       <p class="nav-label">Getting started</p>
       <a href="index.html">Home</a>
       <p class="nav-label">Install &amp; manage</p>
@@ -192,8 +200,9 @@ sudo systemctl restart postgresql</code></pre>
           </div>
 
           <h3>MySQL ↔ psql cheat row</h3>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="psql-cheat-caption">
             <table>
+              <caption id="psql-cheat-caption" class="visually-hidden">MySQL and psql command equivalents</caption>
               <thead>
                 <tr><th>Task</th><th>MySQL</th><th>PostgreSQL (psql)</th></tr>
               </thead>

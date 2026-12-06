@@ -10,10 +10,20 @@ var rdbmsSketch = function (p) {
   var holder;
   var packets = [];
 
-  // Read a CSS variable so the artwork follows light/dark mode
+  // Read a color token so the artwork follows light/dark mode.
+  // Tokens are light-dark() pairs, so the raw custom property text
+  // is not a usable color: resolve it through a hidden probe element,
+  // whose computed `color` is always a plain rgb() value.
+  var probe;
   function cssVar(name, fallback) {
-    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    return v || fallback;
+    if (!probe) {
+      probe = document.createElement("span");
+      probe.hidden = true;
+      document.getElementById("rdbms-art").appendChild(probe);
+    }
+    probe.style.color = "";
+    probe.style.color = "var(" + name + ", " + fallback + ")";
+    return getComputedStyle(probe).color || fallback;
   }
 
   function canvasSize() {

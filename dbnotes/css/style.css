@@ -4,7 +4,8 @@
    Typeface: Mulish
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300..900;1,300..900&display=swap');
+/* Mulish is loaded with <link> + preconnect in each page's <head>
+   (an @import here would delay the font until this file arrives). */
 
 /* ------------------------------------------------------------
    1. Tokens
