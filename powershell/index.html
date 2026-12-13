@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Windows PowerShell Tutorial</title>
+    <meta name="description" content="What PowerShell is, how to open it, and how this tutorial is organized.">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/site.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="js/search-index.js"></script>
+    <script defer src="js/site.js"></script>
+</head>
+<body data-page="index">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="yk-header">
+  <div class="yk-container site-bar">
+    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    </button>
+    <div class="site-search" role="search">
+      <label for="search-input" class="visually-hidden">Search the tutorial</label>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
+      <p id="search-status" class="visually-hidden" aria-live="polite"></p>
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+  </div>
+</header>
+<div class="yk-container layout">
+  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+<h2 class="nav-group">Tutorial</h2>
+<ul>
+<li><a href="index.html" aria-current="page"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
+<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
+<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
+<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
+<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
+<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
+<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
+<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
+<li><a href="debugging.html"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+</ul>
+<h2 class="nav-group">Reference</h2>
+<ul>
+<li><a href="cheatsheet.html"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
+<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
+<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+</ul>
+  </nav>
+  <main id="main" tabindex="-1">
+
+
+<div class="content">
+<section class="yk-hero" aria-labelledby="hero-title">
+<h1 id="hero-title"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></h1>
+<p class="lede">Tutorial and Reference on Windows PowerShell. Learn the shell and scripting language that ships with Windows, from your first command to scripts that automate real work.</p>
+<div class="hero-actions">
+<a class="yk-btn yk-btn-primary" href="basics.html"><i class="fa-solid fa-play" aria-hidden="true"></i> Start the tutorial</a>
+<a class="yk-btn yk-btn-sky" href="cheatsheet.html"><i class="fa-solid fa-table-list" aria-hidden="true"></i> Open the cheat sheet</a>
+</div>
+</section>
+
+<h2 id="what-is-powershell">What is PowerShell?</h2>
+<p>PowerShell is a command-line shell and scripting language from Microsoft. You type commands at a prompt, as you would in Bash or the Windows Command Prompt, and you can save those commands in a script file to run again later.</p>
+<p>The big difference from older shells is that <strong>PowerShell commands pass objects, not text</strong>. When <code><span class="nw">Get-ChildItem</span></code> lists a folder, each result is a file object with properties such as <code>Name</code>, <code>Length</code> and <code>LastWriteTime</code>. The next command in the pipeline can sort, filter or export those properties directly, with no need to cut columns out of text.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell"># Your first PowerShell command: the five largest files in the current folder
+Get-ChildItem -File |
+    Sort-Object -Property Length -Descending |
+    Select-Object -First 5 -Property Name, Length
+</code></pre></div>
+<div class="yk-grid">
+<div class="yk-card orchid">
+<h3 id="automation"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Automation</h3>
+<p>Turn repetitive clicks into a script: rename hundreds of files, clean up old logs, or build a report every morning.</p>
+</div>
+<div class="yk-card violet">
+<h3 id="administration"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Administration</h3>
+<p>Inspect and manage processes, services, event logs, the registry and remote computers with consistent commands.</p>
+</div>
+<div class="yk-card sky">
+<h3 id="data-processing"><i class="fa-solid fa-chart-bar" aria-hidden="true"></i> Data processing</h3>
+<p>Read and write CSV, JSON and XML, call web APIs, and reshape structured data right in the shell.</p>
+</div>
+</div>
+<h2 id="windows-powershell-5-1-and-powershell-7">Windows PowerShell 5.1 and PowerShell 7</h2>
+<p>There are two editions you are likely to meet. This site teaches <strong>Windows PowerShell 5.1</strong>, because it is installed on every supported version of Windows. Almost everything here also works in PowerShell 7. Features that need PowerShell 7 are marked <span class="yk-badge violet">PowerShell 7+</span>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th></th>
+<th>Windows PowerShell 5.1</th>
+<th>PowerShell 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Executable</td>
+<td><code>powershell.exe</code></td>
+<td><code>pwsh.exe</code></td>
+</tr>
+<tr>
+<td><code>$PSVersionTable.PSEdition</code></td>
+<td><code>Desktop</code></td>
+<td><code>Core</code></td>
+</tr>
+<tr>
+<td>Built on</td>
+<td>.NET Framework 4.x</td>
+<td>Modern .NET</td>
+</tr>
+<tr>
+<td>Platforms</td>
+<td>Windows only</td>
+<td>Windows, macOS, Linux</td>
+</tr>
+<tr>
+<td>Installed by default</td>
+<td>Yes, on Windows 10, 11 and Windows Server</td>
+<td>No, install it separately</td>
+</tr>
+<tr>
+<td>Development</td>
+<td>Security fixes only</td>
+<td>Actively developed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two can be installed side by side. Read more in Microsoft's <a href="https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell" class="ext" rel="noopener">differences between Windows PowerShell 5.1 and PowerShell 7</a>.</p>
+<h2 id="open-windows-powershell">Open Windows PowerShell</h2>
+<p>Open <strong>Start</strong>, search for <strong>Windows PowerShell</strong>, and open it. If you use Windows Terminal, choose the <strong>Windows PowerShell</strong> profile. Confirm your version:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$PSVersionTable.PSVersion
+$PSVersionTable.PSEdition
+</code></pre></div>
+<p>Windows PowerShell 5.1 reports major version <code>5</code>, minor version <code>1</code>, and edition <code>Desktop</code>. Now try two simple commands. Paste each code block into the shell and press <strong>Enter</strong> if needed.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Date
+Get-Location
+</code></pre></div>
+<div class="yk-alert info">
+<p><strong><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Keys worth learning now</strong></p>
+<p>Press <strong>Tab</strong> to complete a command, parameter or path. Press <strong>Up Arrow</strong> to recall a previous command. Press <strong>Ctrl+C</strong> to cancel a command that is still running or that you have only half typed.</p>
+</div>
+<p>You do not need administrator rights for this tutorial. Every exercise runs as a standard user and works inside a practice folder under your profile.</p>
+<h2 id="why-learn-powershell">Why learn PowerShell?</h2>
+<p><strong>It is already there.</strong> Every Windows computer has Windows PowerShell, so a script you write runs on your colleagues' machines and on servers without installing anything.</p>
+<p><strong>Commands are discoverable.</strong> Names follow a <em>Verb-Noun</em> pattern such as <code><span class="nw">Get-Process</span></code> or <code><span class="nw">Stop-Service</span></code>. Once you know the verbs, you can guess command names and find the rest with <code><span class="nw">Get-Command</span></code> and <code><span class="nw">Get-Help</span></code>.</p>
+<p><strong>Objects make scripts sturdy.</strong> You filter on a property such as <code>$_.Length <span class="nw">-gt</span> 1MB</code> rather than on character positions, so scripts keep working when output formatting changes.</p>
+<p><strong>It reaches the whole system.</strong> PowerShell talks to the file system, registry, certificate store, Windows Management Instrumentation (WMI/CIM), .NET classes, REST APIs and native programs from one prompt.</p>
+<h2 id="what-you-ll-learn">What you'll learn</h2>
+<p>The tutorial pages build on each other, so read them in order the first time. The reference pages stand on their own.</p>
+<div class="yk-grid">
+<div class="yk-card orchid card-link">
+<h3><a href="basics.html"><i class="fa-solid fa-code" aria-hidden="true"></i> Basic Syntax</a></h3>
+<p>Commands, help, variables, quoting, arrays and hashtables.</p>
+</div>
+<div class="yk-card violet card-link">
+<h3><a href="files.html"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Files & Paths</a></h3>
+<p>Navigate, create, copy, find and safely remove files.</p>
+</div>
+<div class="yk-card sky card-link">
+<h3><a href="pipeline.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Objects & Pipeline</a></h3>
+<p>Filter, sort, group, measure and export objects.</p>
+</div>
+<div class="yk-card aqua card-link">
+<h3><a href="control_flow.html"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> Control Flow</a></h3>
+<p>Operators, <code>if</code>, <code>switch</code> and every kind of loop.</p>
+</div>
+<div class="yk-card orchid card-link">
+<h3><a href="functions.html"><i class="fa-solid fa-cube" aria-hidden="true"></i> Functions & Scripts</a></h3>
+<p>Parameters, pipeline input and reusable <code>.ps1</code> scripts.</p>
+</div>
+<div class="yk-card violet card-link">
+<h3><a href="text.html"><i class="fa-solid fa-filter" aria-hidden="true"></i> Text & Regex</a></h3>
+<p>PowerShell's answer to grep, sed and awk.</p>
+</div>
+<div class="yk-card sky card-link">
+<h3><a href="system.html"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Windows System</a></h3>
+<p>Processes, services, CIM, environment and jobs.</p>
+</div>
+<div class="yk-card aqua card-link">
+<h3><a href="best_practices.html"><i class="fa-solid fa-star" aria-hidden="true"></i> Best Practices</a></h3>
+<p>Readable, safe and maintainable scripts.</p>
+</div>
+<div class="yk-card orchid card-link">
+<h3><a href="debugging.html"><i class="fa-solid fa-bug" aria-hidden="true"></i> Errors & Debugging</a></h3>
+<p><code>try</code>/<code>catch</code>, tracing, breakpoints and troubleshooting.</p>
+</div>
+</div>
+
+<h2 id="reference-pages">Reference pages</h2>
+<div class="yk-grid">
+<div class="yk-card violet card-link">
+<h3><a href="cheatsheet.html"><i class="fa-solid fa-table-list" aria-hidden="true"></i> Cheat Sheet</a></h3>
+<p>Commands by task, and a Bash-to-PowerShell lookup table.</p>
+</div>
+<div class="yk-card sky card-link">
+<h3><a href="msdos.html"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> MS-DOS & cmd.exe</a></h3>
+<p>Command Prompt basics and how they compare with PowerShell.</p>
+</div>
+<div class="yk-card aqua card-link">
+<h3><a href="python_web.html"><i class="fa-brands fa-python" aria-hidden="true"></i> For Python & Web Devs</a></h3>
+<p>Virtual environments, JSON, REST APIs and local dev servers.</p>
+</div>
+<div class="yk-card orchid card-link">
+<h3><a href="database.html"><i class="fa-solid fa-database" aria-hidden="true"></i> MySQL & PostgreSQL</a></h3>
+<p>Query databases with psql, mysql, SimplySql or ODBC, safely.</p>
+</div>
+</div>
+
+<h2 id="about-the-examples">About the examples</h2>
+<div class="yk-alert warning">
+<p><strong><i class="fa-solid fa-flask" aria-hidden="true"></i> How the examples were checked</strong></p>
+<p>The examples are written for Windows PowerShell 5.1 and follow Microsoft's documented behavior. They were reviewed carefully but were <strong>not executed on a Windows machine</strong> while this site was built. Output such as process names, sizes and dates will differ on your computer. If something behaves differently, <code><span class="nw">Get-Help</span> &lt;command&gt; <span class="nw">-Online</span></code> opens the official reference.</p>
+</div>
+<p>Commands that change things (delete, stop, overwrite) are shown with <code><span class="nw">-WhatIf</span></code> first, so you can preview what would happen. Remove <code><span class="nw">-WhatIf</span></code> only when the preview shows exactly what you expect.</p>
+<p>Further reading from Microsoft: <a href="https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction" class="ext" rel="noopener">PowerShell 101</a> · <a href="https://learn.microsoft.com/en-us/powershell/scripting/windows-powershell/overview" class="ext" rel="noopener">Windows PowerShell documentation</a>.</p>
+</div>
+<nav class="pager" aria-label="Previous and next page">
+<span></span>
+<a class="pager-link next" href="basics.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Basic Syntax</span></a>
+</nav>
+  </main>
+</div>
+<footer class="yk-footer">
+  <div class="yk-container">
+    <p><strong>Windows PowerShell Tutorial</strong> · Tutorial and Reference on Windows PowerShell</p>
+    <p class="footer-note">Examples target Windows PowerShell 5.1 unless marked <em>PowerShell 7+</em>. Command reference: <a class="ext" href="https://learn.microsoft.com/en-us/powershell/" rel="noopener">Microsoft Learn</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

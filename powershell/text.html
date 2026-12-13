@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Text &amp; Regex · Windows PowerShell Tutorial</title>
+    <meta name="description" content="Search, split, replace and reshape text with Select-String, string methods and regular expressions.">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/site.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="js/search-index.js"></script>
+    <script defer src="js/site.js"></script>
+</head>
+<body data-page="text">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="yk-header">
+  <div class="yk-container site-bar">
+    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    </button>
+    <div class="site-search" role="search">
+      <label for="search-input" class="visually-hidden">Search the tutorial</label>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
+      <p id="search-status" class="visually-hidden" aria-live="polite"></p>
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+  </div>
+</header>
+<div class="yk-container layout">
+  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+<h2 class="nav-group">Tutorial</h2>
+<ul>
+<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
+<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
+<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
+<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
+<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
+<li><a href="text.html" aria-current="page"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
+<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
+<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
+<li><a href="debugging.html"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+</ul>
+<h2 class="nav-group">Reference</h2>
+<ul>
+<li><a href="cheatsheet.html"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
+<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
+<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+</ul>
+  </nav>
+  <main id="main" tabindex="-1">
+<header class="page-head">
+<p class="eyebrow">Tutorial · Page 7 of 14</p>
+<h1><i class="fa-solid fa-filter" aria-hidden="true"></i> Text & Regex</h1>
+<p class="lede">Search, split, replace and reshape text with Select-String, string methods and regular expressions.</p>
+</header>
+<nav class="page-toc" aria-labelledby="toc-title">
+<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<ol>
+<li><a href="#why-powershell-needs-no-sed-or-awk">Why PowerShell needs no sed or awk</a></li>
+<li><a href="#clean-up-split-and-join-strings">Clean up, split and join strings</a></li>
+<li><a href="#replace-text">Replace text</a></li>
+<li><a href="#search-with-select-string">Search with Select-String</a></li>
+<li><a href="#regular-expressions">Regular expressions</a></li>
+<li><a href="#sed-tasks-in-powershell">sed tasks in PowerShell</a></li>
+<li><a href="#awk-tasks-in-powershell">awk tasks in PowerShell</a></li>
+<li><a href="#report-generation">Report generation</a></li>
+<li><a href="#quick-reference">Quick reference</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#useful-resources">Useful resources</a></li>
+</ol>
+</nav>
+<div class="content">
+<h2 id="why-powershell-needs-no-sed-or-awk">Why PowerShell needs no sed or awk</h2>
+<p>On Unix, <code>grep</code>, <code>sed</code> and <code>awk</code> cut text into pieces because everything in the shell is text. PowerShell has a different starting point: most commands already return objects with named properties. You only need text tools when the data really is text, such as log files, configuration files or the output of native programs.</p>
+<p>For those cases PowerShell offers three tools:</p>
+<ul>
+<li><strong><code><span class="nw">Select-String</span></code></strong> finds lines that match a pattern, like <code>grep</code>.</li>
+<li><strong>String operators</strong> (<code><span class="nw">-match</span></code>, <code><span class="nw">-replace</span></code>, <code><span class="nw">-split</span></code>, <code><span class="nw">-join</span></code>) and <strong>string methods</strong> (<code>.Trim()</code>, <code>.Replace()</code>, <code>.Substring()</code>) edit text, like <code>sed</code>.</li>
+<li><strong>Parsing into objects</strong> with <code><span class="nw">-split</span></code>, regular expressions or <code><span class="nw">ConvertFrom-Csv</span></code>, then using <code><span class="nw">Where-Object</span></code>, <code><span class="nw">Group-Object</span></code> and <code><span class="nw">Measure-Object</span></code>, replaces most <code>awk</code> programs.</li>
+</ul>
+<h3 id="set-up-sample-data">Set up sample data</h3>
+<p>The examples on this page use two small files in a practice folder under TEMP. Run this block once.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$textLab = Join-Path -Path $env:TEMP -ChildPath 'ps-text-lab'
+New-Item -Path $textLab -ItemType Directory -Force | Out-Null
+
+$log = Join-Path -Path $textLab -ChildPath 'web.log'
+Set-Content -LiteralPath $log -Encoding UTF8 -Value @'
+2026-12-01 08:15:02 INFO  web01 GET /home 200 120ms
+2026-12-01 08:15:07 ERROR web02 GET /api/orders 500 950ms
+2026-12-01 08:16:11 WARN  web01 GET /api/cart 429 40ms
+2026-12-01 08:17:45 ERROR web01 GET /api/orders 500 1020ms
+2026-12-01 08:18:30 INFO  web02 GET /home 200 98ms
+'@
+
+$sales = Join-Path -Path $textLab -ChildPath 'sales.csv'
+Set-Content -LiteralPath $sales -Encoding UTF8 -Value @'
+Region,Product,Amount
+East,Widget,120
+West,Widget,80
+East,Gadget,200
+West,Gadget,150
+East,Widget,60
+'@
+</code></pre></div>
+<p><code><span class="nw">Set-Content</span></code> writes a here-string as one block of text; <code><span class="nw">Get-Content</span></code> reads it back as one string per line.</p>
+<h2 id="clean-up-split-and-join-strings">Clean up, split and join strings</h2>
+<p>Use <code>.Trim()</code> to remove whitespace from the ends of a string. Use <code><span class="nw">-split</span></code> to separate fields and <code><span class="nw">-join</span></code> to combine them with a new separator. Here <code>\|</code> matches a literal pipe and <code>\s*</code> consumes any whitespace beside it.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$labels = '  Draft | Needs review | Ready  '
+$fields = $labels.Trim() -split '\s*\|\s*'
+$fields[1]
+$fields -join ', '
+</code></pre></div>
+<p>The first result is <code>Needs review</code> because arrays start at index zero. The second is <code>Draft, Needs review, Ready</code>. For a real CSV file, use <code><span class="nw">Import-Csv</span></code> so quoted commas inside fields are handled correctly. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_split?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on the split operator</a></p>
+<h3 id="useful-string-methods">Useful string methods</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Method</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.ToUpper()</code> / <code>.ToLower()</code></td>
+<td><code>'Ada'.ToUpper()</code></td>
+<td><code>ADA</code></td>
+</tr>
+<tr>
+<td><code>.Trim()</code>, <code>.TrimStart()</code>, <code>.TrimEnd()</code></td>
+<td><code>'  x  '.Trim()</code></td>
+<td><code>x</code></td>
+</tr>
+<tr>
+<td><code>.StartsWith()</code> / <code>.EndsWith()</code></td>
+<td><code>'report.csv'.EndsWith('.csv')</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>.Contains()</code></td>
+<td><code>'PowerShell'.Contains('Shell')</code></td>
+<td><code>True</code> (case-sensitive)</td>
+</tr>
+<tr>
+<td><code>.IndexOf()</code></td>
+<td><code>'a=b'.IndexOf('=')</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>.Substring(start, length)</code></td>
+<td><code>'PowerShell'.Substring(5, 5)</code></td>
+<td><code>Shell</code></td>
+</tr>
+<tr>
+<td><code>.PadLeft()</code> / <code>.PadRight()</code></td>
+<td><code>'7'.PadLeft(3, '0')</code></td>
+<td><code>007</code></td>
+</tr>
+<tr>
+<td><code>.Split()</code></td>
+<td><code>'a,b,c'.Split(',')</code></td>
+<td><code>a</code>, <code>b</code>, <code>c</code> (no regex)</td>
+</tr>
+<tr>
+<td><code>.Length</code></td>
+<td><code>'hello'.Length</code></td>
+<td><code>5</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>String methods are case-sensitive and do not use regular expressions. The operators <code><span class="nw">-match</span></code>, <code><span class="nw">-replace</span></code> and <code><span class="nw">-split</span></code> use regular expressions and ignore case by default.</p>
+<h2 id="replace-text">Replace text</h2>
+<p>Use <code>.Replace()</code> for exact, case-sensitive text and <code><span class="nw">-replace</span></code> for a regular expression, which ignores case by default. The first example replaces a literal marker containing brackets. The second captures the digits from a label and reuses them in the replacement. Single quotes keep <code>$1</code> available for the regular expression engine to interpret as capture group 1.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">'Ticket 042 [draft]'.Replace('[draft]', '[ready]')
+'Ticket 042' -replace '^Ticket\s+([0-9]+)$', 'T-$1'
+</code></pre></div>
+<p>The results are <code>Ticket 042 [ready]</code> and <code><span class="nw">T-042</span></code>. Both operations return new strings. To keep a result for later, assign it to a variable. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comparison_operators?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on comparison operators</a></p>
+<p>More <code><span class="nw">-replace</span></code> patterns:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">'2026-12-01' -replace '(\d{4})-(\d{2})-(\d{2})', '$3/$2/$1'    # 01/12/2026
+'too    many   spaces' -replace '\s+', ' '                    # too many spaces
+'Hello World' -creplace 'world', 'there'                      # unchanged: case-sensitive
+'a.b.c' -replace '\.', '-'                                    # a-b-c (escape the dot)
+'C:\Temp\file.txt' -replace [regex]::Escape('C:\Temp'), 'D:\Archive'
+</code></pre></div>
+<p><code>[regex]::Escape()</code> turns any text into a pattern that matches it literally, which is the safe way to put a user-supplied string or a path into a regular expression.</p>
+<p><em>Cookbook source</em> · Lee Holmes, <em>PowerShell Cookbook</em>, 4th ed., recipes 5.8–5.10 and 5.12 (pp. 169–175, 177).</p>
+<h2 id="search-with-select-string">Search with Select-String</h2>
+<p><code><span class="nw">Select-String</span></code> is PowerShell's <code>grep</code>. It searches files or piped strings and returns <code>MatchInfo</code> objects with the line, its number and the file name.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Select-String -LiteralPath $log -Pattern 'ERROR'
+Select-String -LiteralPath $log -Pattern 'error' -CaseSensitive     # no matches
+Select-String -LiteralPath $log -Pattern 'INFO' -NotMatch           # like grep -v
+Select-String -LiteralPath $log -Pattern '/api/cart' -SimpleMatch -Context 1, 1
+</code></pre></div>
+<p><code><span class="nw">-SimpleMatch</span></code> treats the pattern as plain text instead of a regular expression. <code><span class="nw">-Context</span> 1, 1</code> shows one line before and one after each match.</p>
+<p>Because the result is an object, you can pick out exactly what you need:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell"># Just the matching lines, as strings
+Select-String -LiteralPath $log -Pattern 'ERROR' | ForEach-Object { $_.Line }
+
+# How many lines match
+@(Select-String -LiteralPath $log -Pattern 'ERROR').Count     # 2
+
+# Search every .log and .txt file under a folder
+Get-ChildItem -Path $textLab -Recurse -File -Include '*.log', '*.txt' |
+    Select-String -Pattern 'timeout' -SimpleMatch |
+    Select-Object -Property Filename, LineNumber, Line
+</code></pre></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>grep</th>
+<th>Select-String</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grep ERROR file</code></td>
+<td><code><span class="nw">Select-String</span> <span class="nw">-Path</span> file <span class="nw">-Pattern</span> ERROR</code></td>
+</tr>
+<tr>
+<td><code>grep <span class="nw">-i</span></code></td>
+<td>Default: case-insensitive</td>
+</tr>
+<tr>
+<td>(default, case-sensitive)</td>
+<td><code><span class="nw">-CaseSensitive</span></code></td>
+</tr>
+<tr>
+<td><code>grep <span class="nw">-v</span></code></td>
+<td><code><span class="nw">-NotMatch</span></code></td>
+</tr>
+<tr>
+<td><code>grep <span class="nw">-F</span></code></td>
+<td><code><span class="nw">-SimpleMatch</span></code></td>
+</tr>
+<tr>
+<td><code>grep <span class="nw">-c</span></code></td>
+<td><code><span class="nw">@(Select-String</span> ...).Count</code></td>
+</tr>
+<tr>
+<td><code>grep <span class="nw">-o</span></code></td>
+<td><code><span class="nw">-AllMatches</span></code>, then read <code>.Matches.Value</code></td>
+</tr>
+<tr>
+<td><code>grep <span class="nw">-C</span> 2</code></td>
+<td><code><span class="nw">-Context</span> 2</code></td>
+</tr>
+<tr>
+<td><code>grep <span class="nw">-r</span> pattern dir</code></td>
+<td><code><span class="nw">Get-ChildItem</span> dir <span class="nw">-Recurse</span> <span class="nw">-File</span> | <span class="nw">Select-String</span> pattern</code></td>
+</tr>
+<tr>
+<td><code>grep <span class="nw">-l</span></code></td>
+<td><code><span class="nw">-List</span></code>, then read <code>.Path</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="regular-expressions">Regular expressions</h2>
+<p>PowerShell uses the .NET regular expression engine. The syntax is close to Perl, Python and JavaScript.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code></td>
+<td>Any character except a newline</td>
+</tr>
+<tr>
+<td><code>\d</code>, <code>\w</code>, <code>\s</code></td>
+<td>A digit, a word character, a whitespace character</td>
+</tr>
+<tr>
+<td><code>\D</code>, <code>\W</code>, <code>\S</code></td>
+<td>Anything except a digit, word character or whitespace</td>
+</tr>
+<tr>
+<td><code>^</code>, <code>$</code></td>
+<td>Start and end of the string (or line, with <code>(?m)</code>)</td>
+</tr>
+<tr>
+<td><code>*</code>, <code>+</code>, <code>?</code></td>
+<td>0 or more, 1 or more, 0 or 1 of the previous item</td>
+</tr>
+<tr>
+<td><code>{3}</code>, <code>{2,4}</code></td>
+<td>Exactly 3, or 2 to 4, of the previous item</td>
+</tr>
+<tr>
+<td><code>[abc]</code>, <code>[^abc]</code>, <code><span class="nw">[a-z]</span></code></td>
+<td>One of, none of, or a range of characters</td>
+</tr>
+<tr>
+<td><code>(...)</code></td>
+<td>A capture group, read back as <code>$1</code> or <code>$Matches[1]</code></td>
+</tr>
+<tr>
+<td><code>(?&lt;name&gt;...)</code></td>
+<td>A named capture group, read back as <code>$Matches.name</code></td>
+</tr>
+<tr>
+<td><code>a|b</code></td>
+<td><code>a</code> or <code>b</code></td>
+</tr>
+<tr>
+<td><code>\b</code></td>
+<td>A word boundary</td>
+</tr>
+<tr>
+<td><code>(?i)</code>, <code>(?m)</code>, <code>(?s)</code></td>
+<td>Inline options: ignore case, multi-line anchors, dot matches newline</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="match-and-matches">-match and $Matches</h3>
+<p>When <code><span class="nw">-match</span></code> succeeds on a single string, PowerShell fills the automatic <code>$Matches</code> hashtable with the captured groups.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$line = '2026-12-01 08:15:07 ERROR web02 GET /api/orders 500 950ms'
+
+if ($line -match '(?&lt;level&gt;INFO|WARN|ERROR)\s+(?&lt;server&gt;\S+)') {
+    $Matches[0]          # ERROR web02     (the whole match)
+    $Matches.level       # ERROR
+    $Matches.server      # web02
+}
+</code></pre></div>
+<p><code><span class="nw">-match</span></code> finds only the first match and fills <code>$Matches</code> only for a single string. To find <strong>every</strong> match, use <code>[regex]::Matches()</code> or <code><span class="nw">Select-String</span> <span class="nw">-AllMatches</span></code>:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$text = 'Call 555-0100 or 555-0199 today'
+[regex]::Matches($text, '\d{3}-\d{4}') | ForEach-Object { $_.Value }
+# 555-0100
+# 555-0199
+</code></pre></div>
+<h2 id="sed-tasks-in-powershell">sed tasks in PowerShell</h2>
+<p><code>sed</code> edits a stream of lines. In PowerShell, read the lines with <code><span class="nw">Get-Content</span></code>, transform them in the pipeline, and write them with <code><span class="nw">Set-Content</span></code>.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell"># Substitute (sed 's/GET/FETCH/')
+Get-Content -LiteralPath $log | ForEach-Object { $_ -replace 'GET', 'FETCH' }
+
+# Delete matching lines (sed '/INFO/d')
+Get-Content -LiteralPath $log | Where-Object { $_ -notmatch 'INFO' }
+
+# Print lines 2 to 4 (sed -n '2,4p')
+Get-Content -LiteralPath $log | Select-Object -Skip 1 -First 3
+
+# Print the first line only (sed -n '1p' or head -1)
+Get-Content -LiteralPath $log -TotalCount 1
+</code></pre></div>
+<p><code><span class="nw">-replace</span></code> also works on a whole array at once, replacing in each element: <code><span class="nw">(Get-Content</span> <span class="nw">-LiteralPath</span> $log) <span class="nw">-replace</span> 'GET', 'FETCH'</code>.</p>
+<h3 id="edit-a-file-in-place">Edit a file in place</h3>
+<p><code>sed <span class="nw">-i</span></code> edits a file directly. In PowerShell, wrap <code><span class="nw">Get-Content</span></code> in parentheses so the whole file is read and closed <strong>before</strong> <code><span class="nw">Set-Content</span></code> writes to it:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$config = Join-Path -Path $textLab -ChildPath 'app.ini'
+Set-Content -LiteralPath $config -Encoding UTF8 -Value 'host=localhost', 'port=8080', 'debug=true'
+
+(Get-Content -LiteralPath $config) -replace '^port=\d+$', 'port=9090' |
+    Set-Content -LiteralPath $config -Encoding UTF8
+
+Get-Content -LiteralPath $config     # host=localhost, port=9090, debug=true
+</code></pre></div>
+<p>Without the parentheses, <code><span class="nw">Get-Content</span></code> would still be reading the file while <code><span class="nw">Set-Content</span></code> tries to write it, and the command fails because the file is in use. Keep a backup with <code><span class="nw">Copy-Item</span></code> before editing important files.</p>
+<h3 id="insert-and-append-lines">Insert and append lines</h3>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$lines = Get-Content -LiteralPath $config
+$new = @('# Generated by PowerShell') + $lines + @('timeout=30')
+Set-Content -LiteralPath $config -Value $new -Encoding UTF8
+</code></pre></div>
+<h2 id="awk-tasks-in-powershell">awk tasks in PowerShell</h2>
+<p><code>awk</code> splits each line into fields and lets you compute with them. PowerShell can do the same with <code><span class="nw">-split</span></code>, but turning text into objects first is usually clearer.</p>
+<h3 id="fields-with-split">Fields with -split</h3>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell"># Print the 3rd field (awk '{print $3}')
+Get-Content -LiteralPath $log | ForEach-Object { ($_.Trim() -split '\s+')[2] }
+
+# Print fields 4 and 6 for ERROR lines (awk '/ERROR/ {print $4, $6}')
+Get-Content -LiteralPath $log |
+    Where-Object { $_ -match 'ERROR' } |
+    ForEach-Object { $f = $_.Trim() -split '\s+'; &quot;$($f[3]) $($f[5])&quot; }
+</code></pre></div>
+<p>The first command prints the log levels; the second prints <code>web02 /api/orders</code> and <code>web01 /api/orders</code>. <code>.Trim()</code> first prevents an empty first field when a line starts with spaces.</p>
+<h3 id="turn-text-into-objects">Turn text into objects</h3>
+<p>A regular expression with named groups converts each log line into an object. From there, the usual pipeline cmdlets do the analysis.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$pattern = '^(?&lt;Date&gt;\S+) (?&lt;Time&gt;\S+) (?&lt;Level&gt;\w+)\s+(?&lt;Server&gt;\S+) (?&lt;Method&gt;\w+) (?&lt;Path&gt;\S+) (?&lt;Status&gt;\d{3}) (?&lt;Ms&gt;\d+)ms$'
+
+$entries = Get-Content -LiteralPath $log | ForEach-Object {
+    if ($_ -match $pattern) {
+        [pscustomobject]@{
+            Time   = [datetime]&quot;$($Matches.Date) $($Matches.Time)&quot;
+            Level  = $Matches.Level
+            Server = $Matches.Server
+            Path   = $Matches.Path
+            Status = [int]$Matches.Status
+            Ms     = [int]$Matches.Ms
+        }
+    }
+}
+
+# Count lines per level
+$entries | Group-Object -Property Level | Sort-Object -Property Name |
+    Select-Object -Property Name, Count
+
+# Average response time per path
+$entries | Group-Object -Property Path | ForEach-Object {
+    [pscustomobject]@{
+        Path  = $_.Name
+        Calls = $_.Count
+        AvgMs = ($_.Group | Measure-Object -Property Ms -Average).Average
+    }
+} | Sort-Object -Property AvgMs -Descending
+</code></pre></div>
+<p>The counts are ERROR 2, INFO 2 and WARN 1. The averages are 985 ms for <code>/api/orders</code>, 109 ms for <code>/home</code> and 40 ms for <code>/api/cart</code>.</p>
+<h3 id="delimited-data-sum-a-column">Delimited data: sum a column</h3>
+<p>For CSV or other delimited text, let <code><span class="nw">Import-Csv</span></code> (files) or <code><span class="nw">ConvertFrom-Csv</span></code> (strings) do the splitting. Use <code><span class="nw">-Delimiter</span></code> for other separators and <code><span class="nw">-Header</span></code> when the file has no header row.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell"># Total of all amounts (awk -F, 'NR&gt;1 {s+=$3} END {print s}')
+(Import-Csv -LiteralPath $sales | Measure-Object -Property Amount -Sum).Sum     # 610
+
+# Total per region (awk with an associative array)
+Import-Csv -LiteralPath $sales | Group-Object -Property Region | ForEach-Object {
+    [pscustomobject]@{
+        Region = $_.Name
+        Total  = ($_.Group | Measure-Object -Property Amount -Sum).Sum
+    }
+}
+# East 380, West 230
+
+# Tab-separated text without a header
+&quot;web01`t200&quot;, &quot;web02`t500&quot; | ConvertFrom-Csv -Delimiter &quot;`t&quot; -Header Server, Status
+</code></pre></div>
+<p><code><span class="nw">Measure-Object</span></code> converts the numeric strings that <code><span class="nw">Import-Csv</span></code> produces into numbers for <code><span class="nw">-Sum</span></code> and <code><span class="nw">-Average</span></code>. For sorting or comparisons, cast them yourself with <code>[int]</code> or <code>[double]</code>.</p>
+<h2 id="report-generation">Report generation</h2>
+<p>Formatted text output, like <code>awk</code>'s <code>printf</code>, uses the <code><span class="nw">-f</span></code> operator. Alignment values pad each column.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$rows = Import-Csv -LiteralPath $sales
+'{0,-8} {1,-8} {2,8}' -f 'Region', 'Product', 'Amount'
+'{0,-8} {1,-8} {2,8}' -f '------', '-------', '------'
+foreach ($r in $rows) {
+    '{0,-8} {1,-8} {2,8:N2}' -f $r.Region, $r.Product, [double]$r.Amount
+}
+</code></pre></div>
+<p>Often the simplest report is an object table, exported as CSV for a spreadsheet or as HTML for a browser:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Import-Csv -LiteralPath $sales |
+    ConvertTo-Html -Title 'Sales' -PreContent '&lt;h1&gt;Sales report&lt;/h1&gt;' |
+    Set-Content -LiteralPath (Join-Path $textLab 'sales.html') -Encoding UTF8
+</code></pre></div>
+<h2 id="quick-reference">Quick reference</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Task</th>
+<th>Bash</th>
+<th>PowerShell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Find lines</td>
+<td><code>grep pat f</code></td>
+<td><code><span class="nw">Select-String</span> <span class="nw">-Path</span> f <span class="nw">-Pattern</span> pat</code></td>
+</tr>
+<tr>
+<td>Replace in stream</td>
+<td><code>sed 's/a/b/g'</code></td>
+<td><code><span class="nw">ForEach-Object</span> { $_ <span class="nw">-replace</span> 'a', 'b' }</code></td>
+</tr>
+<tr>
+<td>Replace in file</td>
+<td><code>sed <span class="nw">-i</span> 's/a/b/g' f</code></td>
+<td><code><span class="nw">(Get-Content</span> f) <span class="nw">-replace</span> 'a','b' | <span class="nw">Set-Content</span> f</code></td>
+</tr>
+<tr>
+<td>Delete lines</td>
+<td><code>sed '/pat/d'</code></td>
+<td><code><span class="nw">Where-Object</span> { $_ <span class="nw">-notmatch</span> 'pat' }</code></td>
+</tr>
+<tr>
+<td>First / last lines</td>
+<td><code>head <span class="nw">-5</span></code>, <code>tail <span class="nw">-5</span></code></td>
+<td><code><span class="nw">Get-Content</span> f <span class="nw">-TotalCount</span> 5</code>, <code><span class="nw">-Tail</span> 5</code></td>
+</tr>
+<tr>
+<td>Nth field</td>
+<td><code>awk '{print $2}'</code></td>
+<td><code><span class="nw">ForEach-Object</span> { ($_.Trim() <span class="nw">-split</span> '\s+')[1] }</code></td>
+</tr>
+<tr>
+<td>Sum a column</td>
+<td><code>awk '{s+=$3} END {print s}'</code></td>
+<td><code><span class="nw">Measure-Object</span> <span class="nw">-Property</span> Amount <span class="nw">-Sum</span></code></td>
+</tr>
+<tr>
+<td>Count by key</td>
+<td><code>awk '{c[$1]++} END {...}'</code></td>
+<td><code><span class="nw">Group-Object</span> <span class="nw">-Property</span> Name</code></td>
+</tr>
+<tr>
+<td>Unique sorted lines</td>
+<td><code>sort <span class="nw">-u</span></code></td>
+<td><code><span class="nw">Sort-Object</span> <span class="nw">-Unique</span></code></td>
+</tr>
+<tr>
+<td>Count lines</td>
+<td><code>wc <span class="nw">-l</span></code></td>
+<td><code><span class="nw">Measure-Object</span> <span class="nw">-Line</span></code></td>
+</tr>
+<tr>
+<td>Translate case</td>
+<td><code>tr <span class="nw">a-z</span> <span class="nw">A-Z</span></code></td>
+<td><code>$_.ToUpper()</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practice">Practice</h2>
+<ol>
+<li>Using <code>$log</code>, list the distinct server names in alphabetical order.</li>
+<li>Show only the lines whose response time is over 500 ms.</li>
+<li>Change every date in <code>$log</code> from <code><span class="nw">yyyy-MM-dd</span></code> to <code>dd.MM.yyyy</code>, printing the result without changing the file.</li>
+</ol>
+<details class="solution">
+<summary>Show solutions</summary>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Content -LiteralPath $log |
+    ForEach-Object { ($_.Trim() -split '\s+')[3] } |
+    Sort-Object -Unique                              # web01, web02
+
+Get-Content -LiteralPath $log |
+    Where-Object { $_ -match '(\d+)ms$' -and [int]$Matches[1] -gt 500 }
+
+(Get-Content -LiteralPath $log) -replace '^(\d{4})-(\d{2})-(\d{2})', '$3.$2.$1'
+</code></pre></div>
+</details>
+<h2 id="useful-resources">Useful resources</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_regular_expressions?view=powershell-5.1" class="ext" rel="noopener">about_Regular_Expressions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-string?view=powershell-5.1" class="ext" rel="noopener">Select-String</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_split?view=powershell-5.1" class="ext" rel="noopener">about_Split</a> and <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_join?view=powershell-5.1" class="ext" rel="noopener">about_Join</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference" class="ext" rel="noopener">.NET regular expression language quick reference</a></li>
+</ul>
+</div>
+<nav class="pager" aria-label="Previous and next page">
+<a class="pager-link prev" href="functions.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Functions & Scripts</span></a>
+<a class="pager-link next" href="system.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Windows System</span></a>
+</nav>
+  </main>
+</div>
+<footer class="yk-footer">
+  <div class="yk-container">
+    <p><strong>Windows PowerShell Tutorial</strong> · Tutorial and Reference on Windows PowerShell</p>
+    <p class="footer-note">Examples target Windows PowerShell 5.1 unless marked <em>PowerShell 7+</em>. Command reference: <a class="ext" href="https://learn.microsoft.com/en-us/powershell/" rel="noopener">Microsoft Learn</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

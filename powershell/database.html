@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MySQL &amp; PostgreSQL · Windows PowerShell Tutorial</title>
+    <meta name="description" content="Query MySQL and PostgreSQL databases from PowerShell with command-line clients, the SimplySql module or ODBC.">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/site.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="js/search-index.js"></script>
+    <script defer src="js/site.js"></script>
+</head>
+<body data-page="database">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="yk-header">
+  <div class="yk-container site-bar">
+    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    </button>
+    <div class="site-search" role="search">
+      <label for="search-input" class="visually-hidden">Search the tutorial</label>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
+      <p id="search-status" class="visually-hidden" aria-live="polite"></p>
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+  </div>
+</header>
+<div class="yk-container layout">
+  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+<h2 class="nav-group">Tutorial</h2>
+<ul>
+<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
+<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
+<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
+<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
+<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
+<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
+<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
+<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
+<li><a href="debugging.html"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+</ul>
+<h2 class="nav-group">Reference</h2>
+<ul>
+<li><a href="cheatsheet.html"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
+<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
+<li><a href="database.html" aria-current="page"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+</ul>
+  </nav>
+  <main id="main" tabindex="-1">
+<header class="page-head">
+<p class="eyebrow">Reference · Page 14 of 14</p>
+<h1><i class="fa-solid fa-database" aria-hidden="true"></i> MySQL & PostgreSQL</h1>
+<p class="lede">Query MySQL and PostgreSQL databases from PowerShell with command-line clients, the SimplySql module or ODBC.</p>
+</header>
+<nav class="page-toc" aria-labelledby="toc-title">
+<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<ol>
+<li><a href="#three-ways-to-connect">Three ways to connect</a></li>
+<li><a href="#sample-data">Sample data</a></li>
+<li><a href="#use-the-command-line-clients">Use the command-line clients</a></li>
+<li><a href="#use-the-simplysql-module">Use the SimplySql module</a></li>
+<li><a href="#use-odbc-without-extra-modules">Use ODBC without extra modules</a></li>
+<li><a href="#practical-recipes">Practical recipes</a></li>
+<li><a href="#powershell-7-notes">PowerShell 7 notes</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#useful-resources">Useful resources</a></li>
+</ol>
+</nav>
+<div class="content">
+<h2 id="three-ways-to-connect">Three ways to connect</h2>
+<p>PowerShell has no built-in MySQL or PostgreSQL cmdlets, but there are three dependable ways to query them from Windows PowerShell 5.1. Each returns data you can filter, sort and export with the pipeline you already know.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Approach</th>
+<th>You install</th>
+<th>Best for</th>
+<th>Query parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#use-the-command-line-clients">Command-line clients</a> (<code>mysql.exe</code>, <code>psql.exe</code>)</td>
+<td>The database's client tools</td>
+<td>Quick queries, running <code>.sql</code> files, backups</td>
+<td>No: avoid untrusted input</td>
+</tr>
+<tr>
+<td><a href="#use-the-simplysql-module">SimplySql module</a></td>
+<td>One PowerShell module</td>
+<td>Scripts and reports; the easiest option</td>
+<td>Yes: <code>@name</code></td>
+</tr>
+<tr>
+<td><a href="#use-odbc-without-extra-modules">ODBC</a></td>
+<td>An ODBC driver</td>
+<td>Locked-down machines where modules are not allowed</td>
+<td>Yes: <code>?</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>All examples use a small sample database called <code>shop</code>. Replace the server name <code>db01</code>, the user names and the database name with your own.</p>
+<div class="yk-alert warning">
+<p><strong><i class="fa-solid fa-flask" aria-hidden="true"></i> Untested examples</strong></p>
+<p>Like the rest of this site, these examples follow the tools' documentation but were not run against a live server while the site was built. Try them on a test database first.</p>
+</div>
+<h2 id="sample-data">Sample data</h2>
+<p>Run this SQL once in your test database, using your usual client or the command-line client shown below. It works in both MySQL and PostgreSQL.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-sql">CREATE TABLE customers (
+    id      INT PRIMARY KEY,
+    name    VARCHAR(100) NOT NULL,
+    country CHAR(2) NOT NULL
+);
+
+CREATE TABLE orders (
+    id          INT PRIMARY KEY,
+    customer_id INT NOT NULL,
+    amount      DECIMAL(10, 2) NOT NULL,
+    ordered_at  DATE NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES customers (id)
+);
+
+INSERT INTO customers (id, name, country) VALUES
+    (1, 'Ada Lovelace', 'GB'),
+    (2, 'Grace Hopper', 'US'),
+    (3, 'Yukihiro Matsumoto', 'JP'),
+    (4, 'Linus Torvalds', 'FI');
+
+INSERT INTO orders (id, customer_id, amount, ordered_at) VALUES
+    (101, 1, 120.00, '2026-11-02'),
+    (102, 2,  80.50, '2026-11-05'),
+    (103, 1,  42.00, '2026-11-20'),
+    (104, 3, 300.00, '2026-12-01'),
+    (105, 2,  15.25, '2026-12-03');
+</code></pre></div>
+<p>The report query used throughout this page totals the orders per customer:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-sql">SELECT c.name, COUNT(o.id) AS orders, COALESCE(SUM(o.amount), 0) AS total
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.name
+ORDER BY total DESC;
+</code></pre></div>
+<p>The expected result is Yukihiro Matsumoto 300.00 (1 order), Ada Lovelace 162.00 (2), Grace Hopper 95.75 (2) and Linus Torvalds 0 (0).</p>
+<div class="yk-alert info">
+<p><strong><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Use a read-only account for reports</strong></p>
+<p>Create a database user that can only <code>SELECT</code> from the tables a report needs. A mistake in a reporting script then cannot change or delete data.</p>
+</div>
+<h2 id="use-the-command-line-clients">Use the command-line clients</h2>
+<p>The MySQL and PostgreSQL installers include command-line clients. Add their <code>bin</code> folder to your path, or call them by full path, for example <code>&amp; 'C:\Program Files\PostgreSQL\17\bin\psql.exe'</code>. Check what PowerShell will run:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Command mysql, psql -ErrorAction SilentlyContinue | Select-Object Name, Source
+</code></pre></div>
+<p>These are native programs, so they write <strong>text</strong>. The trick is to ask them for a machine-readable format and convert it into objects.</p>
+<h3 id="postgresql-psql">PostgreSQL: psql</h3>
+<p><code>psql <span class="nw">--csv</span></code> (PostgreSQL 12 and later) prints CSV with a header row, which <code><span class="nw">ConvertFrom-Csv</span></code> turns into objects.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$env:PGCLIENTENCODING = 'UTF8'
+$query = 'SELECT id, name, country FROM customers ORDER BY id'
+
+$rows = psql -X -h db01 -U report_reader -d shop --csv -c $query | ConvertFrom-Csv
+if ($LASTEXITCODE -ne 0) { throw &quot;psql failed with exit code $LASTEXITCODE&quot; }
+
+$rows | Where-Object country -ne 'US' | Format-Table
+</code></pre></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><span class="nw">-X</span></code></td>
+<td>Ignore your personal <code>psqlrc</code> file, so output is predictable</td>
+</tr>
+<tr>
+<td><code><span class="nw">-h</span></code>, <code><span class="nw">-p</span></code>, <code><span class="nw">-U</span></code>, <code><span class="nw">-d</span></code></td>
+<td>Host, port, user and database</td>
+</tr>
+<tr>
+<td><code><span class="nw">--csv</span></code></td>
+<td>CSV output with a header row</td>
+</tr>
+<tr>
+<td><code><span class="nw">-At</span></code></td>
+<td>Unaligned output without headers or footers: handy for a single value</td>
+</tr>
+<tr>
+<td><code><span class="nw">-c</span> 'SQL'</code></td>
+<td>Run one command</td>
+</tr>
+<tr>
+<td><code><span class="nw">-f</span> file.sql</code></td>
+<td>Run a script file</td>
+</tr>
+<tr>
+<td><code><span class="nw">-v</span> ON_ERROR_STOP=1</code></td>
+<td>Stop a script at the first error and return exit code 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read a single value, such as a row count:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$count = [int](psql -X -h db01 -U report_reader -d shop -At -c 'SELECT count(*) FROM orders')
+</code></pre></div>
+<h3 id="mysql-mysql">MySQL: mysql</h3>
+<p><code>mysql <span class="nw">--batch</span></code> prints tab-separated values with a header row. Pass the output to <code><span class="nw">ConvertFrom-Csv</span></code> with a tab delimiter.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$query = 'SELECT id, name, country FROM customers ORDER BY id'
+
+$rows = mysql --login-path=shop-report --batch -e $query shop |
+    ConvertFrom-Csv -Delimiter &quot;`t&quot;
+if ($LASTEXITCODE -ne 0) { throw &quot;mysql failed with exit code $LASTEXITCODE&quot; }
+
+$rows | Format-Table
+</code></pre></div>
+<p>In batch mode, <code>mysql</code> writes special characters inside values as escapes (a tab as <code>\t</code>, a newline as <code>\n</code>, a backslash as <code>\\</code>) and <code>NULL</code> as the text <code>NULL</code>. That is fine for typical reports. For free text with tabs or line breaks, use <a href="#use-the-simplysql-module">SimplySql</a> or <a href="#use-odbc-without-extra-modules">ODBC</a> instead.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><span class="nw">--login-path=name</span></code></td>
+<td>Read host, user and password from an encrypted login file (see below)</td>
+</tr>
+<tr>
+<td><code><span class="nw">-h</span></code>, <code><span class="nw">-P</span></code>, <code><span class="nw">-u</span></code></td>
+<td>Host, port and user</td>
+</tr>
+<tr>
+<td><code><span class="nw">--batch</span></code> (<code><span class="nw">-B</span></code>)</td>
+<td>Tab-separated output with a header row</td>
+</tr>
+<tr>
+<td><code><span class="nw">--skip-column-names</span></code> (<code><span class="nw">-N</span></code>)</td>
+<td>Leave out the header row</td>
+</tr>
+<tr>
+<td><code><span class="nw">-e</span> 'SQL'</code></td>
+<td>Run a statement and exit</td>
+</tr>
+<tr>
+<td><code><span class="nw">--default-character-set=utf8mb4</span></code></td>
+<td>Exchange text as UTF-8</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="keep-passwords-out-of-the-command-line">Keep passwords out of the command line</h3>
+<p>Never type a password into the command itself: it stays in your history and is visible to other processes.</p>
+<p><strong>PostgreSQL</strong> reads saved passwords from <code>%APPDATA%\postgresql\pgpass.conf</code>, one <code>host:port:database:user:password</code> line per entry. Protect the file so only you can read it.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$pgpass = Join-Path -Path $env:APPDATA -ChildPath 'postgresql\pgpass.conf'
+New-Item -Path (Split-Path $pgpass) -ItemType Directory -Force | Out-Null
+notepad.exe $pgpass      # add: db01:5432:shop:report_reader:YOUR-PASSWORD
+</code></pre></div>
+<p>For an interactive session you can also set <code>$env:PGPASSWORD</code> from a prompt, so the password never appears in your script or history:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$cred = Get-Credential -UserName report_reader -Message 'PostgreSQL password'
+$env:PGPASSWORD = $cred.GetNetworkCredential().Password
+# ... run psql ...
+Remove-Item -Path Env:PGPASSWORD
+</code></pre></div>
+<p><strong>MySQL</strong> stores credentials in an obfuscated login file with <code>mysql_config_editor</code>. It asks for the password itself:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">mysql_config_editor set --login-path=shop-report --host=db01 --user=report_reader --password
+mysql --login-path=shop-report -e 'SELECT VERSION()'
+</code></pre></div>
+<h3 id="run-a-sql-file">Run a .sql file</h3>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">psql -X -h db01 -U app_admin -d shop -v ON_ERROR_STOP=1 -f .\migrations\001_create_tables.sql
+if ($LASTEXITCODE -ne 0) { throw 'Migration failed' }
+
+# mysql reads the script from a file through its own SOURCE command
+mysql --login-path=shop-admin shop -e 'source migrations/001_create_tables.sql'
+if ($LASTEXITCODE -ne 0) { throw 'Migration failed' }
+</code></pre></div>
+<p>Windows PowerShell 5.1 has no <code>&lt;</code> input redirection, so <code>mysql shop &lt; file.sql</code> from Bash becomes <code><span class="nw">-e</span> 'source file.sql'</code> or <code><span class="nw">Get-Content</span> <span class="nw">-Raw</span> file.sql | mysql ...</code>.</p>
+<div class="yk-alert error">
+<p><strong><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Do not paste input into SQL strings</strong></p>
+<p><code>psql <span class="nw">-c</span> "SELECT * FROM customers WHERE name = '$name'"</code> breaks on a name such as <code>O'Brien</code> and lets a crafted value run any SQL it likes (SQL injection). The command-line clients offer no simple way to pass parameters from PowerShell, so use them only with fixed queries or values you control. For anything that comes from users, files or other systems, use SimplySql or ODBC with parameters.</p>
+</div>
+<h2 id="use-the-simplysql-module">Use the SimplySql module</h2>
+<p><a href="https://github.com/mithrandyr/SimplySql" class="ext" rel="noopener">SimplySql</a> is a community module from the PowerShell Gallery. It supports Windows PowerShell 5.1 and PowerShell 7, and talks to MySQL, PostgreSQL, SQL Server, SQLite and Oracle with the same cmdlets. It bundles the database drivers, so you need nothing else.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Install-Module -Name SimplySql -Scope CurrentUser
+Get-Command -Module SimplySql
+</code></pre></div>
+<h3 id="connect">Connect</h3>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$cred = Get-Credential -UserName report_reader -Message 'Database password'
+
+# PostgreSQL (note the module's spelling: PostGre)
+Open-PostGreConnection -Server db01 -Port 5432 -Database shop -Credential $cred
+
+# or MySQL
+Open-MySqlConnection -Server db01 -Port 3306 -Database shop -Credential $cred
+</code></pre></div>
+<p>The connection stays open, under the name <code>default</code>, until you close it with <code><span class="nw">Close-SqlConnection</span></code>. Both commands also take <code><span class="nw">-SSLMode</span></code> to require an encrypted connection, for example <code><span class="nw">-SSLMode</span> Require</code> for PostgreSQL or <code><span class="nw">-SSLMode</span> Required</code> for MySQL; the accepted values differ, so tab-complete them.</p>
+<h3 id="query-with-parameters">Query with parameters</h3>
+<p>Write parameters as <code>@name</code> in the SQL and pass their values in a hashtable, without the <code>@</code>. The driver sends values separately from the SQL text, so quotes in the data cannot break the query.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Invoke-SqlQuery -Query 'SELECT id, name FROM customers WHERE country = @country' `
+    -Parameters @{ country = 'JP' }
+
+$since = Get-Date -Year 2026 -Month 12 -Day 1
+Invoke-SqlQuery -Query 'SELECT id, amount FROM orders WHERE ordered_at &gt;= @since ORDER BY id' `
+    -Parameters @{ since = $since.Date }
+</code></pre></div>
+<p>The second query returns orders 104 and 105.</p>
+<h3 id="work-with-the-results">Work with the results</h3>
+<p>By default <code><span class="nw">Invoke-SqlQuery</span></code> returns .NET <code>DataRow</code> objects. They work in the pipeline, but they carry extra properties such as <code>RowState</code> and <code>ItemArray</code> that end up in CSV and JSON exports. Add <code><span class="nw">-Stream</span></code> to get one plain object per row:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$report = Invoke-SqlQuery -Stream -Query @'
+SELECT c.name, COUNT(o.id) AS orders, COALESCE(SUM(o.amount), 0) AS total
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.name
+ORDER BY total DESC
+'@
+
+$report | Format-Table -AutoSize
+$report | Export-Csv -Path .\customer-totals.csv -NoTypeInformation -Encoding UTF8
+$report | Where-Object { $_.total -gt 100 } | ConvertTo-Json
+</code></pre></div>
+<p>If you keep the default <code>DataRow</code> output, choose the columns yourself before exporting: <code>... | <span class="nw">Select-Object</span> <span class="nw">-Property</span> name, orders, total | <span class="nw">Export-Csv</span> ...</code>.</p>
+<h3 id="single-values-and-changes">Single values and changes</h3>
+<p><code><span class="nw">Invoke-SqlScalar</span></code> returns the first column of the first row. <code><span class="nw">Invoke-SqlUpdate</span></code> runs <code>INSERT</code>, <code>UPDATE</code> or <code>DELETE</code> and returns the number of affected rows.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Invoke-SqlScalar -Query 'SELECT version()'          # server version (works in both databases)
+$total = Invoke-SqlScalar -Query 'SELECT SUM(amount) FROM orders WHERE customer_id = @id' -Parameters @{ id = 2 }
+$total     # 95.75
+
+$changed = Invoke-SqlUpdate -Query 'UPDATE customers SET country = @country WHERE id = @id' `
+    -Parameters @{ country = 'SE'; id = 4 }
+&quot;$changed row(s) updated&quot;
+</code></pre></div>
+<p>The update needs an account with write permission, not the read-only reporting user.</p>
+<h3 id="import-a-csv-file-in-one-transaction">Import a CSV file in one transaction</h3>
+<p>A transaction makes a multi-row change all-or-nothing: if one row fails, the rows before it are rolled back too.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Start-SqlTransaction
+try {
+    foreach ($row in Import-Csv -Path .\new-customers.csv) {
+        $null = Invoke-SqlUpdate -Query 'INSERT INTO customers (id, name, country) VALUES (@id, @name, @country)' `
+            -Parameters @{ id = [int]$row.id; name = $row.name; country = $row.country }
+    }
+    Complete-SqlTransaction       # COMMIT
+}
+catch {
+    Undo-SqlTransaction           # ROLLBACK
+    throw
+}
+</code></pre></div>
+<p><code><span class="nw">Import-Csv</span></code> gives every value as a string, so cast numbers such as <code>[int]$row.id</code> before passing them.</p>
+<h3 id="several-connections-at-once">Several connections at once</h3>
+<p>Give each connection a name with <code><span class="nw">-ConnectionName</span></code> and pass the same name to the query cmdlets. This example copies yesterday's orders from PostgreSQL into a MySQL reporting database:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Open-PostGreConnection -ConnectionName src -Server pg01 -Database shop -Credential $pgCred
+Open-MySqlConnection  -ConnectionName dst -Server my01 -Database reporting -Credential $myCred
+
+$yesterday = (Get-Date).Date.AddDays(-1)
+$orders = Invoke-SqlQuery -ConnectionName src -Stream `
+    -Query 'SELECT id, customer_id, amount, ordered_at FROM orders WHERE ordered_at = @day' `
+    -Parameters @{ day = $yesterday }
+
+foreach ($o in $orders) {
+    $null = Invoke-SqlUpdate -ConnectionName dst `
+        -Query 'INSERT INTO orders (id, customer_id, amount, ordered_at) VALUES (@id, @customer_id, @amount, @ordered_at)' `
+        -Parameters @{ id = $o.id; customer_id = $o.customer_id; amount = $o.amount; ordered_at = $o.ordered_at }
+}
+
+Close-SqlConnection src
+Close-SqlConnection dst
+</code></pre></div>
+<p>For large volumes, SimplySql also has <code><span class="nw">Invoke-SqlBulkCopy</span></code>; see <code><span class="nw">Get-Help</span> <span class="nw">Invoke-SqlBulkCopy</span> <span class="nw">-Full</span></code>.</p>
+<h2 id="use-odbc-without-extra-modules">Use ODBC without extra modules</h2>
+<p>Windows PowerShell 5.1 runs on .NET Framework, which includes an ODBC data provider, <code>System.Data.Odbc</code>. With the database's ODBC driver installed (<a href="https://dev.mysql.com/downloads/connector/odbc/" class="ext" rel="noopener">MySQL Connector/ODBC</a> or <a href="https://odbc.postgresql.org/" class="ext" rel="noopener">psqlODBC</a>), you can query without installing any PowerShell module.</p>
+<p>Check the exact driver names, because they include the version:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-OdbcDriver | Where-Object Name -match 'MySQL|PostgreSQL' | Select-Object Name, Platform
+</code></pre></div>
+<p>The driver must match PowerShell's bitness: 64-bit PowerShell (the normal one) needs the 64-bit driver.</p>
+<h3 id="a-reusable-query-function">A reusable query function</h3>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Invoke-OdbcQuery {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][string]$ConnectionString,
+        [Parameter(Mandatory)][string]$Query,
+        [object[]]$Parameters = @()
+    )
+
+    $conn = New-Object System.Data.Odbc.OdbcConnection $ConnectionString
+    try {
+        $conn.Open()
+        $cmd = $conn.CreateCommand()
+        $cmd.CommandText = $Query
+        for ($p = 0; $p -lt $Parameters.Count; $p++) {
+            # ODBC parameters are positional (?); the names are only labels
+            [void]$cmd.Parameters.AddWithValue(&quot;p$p&quot;, $Parameters[$p])
+        }
+
+        $reader = $cmd.ExecuteReader()
+        while ($reader.Read()) {
+            $row = [ordered]@{}
+            for ($i = 0; $i -lt $reader.FieldCount; $i++) {
+                $row[$reader.GetName($i)] = if ($reader.IsDBNull($i)) { $null } else { $reader.GetValue($i) }
+            }
+            [pscustomobject]$row
+        }
+        $reader.Close()
+    }
+    finally {
+        $conn.Close()
+    }
+}
+</code></pre></div>
+<p>The function returns one plain object per row, so its output exports cleanly. ODBC marks parameters with <code>?</code> and matches values <strong>by position</strong>, in the order you list them.</p>
+<h3 id="connection-strings">Connection strings</h3>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$cred = Get-Credential -UserName report_reader -Message 'Database password'
+$dbPassword = $cred.GetNetworkCredential().Password
+
+# PostgreSQL (psqlODBC)
+$pg = &quot;Driver={PostgreSQL Unicode(x64)};Server=db01;Port=5432;Database=shop;Uid=report_reader;Pwd=$dbPassword;SSLmode=require&quot;
+
+# MySQL (Connector/ODBC): use the name Get-OdbcDriver shows for your version
+$my = &quot;Driver={MySQL ODBC 8.0 Unicode Driver};Server=db01;Port=3306;Database=shop;User=report_reader;Password=$dbPassword;SSLMODE=REQUIRED&quot;
+
+Invoke-OdbcQuery -ConnectionString $pg `
+    -Query 'SELECT id, name FROM customers WHERE country = ? AND id &gt; ?' `
+    -Parameters 'GB', 0
+</code></pre></div>
+<p>The connection string holds the password in memory only. Do not write it to a file or a log. Alternatively, an administrator can create a named data source (DSN) in <strong>ODBC Data Sources (64-bit)</strong>, and you connect with <code><span class="nw">DSN=shop-report;Uid=...;Pwd=...</span></code>.</p>
+<h2 id="practical-recipes">Practical recipes</h2>
+<h3 id="a-daily-report-as-csv">A daily report as CSV</h3>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Import-Module SimplySql
+$cred = Import-Clixml -Path &quot;$HOME\.secrets\shop-report.xml&quot;   # see the note below
+
+Open-PostGreConnection -Server db01 -Database shop -Credential $cred
+try {
+    $file = Join-Path -Path $HOME -ChildPath ('orders-{0:yyyy-MM-dd}.csv' -f (Get-Date))
+    Invoke-SqlQuery -Stream -Query 'SELECT id, customer_id, amount, ordered_at FROM orders WHERE ordered_at &gt;= @from' `
+        -Parameters @{ from = (Get-Date).Date.AddDays(-7) } |
+        Export-Csv -Path $file -NoTypeInformation -Encoding UTF8
+}
+finally {
+    Close-SqlConnection
+}
+</code></pre></div>
+<p><code><span class="nw">Export-Clixml</span></code> saves a credential with its password encrypted by Windows (DPAPI), readable only by the same user on the same computer. Create the file once with <code><span class="nw">Get-Credential</span> | <span class="nw">Export-Clixml</span> <span class="nw">-Path</span> <span class="nw">"$HOME\.secrets\shop-report.xml"</span></code>. Then <a href="system.html#scheduled-tasks">schedule the script</a> under that same account.</p>
+<h3 id="check-that-a-database-answers">Check that a database answers</h3>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$result = [pscustomobject]@{ Server = 'db01'; Port = 5432; Reachable = $false; Version = $null }
+$result.Reachable = (Test-NetConnection -ComputerName db01 -Port 5432 -WarningAction SilentlyContinue).TcpTestSucceeded
+if ($result.Reachable) {
+    Open-PostGreConnection -Server db01 -Database shop -Credential $cred
+    $result.Version = Invoke-SqlScalar -Query 'SELECT version()'
+    Close-SqlConnection
+}
+$result
+</code></pre></div>
+<p><code><span class="nw">Test-NetConnection</span></code> tells a network or firewall problem apart from a login problem.</p>
+<h3 id="back-up-a-database">Back up a database</h3>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$stamp = Get-Date -Format 'yyyyMMdd-HHmm'
+
+# PostgreSQL: custom format, restorable with pg_restore
+pg_dump -h db01 -U backup_user -d shop -F c -f &quot;D:\Backups\shop-$stamp.dump&quot;
+
+# MySQL: consistent dump of InnoDB tables
+mysqldump --login-path=shop-backup --single-transaction --result-file=&quot;D:\Backups\shop-$stamp.sql&quot; shop
+
+if ($LASTEXITCODE -ne 0) { throw &quot;Backup failed with exit code $LASTEXITCODE&quot; }
+</code></pre></div>
+<p>Use <code><span class="nw">-f</span></code> and <code><span class="nw">--result-file</span></code> rather than PowerShell's <code>&gt;</code> redirection. In Windows PowerShell 5.1, <code>&gt;</code> re-encodes the dump as UTF-16, which the restore tools cannot read.</p>
+<h2 id="powershell-7-notes">PowerShell 7 notes</h2>
+<p>In PowerShell 7 everything on this page still works. You can also load the .NET drivers directly, <a href="https://www.npgsql.org/" class="ext" rel="noopener">Npgsql</a> for PostgreSQL and <a href="https://mysqlconnector.net/" class="ext" rel="noopener">MySqlConnector</a> for MySQL, with <code><span class="nw">Add-Type</span> <span class="nw">-Path</span></code>. That gives full control, but you must download the driver and its dependencies yourself, so SimplySql is still the simpler choice for most scripts.</p>
+<h2 id="practice">Practice</h2>
+<p>Use the sample data and SimplySql.</p>
+<ol>
+<li>List customers who have no orders.</li>
+<li>Write a function <code><span class="nw">Get-CustomerOrders</span></code> that takes <code><span class="nw">-CustomerId</span></code> and returns that customer's orders, newest first, using a query parameter.</li>
+<li>Export the order totals per country to JSON.</li>
+</ol>
+<details class="solution">
+<summary>Show solutions</summary>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell"># 1. Expected: Linus Torvalds
+Invoke-SqlQuery -Stream -Query @'
+SELECT c.id, c.name
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.id IS NULL
+'@
+
+# 2.
+function Get-CustomerOrders {
+    param([Parameter(Mandatory)][int]$CustomerId)
+    Invoke-SqlQuery -Stream `
+        -Query 'SELECT id, amount, ordered_at FROM orders WHERE customer_id = @id ORDER BY ordered_at DESC' `
+        -Parameters @{ id = $CustomerId }
+}
+Get-CustomerOrders -CustomerId 1      # orders 103, then 101
+
+# 3. Expected: JP 300.00, GB 162.00, US 95.75
+Invoke-SqlQuery -Stream -Query @'
+SELECT c.country, SUM(o.amount) AS total
+FROM orders o
+JOIN customers c ON c.id = o.customer_id
+GROUP BY c.country
+ORDER BY total DESC
+'@ | ConvertTo-Json | Set-Content -Path .\country-totals.json -Encoding UTF8
+</code></pre></div>
+</details>
+<h2 id="useful-resources">Useful resources</h2>
+<ul>
+<li><a href="https://github.com/mithrandyr/SimplySql" class="ext" rel="noopener">SimplySql on GitHub</a> and <a href="https://www.powershellgallery.com/packages/SimplySql" class="ext" rel="noopener">on the PowerShell Gallery</a></li>
+<li><a href="https://www.postgresql.org/docs/current/app-psql.html" class="ext" rel="noopener">psql documentation</a> and <a href="https://www.postgresql.org/docs/current/libpq-pgpass.html" class="ext" rel="noopener">the password file</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.4/en/mysql-command-options.html" class="ext" rel="noopener">mysql client options</a> and <a href="https://dev.mysql.com/doc/refman/8.4/en/mysql-config-editor.html" class="ext" rel="noopener">mysql_config_editor</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/api/system.data.odbc.odbccommand.parameters" class="ext" rel="noopener">OdbcCommand.Parameters</a></li>
+</ul>
+</div>
+<nav class="pager" aria-label="Previous and next page">
+<a class="pager-link prev" href="python_web.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">For Python & Web Devs</span></a>
+<span></span>
+</nav>
+  </main>
+</div>
+<footer class="yk-footer">
+  <div class="yk-container">
+    <p><strong>Windows PowerShell Tutorial</strong> · Tutorial and Reference on Windows PowerShell</p>
+    <p class="footer-note">Examples target Windows PowerShell 5.1 unless marked <em>PowerShell 7+</em>. Command reference: <a class="ext" href="https://learn.microsoft.com/en-us/powershell/" rel="noopener">Microsoft Learn</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

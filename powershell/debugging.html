@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Errors &amp; Debugging · Windows PowerShell Tutorial</title>
+    <meta name="description" content="Handle errors, trace and step through scripts, and troubleshoot common problems.">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/site.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="js/search-index.js"></script>
+    <script defer src="js/site.js"></script>
+</head>
+<body data-page="debugging">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="yk-header">
+  <div class="yk-container site-bar">
+    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    </button>
+    <div class="site-search" role="search">
+      <label for="search-input" class="visually-hidden">Search the tutorial</label>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
+      <p id="search-status" class="visually-hidden" aria-live="polite"></p>
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+  </div>
+</header>
+<div class="yk-container layout">
+  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+<h2 class="nav-group">Tutorial</h2>
+<ul>
+<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
+<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
+<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
+<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
+<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
+<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
+<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
+<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
+<li><a href="debugging.html" aria-current="page"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+</ul>
+<h2 class="nav-group">Reference</h2>
+<ul>
+<li><a href="cheatsheet.html"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
+<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
+<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+</ul>
+  </nav>
+  <main id="main" tabindex="-1">
+<header class="page-head">
+<p class="eyebrow">Tutorial · Page 10 of 14</p>
+<h1><i class="fa-solid fa-bug" aria-hidden="true"></i> Errors & Debugging</h1>
+<p class="lede">Handle errors, trace and step through scripts, and troubleshoot common problems.</p>
+</header>
+<nav class="page-toc" aria-labelledby="toc-title">
+<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<ol>
+<li><a href="#two-kinds-of-errors">Two kinds of errors</a></li>
+<li><a href="#try-catch-and-finally">try, catch and finally</a></li>
+<li><a href="#inspect-recent-errors">Inspect recent errors</a></li>
+<li><a href="#native-programs-and-exit-codes">Native programs and exit codes</a></li>
+<li><a href="#trace-script-execution">Trace script execution</a></li>
+<li><a href="#breakpoints-and-the-debugger">Breakpoints and the debugger</a></li>
+<li><a href="#static-analysis-with-psscriptanalyzer">Static analysis with PSScriptAnalyzer</a></li>
+<li><a href="#profiling">Profiling</a></li>
+<li><a href="#common-debugging-scenarios">Common debugging scenarios</a></li>
+<li><a href="#troubleshooting-table">Troubleshooting table</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#debugging-checklist">Debugging checklist</a></li>
+<li><a href="#useful-resources">Useful resources</a></li>
+</ol>
+</nav>
+<div class="content">
+<h2 id="two-kinds-of-errors">Two kinds of errors</h2>
+<p>PowerShell has two kinds of errors, and knowing which one you face explains most surprises.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Kind</th>
+<th>What happens</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Non-terminating</strong></td>
+<td>The error is reported (red text) and the command carries on with the next item. <code>try</code>/<code>catch</code> does <strong>not</strong> see it.</td>
+<td><code><span class="nw">Get-ChildItem</span></code> meeting a folder it cannot read; <code><span class="nw">Remove-Item</span></code> on one missing file out of ten</td>
+</tr>
+<tr>
+<td><strong>Terminating</strong></td>
+<td>The command or script stops, and the error can be caught.</td>
+<td><code>throw</code>, syntax errors, a .NET method throwing an exception, any error with <code><span class="nw">-ErrorAction</span> Stop</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <code><span class="nw">-ErrorAction</span></code> on a single command, or <code>$ErrorActionPreference</code> for the whole scope, to decide what happens on a non-terminating error:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Continue</code></td>
+<td>Show the error and continue (the default).</td>
+</tr>
+<tr>
+<td><code>Stop</code></td>
+<td>Turn it into a terminating error that <code>catch</code> can handle.</td>
+</tr>
+<tr>
+<td><code>SilentlyContinue</code></td>
+<td>Hide it and continue. It is still added to <code>$Error</code>.</td>
+</tr>
+<tr>
+<td><code>Ignore</code></td>
+<td>Hide it and do not record it. Only for <code><span class="nw">-ErrorAction</span></code>, not the preference variable.</td>
+</tr>
+<tr>
+<td><code>Inquire</code></td>
+<td>Ask the user what to do.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="try-catch-and-finally">try, catch and finally</h2>
+<p>Many cmdlets can report a non-terminating error and continue. Use <code><span class="nw">-ErrorAction</span> Stop</code> on a command when your script should enter <code>catch</code> if that command fails. Inside <code>catch</code>, <code>$_</code> is the error record. Use <code>finally</code> for cleanup that should happen whether the operation succeeds or fails. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_try_catch_finally?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on try, catch, and finally</a></p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">try {
+    Get-Content -LiteralPath 'missing.txt' -ErrorAction Stop
+}
+catch {
+    Write-Warning &quot;Could not read the file. $($_.Exception.Message)&quot;
+}
+</code></pre></div>
+<p>You should see a warning. Change <code>missing.txt</code> to the path of a file that exists and run the block again to see the success path.</p>
+<h3 id="catch-specific-errors">Catch specific errors</h3>
+<p>List exception types after <code>catch</code> to handle different failures differently. The first matching block runs; a plain <code>catch</code> handles everything else.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$path = 'C:\Windows\System32\config\SAM'
+try {
+    Get-Content -LiteralPath $path -TotalCount 1 -ErrorAction Stop
+}
+catch [System.Management.Automation.ItemNotFoundException] {
+    Write-Warning &quot;Not found: $path&quot;
+}
+catch [System.UnauthorizedAccessException] {
+    Write-Warning &quot;Access denied: $path&quot;
+}
+catch {
+    Write-Warning &quot;Something else went wrong: $($_.Exception.GetType().FullName)&quot;
+}
+finally {
+    Write-Verbose 'Done trying to read the file.' -Verbose
+}
+</code></pre></div>
+<p>To find an exception type to catch, cause the error once and inspect it: <code>$Error[0].Exception.GetType().FullName</code>. Reading the <code>SAM</code> file normally fails because Windows holds it open or denies access, so one of the warning paths runs.</p>
+<h3 id="useful-properties-of-an-error">Useful properties of an error</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Expression</th>
+<th>Gives you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$_.Exception.Message</code></td>
+<td>The human-readable message</td>
+</tr>
+<tr>
+<td><code>$_.Exception.GetType().FullName</code></td>
+<td>The exception type, for a typed <code>catch</code></td>
+</tr>
+<tr>
+<td><code>$_.InvocationInfo.ScriptLineNumber</code></td>
+<td>The line that failed</td>
+</tr>
+<tr>
+<td><code>$_.InvocationInfo.Line</code></td>
+<td>The text of that line</td>
+</tr>
+<tr>
+<td><code>$_.ScriptStackTrace</code></td>
+<td>The chain of function calls</td>
+</tr>
+<tr>
+<td><code>$_.CategoryInfo</code></td>
+<td>Category, target and reason</td>
+</tr>
+<tr>
+<td><code>$_.FullyQualifiedErrorId</code></td>
+<td>A stable error ID</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="raise-your-own-errors">Raise your own errors</h3>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Get-Config {
+    param([string]$Path)
+    if (-not (Test-Path -LiteralPath $Path)) {
+        throw &quot;Config file not found: $Path&quot;            # terminating
+    }
+    Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json
+}
+
+Write-Error 'Row 12 has no email address; skipping it.'   # non-terminating
+</code></pre></div>
+<p>Use <code>throw</code> when the caller cannot continue. Use <code><span class="nw">Write-Error</span></code> when one item failed but the rest can still be processed.</p>
+<h2 id="inspect-recent-errors">Inspect recent errors</h2>
+<p>Every error is added to the <code>$Error</code> list, newest first.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$Error.Count
+$Error[0]                                   # the most recent error
+$Error[0].InvocationInfo.PositionMessage    # where it happened
+Format-List -InputObject ($Error[0]) -Property * -Force
+$Error.Clear()
+</code></pre></div>
+<p><code><span class="nw">-ErrorVariable</span></code> saves the errors from one command, even when you hide them:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-ChildItem -Path C:\Windows\System32 -Recurse -ErrorAction SilentlyContinue -ErrorVariable accessErrors |
+    Out-Null
+&quot;$($accessErrors.Count) folder(s) could not be read.&quot;
+</code></pre></div>
+<h2 id="native-programs-and-exit-codes">Native programs and exit codes</h2>
+<p>PowerShell also launches native executable files. These programs typically write text and return a process exit code. Read <code>$LASTEXITCODE</code> immediately after the invocation. Consult the program's documentation for the meaning of its exit codes.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">&amp; &quot;$env:SystemRoot\System32\whoami.exe&quot;
+$exitCode = $LASTEXITCODE
+&quot;whoami.exe exit code is $exitCode.&quot;
+</code></pre></div>
+<p>The call operator <code>&amp;</code> runs the executable at the path supplied by the quoted expression. Pass any arguments separately after the path.</p>
+<p>A failing native program does not trigger <code>catch</code> in Windows PowerShell 5.1, so check the exit code yourself:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">ping.exe -n 1 no-such-host.invalid | Out-Null
+if ($LASTEXITCODE -ne 0) {
+    Write-Warning &quot;ping failed with exit code $LASTEXITCODE&quot;
+}
+</code></pre></div>
+<p><code>$?</code> is <code>True</code> when the last command succeeded and <code>False</code> otherwise, for both cmdlets and native programs. It changes after every command, so read it immediately.</p>
+<h2 id="trace-script-execution">Trace script execution</h2>
+<p><code><span class="nw">Set-PSDebug</span> <span class="nw">-Trace</span></code> prints each line as it runs, much like <code>set <span class="nw">-x</span></code> in Bash.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Set-PSDebug -Trace 1        # show each line before it runs
+.\Get-TextFileInventory.ps1 -InputFolder $lab -OutputCsv &quot;$lab\trace-test.csv&quot;
+Set-PSDebug -Off
+</code></pre></div>
+<p><code><span class="nw">-Trace</span> 2</code> also shows variable assignments and function calls. Turn tracing off when you finish; it stays on for the whole session.</p>
+<h3 id="verbose-and-debug-messages">Verbose and debug messages</h3>
+<p>Write diagnostic messages that stay silent until you ask for them. In an advanced function or script with <code>[CmdletBinding()]</code>, <code><span class="nw">-Verbose</span></code> and <code><span class="nw">-Debug</span></code> switch them on.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Copy-Report {
+    [CmdletBinding()]
+    param([string]$Source, [string]$Destination)
+    Write-Verbose &quot;Copying $Source to $Destination&quot;
+    Write-Debug &quot;Source exists: $(Test-Path -LiteralPath $Source)&quot;
+    Copy-Item -LiteralPath $Source -Destination $Destination
+}
+
+Copy-Report -Source .\a.txt -Destination .\b.txt -Verbose
+</code></pre></div>
+<p><code><span class="nw">-Debug</span></code> in Windows PowerShell 5.1 pauses at each <code><span class="nw">Write-Debug</span></code> and asks whether to continue. Set <code>$DebugPreference = 'Continue'</code> to print debug messages without pausing.</p>
+<h2 id="breakpoints-and-the-debugger">Breakpoints and the debugger</h2>
+<p>Set a breakpoint, run the script, and PowerShell stops at that point with a <code>[DBG]</code> prompt where you can inspect variables.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Set-PSBreakpoint -Script .\Get-TextFileInventory.ps1 -Line 20        # stop at a line
+Set-PSBreakpoint -Script .\Get-TextFileInventory.ps1 -Variable report -Mode Write   # stop when a variable changes
+Set-PSBreakpoint -Command Export-Csv                                  # stop before a command runs
+
+Get-PSBreakpoint
+Get-PSBreakpoint | Remove-PSBreakpoint
+</code></pre></div>
+<p>Line 20 of the script is the <code>if ($report.Count <span class="nw">-eq</span> 0)</code> check, so <code>$report</code> is already filled when the first breakpoint stops. At the <code>[DBG]</code> prompt, type any expression (such as <code>$report.Count</code>) to inspect it, or use these commands:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>s</code></td>
+<td>Step into: run the next statement, entering functions</td>
+</tr>
+<tr>
+<td><code>v</code></td>
+<td>Step over: run the next statement, skipping into functions</td>
+</tr>
+<tr>
+<td><code>o</code></td>
+<td>Step out of the current function</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>Continue to the next breakpoint</td>
+</tr>
+<tr>
+<td><code>l</code></td>
+<td>List the source around the current line</td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td>Show the call stack</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>Quit the script and the debugger</td>
+</tr>
+<tr>
+<td><code>?</code> or <code>h</code></td>
+<td>Help</td>
+</tr>
+</tbody>
+</table></div>
+<p>Add <code><span class="nw">Wait-Debugger</span></code> to a script to stop at that line whenever it runs. For a graphical debugger with clickable breakpoints and a variables pane, use Visual Studio Code with the PowerShell extension.</p>
+<h2 id="static-analysis-with-psscriptanalyzer">Static analysis with PSScriptAnalyzer</h2>
+<p>PSScriptAnalyzer is the PowerShell equivalent of ShellCheck. It finds problems without running your script.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Install-Module -Name PSScriptAnalyzer -Scope CurrentUser
+Invoke-ScriptAnalyzer -Path .\Get-TextFileInventory.ps1
+Invoke-ScriptAnalyzer -Path . -Recurse -Severity Warning, Error
+</code></pre></div>
+<p>Common findings:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Rule</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PSAvoidUsingCmdletAliases</code></td>
+<td>Replace <code>gci</code>, <code>%</code> and <code>?</code> with full names.</td>
+</tr>
+<tr>
+<td><code>PSUseApprovedVerbs</code></td>
+<td>A function name uses a verb that is not in <code><span class="nw">Get-Verb</span></code>.</td>
+</tr>
+<tr>
+<td><code>PSAvoidUsingWriteHost</code></td>
+<td>Output data instead of writing it to the screen.</td>
+</tr>
+<tr>
+<td><code>PSUseDeclaredVarsMoreThanAssignments</code></td>
+<td>A variable is assigned but never used (often a typo).</td>
+</tr>
+<tr>
+<td><code>PSAvoidUsingPlainTextForPassword</code></td>
+<td>A password parameter should be a <code>[securestring]</code> or <code>[pscredential]</code>.</td>
+</tr>
+<tr>
+<td><code>PSAvoidUsingInvokeExpression</code></td>
+<td><code><span class="nw">Invoke-Expression</span></code> can run injected code.</td>
+</tr>
+<tr>
+<td><code>PSUseShouldProcessForStateChangingFunctions</code></td>
+<td>A <code><span class="nw">Set-</span></code>, <code><span class="nw">Remove-</span></code> or <code><span class="nw">New-</span></code> function should support <code><span class="nw">-WhatIf</span></code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The VS Code PowerShell extension runs these rules as you type.</p>
+<h2 id="profiling">Profiling</h2>
+<p><code><span class="nw">Measure-Command</span></code> times a script block. Run it a few times; the first run is often slower.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Measure-Command { Get-ChildItem -Path $env:windir -Filter '*.log' -Recurse -ErrorAction SilentlyContinue }
+Measure-Command { Get-ChildItem -Path $env:windir -Recurse -ErrorAction SilentlyContinue | Where-Object Extension -eq '.log' }
+</code></pre></div>
+<p>Compare <code>TotalMilliseconds</code> between the two to see the <a href="pipeline.html#filter-with-where-object">filter left</a> rule in action.</p>
+<h2 id="common-debugging-scenarios">Common debugging scenarios</h2>
+<h3 id="works-at-the-prompt-fails-in-task-scheduler">Works at the prompt, fails in Task Scheduler</h3>
+<ul>
+<li><strong>Different current folder.</strong> Use <code>$PSScriptRoot</code> to locate files next to the script.</li>
+<li><strong>No profile.</strong> Functions and modules loaded by your profile are missing. Import what the script needs inside the script.</li>
+<li><strong>Different account.</strong> The task's account may lack access to network shares or mapped drives. Use UNC paths such as <code>\\server\share</code>, not <code>Z:</code>.</li>
+<li><strong>Execution policy.</strong> Start the script with <code>powershell.exe <span class="nw">-NoProfile</span> <span class="nw">-ExecutionPolicy</span> Bypass <span class="nw">-File</span> "C:\Scripts\Run.ps1"</code>.</li>
+<li><strong>No visible errors.</strong> Log with <code><span class="nw">Start-Transcript</span></code> and check the task's last run result for the exit code.</li>
+</ul>
+<h3 id="a-variable-does-not-expand">A variable does not expand</h3>
+<p><code>'Hello $name'</code> prints the literal text because single quotes do not expand. <code>"$user.Name"</code> prints the object followed by <code>.Name</code>; use <code>"$($user.Name)"</code>.</p>
+<h3 id="a-command-is-not-recognized">A command is not recognized</h3>
+<p>The name may be misspelled, the module may not be installed, or the example may come from PowerShell 7. Check with <code><span class="nw">Get-Command</span> <span class="nw">-Name</span> &lt;name&gt;</code> and <code>$PSVersionTable</code>. To run a script in the current folder, prefix it with <code>.\</code>.</p>
+<h3 id="a-function-returns-extra-values">A function returns extra values</h3>
+<p>Something inside the function produced output you did not mean to return, such as <code>$list.Add()</code> or <code><span class="nw">New-Item</span></code>. Assign it to <code>$null</code> or pipe it to <code><span class="nw">Out-Null</span></code>. See <a href="functions.html#return-values">Return values</a>.</p>
+<h2 id="troubleshooting-table">Troubleshooting table</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A command is unrecognized</td>
+<td>Check the spelling and run <code><span class="nw">Get-Command</span> <span class="nw">-Name</span> CommandName</code> with the actual name. Check <code>$PSVersionTable</code> if an example came from a PowerShell 7 guide.</td>
+</tr>
+<tr>
+<td>A path is missing</td>
+<td>Run <code><span class="nw">Get-Location</span></code> and <code><span class="nw">Test-Path</span> <span class="nw">-LiteralPath</span></code> with the path. Quote a literal path that contains spaces.</td>
+</tr>
+<tr>
+<td>A command reports access denied</td>
+<td>Check that the path and operation are permitted for your account. The tutorial files should be under your user profile.</td>
+</tr>
+<tr>
+<td>The prompt changes to <code>&gt;&gt;</code></td>
+<td>Look for an unclosed quote, brace, or parenthesis, or a trailing pipe waiting for another command. Press <strong>Ctrl+C</strong> to cancel and re-enter the full block.</td>
+</tr>
+<tr>
+<td>CSV output has unexpected columns</td>
+<td>Export the objects before formatting them for display.</td>
+</tr>
+<tr>
+<td>The script refuses to export a report that already exists</td>
+<td>Give <code><span class="nw">-OutputCsv</span></code> a fresh filename.</td>
+</tr>
+<tr>
+<td>Scripts are blocked</td>
+<td>See <a href="functions.html#if-windows-powershell-blocks-the-script">execution policy</a>.</td>
+</tr>
+<tr>
+<td>Accented characters look wrong in a file</td>
+<td>Check the encoding on both the writer and the reader; use <code><span class="nw">-Encoding</span> UTF8</code>.</td>
+</tr>
+<tr>
+<td>You need more error detail</td>
+<td>Inspect the most recent error with <code><span class="nw">Format-List</span> <span class="nw">-InputObject</span> ($Error[0]) <span class="nw">-Property</span> * <span class="nw">-Force</span></code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practice">Practice</h2>
+<p>These exercises use the practice folder <code>$lab</code> and the <code><span class="nw">Get-TextFileInventory.ps1</span></code> script from <a href="functions.html#script-parameters">Functions &amp; Scripts</a>.</p>
+<ol>
+<li><strong>Filter by size.</strong> Adapt the inventory pipeline to keep files larger than 30 bytes. With the original sample files, it should return <code>tasks.txt</code>.</li>
+<li><strong>Test a missing folder.</strong> Pass a path under <code>$lab</code> that you know does not exist as <code><span class="nw">-InputFolder</span></code> and use a fresh output filename. The script should report the missing folder before creating any CSV.</li>
+<li><strong>Test an empty folder.</strong> Create an empty subfolder in <code>$lab</code> and run the script against it. The script should report that it found no visible text files.</li>
+<li><strong>Compare preview and execution.</strong> Run <code><span class="nw">Remove-Item</span> <span class="nw">-LiteralPath</span> $reportPath <span class="nw">-WhatIf</span></code> and check the report with <code><span class="nw">Test-Path</span> <span class="nw">-LiteralPath</span> $reportPath</code>. Once you have finished inspecting the report, repeat the removal with <code><span class="nw">-Confirm</span></code> if you want to delete it. Test the path again to verify the result.</li>
+</ol>
+<details class="solution">
+<summary>Show solutions</summary>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell"># 1. Filter by size
+Get-ChildItem -LiteralPath $lab -File -Filter '*.txt' |
+    Where-Object { $_.Length -gt 30 } |
+    Select-Object -Property Name, Length
+
+# 2. Missing folder: expect &quot;Input folder does not exist or is inaccessible.&quot;
+$missing = Join-Path -Path $lab -ChildPath 'no-such-folder'
+&amp; $scriptPath -InputFolder $missing -OutputCsv (Join-Path $lab 'missing-test.csv')
+
+# 3. Empty folder: expect &quot;No visible .txt files were found ...&quot;
+$empty = Join-Path -Path $lab -ChildPath 'empty'
+New-Item -Path $empty -ItemType Directory -Force | Out-Null
+&amp; $scriptPath -InputFolder $empty -OutputCsv (Join-Path $lab 'empty-test.csv')
+
+# 4. Preview, check, then delete with confirmation
+Remove-Item -LiteralPath $reportPath -WhatIf
+Test-Path -LiteralPath $reportPath        # True
+Remove-Item -LiteralPath $reportPath -Confirm
+Test-Path -LiteralPath $reportPath        # False if you answered Yes
+</code></pre></div>
+<p>In exercise 1, <code>tasks.txt</code> holds two lines of text, which with line breaks and the UTF-8 byte-order mark comes to more than 30 bytes, while <code>notes.txt</code> stays below. If you also created <code><span class="nw">no-bom.txt</span></code> on the Files &amp; Paths page, it is 17 bytes and is not listed.</p>
+</details>
+<h2 id="debugging-checklist">Debugging checklist</h2>
+<p><strong>Before running:</strong> read the script; run <code><span class="nw">Invoke-ScriptAnalyzer</span></code>; try it with <code><span class="nw">-WhatIf</span></code>; check <code>$PSVersionTable</code>.</p>
+<p><strong>When debugging:</strong> reproduce with the smallest input; add <code><span class="nw">-Verbose</span></code>; read <code>$Error[0]</code> in full; use <code><span class="nw">Set-PSDebug</span> <span class="nw">-Trace</span> 1</code> or a breakpoint; inspect objects with <code><span class="nw">Get-Member</span></code>.</p>
+<p><strong>Common causes:</strong> wrong quotes; non-terminating errors not caught; unexpected function output; arrays of one item (wrap with <code>@()</code>); string versus number comparisons; relative paths in scheduled tasks.</p>
+<p>For more examples in the same style, see <a href="https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction" class="ext" rel="noopener">Microsoft Learn's PowerShell 101</a>.</p>
+<h2 id="useful-resources">Useful resources</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_try_catch_finally?view=powershell-5.1" class="ext" rel="noopener">about_Try_Catch_Finally</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_debuggers?view=powershell-5.1" class="ext" rel="noopener">about_Debuggers</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables?view=powershell-5.1" class="ext" rel="noopener">about_Preference_Variables</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/overview" class="ext" rel="noopener">PSScriptAnalyzer overview</a></li>
+</ul>
+</div>
+<nav class="pager" aria-label="Previous and next page">
+<a class="pager-link prev" href="best_practices.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Best Practices</span></a>
+<a class="pager-link next" href="cheatsheet.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Cheat Sheet</span></a>
+</nav>
+  </main>
+</div>
+<footer class="yk-footer">
+  <div class="yk-container">
+    <p><strong>Windows PowerShell Tutorial</strong> · Tutorial and Reference on Windows PowerShell</p>
+    <p class="footer-note">Examples target Windows PowerShell 5.1 unless marked <em>PowerShell 7+</em>. Command reference: <a class="ext" href="https://learn.microsoft.com/en-us/powershell/" rel="noopener">Microsoft Learn</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

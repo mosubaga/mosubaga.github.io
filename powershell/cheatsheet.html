@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cheat Sheet · Windows PowerShell Tutorial</title>
+    <meta name="description" content="Commands grouped by task, plus a Bash-to-PowerShell lookup table.">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/site.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="js/search-index.js"></script>
+    <script defer src="js/site.js"></script>
+</head>
+<body data-page="cheatsheet">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="yk-header">
+  <div class="yk-container site-bar">
+    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    </button>
+    <div class="site-search" role="search">
+      <label for="search-input" class="visually-hidden">Search the tutorial</label>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
+      <p id="search-status" class="visually-hidden" aria-live="polite"></p>
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+  </div>
+</header>
+<div class="yk-container layout">
+  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+<h2 class="nav-group">Tutorial</h2>
+<ul>
+<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
+<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
+<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
+<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
+<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
+<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
+<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
+<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
+<li><a href="debugging.html"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+</ul>
+<h2 class="nav-group">Reference</h2>
+<ul>
+<li><a href="cheatsheet.html" aria-current="page"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
+<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
+<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+</ul>
+  </nav>
+  <main id="main" tabindex="-1">
+<header class="page-head">
+<p class="eyebrow">Reference · Page 11 of 14</p>
+<h1><i class="fa-solid fa-table-list" aria-hidden="true"></i> Cheat Sheet</h1>
+<p class="lede">Commands grouped by task, plus a Bash-to-PowerShell lookup table.</p>
+</header>
+<nav class="page-toc" aria-labelledby="toc-title">
+<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<ol>
+<li><a href="#files-and-directories">Files and directories</a></li>
+<li><a href="#read-files">Read files</a></li>
+<li><a href="#process-text">Process text</a></li>
+<li><a href="#pipelines-and-redirection">Pipelines and redirection</a></li>
+<li><a href="#system-information">System information</a></li>
+<li><a href="#processes-services-and-jobs">Processes, services, and jobs</a></li>
+<li><a href="#file-permissions">File permissions</a></li>
+<li><a href="#networking">Networking</a></li>
+<li><a href="#zip-archives">ZIP archives</a></li>
+<li><a href="#shell-and-environment">Shell and environment</a></li>
+<li><a href="#package-management">Package management</a></li>
+<li><a href="#operators-at-a-glance">Operators at a glance</a></li>
+<li><a href="#bash-to-powershell">Bash to PowerShell</a></li>
+</ol>
+</nav>
+<div class="content">
+<p>Use this reference to look up commands by task. Examples that use <code>'.\notes.txt'</code> or <code>'.\tasks.txt'</code> can run in the <a href="files.html#set-up-a-practice-folder">practice folder</a>. Substitute your own paths, process IDs, or hosts when applying them elsewhere. The layout follows the task groupings in <a href="https://mosubaga.github.io/qcheatsheet/linuxcommands.html" class="ext" rel="noopener">QuickCheat’s Linux Commands reference</a>.</p>
+<h2 id="files-and-directories">Files and directories</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><span class="nw">Get-Location</span></code></td>
+<td>Show the current folder or provider location.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Set-Location</span> ..</code></td>
+<td>Move up one level. Use <code><span class="nw">Set-Location</span> $HOME</code> to go home.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-Force</span></code></td>
+<td>List items, including hidden items you can access.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-Path</span> . <span class="nw">-Recurse</span> <span class="nw">-File</span> <span class="nw">-Filter</span> '*.txt'</code></td>
+<td>Find text files in this folder and its subfolders.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-File</span> | <span class="nw">Where-Object</span> { $_.Length <span class="nw">-gt</span> 100MB }</code></td>
+<td>Find files in the current folder larger than 100 MiB.</td>
+</tr>
+<tr>
+<td><code><span class="nw">New-Item</span> <span class="nw">-Path</span> '.\drafts' <span class="nw">-ItemType</span> Directory</code></td>
+<td>Create a folder.</td>
+</tr>
+<tr>
+<td><code><span class="nw">New-Item</span> <span class="nw">-Path</span> '.\draft.txt' <span class="nw">-ItemType</span> File</code></td>
+<td>Create an empty file.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Copy-Item</span> <span class="nw">-LiteralPath</span> '.\notes.txt' <span class="nw">-Destination</span> <span class="nw">'.\notes-copy.txt'</span></code></td>
+<td>Copy a file to a new name.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Move-Item</span> <span class="nw">-LiteralPath</span> <span class="nw">'.\notes-copy.txt'</span> <span class="nw">-Destination</span> '.\drafts'</code></td>
+<td>Move the copy into the existing <code>drafts</code> folder.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Rename-Item</span> <span class="nw">-LiteralPath</span> '.\draft.txt' <span class="nw">-NewName</span> 'outline.txt'</code></td>
+<td>Rename a file in its current folder.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Remove-Item</span> <span class="nw">-LiteralPath</span> '.\outline.txt' <span class="nw">-WhatIf</span></code></td>
+<td>Preview deletion of the named file.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Test-Path</span> <span class="nw">-LiteralPath</span> '.\notes.txt' <span class="nw">-PathType</span> Leaf</code></td>
+<td>Check whether the path points to a file.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="read-files">Read files</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><span class="nw">Get-Content</span> <span class="nw">-LiteralPath</span> '.\notes.txt' <span class="nw">-Encoding</span> UTF8</code></td>
+<td>Read a UTF-8 text file line by line.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Content</span> <span class="nw">-LiteralPath</span> '.\tasks.txt' <span class="nw">-TotalCount</span> 10</code></td>
+<td>Show the first 10 lines, or all lines if the file is shorter.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Content</span> <span class="nw">-LiteralPath</span> '.\tasks.txt' <span class="nw">-Tail</span> 10</code></td>
+<td>Show the last 10 lines.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Content</span> <span class="nw">-LiteralPath</span> '.\tasks.txt' <span class="nw">-Tail</span> 10 <span class="nw">-Wait</span></code></td>
+<td>Show the last 10 lines and follow new lines. Press <strong>Ctrl+C</strong> to stop.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Content</span> <span class="nw">-LiteralPath</span> '.\tasks.txt' | <span class="nw">Out-Host</span> <span class="nw">-Paging</span></code></td>
+<td>Display one screen at a time in a console that supports paging.</td>
+</tr>
+<tr>
+<td><code><span class="nw">@(Get-Content</span> <span class="nw">-LiteralPath</span> '.\tasks.txt').Count</code></td>
+<td>Count all lines, including blank lines.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Content</span> <span class="nw">-LiteralPath</span> '.\tasks.txt' | <span class="nw">Measure-Object</span> <span class="nw">-Word</span></code></td>
+<td>Count words in the file.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="process-text">Process text</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><span class="nw">Select-String</span> <span class="nw">-LiteralPath</span> '.\tasks.txt' <span class="nw">-Pattern</span> 'export' <span class="nw">-SimpleMatch</span></code></td>
+<td>Find matching lines and show their line numbers. Matching is case-insensitive by default.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-Path</span> . <span class="nw">-Recurse</span> <span class="nw">-File</span> <span class="nw">-Filter</span> '*.txt' | <span class="nw">Select-String</span> <span class="nw">-Pattern</span> 'export' <span class="nw">-SimpleMatch</span></code></td>
+<td>Search text files in the current folder and its subfolders.</td>
+</tr>
+<tr>
+<td><code><span class="nw">(Get-Content</span> <span class="nw">-LiteralPath</span> '.\notes.txt' <span class="nw">-Raw)</span> <span class="nw">-replace</span> 'Learn', 'Practice'</code></td>
+<td>Replace matching text in the output. <code><span class="nw">-replace</span></code> interprets its pattern as a regular expression.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Content</span> <span class="nw">-LiteralPath</span> '.\tasks.txt' | <span class="nw">Sort-Object</span> <span class="nw">-Unique</span></code></td>
+<td>Sort lines and remove duplicates.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Import-Csv</span> <span class="nw">-LiteralPath</span> '.\inventory.csv' | <span class="nw">Select-Object</span> Name, Length</code></td>
+<td>Read named CSV columns. First create <code>inventory.csv</code> in <a href="pipeline.html#export-and-import-data">the pipeline exercise</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pipelines-and-redirection">Pipelines and redirection</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-File</span> | <span class="nw">Get-Member</span></code></td>
+<td>Inspect the properties and methods of the returned file objects.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-File</span> | <span class="nw">Sort-Object</span> Length <span class="nw">-Descending</span> | <span class="nw">Select-Object</span> <span class="nw">-First</span> 5 Name, Length</code></td>
+<td>Show the five largest files in the current folder.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Date</span> &gt; '.\run.log'</code></td>
+<td>Write formatted success output to a text file, replacing its contents.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Date</span> &gt;&gt; '.\run.log'</code></td>
+<td>Append formatted success output to the file.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Item</span> <span class="nw">-LiteralPath</span> '.\missing.txt' 2&gt; '.\errors.log'</code></td>
+<td>Write errors to a separate file.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Item</span> <span class="nw">-LiteralPath</span> '.\missing.txt' 2&gt;&amp;1</code></td>
+<td>Merge the error stream into the success stream.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Date</span> | <span class="nw">Tee-Object</span> <span class="nw">-FilePath</span> '.\time.log'</code></td>
+<td>Write the output to a text file and pass the original object down the pipeline.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-File</span> | <span class="nw">Out-Null</span></code></td>
+<td>Discard success output.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Windows PowerShell 5.1 uses UTF-16LE for <code>&gt;</code> and <code>&gt;&gt;</code> when creating a file. Use <code><span class="nw">Out-File</span> <span class="nw">-Encoding</span> UTF8</code> when the receiving tool expects UTF-8. For structured data, send objects directly to <code><span class="nw">Export-Csv</span></code>. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_redirection?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on redirection</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1" class="ext" rel="noopener">Character encoding in Windows PowerShell</a></p>
+<h2 id="system-information">System information</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><span class="nw">Get-Date</span></code></td>
+<td>Show the local date and time.</td>
+</tr>
+<tr>
+<td><code>$env:COMPUTERNAME</code></td>
+<td>Show the computer name.</td>
+</tr>
+<tr>
+<td><code>whoami.exe</code></td>
+<td>Show the account running the current shell.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-CimInstance</span> <span class="nw">-ClassName</span> Win32_OperatingSystem | <span class="nw">Select-Object</span> Caption, Version, LastBootUpTime</code></td>
+<td>Show the Windows version and last boot time.</td>
+</tr>
+<tr>
+<td><code><span class="nw">(Get-Date)</span> - <span class="nw">(Get-CimInstance</span> <span class="nw">-ClassName</span> Win32_OperatingSystem).LastBootUpTime</code></td>
+<td>Calculate how long Windows has been running.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-PSDrive</span> <span class="nw">-PSProvider</span> FileSystem</code></td>
+<td>List file system drives and show available space where reported.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-Path</span> . <span class="nw">-Recurse</span> <span class="nw">-File</span> <span class="nw">-Force</span> | <span class="nw">Measure-Object</span> <span class="nw">-Property</span> Length <span class="nw">-Sum</span></code></td>
+<td>Sum the logical sizes, in bytes, of the files you can enumerate under the current folder.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="processes-services-and-jobs">Processes, services, and jobs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><span class="nw">Get-Process</span></code></td>
+<td>List running processes.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Process</span> <span class="nw">-Name</span> explorer</code></td>
+<td>Look up processes by name, omitting <code>.exe</code>.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Process</span> | <span class="nw">Sort-Object</span> WorkingSet64 <span class="nw">-Descending</span> | <span class="nw">Select-Object</span> <span class="nw">-First</span> 5 Id, ProcessName, WorkingSet64</code></td>
+<td>Show the five processes with the largest working sets, measured in bytes.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Stop-Process</span> <span class="nw">-Id</span> 1234 <span class="nw">-WhatIf</span></code></td>
+<td>Preview stopping a process. Replace <code>1234</code> with a process ID you confirmed using <code><span class="nw">Get-Process</span></code>.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Service</span> | <span class="nw">Where-Object</span> { $_.Status <span class="nw">-eq</span> 'Running' }</code></td>
+<td>List running Windows services.</td>
+</tr>
+<tr>
+<td><code>$job = <span class="nw">Start-Job</span> <span class="nw">-ScriptBlock</span> { <span class="nw">Get-Date</span> }</code></td>
+<td>Start a local background job and save its handle.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Job</span></code></td>
+<td>List jobs created in this PowerShell session.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Receive-Job</span> <span class="nw">-Job</span> $job <span class="nw">-Wait</span></code></td>
+<td>Wait for the example job to finish and read its output.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Remove-Job</span> <span class="nw">-Job</span> $job</code></td>
+<td>Remove the completed job from the session’s job list.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A background job has its own PowerShell process. Pass values it needs explicitly as arguments. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_jobs?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on background jobs</a></p>
+<h2 id="file-permissions">File permissions</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><span class="nw">Get-Acl</span> <span class="nw">-LiteralPath</span> '.\notes.txt' | <span class="nw">Format-List</span> Owner, AccessToString</code></td>
+<td>Show the owner and access rules on a file.</td>
+</tr>
+<tr>
+<td><code>icacls.exe '.\notes.txt'</code></td>
+<td>Display the file’s Windows access control entries.</td>
+</tr>
+<tr>
+<td><code>whoami.exe /groups</code></td>
+<td>Show the Windows groups in your current access token.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-ExecutionPolicy</span> <span class="nw">-List</span></code></td>
+<td>Show script execution policy by scope. File access is controlled separately by Windows access rules.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Windows file permissions use access control lists (ACLs). <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-acl?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on Get-Acl</a></p>
+<h2 id="networking">Networking</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><span class="nw">Get-NetIPConfiguration</span></code></td>
+<td>Show IP addresses, gateways, and DNS configuration for usable network interfaces.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Test-Connection</span> <span class="nw">-ComputerName</span> example.com <span class="nw">-Count</span> 4</code></td>
+<td>Send four ICMP echo requests.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Test-NetConnection</span> <span class="nw">-ComputerName</span> example.com <span class="nw">-Port</span> 443</code></td>
+<td>Check whether a TCP connection to port 443 succeeds.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Resolve-DnsName</span> <span class="nw">-Name</span> example.com <span class="nw">-Type</span> A</code></td>
+<td>Look up IPv4 address records for a domain.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-NetTCPConnection</span> <span class="nw">-State</span> Listen | <span class="nw">Select-Object</span> LocalAddress, LocalPort, OwningProcess</code></td>
+<td>Show local TCP listeners and their process IDs.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Invoke-WebRequest</span> <span class="nw">-Uri</span> 'https://example.com/' <span class="nw">-UseBasicParsing</span> <span class="nw">-OutFile</span> '.\example.html'</code></td>
+<td>Save an HTTP response body to a file.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some networking cmdlets depend on Windows modules such as <code>NetTCPIP</code> and <code>DnsClient</code>. Check a command’s availability with <code><span class="nw">Get-Command</span></code>. <a href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection" class="ext" rel="noopener">Microsoft Learn on Test-NetConnection</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-webrequest?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on Invoke-WebRequest</a></p>
+<h2 id="zip-archives">ZIP archives</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><span class="nw">Compress-Archive</span> <span class="nw">-LiteralPath</span> '.\notes.txt', '.\tasks.txt' <span class="nw">-DestinationPath</span> '.\practice.zip'</code></td>
+<td>Create a ZIP archive from the practice files.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Expand-Archive</span> <span class="nw">-LiteralPath</span> '.\practice.zip' <span class="nw">-DestinationPath</span> '.\extracted'</code></td>
+<td>Extract the ZIP archive into a folder.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code><span class="nw">Compress-Archive</span></code> skips hidden files and folders. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.archive/compress-archive?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on Compress-Archive</a></p>
+<h2 id="shell-and-environment">Shell and environment</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Command or key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$PSVersionTable</code></td>
+<td>Show the PowerShell version and edition.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Command</span> <span class="nw">Get-Content</span> <span class="nw">-Syntax</span></code></td>
+<td>Show the available forms of a command.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Help</span> <span class="nw">Get-Content</span> <span class="nw">-Examples</span></code></td>
+<td>Open the command’s local usage examples.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-Alias</span> ls, cat, rm</code></td>
+<td>Show the PowerShell commands these familiar names point to. Use PowerShell parameters with these aliases.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-History</span></code></td>
+<td>List commands recorded by the current PowerShell session.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Get-ChildItem</span> Env:</code></td>
+<td>List environment variable names and values.</td>
+</tr>
+<tr>
+<td><code>$env:Path</code></td>
+<td>Show where Windows looks for executable files.</td>
+</tr>
+<tr>
+<td><code>$env:TUTORIAL_MODE = 'practice'</code></td>
+<td>Set an environment variable for this shell and child processes launched from it.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Remove-Item</span> Env:TUTORIAL_MODE</code></td>
+<td>Remove the practice environment variable from this shell.</td>
+</tr>
+<tr>
+<td><code><span class="nw">Clear-Host</span></code></td>
+<td>Clear the screen.</td>
+</tr>
+<tr>
+<td><strong>Tab</strong>, <strong>Up Arrow</strong>, <strong>Ctrl+C</strong></td>
+<td>Complete input, recall a command, or interrupt an active command.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="package-management">Package management</h2>
+<p>These commands use Windows Package Manager where <code>winget</code> is installed and available. <a href="https://learn.microsoft.com/en-us/windows/package-manager/winget/" class="ext" rel="noopener">Microsoft Learn on WinGet</a></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>winget search PowerToys</code></td>
+<td>Find a package and check its exact identifier.</td>
+</tr>
+<tr>
+<td><code>winget show <span class="nw">--id</span> Microsoft.PowerToys <span class="nw">--exact</span></code></td>
+<td>View package details for the exact identifier.</td>
+</tr>
+<tr>
+<td><code>winget list</code></td>
+<td>List installed apps that WinGet can see.</td>
+</tr>
+<tr>
+<td><code>winget install <span class="nw">--id</span> Microsoft.PowerToys <span class="nw">--exact</span></code></td>
+<td>Install the specified package.</td>
+</tr>
+<tr>
+<td><code>winget upgrade <span class="nw">--id</span> Microsoft.PowerToys <span class="nw">--exact</span></code></td>
+<td>Upgrade the specified package if a newer version is available.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="operators-at-a-glance">Operators at a glance</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Category</th>
+<th>Operators</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arithmetic</td>
+<td><code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code></td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td><code>=</code> <code>+=</code> <code><span class="nw">-=</span></code> <code>*=</code> <code>/=</code> <code>%=</code> <code>++</code> <code><span class="nw">--</span></code></td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td><code><span class="nw">-eq</span></code> <code><span class="nw">-ne</span></code> <code><span class="nw">-gt</span></code> <code><span class="nw">-ge</span></code> <code><span class="nw">-lt</span></code> <code><span class="nw">-le</span></code> (case-sensitive: <code><span class="nw">-ceq</span></code>, <code><span class="nw">-cgt</span></code>, …)</td>
+</tr>
+<tr>
+<td>Matching</td>
+<td><code><span class="nw">-like</span></code> <code><span class="nw">-notlike</span></code> <code><span class="nw">-match</span></code> <code><span class="nw">-notmatch</span></code></td>
+</tr>
+<tr>
+<td>Containment</td>
+<td><code><span class="nw">-contains</span></code> <code><span class="nw">-notcontains</span></code> <code><span class="nw">-in</span></code> <code><span class="nw">-notin</span></code></td>
+</tr>
+<tr>
+<td>Type</td>
+<td><code><span class="nw">-is</span></code> <code><span class="nw">-isnot</span></code> <code><span class="nw">-as</span></code></td>
+</tr>
+<tr>
+<td>Logical</td>
+<td><code><span class="nw">-and</span></code> <code><span class="nw">-or</span></code> <code><span class="nw">-xor</span></code> <code><span class="nw">-not</span></code> <code>!</code></td>
+</tr>
+<tr>
+<td>String</td>
+<td><code><span class="nw">-split</span></code> <code><span class="nw">-join</span></code> <code><span class="nw">-replace</span></code> <code><span class="nw">-f</span></code></td>
+</tr>
+<tr>
+<td>Redirection</td>
+<td><code>&gt;</code> <code>&gt;&gt;</code> <code>2&gt;</code> <code>2&gt;&amp;1</code> <code>*&gt;</code></td>
+</tr>
+<tr>
+<td>Special</td>
+<td><code>|</code> pipeline, <code>&amp;</code> call, <code>.</code> dot-source, <code>..</code> range, <code>::</code> static member, <code>$()</code> subexpression, <code>@()</code> array subexpression, <code>@var</code> splatting</td>
+</tr>
+</tbody>
+</table></div>
+<p>See <a href="control_flow.html#comparison-operators">Control Flow</a> for examples.</p>
+<h2 id="bash-to-powershell">Bash to PowerShell</h2>
+<p>If you know Bash from the companion <a href="https://mosubaga.github.io/bnotes/" class="ext" rel="noopener">Bash notes</a>, this table maps common commands and syntax.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Bash</th>
+<th>PowerShell</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td><code><span class="nw">Get-Location</span></code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cd dir</code></td>
+<td><code><span class="nw">Set-Location</span> dir</code></td>
+<td><code>cd</code> works as an alias.</td>
+</tr>
+<tr>
+<td><code>ls <span class="nw">-la</span></code></td>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-Force</span></code></td>
+<td><code>ls</code> is an alias, but takes PowerShell parameters.</td>
+</tr>
+<tr>
+<td><code>cat file</code></td>
+<td><code><span class="nw">Get-Content</span> file</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>head <span class="nw">-n</span> 5 file</code></td>
+<td><code><span class="nw">Get-Content</span> file <span class="nw">-TotalCount</span> 5</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tail <span class="nw">-f</span> file</code></td>
+<td><code><span class="nw">Get-Content</span> file <span class="nw">-Tail</span> 10 <span class="nw">-Wait</span></code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cp <span class="nw">-r</span> a b</code></td>
+<td><code><span class="nw">Copy-Item</span> a b <span class="nw">-Recurse</span></code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mv a b</code></td>
+<td><code><span class="nw">Move-Item</span> a b</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rm <span class="nw">-rf</span> dir</code></td>
+<td><code><span class="nw">Remove-Item</span> dir <span class="nw">-Recurse</span> <span class="nw">-Force</span></code></td>
+<td>Preview first with <code><span class="nw">-WhatIf</span></code>.</td>
+</tr>
+<tr>
+<td><code>mkdir <span class="nw">-p</span> a/b</code></td>
+<td><code><span class="nw">New-Item</span> <span class="nw">-ItemType</span> Directory <span class="nw">-Path</span> a\b <span class="nw">-Force</span></code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>touch file</code></td>
+<td><code><span class="nw">New-Item</span> <span class="nw">-ItemType</span> File file</code></td>
+<td>Fails if the file exists; add <code><span class="nw">-Force</span></code> to empty it.</td>
+</tr>
+<tr>
+<td><code>find . <span class="nw">-name</span> '*.log'</code></td>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-Recurse</span> <span class="nw">-Filter</span> '*.log'</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>grep <span class="nw">-r</span> pat .</code></td>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-Recurse</span> <span class="nw">-File</span> | <span class="nw">Select-String</span> pat</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sed 's/a/b/g' f</code></td>
+<td><code><span class="nw">(Get-Content</span> f) <span class="nw">-replace</span> 'a', 'b'</code></td>
+<td>See <a href="text.html#sed-tasks-in-powershell">Text &amp; Regex</a>.</td>
+</tr>
+<tr>
+<td><code>awk '{print $1}' f</code></td>
+<td><code><span class="nw">Get-Content</span> f | <span class="nw">ForEach-Object</span> { ($_.Trim() <span class="nw">-split</span> '\s+')[0] }</code></td>
+<td>See <a href="text.html#awk-tasks-in-powershell">Text &amp; Regex</a>.</td>
+</tr>
+<tr>
+<td><code>wc <span class="nw">-l</span> f</code></td>
+<td><code><span class="nw">(Get-Content</span> f | <span class="nw">Measure-Object</span> <span class="nw">-Line).Lines</span></code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sort | uniq</code></td>
+<td><code><span class="nw">Sort-Object</span> <span class="nw">-Unique</span></code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ps aux</code></td>
+<td><code><span class="nw">Get-Process</span></code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>kill 1234</code></td>
+<td><code><span class="nw">Stop-Process</span> <span class="nw">-Id</span> 1234</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>which cmd</code></td>
+<td><code><span class="nw">Get-Command</span> cmd</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>man cmd</code></td>
+<td><code><span class="nw">Get-Help</span> cmd <span class="nw">-Full</span></code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>echo "$HOME"</code></td>
+<td><code>"$HOME"</code> or <code><span class="nw">Write-Output</span> $HOME</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>export VAR=1</code></td>
+<td><code>$env:VAR = '1'</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>echo $?</code></td>
+<td><code>$?</code> and <code>$LASTEXITCODE</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>VAR=$(cmd)</code></td>
+<td><code>$var = cmd</code></td>
+<td>Captures objects, not text.</td>
+</tr>
+<tr>
+<td><code>cmd1 &amp;&amp; cmd2</code></td>
+<td><code>cmd1; if ($?) { cmd2 }</code></td>
+<td><code>&amp;&amp;</code> and <code>||</code> work in PowerShell 7+.</td>
+</tr>
+<tr>
+<td><code>if [ <span class="nw">-f</span> file ]</code></td>
+<td><code>if <span class="nw">(Test-Path</span> file <span class="nw">-PathType</span> Leaf)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>for f in *.txt</code></td>
+<td><code>foreach ($f in <span class="nw">Get-ChildItem</span> *.txt)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>source script.sh</code></td>
+<td><code>. .\script.ps1</code></td>
+<td>Dot-sourcing.</td>
+</tr>
+<tr>
+<td><code>#!/bin/bash</code></td>
+<td>(none)</td>
+<td>The <code>.ps1</code> extension identifies a script.</td>
+</tr>
+<tr>
+<td><code>set <span class="nw">-e</span></code></td>
+<td><code>$ErrorActionPreference = 'Stop'</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>set <span class="nw">-x</span></code></td>
+<td><code><span class="nw">Set-PSDebug</span> <span class="nw">-Trace</span> 1</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>curl <span class="nw">-s</span> URL</code></td>
+<td><code><span class="nw">Invoke-RestMethod</span> URL</code></td>
+<td>Returns parsed objects for JSON.</td>
+</tr>
+<tr>
+<td><code>tar <span class="nw">-czf</span> a.tgz dir</code></td>
+<td><code><span class="nw">Compress-Archive</span> <span class="nw">-Path</span> dir <span class="nw">-DestinationPath</span> a.zip</code></td>
+<td>ZIP, not tar. Windows 10 and later also include <code>tar.exe</code>.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<nav class="pager" aria-label="Previous and next page">
+<a class="pager-link prev" href="debugging.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Errors & Debugging</span></a>
+<a class="pager-link next" href="msdos.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">MS-DOS & cmd.exe</span></a>
+</nav>
+  </main>
+</div>
+<footer class="yk-footer">
+  <div class="yk-container">
+    <p><strong>Windows PowerShell Tutorial</strong> · Tutorial and Reference on Windows PowerShell</p>
+    <p class="footer-note">Examples target Windows PowerShell 5.1 unless marked <em>PowerShell 7+</em>. Command reference: <a class="ext" href="https://learn.microsoft.com/en-us/powershell/" rel="noopener">Microsoft Learn</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

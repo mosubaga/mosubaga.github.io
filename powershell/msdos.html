@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MS-DOS &amp; cmd.exe · Windows PowerShell Tutorial</title>
+    <meta name="description" content="The basics of MS-DOS and the Windows Command Prompt, compared with PowerShell.">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/site.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="js/search-index.js"></script>
+    <script defer src="js/site.js"></script>
+</head>
+<body data-page="msdos">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="yk-header">
+  <div class="yk-container site-bar">
+    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    </button>
+    <div class="site-search" role="search">
+      <label for="search-input" class="visually-hidden">Search the tutorial</label>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
+      <p id="search-status" class="visually-hidden" aria-live="polite"></p>
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+  </div>
+</header>
+<div class="yk-container layout">
+  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+<h2 class="nav-group">Tutorial</h2>
+<ul>
+<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
+<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
+<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
+<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
+<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
+<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
+<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
+<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
+<li><a href="debugging.html"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+</ul>
+<h2 class="nav-group">Reference</h2>
+<ul>
+<li><a href="cheatsheet.html"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
+<li><a href="msdos.html" aria-current="page"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
+<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+</ul>
+  </nav>
+  <main id="main" tabindex="-1">
+<header class="page-head">
+<p class="eyebrow">Reference · Page 12 of 14</p>
+<h1><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> MS-DOS & cmd.exe</h1>
+<p class="lede">The basics of MS-DOS and the Windows Command Prompt, compared with PowerShell.</p>
+</header>
+<nav class="page-toc" aria-labelledby="toc-title">
+<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<ol>
+<li><a href="#a-short-history">A short history</a></li>
+<li><a href="#command-prompt-basics">Command Prompt basics</a></li>
+<li><a href="#batch-files">Batch files</a></li>
+<li><a href="#powershell-versus-ms-dos-and-cmd-exe">PowerShell versus MS-DOS and cmd.exe</a></li>
+<li><a href="#run-one-from-the-other">Run one from the other</a></li>
+<li><a href="#which-one-should-you-use">Which one should you use?</a></li>
+<li><a href="#useful-resources">Useful resources</a></li>
+</ol>
+</nav>
+<div class="content">
+<h2 id="a-short-history">A short history</h2>
+<p><strong>MS-DOS</strong> (Microsoft Disk Operating System) shipped in 1981 with the original IBM PC, where IBM sold it as PC DOS. It was a single-user, single-tasking system: you typed a command at the <code>C:\&gt;</code> prompt, it ran, and the prompt came back. The last stand-alone retail version was MS-DOS 6.22 in 1994. Windows 95, 98 and ME still started on top of a DOS core.</p>
+<p>Modern Windows is built on the <strong>Windows NT</strong> family, which has no DOS inside it. Its <strong>Command Prompt</strong>, <code>cmd.exe</code>, first appeared with Windows NT 3.1 in 1993. It is a native Windows program that deliberately kept the DOS commands and batch-file language, and extended them. When people say "DOS commands" on Windows 10 or 11, they mean <code>cmd.exe</code>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Year</th>
+<th>Milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1981</td>
+<td>MS-DOS 1.0 / PC DOS ships with the IBM PC</td>
+</tr>
+<tr>
+<td>1993</td>
+<td>Windows NT 3.1 introduces <code>cmd.exe</code></td>
+</tr>
+<tr>
+<td>1994</td>
+<td>MS-DOS 6.22, the last stand-alone retail release</td>
+</tr>
+<tr>
+<td>2006</td>
+<td>Windows PowerShell 1.0 released</td>
+</tr>
+<tr>
+<td>2016</td>
+<td>Windows PowerShell 5.1 ships with Windows 10 Anniversary Update and Windows Server 2016</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>PowerShell 7.0, cross-platform, released</td>
+</tr>
+</tbody>
+</table></div>
+<div class="yk-alert info">
+<p><strong><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Old DOS programs</strong></p>
+<p>64-bit Windows cannot run 16-bit DOS programs; for those, use an emulator such as DOSBox. Batch files (<code>.bat</code>, <code>.cmd</code>) and the classic commands still work everywhere in <code>cmd.exe</code>.</p>
+</div>
+<h2 id="command-prompt-basics">Command Prompt basics</h2>
+<p>Open <strong>Start</strong>, type <code>cmd</code>, and press <strong>Enter</strong>. The prompt shows the current drive and folder:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-cmd">C:\Users\Ada&gt;
+</code></pre></div>
+<h3 id="drives-paths-and-names">Drives, paths and names</h3>
+<ul>
+<li>Each disk or partition has a <strong>drive letter</strong> followed by a colon: <code>C:</code>, <code>D:</code>. Type <code>D:</code> to switch drives. (<code>A:</code> and <code>B:</code> were floppy drives.)</li>
+<li>Folders are separated by a <strong>backslash</strong>: <code>C:\Windows\System32</code>.</li>
+<li>Names are <strong>case-insensitive</strong>: <code>DIR</code>, <code>dir</code> and <code>Dir</code> are the same.</li>
+<li>Classic DOS limited names to <strong>8.3</strong> format, such as <code>REPORT~1.TXT</code>. Windows allows long names; quote them if they contain spaces: <code>cd "C:\Program Files"</code>.</li>
+<li>Wildcards: <code>*</code> matches any characters and <code>?</code> matches one character: <code>dir *.txt</code>, <code>del report?.bak</code>.</li>
+<li>Options are <strong>switches</strong> that start with a slash: <code>dir /s /b</code>. Add <code>/?</code> to any command for help: <code>dir /?</code>.</li>
+</ul>
+<h3 id="essential-commands">Essential commands</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DIR</code></td>
+<td>List files and folders</td>
+<td><code>dir /w</code>, <code>dir /s *.log</code>, <code>dir /a:h</code></td>
+</tr>
+<tr>
+<td><code>CD</code> / <code>CHDIR</code></td>
+<td>Show or change the current folder</td>
+<td><code>cd \</code>, <code>cd ..</code>, <code>cd /d D:\Data</code></td>
+</tr>
+<tr>
+<td><code>MD</code> / <code>MKDIR</code></td>
+<td>Create a folder</td>
+<td><code>md Reports</code></td>
+</tr>
+<tr>
+<td><code>RD</code> / <code>RMDIR</code></td>
+<td>Remove a folder</td>
+<td><code>rd /s /q OldStuff</code> (deletes contents!)</td>
+</tr>
+<tr>
+<td><code>COPY</code></td>
+<td>Copy files</td>
+<td><code>copy *.txt D:\Backup</code></td>
+</tr>
+<tr>
+<td><code>XCOPY</code> / <code>ROBOCOPY</code></td>
+<td>Copy folder trees</td>
+<td><code>robocopy C:\Src D:\Dst /E</code></td>
+</tr>
+<tr>
+<td><code>MOVE</code></td>
+<td>Move or rename</td>
+<td><code>move a.txt Archive\</code></td>
+</tr>
+<tr>
+<td><code>REN</code> / <code>RENAME</code></td>
+<td>Rename files</td>
+<td><code>ren *.htm *.html</code></td>
+</tr>
+<tr>
+<td><code>DEL</code> / <code>ERASE</code></td>
+<td>Delete files</td>
+<td><code>del /p *.tmp</code> (asks for each)</td>
+</tr>
+<tr>
+<td><code>TYPE</code></td>
+<td>Show a text file</td>
+<td><code>type readme.txt</code></td>
+</tr>
+<tr>
+<td><code>MORE</code></td>
+<td>Show output one screen at a time</td>
+<td><code>type log.txt | more</code></td>
+</tr>
+<tr>
+<td><code>FIND</code> / <code>FINDSTR</code></td>
+<td>Search text in files</td>
+<td><code>findstr /i /s "error" *.log</code></td>
+</tr>
+<tr>
+<td><code>SORT</code></td>
+<td>Sort lines</td>
+<td><code>sort names.txt</code></td>
+</tr>
+<tr>
+<td><code>CLS</code></td>
+<td>Clear the screen</td>
+<td><code>cls</code></td>
+</tr>
+<tr>
+<td><code>ECHO</code></td>
+<td>Print text</td>
+<td><code>echo Hello</code></td>
+</tr>
+<tr>
+<td><code>SET</code></td>
+<td>Show or set variables</td>
+<td><code>set NAME=Ada</code>, <code>echo %NAME%</code></td>
+</tr>
+<tr>
+<td><code>PATH</code></td>
+<td>Show or set the search path</td>
+<td><code>path</code></td>
+</tr>
+<tr>
+<td><code>VER</code></td>
+<td>Show the Windows version</td>
+<td><code>ver</code></td>
+</tr>
+<tr>
+<td><code>DATE</code> / <code>TIME</code></td>
+<td>Show or set the date and time</td>
+<td><code>date /t</code>, <code>time /t</code></td>
+</tr>
+<tr>
+<td><code>TREE</code></td>
+<td>Draw the folder structure</td>
+<td><code>tree /f</code></td>
+</tr>
+<tr>
+<td><code>ATTRIB</code></td>
+<td>Show or change file attributes</td>
+<td><code>attrib +r important.txt</code></td>
+</tr>
+<tr>
+<td><code>WHERE</code></td>
+<td>Find a program on the path</td>
+<td><code>where notepad</code></td>
+</tr>
+<tr>
+<td><code>TASKLIST</code> / <code>TASKKILL</code></td>
+<td>List or end processes</td>
+<td><code>taskkill /im notepad.exe</code></td>
+</tr>
+<tr>
+<td><code>IPCONFIG</code> / <code>PING</code></td>
+<td>Network information and tests</td>
+<td><code>ipconfig /all</code>, <code>ping example.com</code></td>
+</tr>
+<tr>
+<td><code>HELP</code></td>
+<td>List built-in commands</td>
+<td><code>help</code></td>
+</tr>
+<tr>
+<td><code>EXIT</code></td>
+<td>Close the Command Prompt</td>
+<td><code>exit</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>FINDSTR</code>, <code>ROBOCOPY</code>, <code>WHERE</code>, <code>TASKLIST</code> and <code>TASKKILL</code> came with Windows, not MS-DOS. <code>IPCONFIG</code>, <code>PING</code>, <code>ROBOCOPY</code> and similar are separate programs (<code>.exe</code> files), so they also run from PowerShell unchanged.</p>
+<h3 id="redirection-and-pipes">Redirection and pipes</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dir &gt; files.txt</code></td>
+<td>Write output to a file, replacing it</td>
+</tr>
+<tr>
+<td><code>dir &gt;&gt; files.txt</code></td>
+<td>Append output to a file</td>
+</tr>
+<tr>
+<td><code>sort &lt; names.txt</code></td>
+<td>Read input from a file</td>
+</tr>
+<tr>
+<td><code>dir | find "txt"</code></td>
+<td>Pipe text from one command into another</td>
+</tr>
+<tr>
+<td><code>dir missing 2&gt; err.txt</code></td>
+<td>Redirect errors (cmd.exe only)</td>
+</tr>
+<tr>
+<td><code>dir &gt; all.txt 2&gt;&amp;1</code></td>
+<td>Send output and errors to one file</td>
+</tr>
+<tr>
+<td><code>del temp.txt &gt; nul</code></td>
+<td>Discard output</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pipe passes <strong>text</strong>. <code>find "txt"</code> receives the printed lines from <code>dir</code>, not file information.</p>
+<h2 id="batch-files">Batch files</h2>
+<p>A batch file is a text file with the extension <code>.bat</code> or <code>.cmd</code> that runs commands in order. It is the DOS ancestor of a PowerShell script.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-cmd">@echo off
+rem Copy every .txt file from Documents to a Backup folder
+setlocal
+set &quot;SRC=%USERPROFILE%\Documents&quot;
+set &quot;DEST=%USERPROFILE%\Backup&quot;
+
+if not exist &quot;%DEST%&quot; mkdir &quot;%DEST%&quot;
+
+for %%F in (&quot;%SRC%\*.txt&quot;) do (
+    copy /Y &quot;%%F&quot; &quot;%DEST%\&quot; &gt; nul
+    echo Copied %%~nxF
+)
+
+echo Done.
+endlocal
+</code></pre></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Element</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@echo off</code></td>
+<td>Do not print each command before running it</td>
+</tr>
+<tr>
+<td><code>rem</code> or <code>::</code></td>
+<td>Comment</td>
+</tr>
+<tr>
+<td><code>set "NAME=value"</code></td>
+<td>Set a variable (the quotes keep trailing spaces out)</td>
+</tr>
+<tr>
+<td><code>%NAME%</code></td>
+<td>Read a variable</td>
+</tr>
+<tr>
+<td><code>%1</code> … <code>%9</code>, <code>%*</code></td>
+<td>Arguments passed to the batch file</td>
+</tr>
+<tr>
+<td><code>%~dp0</code></td>
+<td>The folder that contains the batch file</td>
+</tr>
+<tr>
+<td><code>if exist file</code> / <code>if not exist</code></td>
+<td>Test for a file or folder</td>
+</tr>
+<tr>
+<td><code>if "%A%"=="%B%"</code></td>
+<td>Compare strings</td>
+</tr>
+<tr>
+<td><code>if errorlevel 1</code></td>
+<td>True when the last exit code is <strong>1 or higher</strong></td>
+</tr>
+<tr>
+<td><code>goto :label</code> and <code>:label</code></td>
+<td>Jump to a label</td>
+</tr>
+<tr>
+<td><code>call other.bat</code> / <code>call :sub</code></td>
+<td>Run another batch file or a subroutine and come back</td>
+</tr>
+<tr>
+<td><code>for %%F in (*.txt) do ...</code></td>
+<td>Loop over files (<code>%F</code> at the prompt, <code>%%F</code> in a file)</td>
+</tr>
+<tr>
+<td><code>for /f "tokens=1,2 delims=," %%A in (data.csv) do ...</code></td>
+<td>Split lines of a file into fields</td>
+</tr>
+<tr>
+<td><code>set /a N=N+1</code></td>
+<td>Arithmetic</td>
+</tr>
+<tr>
+<td><code>set /p NAME=Your name:</code></td>
+<td>Read input from the user</td>
+</tr>
+<tr>
+<td><code>pause</code></td>
+<td>Wait for a key press</td>
+</tr>
+<tr>
+<td><code>setlocal</code> / <code>endlocal</code></td>
+<td>Keep variable changes local to the script</td>
+</tr>
+<tr>
+<td><code>setlocal enabledelayedexpansion</code> and <code>!VAR!</code></td>
+<td>Read a variable's current value inside a loop</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="exit-codes">Exit codes</h3>
+<p>Programs report success or failure through an exit code, which cmd.exe stores in <code>%ERRORLEVEL%</code>. Zero usually means success.</p>
+<div class="code-example"><pre tabindex="0"><code class="language-cmd">ping -n 1 example.com &gt; nul
+if errorlevel 1 (
+    echo Host unreachable
+) else (
+    echo Host is up
+)
+</code></pre></div>
+<p>PowerShell reads the same value from <code>$LASTEXITCODE</code> after running a native program.</p>
+<h2 id="powershell-versus-ms-dos-and-cmd-exe">PowerShell versus MS-DOS and cmd.exe</h2>
+<h3 id="similarities">Similarities</h3>
+<ul>
+<li>Both are command-line shells with a prompt, a current location and drive letters.</li>
+<li>Both run native programs such as <code>ipconfig.exe</code>, <code>ping.exe</code> and <code>robocopy.exe</code> in the same way.</li>
+<li>Both support wildcards, pipes, redirection with <code>&gt;</code> and <code>&gt;&gt;</code>, and script files.</li>
+<li>Many familiar command names work in PowerShell as <strong>aliases</strong>: <code>dir</code>, <code>cd</code>, <code>copy</code>, <code>del</code>, <code>type</code>, <code>cls</code>, <code>md</code>, <code>ren</code>, <code>move</code>, <code>echo</code>.</li>
+<li>Both are case-insensitive.</li>
+</ul>
+<h3 id="differences">Differences</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Aspect</th>
+<th>MS-DOS / cmd.exe</th>
+<th>PowerShell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What flows through a pipe</td>
+<td>Plain text</td>
+<td>.NET objects with properties</td>
+</tr>
+<tr>
+<td>Command names</td>
+<td>Short and varied: <code>DIR</code>, <code>XCOPY</code>, <code>ATTRIB</code></td>
+<td>Consistent <em>Verb-Noun</em>: <code><span class="nw">Get-ChildItem</span></code>, <code><span class="nw">Copy-Item</span></code></td>
+</tr>
+<tr>
+<td>Options</td>
+<td>Slash switches: <code>/s</code>, <code>/q</code></td>
+<td>Named parameters: <code><span class="nw">-Recurse</span></code>, <code><span class="nw">-Force</span></code></td>
+</tr>
+<tr>
+<td>Help</td>
+<td><code>command /?</code></td>
+<td><code><span class="nw">Get-Help</span> command <span class="nw">-Examples</span></code>, <code><span class="nw">Get-Command</span></code></td>
+</tr>
+<tr>
+<td>Variables</td>
+<td><code>%NAME%</code>, all strings</td>
+<td><code>$name</code>, any type: numbers, dates, arrays, objects</td>
+</tr>
+<tr>
+<td>Environment variables</td>
+<td><code>%PATH%</code></td>
+<td><code>$env:Path</code></td>
+</tr>
+<tr>
+<td>Arithmetic</td>
+<td><code>set /a</code>, integers only</td>
+<td>Full arithmetic, decimals, <code>[math]</code></td>
+</tr>
+<tr>
+<td>Data structures</td>
+<td>None</td>
+<td>Arrays, hashtables, custom objects</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td><code>if</code>, <code>if errorlevel</code>, <code>==</code>, <code>equ</code>/<code>gtr</code></td>
+<td><code>if</code>/<code>elseif</code>/<code>switch</code>, <code><span class="nw">-eq</span></code>, <code><span class="nw">-gt</span></code>, <code><span class="nw">-like</span></code>, <code><span class="nw">-match</span></code></td>
+</tr>
+<tr>
+<td>Loops</td>
+<td><code>for</code>, <code>goto</code></td>
+<td><code>foreach</code>, <code>for</code>, <code>while</code>, <code>do</code>, <code><span class="nw">ForEach-Object</span></code></td>
+</tr>
+<tr>
+<td>Functions</td>
+<td><code>call :label</code> subroutines</td>
+<td>Functions with typed, validated parameters</td>
+</tr>
+<tr>
+<td>Error handling</td>
+<td><code>%ERRORLEVEL%</code></td>
+<td><code>try</code>/<code>catch</code>/<code>finally</code>, <code>$Error</code>, <code>$LASTEXITCODE</code></td>
+</tr>
+<tr>
+<td>Escape character</td>
+<td>Caret <code>^</code></td>
+<td>Backtick <code>`</code></td>
+</tr>
+<tr>
+<td>Script file</td>
+<td><code>.bat</code>, <code>.cmd</code></td>
+<td><code>.ps1</code> (needs an execution policy that allows scripts)</td>
+</tr>
+<tr>
+<td>Text processing</td>
+<td><code>find</code>, <code>findstr</code>, <code>for /f</code></td>
+<td><code><span class="nw">Select-String</span></code>, regex, <code><span class="nw">-split</span></code>, <code><span class="nw">-replace</span></code>, CSV/JSON/XML cmdlets</td>
+</tr>
+<tr>
+<td>System access</td>
+<td>External tools</td>
+<td>Built-in cmdlets for services, registry, events, CIM, web APIs</td>
+</tr>
+<tr>
+<td>Remote management</td>
+<td>External tools</td>
+<td><code><span class="nw">Invoke-Command</span></code>, <code><span class="nw">Enter-PSSession</span></code></td>
+</tr>
+<tr>
+<td>Extensibility</td>
+<td>More <code>.exe</code> programs</td>
+<td>Modules from the PowerShell Gallery, full .NET</td>
+</tr>
+<tr>
+<td>Platforms</td>
+<td>Windows only</td>
+<td>5.1: Windows; 7: Windows, macOS, Linux</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="command-equivalents">Command equivalents</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>cmd.exe</th>
+<th>PowerShell</th>
+<th>PowerShell alias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dir</code></td>
+<td><code><span class="nw">Get-ChildItem</span></code></td>
+<td><code>dir</code>, <code>ls</code>, <code>gci</code></td>
+</tr>
+<tr>
+<td><code>dir /s /b *.txt</code></td>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-Recurse</span> <span class="nw">-Filter</span> *.txt | <span class="nw">Select-Object</span> <span class="nw">-ExpandProperty</span> FullName</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dir /a:h</code></td>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-Force</span></code> (or <code><span class="nw">-Hidden</span></code>)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cd</code> / <code>chdir</code></td>
+<td><code><span class="nw">Set-Location</span></code></td>
+<td><code>cd</code>, <code>sl</code></td>
+</tr>
+<tr>
+<td><code>md</code></td>
+<td><code><span class="nw">New-Item</span> <span class="nw">-ItemType</span> Directory</code></td>
+<td><code>md</code>, <code>mkdir</code></td>
+</tr>
+<tr>
+<td><code>rd /s /q dir</code></td>
+<td><code><span class="nw">Remove-Item</span> dir <span class="nw">-Recurse</span> <span class="nw">-Force</span></code></td>
+<td><code>rd</code>, <code>rmdir</code></td>
+</tr>
+<tr>
+<td><code>copy</code></td>
+<td><code><span class="nw">Copy-Item</span></code></td>
+<td><code>copy</code>, <code>cp</code></td>
+</tr>
+<tr>
+<td><code>xcopy /e</code></td>
+<td><code><span class="nw">Copy-Item</span> <span class="nw">-Recurse</span></code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>move</code></td>
+<td><code><span class="nw">Move-Item</span></code></td>
+<td><code>move</code>, <code>mv</code></td>
+</tr>
+<tr>
+<td><code>ren</code></td>
+<td><code><span class="nw">Rename-Item</span></code></td>
+<td><code>ren</code></td>
+</tr>
+<tr>
+<td><code>del</code></td>
+<td><code><span class="nw">Remove-Item</span></code></td>
+<td><code>del</code>, <code>rm</code>, <code>erase</code></td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code><span class="nw">Get-Content</span></code></td>
+<td><code>type</code>, <code>cat</code>, <code>gc</code></td>
+</tr>
+<tr>
+<td><code>more</code></td>
+<td><code><span class="nw">Out-Host</span> <span class="nw">-Paging</span></code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>find "x" file</code></td>
+<td><code><span class="nw">Select-String</span> <span class="nw">-Pattern</span> 'x' <span class="nw">-Path</span> file <span class="nw">-SimpleMatch</span></code></td>
+<td><code>sls</code></td>
+</tr>
+<tr>
+<td><code>findstr /i /s "error" *.log</code></td>
+<td><code><span class="nw">Get-ChildItem</span> <span class="nw">-Recurse</span> <span class="nw">-Filter</span> *.log | <span class="nw">Select-String</span> error</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sort</code></td>
+<td><code><span class="nw">Sort-Object</span></code></td>
+<td><code>sort</code></td>
+</tr>
+<tr>
+<td><code>cls</code></td>
+<td><code><span class="nw">Clear-Host</span></code></td>
+<td><code>cls</code>, <code>clear</code></td>
+</tr>
+<tr>
+<td><code>echo</code></td>
+<td><code><span class="nw">Write-Output</span></code></td>
+<td><code>echo</code>, <code>write</code></td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td><code><span class="nw">Get-ChildItem</span> Env:</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>set NAME=Ada</code></td>
+<td><code>$env:NAME = 'Ada'</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ver</code></td>
+<td><code>$PSVersionTable</code>, <code>[Environment]::OSVersion</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>date /t</code></td>
+<td><code><span class="nw">Get-Date</span></code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tasklist</code></td>
+<td><code><span class="nw">Get-Process</span></code></td>
+<td><code>ps</code>, <code>gps</code></td>
+</tr>
+<tr>
+<td><code>taskkill /im notepad.exe</code></td>
+<td><code><span class="nw">Stop-Process</span> <span class="nw">-Name</span> notepad</code></td>
+<td><code>kill</code></td>
+</tr>
+<tr>
+<td><code>where notepad</code></td>
+<td><code><span class="nw">Get-Command</span> notepad</code></td>
+<td><code>gcm</code></td>
+</tr>
+<tr>
+<td><code>attrib +r file</code></td>
+<td><code><span class="nw">Set-ItemProperty</span> file <span class="nw">-Name</span> IsReadOnly <span class="nw">-Value</span> $true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ping host</code></td>
+<td><code><span class="nw">Test-Connection</span> host</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>pause</code></td>
+<td><code><span class="nw">Read-Host</span> 'Press Enter to continue'</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>%ERRORLEVEL%</code></td>
+<td><code>$LASTEXITCODE</code> (native programs), <code>$?</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="yk-alert warning">
+<p><strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Aliases, not the old commands</strong></p>
+<p>In PowerShell, <code>dir</code> runs <code><span class="nw">Get-ChildItem</span></code>, so cmd.exe switches do not work: <code>dir /s</code> fails with "Cannot find path 'C:\s'", because <code>/s</code> is taken as a path. Write <code>dir <span class="nw">-Recurse</span></code>. Likewise <code>echo %PATH%</code> prints the literal text <code>%PATH%</code>; write <code>$env:Path</code>.</p>
+</div>
+<h3 id="the-same-task-both-ways">The same task both ways</h3>
+<p><strong>List <code>.log</code> files larger than 1 MB, newest first.</strong> In cmd.exe this needs <code>for</code> loop tricks and string comparisons of sizes; there is no simple, robust one-liner. In PowerShell it is one pipeline:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-ChildItem -Path C:\Logs -Recurse -Filter '*.log' |
+    Where-Object { $_.Length -gt 1MB } |
+    Sort-Object -Property LastWriteTime -Descending |
+    Select-Object -Property FullName, Length, LastWriteTime
+</code></pre></div>
+<p><strong>The backup batch file above, in PowerShell:</strong></p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">$src  = Join-Path -Path $HOME -ChildPath 'Documents'
+$dest = Join-Path -Path $HOME -ChildPath 'Backup'
+New-Item -Path $dest -ItemType Directory -Force | Out-Null
+
+Get-ChildItem -LiteralPath $src -Filter '*.txt' -File | ForEach-Object {
+    Copy-Item -LiteralPath $_.FullName -Destination $dest -Force
+    &quot;Copied $($_.Name)&quot;
+}
+'Done.'
+</code></pre></div>
+<p><strong>Read a CSV file.</strong> cmd.exe splits lines with <code>for /f "tokens=1,2 delims=,"</code>, which breaks on quoted commas and empty fields. PowerShell understands CSV:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-cmd">for /f &quot;skip=1 tokens=1,3 delims=,&quot; %%A in (sales.csv) do echo %%A %%B
+</code></pre></div>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">Import-Csv -Path sales.csv | Select-Object -Property Region, Amount
+</code></pre></div>
+<h2 id="run-one-from-the-other">Run one from the other</h2>
+<p>From <strong>PowerShell</strong>, native programs and batch files run directly. Use <code>cmd /c</code> for commands that are built into cmd.exe, such as <code>dir /s</code> or <code>mklink</code>:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">ipconfig /all                       # a native program: works as is
+.\legacy-backup.bat                 # a batch file in the current folder
+cmd /c 'dir /s /b C:\Windows\*.ini'  # a cmd.exe built-in with its own switches
+cmd /c ver
+</code></pre></div>
+<p>If a native command's arguments confuse PowerShell's parser, put the stop-parsing token <code><span class="nw">--%</span></code> before them, and PowerShell passes the rest of the line through unchanged:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-powershell">icacls.exe --% C:\Data /grant Users:(OI)(CI)R /T /C
+</code></pre></div>
+<p>From <strong>cmd.exe</strong>, start PowerShell with a command or a script file:</p>
+<div class="code-example"><pre tabindex="0"><code class="language-cmd">powershell -NoProfile -Command &quot;Get-Process | Sort-Object CPU -Descending | Select-Object -First 5&quot;
+powershell -NoProfile -ExecutionPolicy Bypass -File &quot;C:\Scripts\Report.ps1&quot;
+</code></pre></div>
+<h2 id="which-one-should-you-use">Which one should you use?</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<thead>
+<tr>
+<th>Use cmd.exe and batch files when…</th>
+<th>Use PowerShell when…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You maintain an existing batch file that works</td>
+<td>You write anything new</td>
+</tr>
+<tr>
+<td>You need a tiny launcher for another program</td>
+<td>You need loops, conditions, functions or error handling</td>
+</tr>
+<tr>
+<td>A tool's documentation gives only cmd syntax and you just need to run it once</td>
+<td>You process files, CSV, JSON, logs or web APIs</td>
+</tr>
+<tr>
+<td>You work in a recovery environment that has only cmd.exe</td>
+<td>You manage services, processes, the registry, events or remote machines</td>
+</tr>
+</tbody>
+</table></div>
+<p>Microsoft continues to ship and support cmd.exe for compatibility, while new management features arrive as PowerShell cmdlets. A practical path is to keep old batch files running and write new automation in PowerShell, calling old tools where they still do the job.</p>
+<h2 id="useful-resources">Useful resources</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands" class="ext" rel="noopener">Windows commands reference</a> (cmd.exe)</li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_parsing?view=powershell-5.1" class="ext" rel="noopener">about_Parsing</a> (how PowerShell reads arguments, including <code><span class="nw">--%</span></code>)</li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/scripting/learn/compatibility-aliases" class="ext" rel="noopener">Compatibility aliases</a></li>
+</ul>
+</div>
+<nav class="pager" aria-label="Previous and next page">
+<a class="pager-link prev" href="cheatsheet.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Cheat Sheet</span></a>
+<a class="pager-link next" href="python_web.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">For Python & Web Devs</span></a>
+</nav>
+  </main>
+</div>
+<footer class="yk-footer">
+  <div class="yk-container">
+    <p><strong>Windows PowerShell Tutorial</strong> · Tutorial and Reference on Windows PowerShell</p>
+    <p class="footer-note">Examples target Windows PowerShell 5.1 unless marked <em>PowerShell 7+</em>. Command reference: <a class="ext" href="https://learn.microsoft.com/en-us/powershell/" rel="noopener">Microsoft Learn</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
