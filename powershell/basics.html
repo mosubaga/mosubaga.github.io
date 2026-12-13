@@ -5,66 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Basic Syntax · Windows PowerShell Tutorial</title>
     <meta name="description" content="Commands, help, variables, quoting, types, arrays, hashtables and user input.">
-    <script>document.documentElement.classList.add('js');</script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script>
+      document.documentElement.classList.add('js');
+      // Pick the sidebar layout before first paint; js/site.js keeps it in sync afterwards
+      if (matchMedia('(min-width: 1001px)').matches) document.documentElement.classList.add('is-wide');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/site.css">
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" integrity="sha384-q/8iVbv95DiFN+l7qeoBwJ0Wju7gozJemMfG3DdxiOR8CfA/2dKvKA3W5t4l/n9t" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" integrity="sha384-s10f61nScVyophx7eDq30HRz4VUaiwMkHFL+yAjwFUh22Dw6ArIevPx07+r0Dgoj" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script defer src="js/search-index.js"></script>
     <script defer src="js/site.js"></script>
 </head>
 <body data-page="basics">
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#page-title">Skip to main content</a>
 <header class="yk-header">
   <div class="yk-container site-bar">
-    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
-    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    <a class="yk-logo" href="index.html"><span class="icon i-terminal" aria-hidden="true"></span> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <span class="icon i-bars" aria-hidden="true"></span> Menu
     </button>
-    <div class="site-search" role="search">
+    <search class="site-search">
       <label for="search-input" class="visually-hidden">Search the tutorial</label>
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="icon i-magnifying-glass" aria-hidden="true"></span>
       <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
       <p id="search-status" class="visually-hidden" aria-live="polite"></p>
       <div id="search-results" class="search-results" hidden></div>
-    </div>
+    </search>
   </div>
 </header>
 <div class="yk-container layout">
-  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+  <nav class="sidebar" aria-label="Site pages">
+    <div id="site-menu" class="site-menu" popover="auto">
 <h2 class="nav-group">Tutorial</h2>
 <ul>
-<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
-<li><a href="basics.html" aria-current="page"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
-<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
-<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
-<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
-<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
-<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
-<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
-<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
-<li><a href="debugging.html"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+<li><a href="index.html"><span class="icon icon-fw i-house" aria-hidden="true"></span> Introduction</a></li>
+<li><a href="basics.html" aria-current="page"><span class="icon icon-fw i-code" aria-hidden="true"></span> Basic Syntax</a></li>
+<li><a href="files.html"><span class="icon icon-fw i-folder-open" aria-hidden="true"></span> Files & Paths</a></li>
+<li><a href="pipeline.html"><span class="icon icon-fw i-diagram-project" aria-hidden="true"></span> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><span class="icon icon-fw i-code-branch" aria-hidden="true"></span> Control Flow</a></li>
+<li><a href="functions.html"><span class="icon icon-fw i-cube" aria-hidden="true"></span> Functions & Scripts</a></li>
+<li><a href="text.html"><span class="icon icon-fw i-filter" aria-hidden="true"></span> Text & Regex</a></li>
+<li><a href="system.html"><span class="icon icon-fw i-microchip" aria-hidden="true"></span> Windows System</a></li>
+<li><a href="best_practices.html"><span class="icon icon-fw i-star" aria-hidden="true"></span> Best Practices</a></li>
+<li><a href="debugging.html"><span class="icon icon-fw i-bug" aria-hidden="true"></span> Errors & Debugging</a></li>
 </ul>
 <h2 class="nav-group">Reference</h2>
 <ul>
-<li><a href="cheatsheet.html"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
-<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
-<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
-<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+<li><a href="cheatsheet.html"><span class="icon icon-fw i-table-list" aria-hidden="true"></span> Cheat Sheet</a></li>
+<li><a href="msdos.html"><span class="icon icon-fw i-floppy-disk" aria-hidden="true"></span> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><span class="icon icon-fw i-python" aria-hidden="true"></span> For Python & Web Devs</a></li>
+<li><a href="database.html"><span class="icon icon-fw i-database" aria-hidden="true"></span> MySQL & PostgreSQL</a></li>
 </ul>
+    </div>
   </nav>
-  <main id="main" tabindex="-1">
+  <main id="main">
 <header class="page-head">
 <p class="eyebrow">Tutorial · Page 2 of 14</p>
-<h1><i class="fa-solid fa-code" aria-hidden="true"></i> Basic Syntax</h1>
+<h1 id="page-title" tabindex="-1"><span class="icon i-code" aria-hidden="true"></span> Basic Syntax</h1>
 <p class="lede">Commands, help, variables, quoting, types, arrays, hashtables and user input.</p>
 </header>
 <nav class="page-toc" aria-labelledby="toc-title">
-<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<h2 id="toc-title" class="toc-title"><span class="icon i-list-ul" aria-hidden="true"></span> On this page</h2>
 <ol>
 <li><a href="#commands-and-parameters">Commands and parameters</a></li>
 <li><a href="#discover-commands-and-read-help">Discover commands and read help</a></li>
@@ -82,10 +89,10 @@
 <div class="content">
 <h2 id="commands-and-parameters">Commands and parameters</h2>
 <p>PowerShell commands are called <strong>cmdlets</strong> (pronounced "command-lets"). Their names follow a <em>Verb-Noun</em> pattern: <code><span class="nw">Get-Process</span></code>, <code><span class="nw">Set-Location</span></code>, <code><span class="nw">New-Item</span></code>, <code><span class="nw">Remove-Item</span></code>. The verb says what happens and the noun says what it happens to.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-ChildItem -Path . -File
+<div class="code-example" data-label="PowerShell example: Commands and parameters"><pre tabindex="0" role="region" aria-label="PowerShell example: Commands and parameters"><code class="language-powershell">Get-ChildItem -Path . -File
 </code></pre></div>
 <p>In that command, <code><span class="nw">Get-ChildItem</span></code> is the cmdlet, <code><span class="nw">-Path</span></code> is a parameter that takes the value <code>.</code> (the current location), and <code><span class="nw">-File</span></code> is a <strong>switch</strong> parameter: it takes no value and simply turns a behavior on.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Commands and parameters" tabindex="0" role="region" aria-label="Table: Commands and parameters"><table class="yk-table">
 <thead>
 <tr>
 <th>Part</th>
@@ -124,7 +131,7 @@
 <p>Commands, parameters and variable names are <strong>case-insensitive</strong>. <code><span class="nw">Get-Date</span></code>, <code><span class="nw">get-date</span></code> and <code><span class="nw">GET-DATE</span></code> all run the same cmdlet.</p>
 <h3 id="common-verbs">Common verbs</h3>
 <p>Learning a dozen verbs lets you guess hundreds of command names. Run <code><span class="nw">Get-Verb</span></code> to see the approved list.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Common verbs" tabindex="0" role="region" aria-label="Table: Common verbs"><table class="yk-table">
 <thead>
 <tr>
 <th>Verb</th>
@@ -177,7 +184,7 @@
 </table></div>
 <h2 id="discover-commands-and-read-help">Discover commands and read help</h2>
 <p>You do not need to memorize commands. PowerShell can tell you what exists and how to use it.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Command -Name '*Service*'
+<div class="code-example" data-label="PowerShell example: Discover commands and read help"><pre tabindex="0" role="region" aria-label="PowerShell example: Discover commands and read help"><code class="language-powershell">Get-Command -Name '*Service*'
 Get-Command -Verb Get -Noun Process
 Get-Command -Name Get-ChildItem -Syntax
 
@@ -188,13 +195,13 @@ Get-Help about_Comparison_Operators
 <p><code><span class="nw">Get-Command</span></code> searches by name, verb or noun. <code><span class="nw">-Syntax</span></code> prints every valid way to call a command. <code><span class="nw">Get-Help</span></code> shows documentation. The <code>about_</code> topics explain concepts rather than single commands; list them with <code><span class="nw">Get-Help</span> about_*</code>.</p>
 <p>If local help is sparse, run <code><span class="nw">Get-Help</span> <span class="nw">Get-ChildItem</span> <span class="nw">-Online</span></code> to open the Microsoft Learn page. To download full local help, run <code><span class="nw">Update-Help</span></code> from a PowerShell window opened with <strong>Run as administrator</strong>; in Windows PowerShell 5.1 it updates help for all users, which needs elevation.</p>
 <p>You can see which module supplies a command and which modules are available. Modules group related commands so you can discover and reuse them.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Command Get-ChildItem | Select-Object Name, Source
+<div class="code-example" data-label="PowerShell example: Discover commands and read help (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Discover commands and read help (2)"><code class="language-powershell">Get-Command Get-ChildItem | Select-Object Name, Source
 Get-Module -ListAvailable | Select-Object Name, Version
 Get-Alias -Name cd, dir
 </code></pre></div>
 <h3 id="aliases">Aliases</h3>
 <p>Aliases are short names for cmdlets. Several exist so that habits from other shells keep working.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Aliases" tabindex="0" role="region" aria-label="Table: Aliases"><table class="yk-table">
 <thead>
 <tr>
 <th>Alias</th>
@@ -246,11 +253,11 @@ Get-Alias -Name cd, dir
 </tbody>
 </table></div>
 <div class="yk-alert warning">
-<p><strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Aliases accept PowerShell parameters, not the old ones</strong></p>
+<p><strong><span class="icon i-triangle-exclamation" aria-hidden="true"></span> Aliases accept PowerShell parameters, not the old ones</strong></p>
 <p><code>ls</code> runs <code><span class="nw">Get-ChildItem</span></code>, so <code>ls <span class="nw">-la</span></code> fails: PowerShell's parameter is <code><span class="nw">-Force</span></code>, not <code><span class="nw">-la</span></code>. Likewise <code>dir /s</code> must become <code>dir <span class="nw">-Recurse</span></code>. Aliases are fine at the prompt, but full names such as <code><span class="nw">Get-ChildItem</span></code> make scripts easier to read.</p>
 </div>
 <h2 id="comments-and-line-breaks">Comments and line breaks</h2>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell"># A single-line comment starts with a hash.
+<div class="code-example" data-label="PowerShell example: Comments and line breaks"><pre tabindex="0" role="region" aria-label="PowerShell example: Comments and line breaks"><code class="language-powershell"># A single-line comment starts with a hash.
 
 &lt;#
   A block comment can span
@@ -260,14 +267,14 @@ Get-Alias -Name cd, dir
 Get-Date   # A comment can also end a line.
 </code></pre></div>
 <p>A command normally ends at the end of the line. A line that ends with a pipe <code>|</code>, an opening brace <code>{</code>, an opening parenthesis <code>(</code> or a comma continues on the next line automatically, so long pipelines read well when you break them after each <code>|</code>:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Process |
+<div class="code-example" data-label="PowerShell example: Comments and line breaks (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Comments and line breaks (2)"><code class="language-powershell">Get-Process |
     Sort-Object -Property CPU -Descending |
     Select-Object -First 3
 </code></pre></div>
 <p>You can also end a line with a backtick <code>`</code> to continue it, but a single invisible space after the backtick breaks the command. <a href="best_practices.html#use-splatting-for-long-commands">Splatting</a> is a cleaner way to spread many parameters over several lines. Use <code>;</code> to put two statements on one line.</p>
 <h2 id="variables">Variables</h2>
 <p>Variables start with <code>$</code>. You do not declare them; assigning a value creates them. A variable can hold any kind of object.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$name = 'PowerShell'
+<div class="code-example" data-label="PowerShell example: Variables"><pre tabindex="0" role="region" aria-label="PowerShell example: Variables"><code class="language-powershell">$name = 'PowerShell'
 $count = 3
 $today = Get-Date          # stores a DateTime object, not text
 $files = Get-ChildItem     # stores an array of file and folder objects
@@ -277,13 +284,13 @@ $today.DayOfWeek
 $files.Count
 </code></pre></div>
 <p>Variable names are case-insensitive and may contain letters, digits and underscores. If a name needs other characters, wrap it in braces: <code>${my var}</code>.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Variable -Name name, count        # inspect variables
+<div class="code-example" data-label="PowerShell example: Variables (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Variables (2)"><code class="language-powershell">Get-Variable -Name name, count        # inspect variables
 Remove-Variable -Name count           # delete one
 Test-Path -Path Variable:\count       # False after removal
 </code></pre></div>
 <h3 id="automatic-variables">Automatic variables</h3>
 <p>PowerShell creates and updates these for you. Do not assign to them.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Automatic variables" tabindex="0" role="region" aria-label="Table: Automatic variables"><table class="yk-table">
 <thead>
 <tr>
 <th>Variable</th>
@@ -340,7 +347,7 @@ Test-Path -Path Variable:\count       # False after removal
 <p>See <code><span class="nw">Get-Help</span> about_Automatic_Variables</code> for the full list.</p>
 <h2 id="strings-and-quoting">Strings and quoting</h2>
 <p>Double-quoted strings <strong>expand</strong> variables. Single-quoted strings keep their text exactly as written. Use <code>$(...)</code> inside a double-quoted string to evaluate an expression, such as a property lookup.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$name = 'PowerShell'
+<div class="code-example" data-label="PowerShell example: Strings and quoting"><pre tabindex="0" role="region" aria-label="PowerShell example: Strings and quoting"><code class="language-powershell">$name = 'PowerShell'
 &quot;Learning $name&quot;            # Learning PowerShell
 'Learning $name'            # Learning $name
 
@@ -350,7 +357,7 @@ $file = Get-Item -Path $PSHOME\powershell.exe
 <p>Without <code>$(...)</code>, <code>"$file.Name"</code> would expand only <code>$file</code> and then print the literal text <code>.Name</code>. A good habit: use single quotes unless you need expansion.</p>
 <h3 id="escape-characters">Escape characters</h3>
 <p>PowerShell's escape character is the backtick <code>`</code>, not the backslash. Backslashes are ordinary characters, which keeps Windows paths simple.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Escape characters" tabindex="0" role="region" aria-label="Table: Escape characters"><table class="yk-table">
 <thead>
 <tr>
 <th>Sequence</th>
@@ -380,13 +387,13 @@ $file = Get-Item -Path $PSHOME\powershell.exe
 </tr>
 </tbody>
 </table></div>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">&quot;Name:`tAda`nRole:`tEngineer&quot;
+<div class="code-example" data-label="PowerShell example: Escape characters"><pre tabindex="0" role="region" aria-label="PowerShell example: Escape characters"><code class="language-powershell">&quot;Name:`tAda`nRole:`tEngineer&quot;
 &quot;Price: `$5&quot;
 'It''s working'
 </code></pre></div>
 <h3 id="here-strings">Here-strings</h3>
 <p>A here-string holds multi-line text. It starts with <code>@"</code> or <code>@'</code> at the end of a line and ends with <code>"@</code> or <code>'@</code> at the <strong>very start</strong> of a line. As with ordinary strings, the double-quoted form expands variables.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$user = $env:USERNAME
+<div class="code-example" data-label="PowerShell example: Here-strings"><pre tabindex="0" role="region" aria-label="PowerShell example: Here-strings"><code class="language-powershell">$user = $env:USERNAME
 $report = @&quot;
 Report for $user
 Generated: $(Get-Date -Format 'yyyy-MM-dd')
@@ -395,14 +402,14 @@ $report
 </code></pre></div>
 <h3 id="formatting-strings">Formatting strings</h3>
 <p>The <code><span class="nw">-f</span></code> format operator fills numbered placeholders. It is handy for padding and number formats.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">'{0} has {1} files' -f 'Docs', 42
+<div class="code-example" data-label="PowerShell example: Formatting strings"><pre tabindex="0" role="region" aria-label="PowerShell example: Formatting strings"><code class="language-powershell">'{0} has {1} files' -f 'Docs', 42
 '{0:N2}' -f 1234.5678          # 1,234.57 (with your culture's separators)
 '{0,-10}|{1,6}' -f 'left', 'right'
 (Get-Date).ToString('yyyy-MM-dd HH:mm')
 </code></pre></div>
 <h2 id="types-and-numbers">Types and numbers</h2>
 <p>Every value has a .NET type. PowerShell picks one automatically, and you can convert ("cast") with a type name in square brackets.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">(42).GetType().FullName          # System.Int32
+<div class="code-example" data-label="PowerShell example: Types and numbers"><pre tabindex="0" role="region" aria-label="PowerShell example: Types and numbers"><code class="language-powershell">(42).GetType().FullName          # System.Int32
 '42'.GetType().FullName          # System.String
 
 [int]'42' + 1                    # 43
@@ -412,10 +419,10 @@ $report
 </code></pre></div>
 <p>When the two sides of <code>+</code> have different types, PowerShell converts the right side to the type of the left side. Cast explicitly when it matters.</p>
 <p>A type constraint on a variable keeps it that type for later assignments:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">[int]$minimumBytes = '10'    # stored as the number 10
+<div class="code-example" data-label="PowerShell example: Types and numbers (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Types and numbers (2)"><code class="language-powershell">[int]$minimumBytes = '10'    # stored as the number 10
 $minimumBytes = 'abc'        # error: cannot convert &quot;abc&quot; to Int32
 </code></pre></div>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Types and numbers" tabindex="0" role="region" aria-label="Table: Types and numbers"><table class="yk-table">
 <thead>
 <tr>
 <th>Type accelerator</th>
@@ -467,7 +474,7 @@ $minimumBytes = 'abc'        # error: cannot convert &quot;abc&quot; to Int32
 </tbody>
 </table></div>
 <h3 id="arithmetic">Arithmetic</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">7 + 2        # 9
+<div class="code-example" data-label="PowerShell example: Arithmetic"><pre tabindex="0" role="region" aria-label="PowerShell example: Arithmetic"><code class="language-powershell">7 + 2        # 9
 7 / 2        # 3.5   (division returns a fraction when needed)
 7 % 2        # 1     (remainder)
 [math]::Floor(7 / 2)     # 3
@@ -478,7 +485,7 @@ $minimumBytes = 'abc'        # error: cannot convert &quot;abc&quot; to Int32
 <p>Casting to <code>[int]</code> rounds to the nearest integer, and exact halves round to the nearest even number: <code>[int]2.5</code> is <code>2</code> and <code>[int]3.5</code> is <code>4</code>. Use <code>[math]::Floor()</code> or <code>[math]::Truncate()</code> when you need to drop the fraction.</p>
 <h2 id="arrays">Arrays</h2>
 <p>An array holds an ordered list. Create one with commas or with the array subexpression <code>@()</code>. Indexes start at zero, and negative indexes count from the end.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$topics = @('Commands', 'Files', 'Pipelines')
+<div class="code-example" data-label="PowerShell example: Arrays"><pre tabindex="0" role="region" aria-label="PowerShell example: Arrays"><code class="language-powershell">$topics = @('Commands', 'Files', 'Pipelines')
 $topics[0]          # Commands
 $topics[-1]         # Pipelines
 $topics.Count       # 3
@@ -491,25 +498,25 @@ $empty = @()
 $numbers = 1..5     # 1, 2, 3, 4, 5
 </code></pre></div>
 <p><code>@(...)</code> always produces an array, even if the command inside returns one item or nothing. That makes <code>.Count</code> reliable:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$logs = @(Get-ChildItem -Path $env:TEMP -Filter '*.log')
+<div class="code-example" data-label="PowerShell example: Arrays (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Arrays (2)"><code class="language-powershell">$logs = @(Get-ChildItem -Path $env:TEMP -Filter '*.log')
 &quot;Found $($logs.Count) log file(s).&quot;
 </code></pre></div>
 <h3 id="iterate-through-an-array">Iterate through an array</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">foreach ($topic in $topics) {
+<div class="code-example" data-label="PowerShell example: Iterate through an array"><pre tabindex="0" role="region" aria-label="PowerShell example: Iterate through an array"><code class="language-powershell">foreach ($topic in $topics) {
     &quot;Topic: $topic&quot;
 }
 
 $topics | ForEach-Object { $_.ToUpper() }
 </code></pre></div>
 <p>Adding with <code>+=</code> copies the whole array each time, which is slow for thousands of items. For large collections, use a list:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$list = [System.Collections.Generic.List[string]]::new()
+<div class="code-example" data-label="PowerShell example: Iterate through an array (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Iterate through an array (2)"><code class="language-powershell">$list = [System.Collections.Generic.List[string]]::new()
 $list.Add('first')
 $list.Add('second')
 $list.Count
 </code></pre></div>
 <h2 id="hashtables">Hashtables</h2>
 <p>A hashtable stores key-value pairs, like a dictionary in Python or an associative array in Bash. Keys are case-insensitive by default.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$settings = @{
+<div class="code-example" data-label="PowerShell example: Hashtables"><pre tabindex="0" role="region" aria-label="PowerShell example: Hashtables"><code class="language-powershell">$settings = @{
     Extension    = '*.txt'
     MinimumBytes = 1
 }
@@ -522,16 +529,16 @@ $settings.Remove('Owner')
 $settings.Keys
 </code></pre></div>
 <p>Iterate over a hashtable with <code>GetEnumerator()</code>:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">foreach ($entry in $settings.GetEnumerator()) {
+<div class="code-example" data-label="PowerShell example: Hashtables (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Hashtables (2)"><code class="language-powershell">foreach ($entry in $settings.GetEnumerator()) {
     &quot;$($entry.Key) = $($entry.Value)&quot;
 }
 </code></pre></div>
 <p>A plain hashtable does not keep keys in the order you wrote them. Use <code>[ordered]</code> when order matters:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$person = [ordered]@{ First = 'Ada'; Last = 'Lovelace'; Born = 1815 }
+<div class="code-example" data-label="PowerShell example: Hashtables (3)"><pre tabindex="0" role="region" aria-label="PowerShell example: Hashtables (3)"><code class="language-powershell">$person = [ordered]@{ First = 'Ada'; Last = 'Lovelace'; Born = 1815 }
 </code></pre></div>
 <h3 id="custom-objects">Custom objects</h3>
 <p>Cast a hashtable to <code>[pscustomobject]</code> to create an object with properties. Custom objects display as tables, sort and filter in the pipeline, and export cleanly to CSV or JSON.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$book = [pscustomobject]@{
+<div class="code-example" data-label="PowerShell example: Custom objects"><pre tabindex="0" role="region" aria-label="PowerShell example: Custom objects"><code class="language-powershell">$book = [pscustomobject]@{
     Title  = 'PowerShell Cookbook'
     Author = 'Lee Holmes'
     Pages  = 900
@@ -543,7 +550,7 @@ $book | Format-List
 <h2 id="input-and-output">Input and output</h2>
 <h3 id="read-input-from-the-user">Read input from the user</h3>
 <p><code><span class="nw">Read-Host</span></code> prompts the user and returns what they type as a string.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$name = Read-Host -Prompt 'What is your name'
+<div class="code-example" data-label="PowerShell example: Read input from the user"><pre tabindex="0" role="region" aria-label="PowerShell example: Read input from the user"><code class="language-powershell">$name = Read-Host -Prompt 'What is your name'
 &quot;Hello, $name!&quot;
 
 $age = [int](Read-Host -Prompt 'How old are you')
@@ -552,7 +559,7 @@ $age = [int](Read-Host -Prompt 'How old are you')
 <p>Use <code><span class="nw">Read-Host</span> <span class="nw">-AsSecureString</span></code> for secrets so the typed characters are hidden. For scripts, prefer <a href="functions.html#script-parameters">parameters</a> over <code><span class="nw">Read-Host</span></code>, so the script can also run unattended.</p>
 <h3 id="write-output">Write output</h3>
 <p>Any value that a command or expression produces and that you do not assign or discard goes to the <strong>success output</strong>. That is the stream the pipeline uses.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">'This goes to the pipeline'               # implicit output
+<div class="code-example" data-label="PowerShell example: Write output"><pre tabindex="0" role="region" aria-label="PowerShell example: Write output"><code class="language-powershell">'This goes to the pipeline'               # implicit output
 Write-Output 'So does this'               # explicit output
 
 Write-Host 'Colored text for the screen' -ForegroundColor Cyan
@@ -568,7 +575,7 @@ Write-Verbose 'Shown only with -Verbose'  # see Functions
 </ol>
 <details class="solution">
 <summary>Show solutions</summary>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Command -Noun Item
+<div class="code-example" data-label="PowerShell example: Practice"><pre tabindex="0" role="region" aria-label="PowerShell example: Practice"><code class="language-powershell">Get-Command -Noun Item
 
 $today = Get-Date
 $today.Year
@@ -586,8 +593,8 @@ foreach ($t in $tools.GetEnumerator()) { &quot;$($t.Key): $($t.Value)&quot; }
 </ul>
 </div>
 <nav class="pager" aria-label="Previous and next page">
-<a class="pager-link prev" href="index.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Introduction</span></a>
-<a class="pager-link next" href="files.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Files & Paths</span></a>
+<a class="pager-link prev" href="index.html" rel="prev"><span class="pager-dir"><span class="icon i-arrow-left" aria-hidden="true"></span> Previous</span><span class="pager-title">Introduction</span></a>
+<a class="pager-link next" href="files.html" rel="next"><span class="pager-dir">Next <span class="icon i-arrow-right" aria-hidden="true"></span></span><span class="pager-title">Files & Paths</span></a>
 </nav>
   </main>
 </div>

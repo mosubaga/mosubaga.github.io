@@ -5,66 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cheat Sheet · Windows PowerShell Tutorial</title>
     <meta name="description" content="Commands grouped by task, plus a Bash-to-PowerShell lookup table.">
-    <script>document.documentElement.classList.add('js');</script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script>
+      document.documentElement.classList.add('js');
+      // Pick the sidebar layout before first paint; js/site.js keeps it in sync afterwards
+      if (matchMedia('(min-width: 1001px)').matches) document.documentElement.classList.add('is-wide');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/site.css">
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" integrity="sha384-q/8iVbv95DiFN+l7qeoBwJ0Wju7gozJemMfG3DdxiOR8CfA/2dKvKA3W5t4l/n9t" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" integrity="sha384-s10f61nScVyophx7eDq30HRz4VUaiwMkHFL+yAjwFUh22Dw6ArIevPx07+r0Dgoj" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script defer src="js/search-index.js"></script>
     <script defer src="js/site.js"></script>
 </head>
 <body data-page="cheatsheet">
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#page-title">Skip to main content</a>
 <header class="yk-header">
   <div class="yk-container site-bar">
-    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
-    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    <a class="yk-logo" href="index.html"><span class="icon i-terminal" aria-hidden="true"></span> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <span class="icon i-bars" aria-hidden="true"></span> Menu
     </button>
-    <div class="site-search" role="search">
+    <search class="site-search">
       <label for="search-input" class="visually-hidden">Search the tutorial</label>
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="icon i-magnifying-glass" aria-hidden="true"></span>
       <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
       <p id="search-status" class="visually-hidden" aria-live="polite"></p>
       <div id="search-results" class="search-results" hidden></div>
-    </div>
+    </search>
   </div>
 </header>
 <div class="yk-container layout">
-  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+  <nav class="sidebar" aria-label="Site pages">
+    <div id="site-menu" class="site-menu" popover="auto">
 <h2 class="nav-group">Tutorial</h2>
 <ul>
-<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
-<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
-<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
-<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
-<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
-<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
-<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
-<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
-<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
-<li><a href="debugging.html"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+<li><a href="index.html"><span class="icon icon-fw i-house" aria-hidden="true"></span> Introduction</a></li>
+<li><a href="basics.html"><span class="icon icon-fw i-code" aria-hidden="true"></span> Basic Syntax</a></li>
+<li><a href="files.html"><span class="icon icon-fw i-folder-open" aria-hidden="true"></span> Files & Paths</a></li>
+<li><a href="pipeline.html"><span class="icon icon-fw i-diagram-project" aria-hidden="true"></span> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><span class="icon icon-fw i-code-branch" aria-hidden="true"></span> Control Flow</a></li>
+<li><a href="functions.html"><span class="icon icon-fw i-cube" aria-hidden="true"></span> Functions & Scripts</a></li>
+<li><a href="text.html"><span class="icon icon-fw i-filter" aria-hidden="true"></span> Text & Regex</a></li>
+<li><a href="system.html"><span class="icon icon-fw i-microchip" aria-hidden="true"></span> Windows System</a></li>
+<li><a href="best_practices.html"><span class="icon icon-fw i-star" aria-hidden="true"></span> Best Practices</a></li>
+<li><a href="debugging.html"><span class="icon icon-fw i-bug" aria-hidden="true"></span> Errors & Debugging</a></li>
 </ul>
 <h2 class="nav-group">Reference</h2>
 <ul>
-<li><a href="cheatsheet.html" aria-current="page"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
-<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
-<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
-<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+<li><a href="cheatsheet.html" aria-current="page"><span class="icon icon-fw i-table-list" aria-hidden="true"></span> Cheat Sheet</a></li>
+<li><a href="msdos.html"><span class="icon icon-fw i-floppy-disk" aria-hidden="true"></span> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><span class="icon icon-fw i-python" aria-hidden="true"></span> For Python & Web Devs</a></li>
+<li><a href="database.html"><span class="icon icon-fw i-database" aria-hidden="true"></span> MySQL & PostgreSQL</a></li>
 </ul>
+    </div>
   </nav>
-  <main id="main" tabindex="-1">
+  <main id="main">
 <header class="page-head">
 <p class="eyebrow">Reference · Page 11 of 14</p>
-<h1><i class="fa-solid fa-table-list" aria-hidden="true"></i> Cheat Sheet</h1>
+<h1 id="page-title" tabindex="-1"><span class="icon i-table-list" aria-hidden="true"></span> Cheat Sheet</h1>
 <p class="lede">Commands grouped by task, plus a Bash-to-PowerShell lookup table.</p>
 </header>
 <nav class="page-toc" aria-labelledby="toc-title">
-<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<h2 id="toc-title" class="toc-title"><span class="icon i-list-ul" aria-hidden="true"></span> On this page</h2>
 <ol>
 <li><a href="#files-and-directories">Files and directories</a></li>
 <li><a href="#read-files">Read files</a></li>
@@ -84,7 +91,7 @@
 <div class="content">
 <p>Use this reference to look up commands by task. Examples that use <code>'.\notes.txt'</code> or <code>'.\tasks.txt'</code> can run in the <a href="files.html#set-up-a-practice-folder">practice folder</a>. Substitute your own paths, process IDs, or hosts when applying them elsewhere. The layout follows the task groupings in <a href="https://mosubaga.github.io/qcheatsheet/linuxcommands.html" class="ext" rel="noopener">QuickCheat’s Linux Commands reference</a>.</p>
 <h2 id="files-and-directories">Files and directories</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Files and directories" tabindex="0" role="region" aria-label="Table: Files and directories"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -143,7 +150,7 @@
 </tbody>
 </table></div>
 <h2 id="read-files">Read files</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Read files" tabindex="0" role="region" aria-label="Table: Read files"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -182,7 +189,7 @@
 </tbody>
 </table></div>
 <h2 id="process-text">Process text</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Process text" tabindex="0" role="region" aria-label="Table: Process text"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -213,7 +220,7 @@
 </tbody>
 </table></div>
 <h2 id="pipelines-and-redirection">Pipelines and redirection</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Pipelines and redirection" tabindex="0" role="region" aria-label="Table: Pipelines and redirection"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -257,7 +264,7 @@
 </table></div>
 <p>Windows PowerShell 5.1 uses UTF-16LE for <code>&gt;</code> and <code>&gt;&gt;</code> when creating a file. Use <code><span class="nw">Out-File</span> <span class="nw">-Encoding</span> UTF8</code> when the receiving tool expects UTF-8. For structured data, send objects directly to <code><span class="nw">Export-Csv</span></code>. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_redirection?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on redirection</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1" class="ext" rel="noopener">Character encoding in Windows PowerShell</a></p>
 <h2 id="system-information">System information</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: System information" tabindex="0" role="region" aria-label="Table: System information"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -296,7 +303,7 @@
 </tbody>
 </table></div>
 <h2 id="processes-services-and-jobs">Processes, services, and jobs</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Processes, services, and jobs" tabindex="0" role="region" aria-label="Table: Processes, services, and jobs"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -344,7 +351,7 @@
 </table></div>
 <p>A background job has its own PowerShell process. Pass values it needs explicitly as arguments. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_jobs?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on background jobs</a></p>
 <h2 id="file-permissions">File permissions</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: File permissions" tabindex="0" role="region" aria-label="Table: File permissions"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -372,7 +379,7 @@
 </table></div>
 <p>Windows file permissions use access control lists (ACLs). <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-acl?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on Get-Acl</a></p>
 <h2 id="networking">Networking</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Networking" tabindex="0" role="region" aria-label="Table: Networking"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -408,7 +415,7 @@
 </table></div>
 <p>Some networking cmdlets depend on Windows modules such as <code>NetTCPIP</code> and <code>DnsClient</code>. Check a command’s availability with <code><span class="nw">Get-Command</span></code>. <a href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection" class="ext" rel="noopener">Microsoft Learn on Test-NetConnection</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-webrequest?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on Invoke-WebRequest</a></p>
 <h2 id="zip-archives">ZIP archives</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: ZIP archives" tabindex="0" role="region" aria-label="Table: ZIP archives"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -428,7 +435,7 @@
 </table></div>
 <p><code><span class="nw">Compress-Archive</span></code> skips hidden files and folders. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.archive/compress-archive?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on Compress-Archive</a></p>
 <h2 id="shell-and-environment">Shell and environment</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Shell and environment" tabindex="0" role="region" aria-label="Table: Shell and environment"><table class="yk-table">
 <thead>
 <tr>
 <th>Command or key</th>
@@ -484,7 +491,7 @@
 </table></div>
 <h2 id="package-management">Package management</h2>
 <p>These commands use Windows Package Manager where <code>winget</code> is installed and available. <a href="https://learn.microsoft.com/en-us/windows/package-manager/winget/" class="ext" rel="noopener">Microsoft Learn on WinGet</a></p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Package management" tabindex="0" role="region" aria-label="Table: Package management"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -515,7 +522,7 @@
 </tbody>
 </table></div>
 <h2 id="operators-at-a-glance">Operators at a glance</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Operators at a glance" tabindex="0" role="region" aria-label="Table: Operators at a glance"><table class="yk-table">
 <thead>
 <tr>
 <th>Category</th>
@@ -568,7 +575,7 @@
 <p>See <a href="control_flow.html#comparison-operators">Control Flow</a> for examples.</p>
 <h2 id="bash-to-powershell">Bash to PowerShell</h2>
 <p>If you know Bash from the companion <a href="https://mosubaga.github.io/bnotes/" class="ext" rel="noopener">Bash notes</a>, this table maps common commands and syntax.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Bash to PowerShell" tabindex="0" role="region" aria-label="Table: Bash to PowerShell"><table class="yk-table">
 <thead>
 <tr>
 <th>Bash</th>
@@ -751,8 +758,8 @@
 </table></div>
 </div>
 <nav class="pager" aria-label="Previous and next page">
-<a class="pager-link prev" href="debugging.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Errors & Debugging</span></a>
-<a class="pager-link next" href="msdos.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">MS-DOS & cmd.exe</span></a>
+<a class="pager-link prev" href="debugging.html" rel="prev"><span class="pager-dir"><span class="icon i-arrow-left" aria-hidden="true"></span> Previous</span><span class="pager-title">Errors & Debugging</span></a>
+<a class="pager-link next" href="msdos.html" rel="next"><span class="pager-dir">Next <span class="icon i-arrow-right" aria-hidden="true"></span></span><span class="pager-title">MS-DOS & cmd.exe</span></a>
 </nav>
   </main>
 </div>

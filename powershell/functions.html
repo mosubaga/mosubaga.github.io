@@ -5,66 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Functions &amp; Scripts · Windows PowerShell Tutorial</title>
     <meta name="description" content="Write functions with parameters, accept pipeline input, and package them as scripts.">
-    <script>document.documentElement.classList.add('js');</script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script>
+      document.documentElement.classList.add('js');
+      // Pick the sidebar layout before first paint; js/site.js keeps it in sync afterwards
+      if (matchMedia('(min-width: 1001px)').matches) document.documentElement.classList.add('is-wide');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/site.css">
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" integrity="sha384-q/8iVbv95DiFN+l7qeoBwJ0Wju7gozJemMfG3DdxiOR8CfA/2dKvKA3W5t4l/n9t" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" integrity="sha384-s10f61nScVyophx7eDq30HRz4VUaiwMkHFL+yAjwFUh22Dw6ArIevPx07+r0Dgoj" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script defer src="js/search-index.js"></script>
     <script defer src="js/site.js"></script>
 </head>
 <body data-page="functions">
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#page-title">Skip to main content</a>
 <header class="yk-header">
   <div class="yk-container site-bar">
-    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
-    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    <a class="yk-logo" href="index.html"><span class="icon i-terminal" aria-hidden="true"></span> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <span class="icon i-bars" aria-hidden="true"></span> Menu
     </button>
-    <div class="site-search" role="search">
+    <search class="site-search">
       <label for="search-input" class="visually-hidden">Search the tutorial</label>
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="icon i-magnifying-glass" aria-hidden="true"></span>
       <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
       <p id="search-status" class="visually-hidden" aria-live="polite"></p>
       <div id="search-results" class="search-results" hidden></div>
-    </div>
+    </search>
   </div>
 </header>
 <div class="yk-container layout">
-  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+  <nav class="sidebar" aria-label="Site pages">
+    <div id="site-menu" class="site-menu" popover="auto">
 <h2 class="nav-group">Tutorial</h2>
 <ul>
-<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
-<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
-<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
-<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
-<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
-<li><a href="functions.html" aria-current="page"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
-<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
-<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
-<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
-<li><a href="debugging.html"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+<li><a href="index.html"><span class="icon icon-fw i-house" aria-hidden="true"></span> Introduction</a></li>
+<li><a href="basics.html"><span class="icon icon-fw i-code" aria-hidden="true"></span> Basic Syntax</a></li>
+<li><a href="files.html"><span class="icon icon-fw i-folder-open" aria-hidden="true"></span> Files & Paths</a></li>
+<li><a href="pipeline.html"><span class="icon icon-fw i-diagram-project" aria-hidden="true"></span> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><span class="icon icon-fw i-code-branch" aria-hidden="true"></span> Control Flow</a></li>
+<li><a href="functions.html" aria-current="page"><span class="icon icon-fw i-cube" aria-hidden="true"></span> Functions & Scripts</a></li>
+<li><a href="text.html"><span class="icon icon-fw i-filter" aria-hidden="true"></span> Text & Regex</a></li>
+<li><a href="system.html"><span class="icon icon-fw i-microchip" aria-hidden="true"></span> Windows System</a></li>
+<li><a href="best_practices.html"><span class="icon icon-fw i-star" aria-hidden="true"></span> Best Practices</a></li>
+<li><a href="debugging.html"><span class="icon icon-fw i-bug" aria-hidden="true"></span> Errors & Debugging</a></li>
 </ul>
 <h2 class="nav-group">Reference</h2>
 <ul>
-<li><a href="cheatsheet.html"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
-<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
-<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
-<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+<li><a href="cheatsheet.html"><span class="icon icon-fw i-table-list" aria-hidden="true"></span> Cheat Sheet</a></li>
+<li><a href="msdos.html"><span class="icon icon-fw i-floppy-disk" aria-hidden="true"></span> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><span class="icon icon-fw i-python" aria-hidden="true"></span> For Python & Web Devs</a></li>
+<li><a href="database.html"><span class="icon icon-fw i-database" aria-hidden="true"></span> MySQL & PostgreSQL</a></li>
 </ul>
+    </div>
   </nav>
-  <main id="main" tabindex="-1">
+  <main id="main">
 <header class="page-head">
 <p class="eyebrow">Tutorial · Page 6 of 14</p>
-<h1><i class="fa-solid fa-cube" aria-hidden="true"></i> Functions & Scripts</h1>
+<h1 id="page-title" tabindex="-1"><span class="icon i-cube" aria-hidden="true"></span> Functions & Scripts</h1>
 <p class="lede">Write functions with parameters, accept pipeline input, and package them as scripts.</p>
 </header>
 <nav class="page-toc" aria-labelledby="toc-title">
-<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<h2 id="toc-title" class="toc-title"><span class="icon i-list-ul" aria-hidden="true"></span> On this page</h2>
 <ol>
 <li><a href="#defining-functions">Defining functions</a></li>
 <li><a href="#parameters">Parameters</a></li>
@@ -83,7 +90,7 @@
 <div class="content">
 <h2 id="defining-functions">Defining functions</h2>
 <p>A function gives a name to a block of code. After you define it, you run it like any other command.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Get-Greeting {
+<div class="code-example" data-label="PowerShell example: Defining functions"><pre tabindex="0" role="region" aria-label="PowerShell example: Defining functions"><code class="language-powershell">function Get-Greeting {
     'Hello from a function!'
 }
 
@@ -92,7 +99,7 @@ Get-Greeting
 <p>Name your functions with an approved verb and a singular noun, as cmdlets are named: <code><span class="nw">Get-Greeting</span></code>, <code><span class="nw">Test-NonEmptyFile</span></code>, <code><span class="nw">Export-Report</span></code>. Run <code><span class="nw">Get-Verb</span></code> to see the approved verbs. A function defined at the prompt lasts until you close the window; to keep it, save it in a script, a module or your <a href="#your-profile">profile</a>.</p>
 <h2 id="parameters">Parameters</h2>
 <p>Declare parameters in a <code>param()</code> block at the top of the function. Each parameter is a variable, and it can have a type and a default value.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Get-Greeting {
+<div class="code-example" data-label="PowerShell example: Parameters"><pre tabindex="0" role="region" aria-label="PowerShell example: Parameters"><code class="language-powershell">function Get-Greeting {
     param(
         [string]$Name = 'World',
         [int]$Times = 1
@@ -109,12 +116,12 @@ Get-Greeting -Name 'Ada' -Times 3
 Get-Greeting 'Ada' 3          # positional: in declaration order
 </code></pre></div>
 <div class="yk-alert error">
-<p><strong><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Call functions like commands, not like methods</strong></p>
+<p><strong><span class="icon i-circle-exclamation" aria-hidden="true"></span> Call functions like commands, not like methods</strong></p>
 <p>Separate arguments with spaces, without parentheses or commas. <code><span class="nw">Get-Greeting('Ada',</span> 3)</code> passes <strong>one</strong> argument, the array <code>'Ada', 3</code>, to <code><span class="nw">-Name</span></code>. Write <code><span class="nw">Get-Greeting</span> <span class="nw">-Name</span> 'Ada' <span class="nw">-Times</span> 3</code>.</p>
 </div>
 <h3 id="parameter-attributes-and-validation">Parameter attributes and validation</h3>
 <p>Attributes make PowerShell check the input for you and produce clear error messages.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function New-Ticket {
+<div class="code-example" data-label="PowerShell example: Parameter attributes and validation"><pre tabindex="0" role="region" aria-label="PowerShell example: Parameter attributes and validation"><code class="language-powershell">function New-Ticket {
     param(
         [Parameter(Mandatory)]
         [ValidateNotNullOrEmpty()]
@@ -144,7 +151,7 @@ New-Ticket -Title 'Printer offline' -Priority Low
 New-Ticket -Title 'Server down' -Urgent
 New-Ticket -Title 'Typo' -Priority Medium     # error: not in the ValidateSet
 </code></pre></div>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Parameter attributes and validation" tabindex="0" role="region" aria-label="Table: Parameter attributes and validation"><table class="yk-table">
 <thead>
 <tr>
 <th>Attribute</th>
@@ -181,12 +188,12 @@ New-Ticket -Title 'Typo' -Priority Medium     # error: not in the ValidateSet
 <p>A <code>[switch]</code> parameter is either present or absent. Inside the function, test it with <code>if ($Urgent)</code>.</p>
 <h3 id="unnamed-arguments-args">Unnamed arguments: $args</h3>
 <p>A function without a <code>param()</code> block receives its arguments in the automatic <code>$args</code> array. This is handy for tiny helpers, but named parameters are clearer.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Show-Args { &quot;You passed $($args.Count) argument(s): $args&quot; }
+<div class="code-example" data-label="PowerShell example: Unnamed arguments: $args"><pre tabindex="0" role="region" aria-label="PowerShell example: Unnamed arguments: $args"><code class="language-powershell">function Show-Args { &quot;You passed $($args.Count) argument(s): $args&quot; }
 Show-Args one two three
 </code></pre></div>
 <h2 id="return-values">Return values</h2>
 <p>This is the biggest difference from other languages: <strong>every value a function outputs is returned</strong>, not only the one after <code>return</code>. Anything not assigned, cast to <code>[void]</code> or piped to <code><span class="nw">Out-Null</span></code> becomes part of the result.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Get-Square {
+<div class="code-example" data-label="PowerShell example: Return values"><pre tabindex="0" role="region" aria-label="PowerShell example: Return values"><code class="language-powershell">function Get-Square {
     param([int]$Number)
     $Number * $Number          # output: this is the return value
 }
@@ -200,12 +207,12 @@ function Get-Broken {
 Get-Broken                     # 0, done
 </code></pre></div>
 <p>Fix accidental output by discarding it:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">[void]$list.Add('a')
+<div class="code-example" data-label="PowerShell example: Return values (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Return values (2)"><code class="language-powershell">[void]$list.Add('a')
 $list.Add('a') | Out-Null
 $null = $list.Add('a')
 </code></pre></div>
 <p><code>return</code> ends the function early. <code>return $value</code> is the same as writing <code>$value</code> and then <code>return</code>.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Test-Even {
+<div class="code-example" data-label="PowerShell example: Return values (3)"><pre tabindex="0" role="region" aria-label="PowerShell example: Return values (3)"><code class="language-powershell">function Test-Even {
     param([int]$Number)
     if ($Number % 2 -eq 0) { return $true }
     $false
@@ -213,7 +220,7 @@ $null = $list.Add('a')
 </code></pre></div>
 <h3 id="returning-several-values">Returning several values</h3>
 <p>Return an object with named properties instead of a loose list of values. The caller can then pick what it needs.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Get-FolderStats {
+<div class="code-example" data-label="PowerShell example: Returning several values"><pre tabindex="0" role="region" aria-label="PowerShell example: Returning several values"><code class="language-powershell">function Get-FolderStats {
     param([Parameter(Mandatory)][string]$Path)
 
     $files = @(Get-ChildItem -LiteralPath $Path -File -Recurse -ErrorAction SilentlyContinue)
@@ -229,19 +236,19 @@ $stats.FileCount
 </code></pre></div>
 <h2 id="variable-scope">Variable scope</h2>
 <p>Variables created inside a function are <strong>local</strong>: they disappear when the function ends and do not change variables of the same name outside it.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$count = 10
+<div class="code-example" data-label="PowerShell example: Variable scope"><pre tabindex="0" role="region" aria-label="PowerShell example: Variable scope"><code class="language-powershell">$count = 10
 function Set-Count { $count = 99; &quot;Inside: $count&quot; }
 Set-Count          # Inside: 99
 &quot;Outside: $count&quot;  # Outside: 10
 </code></pre></div>
 <p>A function can <em>read</em> variables from the caller's scope, but relying on that makes code hard to follow. Pass values in as parameters instead. When a script really needs shared state, use the <code>$script:</code> scope modifier:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$script:callCount = 0
+<div class="code-example" data-label="PowerShell example: Variable scope (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Variable scope (2)"><code class="language-powershell">$script:callCount = 0
 function Invoke-Counted {
     $script:callCount++
     &quot;Called $script:callCount time(s)&quot;
 }
 </code></pre></div>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Variable scope" tabindex="0" role="region" aria-label="Table: Variable scope"><table class="yk-table">
 <thead>
 <tr>
 <th>Modifier</th>
@@ -269,7 +276,7 @@ function Invoke-Counted {
 </table></div>
 <h2 id="pipeline-input">Pipeline input</h2>
 <p>To make a function accept pipeline input, mark a parameter with <code>ValueFromPipeline</code> and put the per-item code in a <code>process</code> block. <code>begin</code> runs once before the first item and <code>end</code> runs once after the last.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Measure-Word {
+<div class="code-example" data-label="PowerShell example: Pipeline input"><pre tabindex="0" role="region" aria-label="PowerShell example: Pipeline input"><code class="language-powershell">function Measure-Word {
     param(
         [Parameter(Mandatory, ValueFromPipeline)]
         [string]$Text
@@ -290,7 +297,7 @@ Measure-Word -Text 'works without the pipeline too'
 <p><code>ValueFromPipelineByPropertyName</code> binds a property with the same name as the parameter. With it, <code><span class="nw">Get-ChildItem</span> | <span class="nw">Your-Function</span></code> fills a <code>$FullName</code> or <code>$Length</code> parameter from each file.</p>
 <h2 id="advanced-functions">Advanced functions</h2>
 <p>Add <code>[CmdletBinding()]</code> above <code>param()</code> to turn a function into an <strong>advanced function</strong>. It then supports the common parameters every cmdlet has, such as <code><span class="nw">-Verbose</span></code>, <code><span class="nw">-Debug</span></code>, <code><span class="nw">-ErrorAction</span></code> and <code><span class="nw">-WarningAction</span></code>.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Remove-OldFile {
+<div class="code-example" data-label="PowerShell example: Advanced functions"><pre tabindex="0" role="region" aria-label="PowerShell example: Advanced functions"><code class="language-powershell">function Remove-OldFile {
     [CmdletBinding(SupportsShouldProcess)]
     param(
         [Parameter(Mandatory)]
@@ -316,7 +323,7 @@ Remove-OldFile -Path $env:TEMP -Days 90 -WhatIf -Verbose
 <p><code>SupportsShouldProcess</code> adds <code><span class="nw">-WhatIf</span></code> and <code><span class="nw">-Confirm</span></code> to your function. Wrap every change in <code>$PSCmdlet.ShouldProcess()</code> and your function previews safely, just like <code><span class="nw">Remove-Item</span> <span class="nw">-WhatIf</span></code>.</p>
 <h3 id="comment-based-help">Comment-based help</h3>
 <p>A specially formatted comment at the top of a function becomes its <code><span class="nw">Get-Help</span></code> page.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Test-NonEmptyFile {
+<div class="code-example" data-label="PowerShell example: Comment-based help"><pre tabindex="0" role="region" aria-label="PowerShell example: Comment-based help"><code class="language-powershell">function Test-NonEmptyFile {
     &lt;#
     .SYNOPSIS
     Tests whether a path points to a file that contains at least one byte.
@@ -345,7 +352,7 @@ Get-Help Test-NonEmptyFile -Examples
 <p>This function writes a Boolean value to the pipeline, so you can store it or use it in a condition.</p>
 <h2 id="recursive-functions">Recursive functions</h2>
 <p>A function can call itself. Make sure every call moves toward a stopping case.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Get-Factorial {
+<div class="code-example" data-label="PowerShell example: Recursive functions"><pre tabindex="0" role="region" aria-label="PowerShell example: Recursive functions"><code class="language-powershell">function Get-Factorial {
     param([ValidateRange(0, 20)][int]$N)
     if ($N -le 1) { return [long]1 }
     $N * (Get-Factorial -N ($N - 1))
@@ -354,7 +361,7 @@ Get-Factorial -N 5      # 120
 Get-Factorial -N 20     # 2432902008176640000
 </code></pre></div>
 <p>A more practical example prints a folder tree:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Show-Tree {
+<div class="code-example" data-label="PowerShell example: Recursive functions (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Recursive functions (2)"><code class="language-powershell">function Show-Tree {
     param(
         [string]$Path = '.',
         [int]$Depth = 0,
@@ -374,12 +381,12 @@ Show-Tree -Path $HOME -MaxDepth 1
 <h3 id="script-parameters">Script parameters</h3>
 <p>A script can have its own <code>param()</code> block at the very top, exactly like a function. The example below turns the inventory pipeline from <a href="pipeline.html">Objects &amp; Pipeline</a> into a reusable script that takes an input folder and an output CSV path.</p>
 <p>From your <a href="files.html#set-up-a-practice-folder">practice folder</a>, create an empty script file and open it in Notepad. Create the file first so it already has the <code>.ps1</code> extension when you save.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$scriptPath = Join-Path -Path $lab -ChildPath 'Get-TextFileInventory.ps1'
+<div class="code-example" data-label="PowerShell example: Script parameters"><pre tabindex="0" role="region" aria-label="PowerShell example: Script parameters"><code class="language-powershell">$scriptPath = Join-Path -Path $lab -ChildPath 'Get-TextFileInventory.ps1'
 New-Item -Path $scriptPath -ItemType File | Out-Null
 notepad.exe $scriptPath
 </code></pre></div>
 <p>Paste the following into the file, save it, and return to PowerShell.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">[CmdletBinding()]
+<div class="code-example" data-label="PowerShell example: Script parameters (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Script parameters (2)"><code class="language-powershell">[CmdletBinding()]
 param(
     [Parameter(Mandatory)]
     [string]$InputFolder,
@@ -408,7 +415,7 @@ Write-Verbose &quot;Wrote $($report.Count) rows to $OutputCsv.&quot;
 <p>The script inventories visible <code>.txt</code> files directly inside the input folder. The <code>@(...)</code> wrapper makes the result an array even when there is only one file. <code>[CmdletBinding()]</code> enables common parameters such as <code><span class="nw">-Verbose</span></code>, and <code><span class="nw">-NoClobber</span></code> protects an existing report. Supply an output path whose parent folder already exists.</p>
 <h3 id="run-a-script">Run a script</h3>
 <p>Run the script and check its output.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$reportPath = Join-Path -Path $lab -ChildPath 'text-file-inventory.csv'
+<div class="code-example" data-label="PowerShell example: Run a script"><pre tabindex="0" role="region" aria-label="PowerShell example: Run a script"><code class="language-powershell">$reportPath = Join-Path -Path $lab -ChildPath 'text-file-inventory.csv'
 &amp; $scriptPath -InputFolder $lab -OutputCsv $reportPath -Verbose
 
 $rows = Import-Csv -LiteralPath $reportPath
@@ -416,7 +423,7 @@ $rows | Format-Table -AutoSize
 $rows.Count
 </code></pre></div>
 <p>The count equals the number of <code>.txt</code> files directly in <code>$lab</code>. If you ran only the setup block from Files &amp; Paths and deleted the practice copy, the report lists <code>tasks.txt</code> and <code>notes.txt</code>; files you added later in that page's exercises appear too. To rerun the script with the same input, choose a fresh filename, such as <code><span class="nw">text-file-inventory-2.csv</span></code>.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Run a script" tabindex="0" role="region" aria-label="Table: Run a script"><table class="yk-table">
 <thead>
 <tr>
 <th>How to run</th>
@@ -445,20 +452,20 @@ $rows.Count
 <p>PowerShell never runs a script from the current folder by name alone (<code>Run.ps1</code> without <code>.\</code>). This protects you from running a planted file instead of a real command.</p>
 <h3 id="if-windows-powershell-blocks-the-script">If Windows PowerShell blocks the script</h3>
 <p>On Windows client editions the default execution policy is <code>Restricted</code>, which blocks all scripts. Inspect the policy for the current shell and check which scope supplies it.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-ExecutionPolicy
+<div class="code-example" data-label="PowerShell example: If Windows PowerShell blocks the script"><pre tabindex="0" role="region" aria-label="PowerShell example: If Windows PowerShell blocks the script"><code class="language-powershell">Get-ExecutionPolicy
 Get-ExecutionPolicy -List
 </code></pre></div>
 <p>If <code>MachinePolicy</code> or <code>UserPolicy</code> is defined on a managed computer, follow your organization's script-running instructions. On a personal computer where you manage the policy, you can allow your locally authored practice script in this session with <code>RemoteSigned</code> at process scope.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+<div class="code-example" data-label="PowerShell example: If Windows PowerShell blocks the script (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: If Windows PowerShell blocks the script (2)"><code class="language-powershell">Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 </code></pre></div>
 <p>The process setting expires when the session closes. To keep it for your account, use <code><span class="nw">-Scope</span> CurrentUser</code>, which does not need administrator rights. Under <code>RemoteSigned</code>, a locally created script can run unsigned, while scripts marked as downloaded generally require a trusted signature; if you have reviewed a downloaded script and trust it, <code><span class="nw">Unblock-File</span></code> removes the mark. You can complete the interactive exercises even when script execution is restricted. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on execution policies</a></p>
 <div class="yk-alert info">
-<p><strong><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Execution policy is a safety catch, not a security boundary</strong></p>
+<p><strong><span class="icon i-shield-halved" aria-hidden="true"></span> Execution policy is a safety catch, not a security boundary</strong></p>
 <p>It prevents you from running scripts by accident. It does not stop a determined user, and it does not replace reading a script before you run it.</p>
 </div>
 <h2 id="your-profile">Your profile</h2>
 <p>Your profile is a script that runs every time PowerShell starts. Put functions, aliases and settings you want in every session there.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$PROFILE                         # path of your profile script
+<div class="code-example" data-label="PowerShell example: Your profile"><pre tabindex="0" role="region" aria-label="PowerShell example: Your profile"><code class="language-powershell">$PROFILE                         # path of your profile script
 Test-Path -LiteralPath $PROFILE  # False until you create it
 
 if (-not (Test-Path -LiteralPath $PROFILE)) {
@@ -469,12 +476,12 @@ notepad.exe $PROFILE
 <p>For Windows PowerShell 5.1 the path is usually <code>Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1</code>. PowerShell 7 uses a separate profile under <code>Documents\PowerShell</code>. The profile is a script, so it also needs an execution policy that allows scripts.</p>
 <h2 id="modules">Modules</h2>
 <p>When you have several related functions, put them in a <strong>module</strong>: a <code>.psm1</code> file. Save it in a folder with the same name under one of the folders listed in <code>$env:PSModulePath</code>, and PowerShell loads it automatically the first time you call one of its commands.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell"># Documents\WindowsPowerShell\Modules\LabTools\LabTools.psm1
+<div class="code-example" data-label="PowerShell example: Modules"><pre tabindex="0" role="region" aria-label="PowerShell example: Modules"><code class="language-powershell"># Documents\WindowsPowerShell\Modules\LabTools\LabTools.psm1
 function Get-Greeting { param([string]$Name = 'World') &quot;Hello, $Name!&quot; }
 function Get-Square   { param([int]$Number) $Number * $Number }
 Export-ModuleMember -Function Get-Greeting, Get-Square
 </code></pre></div>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Import-Module LabTools          # optional: autoloading does this for you
+<div class="code-example" data-label="PowerShell example: Modules (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Modules (2)"><code class="language-powershell">Import-Module LabTools          # optional: autoloading does this for you
 Get-Command -Module LabTools
 </code></pre></div>
 <p>Install published modules from the PowerShell Gallery with <code><span class="nw">Install-Module</span> <span class="nw">-Name</span> &lt;name&gt; <span class="nw">-Scope</span> CurrentUser</code>. In Windows PowerShell 5.1 the first run may ask to update the NuGet provider; review each prompt before agreeing.</p>
@@ -486,7 +493,7 @@ Get-Command -Module LabTools
 </ol>
 <details class="solution">
 <summary>Show solutions</summary>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function ConvertTo-Celsius {
+<div class="code-example" data-label="PowerShell example: Practice"><pre tabindex="0" role="region" aria-label="PowerShell example: Practice"><code class="language-powershell">function ConvertTo-Celsius {
     &lt;#
     .SYNOPSIS
     Converts a Fahrenheit temperature to Celsius.
@@ -515,8 +522,8 @@ Get-Command -Module LabTools
 </ul>
 </div>
 <nav class="pager" aria-label="Previous and next page">
-<a class="pager-link prev" href="control_flow.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Control Flow</span></a>
-<a class="pager-link next" href="text.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Text & Regex</span></a>
+<a class="pager-link prev" href="control_flow.html" rel="prev"><span class="pager-dir"><span class="icon i-arrow-left" aria-hidden="true"></span> Previous</span><span class="pager-title">Control Flow</span></a>
+<a class="pager-link next" href="text.html" rel="next"><span class="pager-dir">Next <span class="icon i-arrow-right" aria-hidden="true"></span></span><span class="pager-title">Text & Regex</span></a>
 </nav>
   </main>
 </div>

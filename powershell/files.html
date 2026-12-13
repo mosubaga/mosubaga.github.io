@@ -5,66 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Files &amp; Paths · Windows PowerShell Tutorial</title>
     <meta name="description" content="Navigate folders and create, read, copy, rename, find and remove files safely.">
-    <script>document.documentElement.classList.add('js');</script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script>
+      document.documentElement.classList.add('js');
+      // Pick the sidebar layout before first paint; js/site.js keeps it in sync afterwards
+      if (matchMedia('(min-width: 1001px)').matches) document.documentElement.classList.add('is-wide');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/site.css">
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" integrity="sha384-q/8iVbv95DiFN+l7qeoBwJ0Wju7gozJemMfG3DdxiOR8CfA/2dKvKA3W5t4l/n9t" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" integrity="sha384-s10f61nScVyophx7eDq30HRz4VUaiwMkHFL+yAjwFUh22Dw6ArIevPx07+r0Dgoj" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script defer src="js/search-index.js"></script>
     <script defer src="js/site.js"></script>
 </head>
 <body data-page="files">
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#page-title">Skip to main content</a>
 <header class="yk-header">
   <div class="yk-container site-bar">
-    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
-    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    <a class="yk-logo" href="index.html"><span class="icon i-terminal" aria-hidden="true"></span> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <span class="icon i-bars" aria-hidden="true"></span> Menu
     </button>
-    <div class="site-search" role="search">
+    <search class="site-search">
       <label for="search-input" class="visually-hidden">Search the tutorial</label>
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="icon i-magnifying-glass" aria-hidden="true"></span>
       <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
       <p id="search-status" class="visually-hidden" aria-live="polite"></p>
       <div id="search-results" class="search-results" hidden></div>
-    </div>
+    </search>
   </div>
 </header>
 <div class="yk-container layout">
-  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+  <nav class="sidebar" aria-label="Site pages">
+    <div id="site-menu" class="site-menu" popover="auto">
 <h2 class="nav-group">Tutorial</h2>
 <ul>
-<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
-<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
-<li><a href="files.html" aria-current="page"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
-<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
-<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
-<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
-<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
-<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
-<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
-<li><a href="debugging.html"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+<li><a href="index.html"><span class="icon icon-fw i-house" aria-hidden="true"></span> Introduction</a></li>
+<li><a href="basics.html"><span class="icon icon-fw i-code" aria-hidden="true"></span> Basic Syntax</a></li>
+<li><a href="files.html" aria-current="page"><span class="icon icon-fw i-folder-open" aria-hidden="true"></span> Files & Paths</a></li>
+<li><a href="pipeline.html"><span class="icon icon-fw i-diagram-project" aria-hidden="true"></span> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><span class="icon icon-fw i-code-branch" aria-hidden="true"></span> Control Flow</a></li>
+<li><a href="functions.html"><span class="icon icon-fw i-cube" aria-hidden="true"></span> Functions & Scripts</a></li>
+<li><a href="text.html"><span class="icon icon-fw i-filter" aria-hidden="true"></span> Text & Regex</a></li>
+<li><a href="system.html"><span class="icon icon-fw i-microchip" aria-hidden="true"></span> Windows System</a></li>
+<li><a href="best_practices.html"><span class="icon icon-fw i-star" aria-hidden="true"></span> Best Practices</a></li>
+<li><a href="debugging.html"><span class="icon icon-fw i-bug" aria-hidden="true"></span> Errors & Debugging</a></li>
 </ul>
 <h2 class="nav-group">Reference</h2>
 <ul>
-<li><a href="cheatsheet.html"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
-<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
-<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
-<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+<li><a href="cheatsheet.html"><span class="icon icon-fw i-table-list" aria-hidden="true"></span> Cheat Sheet</a></li>
+<li><a href="msdos.html"><span class="icon icon-fw i-floppy-disk" aria-hidden="true"></span> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><span class="icon icon-fw i-python" aria-hidden="true"></span> For Python & Web Devs</a></li>
+<li><a href="database.html"><span class="icon icon-fw i-database" aria-hidden="true"></span> MySQL & PostgreSQL</a></li>
 </ul>
+    </div>
   </nav>
-  <main id="main" tabindex="-1">
+  <main id="main">
 <header class="page-head">
 <p class="eyebrow">Tutorial · Page 3 of 14</p>
-<h1><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Files & Paths</h1>
+<h1 id="page-title" tabindex="-1"><span class="icon i-folder-open" aria-hidden="true"></span> Files & Paths</h1>
 <p class="lede">Navigate folders and create, read, copy, rename, find and remove files safely.</p>
 </header>
 <nav class="page-toc" aria-labelledby="toc-title">
-<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<h2 id="toc-title" class="toc-title"><span class="icon i-list-ul" aria-hidden="true"></span> On this page</h2>
 <ol>
 <li><a href="#drives-and-providers">Drives and providers</a></li>
 <li><a href="#navigate">Navigate</a></li>
@@ -81,13 +88,13 @@
 <div class="content">
 <h2 id="drives-and-providers">Drives and providers</h2>
 <p>PowerShell navigates more than the file system. A <strong>provider</strong> exposes a data store as a drive that you can browse with the same commands. <code>C:</code> is a FileSystem drive, <code>HKCU:</code> is the current user's registry hive, and <code>Env:</code> holds environment variables.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-PSDrive
+<div class="code-example" data-label="PowerShell example: Drives and providers"><pre tabindex="0" role="region" aria-label="PowerShell example: Drives and providers"><code class="language-powershell">Get-PSDrive
 Get-ChildItem -Path Env:
 Get-ChildItem -Path HKCU:\Software | Select-Object -First 5
 </code></pre></div>
 <p>That is why the file cmdlets have generic names such as <code><span class="nw">Get-Item</span></code> and <code><span class="nw">Get-ChildItem</span></code> rather than "Get-File": the same verbs work on every provider. This page focuses on the file system.</p>
 <h2 id="navigate">Navigate</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Navigate" tabindex="0" role="region" aria-label="Table: Navigate"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -134,7 +141,7 @@ Get-ChildItem -Path HKCU:\Software | Select-Object -First 5
 </tbody>
 </table></div>
 <h3 id="path-syntax">Path syntax</h3>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Path syntax" tabindex="0" role="region" aria-label="Table: Path syntax"><table class="yk-table">
 <thead>
 <tr>
 <th>Syntax</th>
@@ -174,7 +181,7 @@ Get-ChildItem -Path HKCU:\Software | Select-Object -First 5
 </table></div>
 <p>Use quotes around paths containing spaces, such as <code>'.\my notes.txt'</code>. If a path is already stored in a variable, pass the variable directly; no extra quotes are needed.</p>
 <h3 id="work-with-path-strings">Work with path strings</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$path = 'C:\Reports\2026\summary.csv'
+<div class="code-example" data-label="PowerShell example: Work with path strings"><pre tabindex="0" role="region" aria-label="PowerShell example: Work with path strings"><code class="language-powershell">$path = 'C:\Reports\2026\summary.csv'
 
 Split-Path -Path $path -Parent      # C:\Reports\2026
 Split-Path -Path $path -Leaf        # summary.csv
@@ -187,7 +194,7 @@ Resolve-Path -Path '..'             # turn a relative path into a full one
 <p><code><span class="nw">Join-Path</span></code> adds exactly one separator between the parts, so you never end up with <code>C:\Reports\\file</code> or a missing backslash.</p>
 <h2 id="set-up-a-practice-folder">Set up a practice folder</h2>
 <p>Create a fresh practice folder under your user profile. Keep the same PowerShell window open for the rest of this page, and for the <a href="pipeline.html">Objects &amp; Pipeline</a> page, so that the variables remain available. Run this setup block once.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$labName = 'PowerShell-Lab-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
+<div class="code-example" data-label="PowerShell example: Set up a practice folder"><pre tabindex="0" role="region" aria-label="PowerShell example: Set up a practice folder"><code class="language-powershell">$labName = 'PowerShell-Lab-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
 $lab = Join-Path -Path $HOME -ChildPath $labName
 New-Item -Path $lab -ItemType Directory -ErrorAction Stop | Out-Null
 Set-Location -LiteralPath $lab
@@ -202,11 +209,11 @@ Get-Content -LiteralPath 'tasks.txt' -Encoding UTF8
 </code></pre></div>
 <p>You should see two files. Reading <code>tasks.txt</code> should display two lines. The random suffix from <code>[guid]::NewGuid()</code> makes sure you never overwrite an existing folder. <code><span class="nw">Out-Null</span></code> discards the directory object that <code><span class="nw">New-Item</span></code> returns.</p>
 <div class="yk-alert info">
-<p><strong><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Coming back later?</strong></p>
+<p><strong><span class="icon i-circle-info" aria-hidden="true"></span> Coming back later?</strong></p>
 <p>If you close the window, the <code>$lab</code> variable is gone. Find your folder again with <code><span class="nw">Get-ChildItem</span> <span class="nw">-Path</span> $HOME <span class="nw">-Directory</span> <span class="nw">-Filter</span> <span class="nw">'PowerShell-Lab-*'</span></code> and assign its <code>FullName</code> to <code>$lab</code>.</p>
 </div>
 <h2 id="create-read-and-write-files">Create, read and write files</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Create, read and write files" tabindex="0" role="region" aria-label="Table: Create, read and write files"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -245,7 +252,7 @@ Get-Content -LiteralPath 'tasks.txt' -Encoding UTF8
 </tbody>
 </table></div>
 <p><code><span class="nw">Get-Content</span></code> returns one string per line, which is what you want for line-by-line processing. Add <code><span class="nw">-Raw</span></code> when you need the whole text at once, for example to run a multi-line regular expression or to parse JSON.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$lines = Get-Content -LiteralPath 'tasks.txt' -Encoding UTF8
+<div class="code-example" data-label="PowerShell example: Create, read and write files"><pre tabindex="0" role="region" aria-label="PowerShell example: Create, read and write files"><code class="language-powershell">$lines = Get-Content -LiteralPath 'tasks.txt' -Encoding UTF8
 $lines.Count       # 2
 $lines[1]          # Export a file inventory
 
@@ -256,23 +263,23 @@ $text.Length       # number of characters, including the line breaks
 <p>Windows PowerShell 5.1 does not use the same default encoding everywhere. <code><span class="nw">Set-Content</span></code> and <code><span class="nw">Add-Content</span></code> default to the system's ANSI code page, while <code><span class="nw">Out-File</span></code> and the <code>&gt;</code> redirection operator write UTF-16LE ("Unicode"). Pass <code><span class="nw">-Encoding</span> UTF8</code> when you create text that other tools will read.</p>
 <p>Windows PowerShell 5.1 writes UTF-8 <strong>with</strong> a byte-order mark (BOM). Most Windows tools handle that, but some Unix-style tools and parsers do not. PowerShell 7 defaults to UTF-8 without a BOM. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1" class="ext" rel="noopener">Character encoding in Windows PowerShell</a></p>
 <p>If you need BOM-less UTF-8 from Windows PowerShell 5.1, call .NET directly:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$fullPath = Join-Path -Path $lab -ChildPath 'no-bom.txt'
+<div class="code-example" data-label="PowerShell example: Character encoding"><pre tabindex="0" role="region" aria-label="PowerShell example: Character encoding"><code class="language-powershell">$fullPath = Join-Path -Path $lab -ChildPath 'no-bom.txt'
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 [System.IO.File]::WriteAllText($fullPath, &quot;line one`nline two&quot;, $utf8NoBom)
 </code></pre></div>
 <p>.NET methods resolve relative paths against the process's working directory, which is not always your PowerShell location. Pass them a full path, as above.</p>
 <h2 id="copy-move-rename-and-remove">Copy, move, rename and remove</h2>
 <p>Practice copying, renaming and previewing a deletion on the copy.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Copy-Item -LiteralPath 'notes.txt' -Destination 'notes-copy.txt'
+<div class="code-example" data-label="PowerShell example: Copy, move, rename and remove"><pre tabindex="0" role="region" aria-label="PowerShell example: Copy, move, rename and remove"><code class="language-powershell">Copy-Item -LiteralPath 'notes.txt' -Destination 'notes-copy.txt'
 Rename-Item -LiteralPath 'notes-copy.txt' -NewName 'notes-archive.txt'
 
 Remove-Item -LiteralPath 'notes-archive.txt' -WhatIf
 Test-Path -LiteralPath 'notes-archive.txt' -PathType Leaf
 </code></pre></div>
 <p><code><span class="nw">-WhatIf</span></code> shows the proposed action on commands that support it, without doing anything. <code><span class="nw">Test-Path</span></code> should return <code>True</code> because the preview leaves the copy in place. To delete the practice copy, run the command with <code><span class="nw">-Confirm</span></code> and answer the prompt.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Remove-Item -LiteralPath 'notes-archive.txt' -Confirm
+<div class="code-example" data-label="PowerShell example: Copy, move, rename and remove (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Copy, move, rename and remove (2)"><code class="language-powershell">Remove-Item -LiteralPath 'notes-archive.txt' -Confirm
 </code></pre></div>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Copy, move, rename and remove" tabindex="0" role="region" aria-label="Table: Copy, move, rename and remove"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -307,12 +314,12 @@ Test-Path -LiteralPath 'notes-archive.txt' -PathType Leaf
 </tbody>
 </table></div>
 <div class="yk-alert error">
-<p><strong><i class="fa-solid fa-skull-crossbones" aria-hidden="true"></i> Deleted files skip the Recycle Bin</strong></p>
+<p><strong><span class="icon i-skull-crossbones" aria-hidden="true"></span> Deleted files skip the Recycle Bin</strong></p>
 <p><code><span class="nw">Remove-Item</span></code> deletes permanently. Preview with <code><span class="nw">-WhatIf</span></code>, check that the list is exactly what you expect, and only then run the real command.</p>
 </div>
 <h2 id="find-files-by-pattern-and-use-literal-paths">Find files by pattern and use literal paths</h2>
 <p>Use <code><span class="nw">-Filter</span></code> to narrow a file search by name before PowerShell receives the results. Add <code><span class="nw">Where-Object</span></code> when the filename must follow a more specific rule. In the practice folder, make a <code>reports</code> subfolder with three sample files.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$reports = Join-Path -Path $lab -ChildPath 'reports'
+<div class="code-example" data-label="PowerShell example: Find files by pattern and use literal paths"><pre tabindex="0" role="region" aria-label="PowerShell example: Find files by pattern and use literal paths"><code class="language-powershell">$reports = Join-Path -Path $lab -ChildPath 'reports'
 New-Item -Path $reports -ItemType Directory -Force -ErrorAction Stop | Out-Null
 
 Set-Content -LiteralPath (Join-Path $reports 'run-07.txt') -Value 'Completed' -Encoding UTF8
@@ -329,7 +336,7 @@ Get-Content -LiteralPath $draft -Encoding UTF8
 <p>The search prints <code><span class="nw">run-07.txt</span></code>. The file system filter keeps names starting with <code><span class="nw">run-</span></code> and ending in <code>.txt</code>. The regular expression checks the base name for exactly two digits after <code><span class="nw">run-</span></code>. The last command prints <code>Draft status</code>.</p>
 <p>Quoting a path keeps spaces together, and <code><span class="nw">-LiteralPath</span></code> tells the cmdlet to treat brackets as part of the filename. With <code><span class="nw">-Path</span></code>, <code>[draft]</code> would be read as a wildcard meaning "one of the letters d, r, a, f or t", and the command would not find the file.</p>
 <h3 id="wildcards">Wildcards</h3>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Wildcards" tabindex="0" role="region" aria-label="Table: Wildcards"><table class="yk-table">
 <thead>
 <tr>
 <th>Wildcard</th>
@@ -361,7 +368,7 @@ Get-Content -LiteralPath $draft -Encoding UTF8
 </tbody>
 </table></div>
 <h3 id="filter-include-and-exclude">-Filter, -Include and -Exclude</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell"># Fastest: the file system applies the filter. One pattern only.
+<div class="code-example" data-label="PowerShell example: -Filter, -Include and -Exclude"><pre tabindex="0" role="region" aria-label="PowerShell example: -Filter, -Include and -Exclude"><code class="language-powershell"># Fastest: the file system applies the filter. One pattern only.
 Get-ChildItem -Path $lab -Recurse -File -Filter '*.txt'
 
 # Several patterns. -Include needs -Recurse or a path ending in \*
@@ -373,7 +380,7 @@ Get-ChildItem -Path $lab -Recurse -File -Exclude 'run-*'
 <p><em>Cookbook source</em> · Lee Holmes, <em>PowerShell Cookbook</em>, 4th ed., recipes 20.6–20.7 (pp. 565–569).</p>
 <h2 id="file-properties">File properties</h2>
 <p>A file object carries much more than a name. <code><span class="nw">Get-Member</span></code> lists every property and method.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$file = Get-Item -LiteralPath 'notes.txt'
+<div class="code-example" data-label="PowerShell example: File properties"><pre tabindex="0" role="region" aria-label="PowerShell example: File properties"><code class="language-powershell">$file = Get-Item -LiteralPath 'notes.txt'
 $file | Get-Member -MemberType Property
 $file.FullName
 $file.Length            # size in bytes
@@ -382,7 +389,7 @@ $file.Extension
 $file.Directory.Name
 </code></pre></div>
 <p>These properties make precise searches easy:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell"># Files changed in the last 7 days
+<div class="code-example" data-label="PowerShell example: File properties (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: File properties (2)"><code class="language-powershell"># Files changed in the last 7 days
 Get-ChildItem -Path $lab -Recurse -File |
     Where-Object { $_.LastWriteTime -gt (Get-Date).AddDays(-7) }
 
@@ -392,7 +399,7 @@ $sum = (Get-ChildItem -Path $lab -Recurse -File | Measure-Object -Property Lengt
 </code></pre></div>
 <h2 id="practical-example-clean-up-old-logs">Practical example: clean up old logs</h2>
 <p>A common task: delete <code>.log</code> files older than 30 days in a folder. Build it in steps and preview before you delete.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$logFolder = Join-Path -Path $lab -ChildPath 'logs'
+<div class="code-example" data-label="PowerShell example: Practical example: clean up old logs"><pre tabindex="0" role="region" aria-label="PowerShell example: Practical example: clean up old logs"><code class="language-powershell">$logFolder = Join-Path -Path $lab -ChildPath 'logs'
 $cutoff = (Get-Date).AddDays(-30)
 
 # 1. Look at what matches
@@ -414,7 +421,7 @@ Get-ChildItem -LiteralPath $logFolder -File -Filter '*.log' -ErrorAction Silentl
 </ol>
 <details class="solution">
 <summary>Show solutions</summary>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$archive = Join-Path -Path $lab -ChildPath 'archive'
+<div class="code-example" data-label="PowerShell example: Practice"><pre tabindex="0" role="region" aria-label="PowerShell example: Practice"><code class="language-powershell">$archive = Join-Path -Path $lab -ChildPath 'archive'
 New-Item -Path $archive -ItemType Directory -Force | Out-Null
 Copy-Item -Path (Join-Path $lab '*.txt') -Destination $archive
 
@@ -434,8 +441,8 @@ Get-ChildItem -LiteralPath $lab -Recurse -File |
 </ul>
 </div>
 <nav class="pager" aria-label="Previous and next page">
-<a class="pager-link prev" href="basics.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Basic Syntax</span></a>
-<a class="pager-link next" href="pipeline.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Objects & Pipeline</span></a>
+<a class="pager-link prev" href="basics.html" rel="prev"><span class="pager-dir"><span class="icon i-arrow-left" aria-hidden="true"></span> Previous</span><span class="pager-title">Basic Syntax</span></a>
+<a class="pager-link next" href="pipeline.html" rel="next"><span class="pager-dir">Next <span class="icon i-arrow-right" aria-hidden="true"></span></span><span class="pager-title">Objects & Pipeline</span></a>
 </nav>
   </main>
 </div>

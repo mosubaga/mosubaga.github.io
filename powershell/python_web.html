@@ -5,66 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>For Python &amp; Web Devs · Windows PowerShell Tutorial</title>
     <meta name="description" content="How PowerShell helps Python programmers and web engineers in daily work.">
-    <script>document.documentElement.classList.add('js');</script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script>
+      document.documentElement.classList.add('js');
+      // Pick the sidebar layout before first paint; js/site.js keeps it in sync afterwards
+      if (matchMedia('(min-width: 1001px)').matches) document.documentElement.classList.add('is-wide');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/site.css">
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" integrity="sha384-q/8iVbv95DiFN+l7qeoBwJ0Wju7gozJemMfG3DdxiOR8CfA/2dKvKA3W5t4l/n9t" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" integrity="sha384-s10f61nScVyophx7eDq30HRz4VUaiwMkHFL+yAjwFUh22Dw6ArIevPx07+r0Dgoj" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script defer src="js/search-index.js"></script>
     <script defer src="js/site.js"></script>
 </head>
 <body data-page="python_web">
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#page-title">Skip to main content</a>
 <header class="yk-header">
   <div class="yk-container site-bar">
-    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
-    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    <a class="yk-logo" href="index.html"><span class="icon i-terminal" aria-hidden="true"></span> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <span class="icon i-bars" aria-hidden="true"></span> Menu
     </button>
-    <div class="site-search" role="search">
+    <search class="site-search">
       <label for="search-input" class="visually-hidden">Search the tutorial</label>
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="icon i-magnifying-glass" aria-hidden="true"></span>
       <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
       <p id="search-status" class="visually-hidden" aria-live="polite"></p>
       <div id="search-results" class="search-results" hidden></div>
-    </div>
+    </search>
   </div>
 </header>
 <div class="yk-container layout">
-  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+  <nav class="sidebar" aria-label="Site pages">
+    <div id="site-menu" class="site-menu" popover="auto">
 <h2 class="nav-group">Tutorial</h2>
 <ul>
-<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
-<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
-<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
-<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
-<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
-<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
-<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
-<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
-<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
-<li><a href="debugging.html"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+<li><a href="index.html"><span class="icon icon-fw i-house" aria-hidden="true"></span> Introduction</a></li>
+<li><a href="basics.html"><span class="icon icon-fw i-code" aria-hidden="true"></span> Basic Syntax</a></li>
+<li><a href="files.html"><span class="icon icon-fw i-folder-open" aria-hidden="true"></span> Files & Paths</a></li>
+<li><a href="pipeline.html"><span class="icon icon-fw i-diagram-project" aria-hidden="true"></span> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><span class="icon icon-fw i-code-branch" aria-hidden="true"></span> Control Flow</a></li>
+<li><a href="functions.html"><span class="icon icon-fw i-cube" aria-hidden="true"></span> Functions & Scripts</a></li>
+<li><a href="text.html"><span class="icon icon-fw i-filter" aria-hidden="true"></span> Text & Regex</a></li>
+<li><a href="system.html"><span class="icon icon-fw i-microchip" aria-hidden="true"></span> Windows System</a></li>
+<li><a href="best_practices.html"><span class="icon icon-fw i-star" aria-hidden="true"></span> Best Practices</a></li>
+<li><a href="debugging.html"><span class="icon icon-fw i-bug" aria-hidden="true"></span> Errors & Debugging</a></li>
 </ul>
 <h2 class="nav-group">Reference</h2>
 <ul>
-<li><a href="cheatsheet.html"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
-<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
-<li><a href="python_web.html" aria-current="page"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
-<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+<li><a href="cheatsheet.html"><span class="icon icon-fw i-table-list" aria-hidden="true"></span> Cheat Sheet</a></li>
+<li><a href="msdos.html"><span class="icon icon-fw i-floppy-disk" aria-hidden="true"></span> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html" aria-current="page"><span class="icon icon-fw i-python" aria-hidden="true"></span> For Python & Web Devs</a></li>
+<li><a href="database.html"><span class="icon icon-fw i-database" aria-hidden="true"></span> MySQL & PostgreSQL</a></li>
 </ul>
+    </div>
   </nav>
-  <main id="main" tabindex="-1">
+  <main id="main">
 <header class="page-head">
 <p class="eyebrow">Reference · Page 13 of 14</p>
-<h1><i class="fa-brands fa-python" aria-hidden="true"></i> For Python & Web Devs</h1>
+<h1 id="page-title" tabindex="-1"><span class="icon i-python" aria-hidden="true"></span> For Python & Web Devs</h1>
 <p class="lede">How PowerShell helps Python programmers and web engineers in daily work.</p>
 </header>
 <nav class="page-toc" aria-labelledby="toc-title">
-<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<h2 id="toc-title" class="toc-title"><span class="icon i-list-ul" aria-hidden="true"></span> On this page</h2>
 <ol>
 <li><a href="#why-bother">Why bother?</a></li>
 <li><a href="#python-on-windows">Python on Windows</a></li>
@@ -88,7 +95,7 @@
 <h2 id="python-on-windows">Python on Windows</h2>
 <h3 id="install-and-choose-a-version">Install and choose a version</h3>
 <p>The <a href="cheatsheet.html#package-management">Windows Package Manager</a> installs Python from the command line. The python.org installer also adds the <strong><code>py</code> launcher</strong>, which picks between installed versions.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">winget install --id Python.Python.3.12 --exact
+<div class="code-example" data-label="PowerShell example: Install and choose a version"><pre tabindex="0" role="region" aria-label="PowerShell example: Install and choose a version"><code class="language-powershell">winget install --id Python.Python.3.12 --exact
 
 py --list            # installed versions
 py -3.12 --version   # run a specific version
@@ -96,30 +103,30 @@ py -m pip --version  # pip for the default version
 Get-Command python, py -ErrorAction SilentlyContinue | Select-Object Name, Source
 </code></pre></div>
 <div class="yk-alert warning">
-<p><strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> The "python" that opens the Microsoft Store</strong></p>
+<p><strong><span class="icon i-triangle-exclamation" aria-hidden="true"></span> The "python" that opens the Microsoft Store</strong></p>
 <p>On a fresh Windows install, typing <code>python</code> may open the Microsoft Store instead of running Python. That is an <em>app execution alias</em>. Use <code>py</code>, or turn the alias off under <strong>Settings › Apps › Advanced app settings › App execution aliases</strong>. <code><span class="nw">Get-Command</span> python</code> shows which <code>python.exe</code> will run.</p>
 </div>
 <h3 id="virtual-environments">Virtual environments</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">py -m venv .venv                     # create
+<div class="code-example" data-label="PowerShell example: Virtual environments"><pre tabindex="0" role="region" aria-label="PowerShell example: Virtual environments"><code class="language-powershell">py -m venv .venv                     # create
 .\.venv\Scripts\Activate.ps1         # activate (the prompt shows (.venv))
 python -m pip install -r requirements.txt
 $env:VIRTUAL_ENV                     # path of the active environment
 deactivate                           # leave
 </code></pre></div>
 <p>Activation runs a PowerShell script, so it fails with "running scripts is disabled on this system" under the default <code>Restricted</code> execution policy. Allow locally created scripts for your account once:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+<div class="code-example" data-label="PowerShell example: Virtual environments (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Virtual environments (2)"><code class="language-powershell">Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 </code></pre></div>
 <p>You do not have to activate at all: call the environment's interpreter directly. That is the most reliable choice in scripts and CI.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">.\.venv\Scripts\python.exe -m pytest
+<div class="code-example" data-label="PowerShell example: Virtual environments (3)"><pre tabindex="0" role="region" aria-label="PowerShell example: Virtual environments (3)"><code class="language-powershell">.\.venv\Scripts\python.exe -m pytest
 </code></pre></div>
 <h3 id="environment-variables-and-env-files">Environment variables and .env files</h3>
 <p><code>$env:</code> sets variables for the current session and the programs it starts, which is how you pass configuration to Python.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$env:DJANGO_SETTINGS_MODULE = 'mysite.settings.dev'
+<div class="code-example" data-label="PowerShell example: Environment variables and .env files"><pre tabindex="0" role="region" aria-label="PowerShell example: Environment variables and .env files"><code class="language-powershell">$env:DJANGO_SETTINGS_MODULE = 'mysite.settings.dev'
 $env:PYTHONUTF8 = '1'                # make Python use UTF-8 for files and pipes
 python manage.py runserver
 </code></pre></div>
 <p>A small function loads a <code>.env</code> file into the session, much like <code><span class="nw">python-dotenv</span></code> does:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Import-DotEnv {
+<div class="code-example" data-label="PowerShell example: Environment variables and .env files (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Environment variables and .env files (2)"><code class="language-powershell">function Import-DotEnv {
     param([string]$Path = '.env')
     foreach ($line in Get-Content -LiteralPath $Path) {
         if ($line -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$') {
@@ -135,31 +142,31 @@ $env:DATABASE_URL
 <p>Lines starting with <code>#</code> and blank lines do not match the pattern, so they are skipped.</p>
 <h2 id="exchange-data-with-python">Exchange data with Python</h2>
 <p>PowerShell and Python meet in the middle with <strong>JSON</strong>. Python prints JSON; PowerShell turns it into objects.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">py -c &quot;import json, platform; print(json.dumps({'python': platform.python_version(), 'os': platform.system()}))&quot; |
+<div class="code-example" data-label="PowerShell example: Exchange data with Python"><pre tabindex="0" role="region" aria-label="PowerShell example: Exchange data with Python"><code class="language-powershell">py -c &quot;import json, platform; print(json.dumps({'python': platform.python_version(), 'os': platform.system()}))&quot; |
     ConvertFrom-Json
 </code></pre></div>
 <p>The result is an object with <code>python</code> and <code>os</code> properties, ready for <code><span class="nw">Select-Object</span></code> or <code><span class="nw">Where-Object</span></code>.</p>
 <p>Going the other way, send PowerShell objects to a Python script on standard input:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Process |
+<div class="code-example" data-label="PowerShell example: Exchange data with Python (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Exchange data with Python (2)"><code class="language-powershell">Get-Process |
     Select-Object -First 5 -Property Name, Id, WorkingSet64 |
     ConvertTo-Json |
     py -c &quot;import sys, json; rows = json.load(sys.stdin); print(max(rows, key=lambda r: r['WorkingSet64'])['Name'])&quot;
 </code></pre></div>
 <div class="yk-alert info">
-<p><strong><i class="fa-solid fa-language" aria-hidden="true"></i> Non-ASCII text in pipes</strong></p>
+<p><strong><span class="icon i-language" aria-hidden="true"></span> Non-ASCII text in pipes</strong></p>
 <p>Windows PowerShell 5.1 sends text to native programs using <code>$OutputEncoding</code>, which defaults to ASCII, so characters such as <code>é</code> or <code>日本</code> turn into <code>?</code>. Before piping non-English text to Python, set UTF-8 for both directions:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+<div class="code-example" data-label="PowerShell example: Exchange data with Python (3)"><pre tabindex="0" role="region" aria-label="PowerShell example: Exchange data with Python (3)"><code class="language-powershell">$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $env:PYTHONUTF8 = '1'
 </code></pre></div>
 </div>
 <h3 id="exit-codes">Exit codes</h3>
 <p>Python's <code>sys.exit(n)</code> becomes <code>$LASTEXITCODE</code> in PowerShell. Check it after every native command that matters:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">python -m pytest -q
+<div class="code-example" data-label="PowerShell example: Exit codes"><pre tabindex="0" role="region" aria-label="PowerShell example: Exit codes"><code class="language-powershell">python -m pytest -q
 if ($LASTEXITCODE -ne 0) { throw &quot;Tests failed (exit code $LASTEXITCODE)&quot; }
 </code></pre></div>
 <h3 id="python-to-powershell-phrasebook">Python to PowerShell phrasebook</h3>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Python to PowerShell phrasebook" tabindex="0" role="region" aria-label="Table: Python to PowerShell phrasebook"><table class="yk-table">
 <thead>
 <tr>
 <th>Python</th>
@@ -260,7 +267,7 @@ if ($LASTEXITCODE -ne 0) { throw &quot;Tests failed (exit code $LASTEXITCODE)&qu
 <p>Two differences catch Python programmers most often: comparison operators are words (<code><span class="nw">-eq</span></code>, <code><span class="nw">-gt</span></code>), and a function returns <strong>all</strong> of its uncaptured output, not only the value after <code>return</code> (see <a href="functions.html#return-values">Return values</a>).</p>
 <h3 id="a-project-task-runner">A project task runner</h3>
 <p>A <code>tasks.ps1</code> file can play the role of a Makefile on Windows. <code>ValidateSet</code> gives you tab completion of the task names.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell"># tasks.ps1  —  usage: .\tasks.ps1 test
+<div class="code-example" data-label="PowerShell example: A project task runner"><pre tabindex="0" role="region" aria-label="PowerShell example: A project task runner"><code class="language-powershell"># tasks.ps1  —  usage: .\tasks.ps1 test
 param(
     [ValidateSet('install', 'lint', 'test', 'serve', 'clean')]
     [string]$Task = 'test'
@@ -288,20 +295,20 @@ switch ($Task) {
 <p>The <code>clean</code> task keeps <code><span class="nw">-WhatIf</span></code> so it only previews; remove it once the list looks right. The example assumes <code>ruff</code> and <code>pytest</code> are in <code>requirements.txt</code>.</p>
 <h2 id="web-engineers-call-http-apis">Web engineers: call HTTP APIs</h2>
 <p><code><span class="nw">Invoke-RestMethod</span></code> sends an HTTP request and, when the response is JSON or XML, converts it to objects for you.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$release = Invoke-RestMethod -Uri 'https://api.github.com/repos/PowerShell/PowerShell/releases/latest'
+<div class="code-example" data-label="PowerShell example: Web engineers: call HTTP APIs"><pre tabindex="0" role="region" aria-label="PowerShell example: Web engineers: call HTTP APIs"><code class="language-powershell">$release = Invoke-RestMethod -Uri 'https://api.github.com/repos/PowerShell/PowerShell/releases/latest'
 $release.tag_name
 $release.published_at
 $release.assets | Select-Object -Property name, size | Sort-Object -Property size -Descending
 </code></pre></div>
 <div class="yk-alert warning">
-<p><strong><i class="fa-solid fa-lock" aria-hidden="true"></i> TLS 1.2 in Windows PowerShell 5.1</strong></p>
+<p><strong><span class="icon i-lock" aria-hidden="true"></span> TLS 1.2 in Windows PowerShell 5.1</strong></p>
 <p>On older Windows builds, Windows PowerShell 5.1 may not offer TLS 1.2 by default, and HTTPS requests fail with "Could not create SSL/TLS secure channel". Enable it for the session:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">[Net.ServicePointManager]::SecurityProtocol =
+<div class="code-example" data-label="PowerShell example: Web engineers: call HTTP APIs (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Web engineers: call HTTP APIs (2)"><code class="language-powershell">[Net.ServicePointManager]::SecurityProtocol =
     [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 </code></pre></div>
 </div>
 <h3 id="send-json">Send JSON</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$body = @{
+<div class="code-example" data-label="PowerShell example: Send JSON"><pre tabindex="0" role="region" aria-label="PowerShell example: Send JSON"><code class="language-powershell">$body = @{
     name  = 'Ada'
     roles = @('admin', 'editor')
 } | ConvertTo-Json
@@ -313,7 +320,7 @@ $response.json.name     # Ada (httpbin echoes the JSON it received)
 </code></pre></div>
 <p>Add <code><span class="nw">charset=utf-8</span></code> to the content type: without it, Windows PowerShell 5.1 may send a string body in a different encoding and non-ASCII characters break.</p>
 <h3 id="headers-tokens-and-status-codes">Headers, tokens and status codes</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$headers = @{
+<div class="code-example" data-label="PowerShell example: Headers, tokens and status codes"><pre tabindex="0" role="region" aria-label="PowerShell example: Headers, tokens and status codes"><code class="language-powershell">$headers = @{
     Authorization = &quot;Bearer $env:API_TOKEN&quot;
     Accept        = 'application/json'
 }
@@ -327,7 +334,7 @@ $page.Content.Length
 </code></pre></div>
 <p>Keep tokens in environment variables or a secret store, not in the script. <code><span class="nw">-UseBasicParsing</span></code> avoids a dependency on Internet Explorer's engine in Windows PowerShell 5.1; PowerShell 7 always parses this way.</p>
 <p>In Windows PowerShell 5.1, a 4xx or 5xx response throws an error. Catch it to read the status code:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">try {
+<div class="code-example" data-label="PowerShell example: Headers, tokens and status codes (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Headers, tokens and status codes (2)"><code class="language-powershell">try {
     Invoke-RestMethod -Uri 'https://httpbin.org/status/404'
 }
 catch {
@@ -336,7 +343,7 @@ catch {
 }
 </code></pre></div>
 <h3 id="check-several-endpoints">Check several endpoints</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$urls = 'https://example.com/', 'https://httpbin.org/status/503', 'https://learn.microsoft.com/'
+<div class="code-example" data-label="PowerShell example: Check several endpoints"><pre tabindex="0" role="region" aria-label="PowerShell example: Check several endpoints"><code class="language-powershell">$urls = 'https://example.com/', 'https://httpbin.org/status/503', 'https://learn.microsoft.com/'
 
 foreach ($url in $urls) {
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
@@ -351,11 +358,11 @@ foreach ($url in $urls) {
 }
 </code></pre></div>
 <div class="yk-alert info">
-<p><strong><i class="fa-solid fa-circle-info" aria-hidden="true"></i> curl is an alias in Windows PowerShell 5.1</strong></p>
+<p><strong><span class="icon i-circle-info" aria-hidden="true"></span> curl is an alias in Windows PowerShell 5.1</strong></p>
 <p><code>curl</code> and <code>wget</code> are aliases for <code><span class="nw">Invoke-WebRequest</span></code> in Windows PowerShell 5.1, so <code>curl <span class="nw">-I</span> https://example.com</code> fails. To run the real curl that ships with Windows 10 (version 1803) and later, type <code>curl.exe</code>.</p>
 </div>
 <h3 id="json-tips">JSON tips</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$config = Get-Content -LiteralPath .\package.json -Raw | ConvertFrom-Json
+<div class="code-example" data-label="PowerShell example: JSON tips"><pre tabindex="0" role="region" aria-label="PowerShell example: JSON tips"><code class="language-powershell">$config = Get-Content -LiteralPath .\package.json -Raw | ConvertFrom-Json
 $config.scripts                         # the npm scripts as an object
 $config.version
 
@@ -369,12 +376,12 @@ $config | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath .\package.new.json
 </ul>
 <h2 id="web-engineers-local-development">Web engineers: local development</h2>
 <h3 id="serve-a-folder">Serve a folder</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">py -m http.server 8000                  # Python's static server
+<div class="code-example" data-label="PowerShell example: Serve a folder"><pre tabindex="0" role="region" aria-label="PowerShell example: Serve a folder"><code class="language-powershell">py -m http.server 8000                  # Python's static server
 Start-Process 'http://localhost:8000/'  # open it in the default browser
 </code></pre></div>
 <h3 id="who-is-using-that-port">Who is using that port?</h3>
 <p>A dev server that refuses to start often finds its port taken by a leftover process.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue |
+<div class="code-example" data-label="PowerShell example: Who is using that port?"><pre tabindex="0" role="region" aria-label="PowerShell example: Who is using that port?"><code class="language-powershell">Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue |
     Select-Object -Property LocalAddress, LocalPort, OwningProcess,
         @{ Name = 'Process'; Expression = { (Get-Process -Id $_.OwningProcess).ProcessName } }
 
@@ -385,11 +392,11 @@ Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue
 <p><code><span class="nw">Test-NetConnection</span> <span class="nw">-ComputerName</span> localhost <span class="nw">-Port</span> 3000</code> checks whether something answers on a port; it also works for remote hosts and firewalls.</p>
 <h3 id="npm-node-and-the-execution-policy">npm, Node and the execution policy</h3>
 <p>npm installs both <code>npm.cmd</code> and <code>npm.ps1</code>. Under a restrictive execution policy PowerShell refuses the <code>.ps1</code> shim. Either allow local scripts (see above) or call the <code>.cmd</code> version explicitly:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">npm.cmd run build
+<div class="code-example" data-label="PowerShell example: npm, Node and the execution policy"><pre tabindex="0" role="region" aria-label="PowerShell example: npm, Node and the execution policy"><code class="language-powershell">npm.cmd run build
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 </code></pre></div>
 <h3 id="build-and-deploy-chores">Build and deploy chores</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell"># Remove build output (preview first)
+<div class="code-example" data-label="PowerShell example: Build and deploy chores"><pre tabindex="0" role="region" aria-label="PowerShell example: Build and deploy chores"><code class="language-powershell"># Remove build output (preview first)
 Remove-Item -Path .\dist, .\build -Recurse -Force -ErrorAction SilentlyContinue -WhatIf
 
 # Zip the build for upload
@@ -404,7 +411,7 @@ Get-ChildItem -Path .\dist -Recurse -File |
     Select-Object -First 10 -Property FullName, @{ Name = 'KB'; Expression = { [math]::Round($_.Length / 1KB) } }
 </code></pre></div>
 <h3 id="encoding-helpers">Encoding helpers</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell"># Base64 (for example, a Basic authentication header)
+<div class="code-example" data-label="PowerShell example: Encoding helpers"><pre tabindex="0" role="region" aria-label="PowerShell example: Encoding helpers"><code class="language-powershell"># Base64 (for example, a Basic authentication header)
 [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes('user:secret'))
 
 # URL encoding
@@ -415,7 +422,7 @@ Get-ChildItem -Path .\dist -Recurse -File |
 </code></pre></div>
 <h3 id="analyze-an-access-log">Analyze an access log</h3>
 <p>Server logs are text, so the techniques from <a href="text.html#turn-text-into-objects">Text &amp; Regex</a> apply. This counts responses by status code in a common-format access log:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Content -LiteralPath .\access.log |
+<div class="code-example" data-label="PowerShell example: Analyze an access log"><pre tabindex="0" role="region" aria-label="PowerShell example: Analyze an access log"><code class="language-powershell">Get-Content -LiteralPath .\access.log |
     ForEach-Object { if ($_ -match '&quot; (\d{3}) ') { $Matches[1] } } |
     Group-Object |
     Sort-Object -Property Count -Descending |
@@ -429,7 +436,7 @@ Get-ChildItem -Path .\dist -Recurse -File |
 </ol>
 <details class="solution">
 <summary>Show solutions</summary>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell"># 1
+<div class="code-example" data-label="PowerShell example: Practice"><pre tabindex="0" role="region" aria-label="PowerShell example: Practice"><code class="language-powershell"># 1
 New-Item -Path .\venv-demo -ItemType Directory -Force | Out-Null
 Set-Location .\venv-demo
 py -m venv .venv
@@ -457,8 +464,8 @@ Test-Port -Port 8000
 </ul>
 </div>
 <nav class="pager" aria-label="Previous and next page">
-<a class="pager-link prev" href="msdos.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">MS-DOS & cmd.exe</span></a>
-<a class="pager-link next" href="database.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">MySQL & PostgreSQL</span></a>
+<a class="pager-link prev" href="msdos.html" rel="prev"><span class="pager-dir"><span class="icon i-arrow-left" aria-hidden="true"></span> Previous</span><span class="pager-title">MS-DOS & cmd.exe</span></a>
+<a class="pager-link next" href="database.html" rel="next"><span class="pager-dir">Next <span class="icon i-arrow-right" aria-hidden="true"></span></span><span class="pager-title">MySQL & PostgreSQL</span></a>
 </nav>
   </main>
 </div>

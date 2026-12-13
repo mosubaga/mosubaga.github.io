@@ -1,5 +1,6 @@
 /* Windows PowerShell Tutorial — site behaviour:
-   menu toggle, header height, code highlighting, copy buttons, search. */
+   layout and menu, header height, code highlighting, copy buttons,
+   scrollable regions, search. */
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
@@ -12,31 +13,46 @@
     }
   }
 
-  /* ---------- Mobile menu ---------- */
-  function setupMenu() {
-    var btn = document.querySelector('.menu-toggle');
-    var nav = document.getElementById('sidebar');
-    if (!btn || !nav) return;
+  /* ---------- Layout and menu ----------
+     Wide screens show the page list as a sidebar. Narrow screens make it a native
+     popover (popover="auto") that the Menu button opens with popovertarget; the
+     browser handles Escape, clicking outside and focus order. */
+  var WIDE = window.matchMedia('(min-width: 1001px)');
+  var hasPopover = Object.prototype.hasOwnProperty.call(HTMLElement.prototype, 'popover');
 
-    function close(returnFocus) {
-      nav.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-      if (returnFocus) btn.focus();
+  function syncLayout() {
+    var menu = document.getElementById('site-menu');
+    var wide = WIDE.matches;
+    document.documentElement.classList.toggle('is-wide', wide);
+    if (!menu) return;
+    // Use setAttribute/removeAttribute, not the popover property
+    if (wide) {
+      menu.removeAttribute('popover');
+      menu.classList.remove('is-open');
+    } else if (!menu.hasAttribute('popover')) {
+      menu.setAttribute('popover', 'auto');
     }
-    btn.addEventListener('click', function () {
-      var open = !nav.classList.contains('open');
-      nav.classList.toggle('open', open);
+    syncHeaderHeight();
+  }
+
+  // Browsers without the Popover API: a small disclosure fallback
+  function setupMenuFallback() {
+    if (hasPopover) return;
+    var btn = document.querySelector('.menu-toggle');
+    var menu = document.getElementById('site-menu');
+    if (!btn || !menu) return;
+    btn.setAttribute('aria-expanded', 'false');
+    function setOpen(open, returnFocus) {
+      menu.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', String(open));
-      if (open) {
-        var current = nav.querySelector('[aria-current="page"]') || nav.querySelector('a');
-        if (current) current.focus();
-      }
-    });
+      if (!open && returnFocus) btn.focus();
+    }
+    btn.addEventListener('click', function () { setOpen(!menu.classList.contains('is-open')); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('open')) close(true);
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) setOpen(false, true);
     });
     document.addEventListener('click', function (e) {
-      if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) close(false);
+      if (menu.classList.contains('is-open') && !menu.contains(e.target) && !btn.contains(e.target)) setOpen(false);
     });
   }
 
@@ -50,53 +66,120 @@
     });
   }
 
-  /* ---------- Copy buttons ---------- */
+  /* ---------- Scrollable code blocks and tables ----------
+     Only a block that actually scrolls becomes a named, keyboard-focusable region. */
+  function syncScrollRegion(el) {
+    var label = (el.classList.contains('table-wrap') ? el : el.parentNode).getAttribute('data-label');
+    if (el.scrollWidth > el.clientWidth + 1) {
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'region');
+      if (label) el.setAttribute('aria-label', label);
+    } else if (el !== document.activeElement) {
+      el.removeAttribute('tabindex');
+      el.removeAttribute('role');
+      el.removeAttribute('aria-label');
+    }
+  }
+  function setupScrollRegions() {
+    var els = Array.prototype.slice.call(document.querySelectorAll('.code-example > pre, .table-wrap'));
+    function all() { els.forEach(syncScrollRegion); }
+    all();
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(function (entries) {
+        entries.forEach(function (entry) { syncScrollRegion(entry.target); });
+      });
+      els.forEach(function (el) { ro.observe(el); });
+    } else {
+      window.addEventListener('resize', all);
+    }
+    // Web fonts change text width without resizing the box
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+  }
+
+  /* ---------- Copy buttons ----------
+     Each button names the block it copies, uses Invoker Commands (command="--copy")
+     where supported, and reports the result in a role="status" bubble beside it. */
+  var timers = new WeakMap();
+  var lastMessage = '';
+
+  function report(button, ok) {
+    var tip = button.nextElementSibling;
+    clearTimeout(timers.get(button));
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    var message = ok ? 'Copied' : 'Copy failed: press Ctrl+C';
+    // VoiceOver skips a repeat of the same message; a no-break space makes it differ
+    if (message === lastMessage) message += '\u00A0';
+    lastMessage = message;
+    tip.textContent = '';
+    button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    requestAnimationFrame(function () { tip.textContent = message; });
+    timers.set(button, setTimeout(function () {
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      tip.textContent = '';
+    }, 2000));
+  }
+
+  function selectText(el) {
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
+  function copy(button, target) {
+    var text = target.innerText.replace(/\n$/, '');
+    if (!text) return;
+    var write = navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject(new Error('no clipboard'));
+    write.then(function () { report(button, true); }, function () {
+      // Leave the code selected so the reader can copy it with the keyboard
+      selectText(target);
+      report(button, false);
+    });
+  }
+
   function addCopyButtons() {
+    var n = 0;
     document.querySelectorAll('.code-example').forEach(function (block) {
-      if (block.querySelector('.copy-btn')) return;
+      var code = block.querySelector('pre > code');
+      if (!code || block.querySelector('.copy')) return;
+      if (!code.id) code.id = 'code-' + (++n);
+      var label = block.getAttribute('data-label') || 'code example';
+
+      var wrap = document.createElement('span');
+      wrap.className = 'copy';
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'copy-btn';
-      btn.innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span>';
-      btn.setAttribute('aria-label', 'Copy code to clipboard');
-      block.appendChild(btn);
-
-      btn.addEventListener('click', function () {
-        var code = block.querySelector('code');
-        var text = code ? code.innerText : block.innerText;
-        var label = btn.querySelector('span');
-        function done(ok) {
-          if (!ok && code) {
-            // Leave the code selected so the reader can press Ctrl+C themselves
-            var range = document.createRange();
-            range.selectNodeContents(code);
-            var sel = window.getSelection();
-            sel.removeAllRanges();
-            sel.addRange(range);
-          }
-          btn.classList.toggle('copied', ok);
-          label.textContent = ok ? 'Copied!' : 'Press Ctrl+C';
-          setTimeout(function () { btn.classList.remove('copied'); label.textContent = 'Copy'; }, 2000);
-        }
-        function fallback() {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
-          document.body.appendChild(ta);
-          ta.select();
-          var ok = false;
-          try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
-          document.body.removeChild(ta);
-          done(ok);
-        }
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
-        } else {
-          fallback();
-        }
-      });
+      btn.setAttribute('command', '--copy');
+      btn.setAttribute('commandfor', code.id);
+      // Visible text "Copy" starts the accessible name; the hidden part says what is copied
+      btn.innerHTML = '<span class="icon i-copy" aria-hidden="true"></span><span>Copy</span>' +
+        '<span class="visually-hidden"> ' + escapeHtml(label) + '</span>';
+      var tip = document.createElement('span');
+      tip.className = 'copy-tip';
+      tip.setAttribute('role', 'status');
+      wrap.appendChild(btn);
+      wrap.appendChild(tip);
+      block.insertBefore(wrap, block.firstChild);
     });
+
+    if ('CommandEvent' in window) {
+      // command events do not bubble: listen in the capture phase
+      document.addEventListener('command', function (e) {
+        if (e.command === '--copy') copy(e.source, e.target);
+      }, true);
+    } else {
+      document.addEventListener('click', function (e) {
+        if (e.defaultPrevented) return;
+        var b = e.target.closest('button[command="--copy"]');
+        if (!b) return;
+        var target = document.getElementById(b.getAttribute('commandfor'));
+        if (target) copy(b, target);
+      });
+    }
   }
 
   /* ---------- Search ---------- */
@@ -203,11 +286,13 @@
   }
 
   function init() {
-    syncHeaderHeight();
+    syncLayout();
+    if (WIDE.addEventListener) WIDE.addEventListener('change', syncLayout);
     window.addEventListener('resize', syncHeaderHeight);
-    setupMenu();
+    setupMenuFallback();
     highlight();
     addCopyButtons();
+    setupScrollRegions();
     setupSearch();
   }
 

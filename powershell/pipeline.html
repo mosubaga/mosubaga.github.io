@@ -5,66 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Objects &amp; Pipeline · Windows PowerShell Tutorial</title>
     <meta name="description" content="How PowerShell passes objects between commands, and how to filter, sort, shape and export them.">
-    <script>document.documentElement.classList.add('js');</script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script>
+      document.documentElement.classList.add('js');
+      // Pick the sidebar layout before first paint; js/site.js keeps it in sync afterwards
+      if (matchMedia('(min-width: 1001px)').matches) document.documentElement.classList.add('is-wide');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/site.css">
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" integrity="sha384-q/8iVbv95DiFN+l7qeoBwJ0Wju7gozJemMfG3DdxiOR8CfA/2dKvKA3W5t4l/n9t" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" integrity="sha384-s10f61nScVyophx7eDq30HRz4VUaiwMkHFL+yAjwFUh22Dw6ArIevPx07+r0Dgoj" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script defer src="js/search-index.js"></script>
     <script defer src="js/site.js"></script>
 </head>
 <body data-page="pipeline">
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#page-title">Skip to main content</a>
 <header class="yk-header">
   <div class="yk-container site-bar">
-    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
-    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    <a class="yk-logo" href="index.html"><span class="icon i-terminal" aria-hidden="true"></span> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <span class="icon i-bars" aria-hidden="true"></span> Menu
     </button>
-    <div class="site-search" role="search">
+    <search class="site-search">
       <label for="search-input" class="visually-hidden">Search the tutorial</label>
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="icon i-magnifying-glass" aria-hidden="true"></span>
       <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
       <p id="search-status" class="visually-hidden" aria-live="polite"></p>
       <div id="search-results" class="search-results" hidden></div>
-    </div>
+    </search>
   </div>
 </header>
 <div class="yk-container layout">
-  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+  <nav class="sidebar" aria-label="Site pages">
+    <div id="site-menu" class="site-menu" popover="auto">
 <h2 class="nav-group">Tutorial</h2>
 <ul>
-<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
-<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
-<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
-<li><a href="pipeline.html" aria-current="page"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
-<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
-<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
-<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
-<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
-<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
-<li><a href="debugging.html"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+<li><a href="index.html"><span class="icon icon-fw i-house" aria-hidden="true"></span> Introduction</a></li>
+<li><a href="basics.html"><span class="icon icon-fw i-code" aria-hidden="true"></span> Basic Syntax</a></li>
+<li><a href="files.html"><span class="icon icon-fw i-folder-open" aria-hidden="true"></span> Files & Paths</a></li>
+<li><a href="pipeline.html" aria-current="page"><span class="icon icon-fw i-diagram-project" aria-hidden="true"></span> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><span class="icon icon-fw i-code-branch" aria-hidden="true"></span> Control Flow</a></li>
+<li><a href="functions.html"><span class="icon icon-fw i-cube" aria-hidden="true"></span> Functions & Scripts</a></li>
+<li><a href="text.html"><span class="icon icon-fw i-filter" aria-hidden="true"></span> Text & Regex</a></li>
+<li><a href="system.html"><span class="icon icon-fw i-microchip" aria-hidden="true"></span> Windows System</a></li>
+<li><a href="best_practices.html"><span class="icon icon-fw i-star" aria-hidden="true"></span> Best Practices</a></li>
+<li><a href="debugging.html"><span class="icon icon-fw i-bug" aria-hidden="true"></span> Errors & Debugging</a></li>
 </ul>
 <h2 class="nav-group">Reference</h2>
 <ul>
-<li><a href="cheatsheet.html"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
-<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
-<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
-<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+<li><a href="cheatsheet.html"><span class="icon icon-fw i-table-list" aria-hidden="true"></span> Cheat Sheet</a></li>
+<li><a href="msdos.html"><span class="icon icon-fw i-floppy-disk" aria-hidden="true"></span> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><span class="icon icon-fw i-python" aria-hidden="true"></span> For Python & Web Devs</a></li>
+<li><a href="database.html"><span class="icon icon-fw i-database" aria-hidden="true"></span> MySQL & PostgreSQL</a></li>
 </ul>
+    </div>
   </nav>
-  <main id="main" tabindex="-1">
+  <main id="main">
 <header class="page-head">
 <p class="eyebrow">Tutorial · Page 4 of 14</p>
-<h1><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Objects & Pipeline</h1>
+<h1 id="page-title" tabindex="-1"><span class="icon i-diagram-project" aria-hidden="true"></span> Objects & Pipeline</h1>
 <p class="lede">How PowerShell passes objects between commands, and how to filter, sort, shape and export them.</p>
 </header>
 <nav class="page-toc" aria-labelledby="toc-title">
-<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<h2 id="toc-title" class="toc-title"><span class="icon i-list-ul" aria-hidden="true"></span> On this page</h2>
 <ol>
 <li><a href="#everything-is-an-object">Everything is an object</a></li>
 <li><a href="#the-pipeline">The pipeline</a></li>
@@ -84,19 +91,19 @@
 <h2 id="everything-is-an-object">Everything is an object</h2>
 <p>PowerShell cmdlets usually emit <strong>objects</strong>, not text. A file object has properties such as <code>Name</code>, <code>Length</code> and <code>LastWriteTime</code>, and methods such as <code>CopyTo()</code>. The shell displays some of those properties by default, but all of them are there. <code><span class="nw">Get-Member</span></code> shows the object's type, properties and methods.</p>
 <p>The examples on this page use the <code>$lab</code> practice folder from <a href="files.html#set-up-a-practice-folder">Files &amp; Paths</a>. If you opened a new window, run that setup block first.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$file = Get-Item -LiteralPath (Join-Path $lab 'notes.txt')
+<div class="code-example" data-label="PowerShell example: Everything is an object"><pre tabindex="0" role="region" aria-label="PowerShell example: Everything is an object"><code class="language-powershell">$file = Get-Item -LiteralPath (Join-Path $lab 'notes.txt')
 $file | Get-Member
 $file.Name
 $file.Length
 </code></pre></div>
 <p><code><span class="nw">Get-Member</span></code> is the most useful discovery command after <code><span class="nw">Get-Help</span></code>. Pipe any result into it to find out what you can do with it. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on pipelines</a></p>
 <div class="yk-alert info">
-<p><strong><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Text versus objects</strong></p>
+<p><strong><span class="icon i-lightbulb" aria-hidden="true"></span> Text versus objects</strong></p>
 <p>In Bash, <code>ls <span class="nw">-l</span> | sort <span class="nw">-k5</span> <span class="nw">-n</span></code> sorts on the fifth whitespace-separated column, and it breaks if a filename contains a space. In PowerShell, <code><span class="nw">Get-ChildItem</span> | <span class="nw">Sort-Object</span> Length</code> sorts on the <code>Length</code> property, which is a number no matter how the output looks on screen.</p>
 </div>
 <h2 id="the-pipeline">The pipeline</h2>
 <p>The pipeline operator <code>|</code> passes results from one command to the next, one object at a time. Read this pipeline from left to right. It finds text files, keeps files larger than zero bytes, sorts largest first, and selects three properties. Inside the filter, <code>$_</code> represents the file currently being processed.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$inventory = Get-ChildItem -LiteralPath $lab -File -Filter '*.txt' |
+<div class="code-example" data-label="PowerShell example: The pipeline"><pre tabindex="0" role="region" aria-label="PowerShell example: The pipeline"><code class="language-powershell">$inventory = Get-ChildItem -LiteralPath $lab -File -Filter '*.txt' |
     Where-Object { $_.Length -gt 0 } |
     Sort-Object -Property Length -Descending |
     Select-Object -Property Name, Length, LastWriteTime
@@ -112,7 +119,7 @@ $inventory | Format-Table -AutoSize
 <p><code><span class="nw">Get-Help</span> &lt;command&gt; <span class="nw">-Full</span></code> shows, for each parameter, whether it accepts pipeline input and how.</p>
 <h2 id="filter-with-where-object">Filter with Where-Object</h2>
 <p><code><span class="nw">Where-Object</span></code> keeps only the objects for which a condition is true.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell"># Script block form: any expression, $_ is the current object
+<div class="code-example" data-label="PowerShell example: Filter with Where-Object"><pre tabindex="0" role="region" aria-label="PowerShell example: Filter with Where-Object"><code class="language-powershell"># Script block form: any expression, $_ is the current object
 Get-Process | Where-Object { $_.WorkingSet64 -gt 100MB }
 
 # Simplified form: one property, one operator, one value
@@ -123,29 +130,29 @@ Get-ChildItem -LiteralPath $lab -File |
     Where-Object { $_.Extension -eq '.txt' -and $_.Length -lt 1KB }
 </code></pre></div>
 <div class="yk-alert success">
-<p><strong><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Filter left, format right</strong></p>
+<p><strong><span class="icon i-gauge-high" aria-hidden="true"></span> Filter left, format right</strong></p>
 <p>Filter as early as possible, preferably with the first command's own parameters (<code><span class="nw">-Filter</span></code>, <code><span class="nw">-Name</span></code>, <code><span class="nw">-Include</span></code>). <code><span class="nw">Get-ChildItem</span> <span class="nw">-Filter</span> '*.log'</code> is much faster than <code><span class="nw">Get-ChildItem</span> | <span class="nw">Where-Object</span> Extension <span class="nw">-eq</span> '.log'</code> on a big folder. Format as late as possible: <code><span class="nw">Format-*</span></code> cmdlets should be the last step.</p>
 </div>
 <h2 id="sort-select-and-shape">Sort, select and shape</h2>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Process | Sort-Object -Property CPU -Descending | Select-Object -First 5
+<div class="code-example" data-label="PowerShell example: Sort, select and shape"><pre tabindex="0" role="region" aria-label="PowerShell example: Sort, select and shape"><code class="language-powershell">Get-Process | Sort-Object -Property CPU -Descending | Select-Object -First 5
 Get-ChildItem -LiteralPath $lab -File | Sort-Object Extension, Name    # sort on two keys
 Get-Content -LiteralPath (Join-Path $lab 'tasks.txt') | Sort-Object -Unique
 </code></pre></div>
 <p><code><span class="nw">Select-Object</span></code> picks properties, picks items (<code><span class="nw">-First</span></code>, <code><span class="nw">-Last</span></code>, <code><span class="nw">-Skip</span></code>, <code><span class="nw">-Unique</span></code>), or pulls out a single property's values with <code><span class="nw">-ExpandProperty</span></code>:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-ChildItem -LiteralPath $lab -File | Select-Object -Property Name, Length
+<div class="code-example" data-label="PowerShell example: Sort, select and shape (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Sort, select and shape (2)"><code class="language-powershell">Get-ChildItem -LiteralPath $lab -File | Select-Object -Property Name, Length
 Get-ChildItem -LiteralPath $lab -File | Select-Object -ExpandProperty Name   # plain strings
 (Get-ChildItem -LiteralPath $lab -File).Name                                # same result
 </code></pre></div>
 <h3 id="calculated-properties">Calculated properties</h3>
 <p>Give <code><span class="nw">Select-Object</span></code> a hashtable with a <code>Name</code> and an <code>Expression</code> to add a property computed from each object.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-ChildItem -LiteralPath $lab -File |
+<div class="code-example" data-label="PowerShell example: Calculated properties"><pre tabindex="0" role="region" aria-label="PowerShell example: Calculated properties"><code class="language-powershell">Get-ChildItem -LiteralPath $lab -File |
     Select-Object -Property Name,
         @{ Name = 'SizeKB'; Expression = { [math]::Round($_.Length / 1KB, 2) } },
         @{ Name = 'Age (days)'; Expression = { ((Get-Date) - $_.LastWriteTime).Days } }
 </code></pre></div>
 <h2 id="loop-with-foreach-object">Loop with ForEach-Object</h2>
 <p><code><span class="nw">ForEach-Object</span></code> runs a script block for each object that arrives. Use it to call a method, compute a value or perform an action per item.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-ChildItem -LiteralPath $lab -File | ForEach-Object { $_.Name.ToUpper() }
+<div class="code-example" data-label="PowerShell example: Loop with ForEach-Object"><pre tabindex="0" role="region" aria-label="PowerShell example: Loop with ForEach-Object"><code class="language-powershell">Get-ChildItem -LiteralPath $lab -File | ForEach-Object { $_.Name.ToUpper() }
 
 1..5 | ForEach-Object { $_ * $_ }      # 1 4 9 16 25
 
@@ -155,7 +162,7 @@ Get-ChildItem -LiteralPath $lab -File | ForEach-Object -MemberName BaseName
 <p><code><span class="nw">ForEach-Object</span></code> (a pipeline cmdlet) and the <code>foreach</code> statement (a language keyword) are different. The <a href="control_flow.html#foreach-loops">Control Flow</a> page compares them.</p>
 <h2 id="group-and-measure">Group and measure</h2>
 <p><code><span class="nw">Group-Object</span></code> collects objects that share a property value. <code><span class="nw">Measure-Object</span></code> counts and computes totals.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell"># How many files of each extension are in your Documents folder?
+<div class="code-example" data-label="PowerShell example: Group and measure"><pre tabindex="0" role="region" aria-label="PowerShell example: Group and measure"><code class="language-powershell"># How many files of each extension are in your Documents folder?
 Get-ChildItem -Path ([Environment]::GetFolderPath('MyDocuments')) -Recurse -File -ErrorAction SilentlyContinue |
     Group-Object -Property Extension |
     Sort-Object -Property Count -Descending |
@@ -168,14 +175,14 @@ Get-ChildItem -LiteralPath $lab -Recurse -File |
 <p><code><span class="nw">Measure-Object</span></code> also counts lines, words and characters in text: <code><span class="nw">Get-Content</span> <span class="nw">-LiteralPath</span> <span class="nw">(Join-Path</span> $lab 'tasks.txt') | <span class="nw">Measure-Object</span> <span class="nw">-Line</span> <span class="nw">-Word</span> <span class="nw">-Character</span></code>.</p>
 <h2 id="compare-collections">Compare collections</h2>
 <p><code><span class="nw">Compare-Object</span></code> shows items that are in one collection but not the other. <code>&lt;=</code> means "only on the left" (the reference) and <code>=&gt;</code> means "only on the right" (the difference).</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$before = 'alpha', 'beta', 'gamma'
+<div class="code-example" data-label="PowerShell example: Compare collections"><pre tabindex="0" role="region" aria-label="PowerShell example: Compare collections"><code class="language-powershell">$before = 'alpha', 'beta', 'gamma'
 $after  = 'beta', 'gamma', 'delta'
 Compare-Object -ReferenceObject $before -DifferenceObject $after
 </code></pre></div>
 <p>The output lists <code>delta</code> with <code>=&gt;</code> and <code>alpha</code> with <code>&lt;=</code>.</p>
 <h2 id="format-for-display">Format for display</h2>
 <p><code><span class="nw">Format-Table</span></code>, <code><span class="nw">Format-List</span></code> and <code><span class="nw">Format-Wide</span></code> turn objects into display formatting. Use them <strong>only as the last command</strong>: their output is formatting instructions, not your original objects, so piping it into <code><span class="nw">Export-Csv</span></code> or <code><span class="nw">Sort-Object</span></code> gives nonsense.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Service | Select-Object -First 5 | Format-Table -Property Name, Status -AutoSize
+<div class="code-example" data-label="PowerShell example: Format for display"><pre tabindex="0" role="region" aria-label="PowerShell example: Format for display"><code class="language-powershell">Get-Service | Select-Object -First 5 | Format-Table -Property Name, Status -AutoSize
 Get-Item -LiteralPath (Join-Path $lab 'notes.txt') | Format-List -Property *
 Get-ChildItem -LiteralPath $lab -File | Format-Wide -Property Name -Column 3
 
@@ -184,18 +191,18 @@ Get-Process | Out-GridView
 </code></pre></div>
 <h2 id="export-and-import-data">Export and import data</h2>
 <p>Export the selected objects directly so CSV receives the property values.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$csvPath = Join-Path -Path $lab -ChildPath 'inventory.csv'
+<div class="code-example" data-label="PowerShell example: Export and import data"><pre tabindex="0" role="region" aria-label="PowerShell example: Export and import data"><code class="language-powershell">$csvPath = Join-Path -Path $lab -ChildPath 'inventory.csv'
 $inventory | Export-Csv -LiteralPath $csvPath -NoTypeInformation -Encoding UTF8
 Import-Csv -LiteralPath $csvPath | Format-Table -AutoSize
 </code></pre></div>
 <p>The CSV has one row per selected file and columns for <code>Name</code>, <code>Length</code> and <code>LastWriteTime</code>. <code><span class="nw">-NoTypeInformation</span></code> stops Windows PowerShell 5.1 from writing a <code>#TYPE</code> header line (PowerShell 7 omits it by default).</p>
 <p><code><span class="nw">Import-Csv</span></code> rebuilds rows with <strong>string</strong> property values. Cast a field such as <code>Length</code> to a number before sorting numerically after importing, or <code>'9'</code> will sort after <code>'10'</code>:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Import-Csv -LiteralPath $csvPath |
+<div class="code-example" data-label="PowerShell example: Export and import data (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Export and import data (2)"><code class="language-powershell">Import-Csv -LiteralPath $csvPath |
     Sort-Object -Property { [int]$_.Length } -Descending
 </code></pre></div>
 <p><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on Export-Csv</a></p>
 <h3 id="other-formats">Other formats</h3>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Other formats" tabindex="0" role="region" aria-label="Table: Other formats"><table class="yk-table">
 <thead>
 <tr>
 <th>Format</th>
@@ -237,13 +244,13 @@ Import-Csv -LiteralPath $csvPath | Format-Table -AutoSize
 </tr>
 </tbody>
 </table></div>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$inventory | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $lab 'inventory.json') -Encoding UTF8
+<div class="code-example" data-label="PowerShell example: Other formats"><pre tabindex="0" role="region" aria-label="PowerShell example: Other formats"><code class="language-powershell">$inventory | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $lab 'inventory.json') -Encoding UTF8
 $fromJson = Get-Content -LiteralPath (Join-Path $lab 'inventory.json') -Raw | ConvertFrom-Json
 $fromJson[0].Name
 </code></pre></div>
 <h2 id="output-streams-and-redirection">Output streams and redirection</h2>
 <p>PowerShell has several output streams. Only the <strong>success</strong> stream (1) flows down the pipeline; the others go to the screen unless you redirect them.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Output streams and redirection" tabindex="0" role="region" aria-label="Table: Output streams and redirection"><table class="yk-table">
 <thead>
 <tr>
 <th>Stream</th>
@@ -284,7 +291,7 @@ $fromJson[0].Name
 </tr>
 </tbody>
 </table></div>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Output streams and redirection (2)" tabindex="0" role="region" aria-label="Table: Output streams and redirection (2)"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -339,7 +346,7 @@ $fromJson[0].Name
 </ol>
 <details class="solution">
 <summary>Show solutions</summary>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Process | Sort-Object -Property CPU -Descending |
+<div class="code-example" data-label="PowerShell example: Practice"><pre tabindex="0" role="region" aria-label="PowerShell example: Practice"><code class="language-powershell">Get-Process | Sort-Object -Property CPU -Descending |
     Select-Object -First 5 -Property Name, CPU
 
 Get-Service | Group-Object -Property Status | Select-Object -Property Name, Count
@@ -359,8 +366,8 @@ Get-ChildItem -LiteralPath $lab -File -Filter '*.txt' |
 </ul>
 </div>
 <nav class="pager" aria-label="Previous and next page">
-<a class="pager-link prev" href="files.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Files & Paths</span></a>
-<a class="pager-link next" href="control_flow.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Control Flow</span></a>
+<a class="pager-link prev" href="files.html" rel="prev"><span class="pager-dir"><span class="icon i-arrow-left" aria-hidden="true"></span> Previous</span><span class="pager-title">Files & Paths</span></a>
+<a class="pager-link next" href="control_flow.html" rel="next"><span class="pager-dir">Next <span class="icon i-arrow-right" aria-hidden="true"></span></span><span class="pager-title">Control Flow</span></a>
 </nav>
   </main>
 </div>

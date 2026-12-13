@@ -8,7 +8,7 @@
    Font: Mulish
    ========================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap");
+/* Mulish is loaded with a <link> in each page's <head> (an @import here would delay it) */
 
 :root {
   /* Core palette */
@@ -66,7 +66,9 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 body {
   margin: 0;
@@ -392,8 +394,11 @@ input[type="range"] { accent-color: var(--yk-orchid); }
   50% { opacity: 0.3; }
 }
 
+/* Reduced motion: drop movement only; color and shadow transitions stay */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .yk-btn:hover, .yk-card:hover { transform: none; }
+  .yk-switch span::after { transition: none; }
+  .yk-sparkle::after { animation: none; }
 }
 
 @media (max-width: 640px) {

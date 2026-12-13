@@ -5,66 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Errors &amp; Debugging · Windows PowerShell Tutorial</title>
     <meta name="description" content="Handle errors, trace and step through scripts, and troubleshoot common problems.">
-    <script>document.documentElement.classList.add('js');</script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script>
+      document.documentElement.classList.add('js');
+      // Pick the sidebar layout before first paint; js/site.js keeps it in sync afterwards
+      if (matchMedia('(min-width: 1001px)').matches) document.documentElement.classList.add('is-wide');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/site.css">
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" integrity="sha384-q/8iVbv95DiFN+l7qeoBwJ0Wju7gozJemMfG3DdxiOR8CfA/2dKvKA3W5t4l/n9t" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" integrity="sha384-s10f61nScVyophx7eDq30HRz4VUaiwMkHFL+yAjwFUh22Dw6ArIevPx07+r0Dgoj" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script defer src="js/search-index.js"></script>
     <script defer src="js/site.js"></script>
 </head>
 <body data-page="debugging">
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#page-title">Skip to main content</a>
 <header class="yk-header">
   <div class="yk-container site-bar">
-    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
-    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    <a class="yk-logo" href="index.html"><span class="icon i-terminal" aria-hidden="true"></span> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <span class="icon i-bars" aria-hidden="true"></span> Menu
     </button>
-    <div class="site-search" role="search">
+    <search class="site-search">
       <label for="search-input" class="visually-hidden">Search the tutorial</label>
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="icon i-magnifying-glass" aria-hidden="true"></span>
       <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
       <p id="search-status" class="visually-hidden" aria-live="polite"></p>
       <div id="search-results" class="search-results" hidden></div>
-    </div>
+    </search>
   </div>
 </header>
 <div class="yk-container layout">
-  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+  <nav class="sidebar" aria-label="Site pages">
+    <div id="site-menu" class="site-menu" popover="auto">
 <h2 class="nav-group">Tutorial</h2>
 <ul>
-<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
-<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
-<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
-<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
-<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
-<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
-<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
-<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
-<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
-<li><a href="debugging.html" aria-current="page"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+<li><a href="index.html"><span class="icon icon-fw i-house" aria-hidden="true"></span> Introduction</a></li>
+<li><a href="basics.html"><span class="icon icon-fw i-code" aria-hidden="true"></span> Basic Syntax</a></li>
+<li><a href="files.html"><span class="icon icon-fw i-folder-open" aria-hidden="true"></span> Files & Paths</a></li>
+<li><a href="pipeline.html"><span class="icon icon-fw i-diagram-project" aria-hidden="true"></span> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><span class="icon icon-fw i-code-branch" aria-hidden="true"></span> Control Flow</a></li>
+<li><a href="functions.html"><span class="icon icon-fw i-cube" aria-hidden="true"></span> Functions & Scripts</a></li>
+<li><a href="text.html"><span class="icon icon-fw i-filter" aria-hidden="true"></span> Text & Regex</a></li>
+<li><a href="system.html"><span class="icon icon-fw i-microchip" aria-hidden="true"></span> Windows System</a></li>
+<li><a href="best_practices.html"><span class="icon icon-fw i-star" aria-hidden="true"></span> Best Practices</a></li>
+<li><a href="debugging.html" aria-current="page"><span class="icon icon-fw i-bug" aria-hidden="true"></span> Errors & Debugging</a></li>
 </ul>
 <h2 class="nav-group">Reference</h2>
 <ul>
-<li><a href="cheatsheet.html"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
-<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
-<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
-<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+<li><a href="cheatsheet.html"><span class="icon icon-fw i-table-list" aria-hidden="true"></span> Cheat Sheet</a></li>
+<li><a href="msdos.html"><span class="icon icon-fw i-floppy-disk" aria-hidden="true"></span> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><span class="icon icon-fw i-python" aria-hidden="true"></span> For Python & Web Devs</a></li>
+<li><a href="database.html"><span class="icon icon-fw i-database" aria-hidden="true"></span> MySQL & PostgreSQL</a></li>
 </ul>
+    </div>
   </nav>
-  <main id="main" tabindex="-1">
+  <main id="main">
 <header class="page-head">
 <p class="eyebrow">Tutorial · Page 10 of 14</p>
-<h1><i class="fa-solid fa-bug" aria-hidden="true"></i> Errors & Debugging</h1>
+<h1 id="page-title" tabindex="-1"><span class="icon i-bug" aria-hidden="true"></span> Errors & Debugging</h1>
 <p class="lede">Handle errors, trace and step through scripts, and troubleshoot common problems.</p>
 </header>
 <nav class="page-toc" aria-labelledby="toc-title">
-<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<h2 id="toc-title" class="toc-title"><span class="icon i-list-ul" aria-hidden="true"></span> On this page</h2>
 <ol>
 <li><a href="#two-kinds-of-errors">Two kinds of errors</a></li>
 <li><a href="#try-catch-and-finally">try, catch and finally</a></li>
@@ -84,7 +91,7 @@
 <div class="content">
 <h2 id="two-kinds-of-errors">Two kinds of errors</h2>
 <p>PowerShell has two kinds of errors, and knowing which one you face explains most surprises.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Two kinds of errors" tabindex="0" role="region" aria-label="Table: Two kinds of errors"><table class="yk-table">
 <thead>
 <tr>
 <th>Kind</th>
@@ -106,7 +113,7 @@
 </tbody>
 </table></div>
 <p>Use <code><span class="nw">-ErrorAction</span></code> on a single command, or <code>$ErrorActionPreference</code> for the whole scope, to decide what happens on a non-terminating error:</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Two kinds of errors (2)" tabindex="0" role="region" aria-label="Table: Two kinds of errors (2)"><table class="yk-table">
 <thead>
 <tr>
 <th>Value</th>
@@ -138,7 +145,7 @@
 </table></div>
 <h2 id="try-catch-and-finally">try, catch and finally</h2>
 <p>Many cmdlets can report a non-terminating error and continue. Use <code><span class="nw">-ErrorAction</span> Stop</code> on a command when your script should enter <code>catch</code> if that command fails. Inside <code>catch</code>, <code>$_</code> is the error record. Use <code>finally</code> for cleanup that should happen whether the operation succeeds or fails. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_try_catch_finally?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on try, catch, and finally</a></p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">try {
+<div class="code-example" data-label="PowerShell example: try, catch and finally"><pre tabindex="0" role="region" aria-label="PowerShell example: try, catch and finally"><code class="language-powershell">try {
     Get-Content -LiteralPath 'missing.txt' -ErrorAction Stop
 }
 catch {
@@ -148,7 +155,7 @@ catch {
 <p>You should see a warning. Change <code>missing.txt</code> to the path of a file that exists and run the block again to see the success path.</p>
 <h3 id="catch-specific-errors">Catch specific errors</h3>
 <p>List exception types after <code>catch</code> to handle different failures differently. The first matching block runs; a plain <code>catch</code> handles everything else.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$path = 'C:\Windows\System32\config\SAM'
+<div class="code-example" data-label="PowerShell example: Catch specific errors"><pre tabindex="0" role="region" aria-label="PowerShell example: Catch specific errors"><code class="language-powershell">$path = 'C:\Windows\System32\config\SAM'
 try {
     Get-Content -LiteralPath $path -TotalCount 1 -ErrorAction Stop
 }
@@ -167,7 +174,7 @@ finally {
 </code></pre></div>
 <p>To find an exception type to catch, cause the error once and inspect it: <code>$Error[0].Exception.GetType().FullName</code>. Reading the <code>SAM</code> file normally fails because Windows holds it open or denies access, so one of the warning paths runs.</p>
 <h3 id="useful-properties-of-an-error">Useful properties of an error</h3>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Useful properties of an error" tabindex="0" role="region" aria-label="Table: Useful properties of an error"><table class="yk-table">
 <thead>
 <tr>
 <th>Expression</th>
@@ -206,7 +213,7 @@ finally {
 </tbody>
 </table></div>
 <h3 id="raise-your-own-errors">Raise your own errors</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Get-Config {
+<div class="code-example" data-label="PowerShell example: Raise your own errors"><pre tabindex="0" role="region" aria-label="PowerShell example: Raise your own errors"><code class="language-powershell">function Get-Config {
     param([string]$Path)
     if (-not (Test-Path -LiteralPath $Path)) {
         throw &quot;Config file not found: $Path&quot;            # terminating
@@ -219,26 +226,26 @@ Write-Error 'Row 12 has no email address; skipping it.'   # non-terminating
 <p>Use <code>throw</code> when the caller cannot continue. Use <code><span class="nw">Write-Error</span></code> when one item failed but the rest can still be processed.</p>
 <h2 id="inspect-recent-errors">Inspect recent errors</h2>
 <p>Every error is added to the <code>$Error</code> list, newest first.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$Error.Count
+<div class="code-example" data-label="PowerShell example: Inspect recent errors"><pre tabindex="0" role="region" aria-label="PowerShell example: Inspect recent errors"><code class="language-powershell">$Error.Count
 $Error[0]                                   # the most recent error
 $Error[0].InvocationInfo.PositionMessage    # where it happened
 Format-List -InputObject ($Error[0]) -Property * -Force
 $Error.Clear()
 </code></pre></div>
 <p><code><span class="nw">-ErrorVariable</span></code> saves the errors from one command, even when you hide them:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-ChildItem -Path C:\Windows\System32 -Recurse -ErrorAction SilentlyContinue -ErrorVariable accessErrors |
+<div class="code-example" data-label="PowerShell example: Inspect recent errors (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Inspect recent errors (2)"><code class="language-powershell">Get-ChildItem -Path C:\Windows\System32 -Recurse -ErrorAction SilentlyContinue -ErrorVariable accessErrors |
     Out-Null
 &quot;$($accessErrors.Count) folder(s) could not be read.&quot;
 </code></pre></div>
 <h2 id="native-programs-and-exit-codes">Native programs and exit codes</h2>
 <p>PowerShell also launches native executable files. These programs typically write text and return a process exit code. Read <code>$LASTEXITCODE</code> immediately after the invocation. Consult the program's documentation for the meaning of its exit codes.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">&amp; &quot;$env:SystemRoot\System32\whoami.exe&quot;
+<div class="code-example" data-label="PowerShell example: Native programs and exit codes"><pre tabindex="0" role="region" aria-label="PowerShell example: Native programs and exit codes"><code class="language-powershell">&amp; &quot;$env:SystemRoot\System32\whoami.exe&quot;
 $exitCode = $LASTEXITCODE
 &quot;whoami.exe exit code is $exitCode.&quot;
 </code></pre></div>
 <p>The call operator <code>&amp;</code> runs the executable at the path supplied by the quoted expression. Pass any arguments separately after the path.</p>
 <p>A failing native program does not trigger <code>catch</code> in Windows PowerShell 5.1, so check the exit code yourself:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">ping.exe -n 1 no-such-host.invalid | Out-Null
+<div class="code-example" data-label="PowerShell example: Native programs and exit codes (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Native programs and exit codes (2)"><code class="language-powershell">ping.exe -n 1 no-such-host.invalid | Out-Null
 if ($LASTEXITCODE -ne 0) {
     Write-Warning &quot;ping failed with exit code $LASTEXITCODE&quot;
 }
@@ -246,14 +253,14 @@ if ($LASTEXITCODE -ne 0) {
 <p><code>$?</code> is <code>True</code> when the last command succeeded and <code>False</code> otherwise, for both cmdlets and native programs. It changes after every command, so read it immediately.</p>
 <h2 id="trace-script-execution">Trace script execution</h2>
 <p><code><span class="nw">Set-PSDebug</span> <span class="nw">-Trace</span></code> prints each line as it runs, much like <code>set <span class="nw">-x</span></code> in Bash.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Set-PSDebug -Trace 1        # show each line before it runs
+<div class="code-example" data-label="PowerShell example: Trace script execution"><pre tabindex="0" role="region" aria-label="PowerShell example: Trace script execution"><code class="language-powershell">Set-PSDebug -Trace 1        # show each line before it runs
 .\Get-TextFileInventory.ps1 -InputFolder $lab -OutputCsv &quot;$lab\trace-test.csv&quot;
 Set-PSDebug -Off
 </code></pre></div>
 <p><code><span class="nw">-Trace</span> 2</code> also shows variable assignments and function calls. Turn tracing off when you finish; it stays on for the whole session.</p>
 <h3 id="verbose-and-debug-messages">Verbose and debug messages</h3>
 <p>Write diagnostic messages that stay silent until you ask for them. In an advanced function or script with <code>[CmdletBinding()]</code>, <code><span class="nw">-Verbose</span></code> and <code><span class="nw">-Debug</span></code> switch them on.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">function Copy-Report {
+<div class="code-example" data-label="PowerShell example: Verbose and debug messages"><pre tabindex="0" role="region" aria-label="PowerShell example: Verbose and debug messages"><code class="language-powershell">function Copy-Report {
     [CmdletBinding()]
     param([string]$Source, [string]$Destination)
     Write-Verbose &quot;Copying $Source to $Destination&quot;
@@ -266,7 +273,7 @@ Copy-Report -Source .\a.txt -Destination .\b.txt -Verbose
 <p><code><span class="nw">-Debug</span></code> in Windows PowerShell 5.1 pauses at each <code><span class="nw">Write-Debug</span></code> and asks whether to continue. Set <code>$DebugPreference = 'Continue'</code> to print debug messages without pausing.</p>
 <h2 id="breakpoints-and-the-debugger">Breakpoints and the debugger</h2>
 <p>Set a breakpoint, run the script, and PowerShell stops at that point with a <code>[DBG]</code> prompt where you can inspect variables.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Set-PSBreakpoint -Script .\Get-TextFileInventory.ps1 -Line 20        # stop at a line
+<div class="code-example" data-label="PowerShell example: Breakpoints and the debugger"><pre tabindex="0" role="region" aria-label="PowerShell example: Breakpoints and the debugger"><code class="language-powershell">Set-PSBreakpoint -Script .\Get-TextFileInventory.ps1 -Line 20        # stop at a line
 Set-PSBreakpoint -Script .\Get-TextFileInventory.ps1 -Variable report -Mode Write   # stop when a variable changes
 Set-PSBreakpoint -Command Export-Csv                                  # stop before a command runs
 
@@ -274,7 +281,7 @@ Get-PSBreakpoint
 Get-PSBreakpoint | Remove-PSBreakpoint
 </code></pre></div>
 <p>Line 20 of the script is the <code>if ($report.Count <span class="nw">-eq</span> 0)</code> check, so <code>$report</code> is already filled when the first breakpoint stops. At the <code>[DBG]</code> prompt, type any expression (such as <code>$report.Count</code>) to inspect it, or use these commands:</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Breakpoints and the debugger" tabindex="0" role="region" aria-label="Table: Breakpoints and the debugger"><table class="yk-table">
 <thead>
 <tr>
 <th>Command</th>
@@ -319,12 +326,12 @@ Get-PSBreakpoint | Remove-PSBreakpoint
 <p>Add <code><span class="nw">Wait-Debugger</span></code> to a script to stop at that line whenever it runs. For a graphical debugger with clickable breakpoints and a variables pane, use Visual Studio Code with the PowerShell extension.</p>
 <h2 id="static-analysis-with-psscriptanalyzer">Static analysis with PSScriptAnalyzer</h2>
 <p>PSScriptAnalyzer is the PowerShell equivalent of ShellCheck. It finds problems without running your script.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Install-Module -Name PSScriptAnalyzer -Scope CurrentUser
+<div class="code-example" data-label="PowerShell example: Static analysis with PSScriptAnalyzer"><pre tabindex="0" role="region" aria-label="PowerShell example: Static analysis with PSScriptAnalyzer"><code class="language-powershell">Install-Module -Name PSScriptAnalyzer -Scope CurrentUser
 Invoke-ScriptAnalyzer -Path .\Get-TextFileInventory.ps1
 Invoke-ScriptAnalyzer -Path . -Recurse -Severity Warning, Error
 </code></pre></div>
 <p>Common findings:</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Static analysis with PSScriptAnalyzer" tabindex="0" role="region" aria-label="Table: Static analysis with PSScriptAnalyzer"><table class="yk-table">
 <thead>
 <tr>
 <th>Rule</th>
@@ -365,7 +372,7 @@ Invoke-ScriptAnalyzer -Path . -Recurse -Severity Warning, Error
 <p>The VS Code PowerShell extension runs these rules as you type.</p>
 <h2 id="profiling">Profiling</h2>
 <p><code><span class="nw">Measure-Command</span></code> times a script block. Run it a few times; the first run is often slower.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Measure-Command { Get-ChildItem -Path $env:windir -Filter '*.log' -Recurse -ErrorAction SilentlyContinue }
+<div class="code-example" data-label="PowerShell example: Profiling"><pre tabindex="0" role="region" aria-label="PowerShell example: Profiling"><code class="language-powershell">Measure-Command { Get-ChildItem -Path $env:windir -Filter '*.log' -Recurse -ErrorAction SilentlyContinue }
 Measure-Command { Get-ChildItem -Path $env:windir -Recurse -ErrorAction SilentlyContinue | Where-Object Extension -eq '.log' }
 </code></pre></div>
 <p>Compare <code>TotalMilliseconds</code> between the two to see the <a href="pipeline.html#filter-with-where-object">filter left</a> rule in action.</p>
@@ -385,7 +392,7 @@ Measure-Command { Get-ChildItem -Path $env:windir -Recurse -ErrorAction Silently
 <h3 id="a-function-returns-extra-values">A function returns extra values</h3>
 <p>Something inside the function produced output you did not mean to return, such as <code>$list.Add()</code> or <code><span class="nw">New-Item</span></code>. Assign it to <code>$null</code> or pipe it to <code><span class="nw">Out-Null</span></code>. See <a href="functions.html#return-values">Return values</a>.</p>
 <h2 id="troubleshooting-table">Troubleshooting table</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Troubleshooting table" tabindex="0" role="region" aria-label="Table: Troubleshooting table"><table class="yk-table">
 <thead>
 <tr>
 <th>Symptom</th>
@@ -441,7 +448,7 @@ Measure-Command { Get-ChildItem -Path $env:windir -Recurse -ErrorAction Silently
 </ol>
 <details class="solution">
 <summary>Show solutions</summary>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell"># 1. Filter by size
+<div class="code-example" data-label="PowerShell example: Practice"><pre tabindex="0" role="region" aria-label="PowerShell example: Practice"><code class="language-powershell"># 1. Filter by size
 Get-ChildItem -LiteralPath $lab -File -Filter '*.txt' |
     Where-Object { $_.Length -gt 30 } |
     Select-Object -Property Name, Length
@@ -477,8 +484,8 @@ Test-Path -LiteralPath $reportPath        # False if you answered Yes
 </ul>
 </div>
 <nav class="pager" aria-label="Previous and next page">
-<a class="pager-link prev" href="best_practices.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Best Practices</span></a>
-<a class="pager-link next" href="cheatsheet.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Cheat Sheet</span></a>
+<a class="pager-link prev" href="best_practices.html" rel="prev"><span class="pager-dir"><span class="icon i-arrow-left" aria-hidden="true"></span> Previous</span><span class="pager-title">Best Practices</span></a>
+<a class="pager-link next" href="cheatsheet.html" rel="next"><span class="pager-dir">Next <span class="icon i-arrow-right" aria-hidden="true"></span></span><span class="pager-title">Cheat Sheet</span></a>
 </nav>
   </main>
 </div>

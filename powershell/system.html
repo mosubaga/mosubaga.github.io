@@ -5,66 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Windows System · Windows PowerShell Tutorial</title>
     <meta name="description" content="Inspect processes, services, the operating system, environment variables and background jobs.">
-    <script>document.documentElement.classList.add('js');</script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script>
+      document.documentElement.classList.add('js');
+      // Pick the sidebar layout before first paint; js/site.js keeps it in sync afterwards
+      if (matchMedia('(min-width: 1001px)').matches) document.documentElement.classList.add('is-wide');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/site.css">
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" integrity="sha384-q/8iVbv95DiFN+l7qeoBwJ0Wju7gozJemMfG3DdxiOR8CfA/2dKvKA3W5t4l/n9t" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" integrity="sha384-s10f61nScVyophx7eDq30HRz4VUaiwMkHFL+yAjwFUh22Dw6ArIevPx07+r0Dgoj" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script defer src="js/search-index.js"></script>
     <script defer src="js/site.js"></script>
 </head>
 <body data-page="system">
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#page-title">Skip to main content</a>
 <header class="yk-header">
   <div class="yk-container site-bar">
-    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
-    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    <a class="yk-logo" href="index.html"><span class="icon i-terminal" aria-hidden="true"></span> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <span class="icon i-bars" aria-hidden="true"></span> Menu
     </button>
-    <div class="site-search" role="search">
+    <search class="site-search">
       <label for="search-input" class="visually-hidden">Search the tutorial</label>
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="icon i-magnifying-glass" aria-hidden="true"></span>
       <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
       <p id="search-status" class="visually-hidden" aria-live="polite"></p>
       <div id="search-results" class="search-results" hidden></div>
-    </div>
+    </search>
   </div>
 </header>
 <div class="yk-container layout">
-  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+  <nav class="sidebar" aria-label="Site pages">
+    <div id="site-menu" class="site-menu" popover="auto">
 <h2 class="nav-group">Tutorial</h2>
 <ul>
-<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
-<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
-<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
-<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
-<li><a href="control_flow.html"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
-<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
-<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
-<li><a href="system.html" aria-current="page"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
-<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
-<li><a href="debugging.html"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+<li><a href="index.html"><span class="icon icon-fw i-house" aria-hidden="true"></span> Introduction</a></li>
+<li><a href="basics.html"><span class="icon icon-fw i-code" aria-hidden="true"></span> Basic Syntax</a></li>
+<li><a href="files.html"><span class="icon icon-fw i-folder-open" aria-hidden="true"></span> Files & Paths</a></li>
+<li><a href="pipeline.html"><span class="icon icon-fw i-diagram-project" aria-hidden="true"></span> Objects & Pipeline</a></li>
+<li><a href="control_flow.html"><span class="icon icon-fw i-code-branch" aria-hidden="true"></span> Control Flow</a></li>
+<li><a href="functions.html"><span class="icon icon-fw i-cube" aria-hidden="true"></span> Functions & Scripts</a></li>
+<li><a href="text.html"><span class="icon icon-fw i-filter" aria-hidden="true"></span> Text & Regex</a></li>
+<li><a href="system.html" aria-current="page"><span class="icon icon-fw i-microchip" aria-hidden="true"></span> Windows System</a></li>
+<li><a href="best_practices.html"><span class="icon icon-fw i-star" aria-hidden="true"></span> Best Practices</a></li>
+<li><a href="debugging.html"><span class="icon icon-fw i-bug" aria-hidden="true"></span> Errors & Debugging</a></li>
 </ul>
 <h2 class="nav-group">Reference</h2>
 <ul>
-<li><a href="cheatsheet.html"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
-<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
-<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
-<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+<li><a href="cheatsheet.html"><span class="icon icon-fw i-table-list" aria-hidden="true"></span> Cheat Sheet</a></li>
+<li><a href="msdos.html"><span class="icon icon-fw i-floppy-disk" aria-hidden="true"></span> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><span class="icon icon-fw i-python" aria-hidden="true"></span> For Python & Web Devs</a></li>
+<li><a href="database.html"><span class="icon icon-fw i-database" aria-hidden="true"></span> MySQL & PostgreSQL</a></li>
 </ul>
+    </div>
   </nav>
-  <main id="main" tabindex="-1">
+  <main id="main">
 <header class="page-head">
 <p class="eyebrow">Tutorial · Page 8 of 14</p>
-<h1><i class="fa-solid fa-microchip" aria-hidden="true"></i> Windows System</h1>
+<h1 id="page-title" tabindex="-1"><span class="icon i-microchip" aria-hidden="true"></span> Windows System</h1>
 <p class="lede">Inspect processes, services, the operating system, environment variables and background jobs.</p>
 </header>
 <nav class="page-toc" aria-labelledby="toc-title">
-<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<h2 id="toc-title" class="toc-title"><span class="icon i-list-ul" aria-hidden="true"></span> On this page</h2>
 <ol>
 <li><a href="#processes">Processes</a></li>
 <li><a href="#services">Services</a></li>
@@ -82,7 +89,7 @@
 <div class="content">
 <h2 id="processes">Processes</h2>
 <p>These commands read information from your local machine. Process and service names will vary.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Process |
+<div class="code-example" data-label="PowerShell example: Processes"><pre tabindex="0" role="region" aria-label="PowerShell example: Processes"><code class="language-powershell">Get-Process |
     Sort-Object -Property WorkingSet64 -Descending |
     Select-Object -First 5 -Property Id, ProcessName, WorkingSet64
 
@@ -90,38 +97,38 @@ Get-Process -Name explorer        # by name, without .exe
 Get-Process -Id $PID              # the current PowerShell session
 </code></pre></div>
 <p><code>WorkingSet64</code> reports working-set size (roughly, the physical memory in use) in bytes. Use a calculated property for friendlier units:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Process |
+<div class="code-example" data-label="PowerShell example: Processes (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Processes (2)"><code class="language-powershell">Get-Process |
     Sort-Object -Property WorkingSet64 -Descending |
     Select-Object -First 5 -Property ProcessName,
         @{ Name = 'MemoryMB'; Expression = { [math]::Round($_.WorkingSet64 / 1MB, 1) } }
 </code></pre></div>
 <h3 id="start-a-process-and-check-its-result">Start a process and check its result</h3>
 <p>Each running instance of a program has its own process ID. <code>$PID</code> identifies the PowerShell process running your current session. You can use it to inspect that single instance.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Process -Id $PID |
+<div class="code-example" data-label="PowerShell example: Start a process and check its result"><pre tabindex="0" role="region" aria-label="PowerShell example: Start a process and check its result"><code class="language-powershell">Get-Process -Id $PID |
     Select-Object Id, ProcessName, StartTime
 </code></pre></div>
 <p>Use <code><span class="nw">Start-Process</span></code> when you want launch options and a process object. This example launches a short-lived Command Prompt that returns a known code. <code><span class="nw">-NoNewWindow</span></code> uses the current console, <code><span class="nw">-PassThru</span></code> returns the process object, and <code><span class="nw">-Wait</span></code> waits for it to finish before you read <code>ExitCode</code>.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$child = Start-Process -FilePath $env:ComSpec -ArgumentList '/d /c exit 7' -NoNewWindow -PassThru -Wait -ErrorAction Stop
+<div class="code-example" data-label="PowerShell example: Start a process and check its result (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Start a process and check its result (2)"><code class="language-powershell">$child = Start-Process -FilePath $env:ComSpec -ArgumentList '/d /c exit 7' -NoNewWindow -PassThru -Wait -ErrorAction Stop
 
 $child.Id
 $child.ExitCode
 </code></pre></div>
 <p>The first value is the child process ID. The second is <code>7</code>, the exit code requested by the example. For a real program, check its documentation to interpret that value. Use <code><span class="nw">Wait-Process</span></code> if you already have a running process and want to wait for it separately. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/start-process?view=powershell-5.1" class="ext" rel="noopener">Microsoft Learn on Start-Process</a></p>
 <p>Other useful <code><span class="nw">Start-Process</span></code> options:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Start-Process -FilePath notepad.exe -ArgumentList &quot;$env:TEMP\scratch.txt&quot;
+<div class="code-example" data-label="PowerShell example: Start a process and check its result (3)"><pre tabindex="0" role="region" aria-label="PowerShell example: Start a process and check its result (3)"><code class="language-powershell">Start-Process -FilePath notepad.exe -ArgumentList &quot;$env:TEMP\scratch.txt&quot;
 Start-Process -FilePath 'https://learn.microsoft.com/powershell'   # opens the default browser
 Start-Process -FilePath powershell.exe -Verb RunAs                 # asks for elevation (UAC)
 </code></pre></div>
 <h3 id="stop-a-process">Stop a process</h3>
 <p>Always confirm the process ID first, then preview.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Process -Name notepad -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, StartTime
+<div class="code-example" data-label="PowerShell example: Stop a process"><pre tabindex="0" role="region" aria-label="PowerShell example: Stop a process"><code class="language-powershell">Get-Process -Name notepad -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, StartTime
 Stop-Process -Name notepad -WhatIf
 </code></pre></div>
 <p>When the preview lists only what you expect, run it again without <code><span class="nw">-WhatIf</span></code>. You can stop only processes running under your own account unless PowerShell is elevated.</p>
 <p><em>Cookbook source</em> · Lee Holmes, <em>PowerShell Cookbook</em>, 4th ed., recipes 24.1 and 24.3–24.4 (pp. 642–643, 644–647).</p>
 <h2 id="services">Services</h2>
 <p><code><span class="nw">Get-Service</span></code> returns service objects that you can filter by status.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Service |
+<div class="code-example" data-label="PowerShell example: Services"><pre tabindex="0" role="region" aria-label="PowerShell example: Services"><code class="language-powershell">Get-Service |
     Where-Object { $_.Status -eq 'Running' } |
     Sort-Object -Property Name |
     Select-Object -First 10 -Property Name, DisplayName
@@ -130,21 +137,21 @@ Get-Service -Name Spooler | Select-Object Name, Status, StartType
 Get-Service -DisplayName '*Update*'
 </code></pre></div>
 <p>Reading services works as a standard user. <code><span class="nw">Start-Service</span></code>, <code><span class="nw">Stop-Service</span></code>, <code><span class="nw">Restart-Service</span></code> and <code><span class="nw">Set-Service</span></code> change the system and need an elevated PowerShell window. They support <code><span class="nw">-WhatIf</span></code> too.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Restart-Service -Name Spooler -WhatIf
+<div class="code-example" data-label="PowerShell example: Services (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Services (2)"><code class="language-powershell">Restart-Service -Name Spooler -WhatIf
 </code></pre></div>
 <p><code><span class="nw">Get-Service</span></code> in Windows PowerShell 5.1 does not show a service's account or executable path. Use CIM for those details:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-CimInstance -ClassName Win32_Service -Filter &quot;Name = 'Spooler'&quot; |
+<div class="code-example" data-label="PowerShell example: Services (3)"><pre tabindex="0" role="region" aria-label="PowerShell example: Services (3)"><code class="language-powershell">Get-CimInstance -ClassName Win32_Service -Filter &quot;Name = 'Spooler'&quot; |
     Select-Object Name, State, StartMode, StartName, PathName
 </code></pre></div>
 <h2 id="operating-system-and-hardware-cim">Operating system and hardware (CIM)</h2>
 <p>CIM (Common Information Model) classes expose structured Windows management data, the same data older scripts read with WMI. <code>Win32_OperatingSystem</code> describes the installed operating system.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-CimInstance -ClassName Win32_OperatingSystem |
+<div class="code-example" data-label="PowerShell example: Operating system and hardware (CIM)"><pre tabindex="0" role="region" aria-label="PowerShell example: Operating system and hardware (CIM)"><code class="language-powershell">Get-CimInstance -ClassName Win32_OperatingSystem |
     Select-Object -Property Caption, Version, LastBootUpTime
 
 # How long Windows has been running
 (Get-Date) - (Get-CimInstance -ClassName Win32_OperatingSystem).LastBootUpTime
 </code></pre></div>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Operating system and hardware (CIM)" tabindex="0" role="region" aria-label="Table: Operating system and hardware (CIM)"><table class="yk-table">
 <thead>
 <tr>
 <th>Class</th>
@@ -178,14 +185,14 @@ Get-Service -DisplayName '*Update*'
 </tr>
 </tbody>
 </table></div>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-CimInstance -ClassName Win32_LogicalDisk -Filter 'DriveType = 3' |
+<div class="code-example" data-label="PowerShell example: Operating system and hardware (CIM) (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Operating system and hardware (CIM) (2)"><code class="language-powershell">Get-CimInstance -ClassName Win32_LogicalDisk -Filter 'DriveType = 3' |
     Select-Object DeviceID,
         @{ Name = 'SizeGB'; Expression = { [math]::Round($_.Size / 1GB, 1) } },
         @{ Name = 'FreeGB'; Expression = { [math]::Round($_.FreeSpace / 1GB, 1) } }
 </code></pre></div>
 <p><code>DriveType = 3</code> keeps local fixed disks. <code><span class="nw">Get-WmiObject</span></code> still works in Windows PowerShell 5.1 but was removed from PowerShell 7, so prefer <code><span class="nw">Get-CimInstance</span></code> in new scripts.</p>
 <h3 id="quick-system-summary">Quick system summary</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$os = Get-CimInstance -ClassName Win32_OperatingSystem
+<div class="code-example" data-label="PowerShell example: Quick system summary"><pre tabindex="0" role="region" aria-label="PowerShell example: Quick system summary"><code class="language-powershell">$os = Get-CimInstance -ClassName Win32_OperatingSystem
 $cs = Get-CimInstance -ClassName Win32_ComputerSystem
 [pscustomobject]@{
     Computer   = $env:COMPUTERNAME
@@ -199,7 +206,7 @@ $cs = Get-CimInstance -ClassName Win32_ComputerSystem
 </code></pre></div>
 <h2 id="environment-variables">Environment variables</h2>
 <p>Environment variables are available through the <code>Env:</code> drive and the <code>$env:</code> prefix. Try reading a single variable and then listing all variable names.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$env:COMPUTERNAME
+<div class="code-example" data-label="PowerShell example: Environment variables"><pre tabindex="0" role="region" aria-label="PowerShell example: Environment variables"><code class="language-powershell">$env:COMPUTERNAME
 Get-ChildItem -Path Env: | Select-Object -Property Name
 
 $env:Path -split ';'                     # one folder per line
@@ -207,13 +214,13 @@ $env:TUTORIAL_MODE = 'practice'          # set for this session and its child pr
 Remove-Item -Path Env:TUTORIAL_MODE      # remove it again
 </code></pre></div>
 <p>Changes made with <code>$env:</code> last only for the current session. To store a variable permanently for your account, use .NET; new PowerShell windows will then see it:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">[Environment]::SetEnvironmentVariable('TUTORIAL_MODE', 'practice', 'User')
+<div class="code-example" data-label="PowerShell example: Environment variables (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Environment variables (2)"><code class="language-powershell">[Environment]::SetEnvironmentVariable('TUTORIAL_MODE', 'practice', 'User')
 [Environment]::GetEnvironmentVariable('TUTORIAL_MODE', 'User')
 [Environment]::SetEnvironmentVariable('TUTORIAL_MODE', $null, 'User')   # delete it
 </code></pre></div>
 <h2 id="event-logs">Event logs</h2>
 <p><code><span class="nw">Get-WinEvent</span></code> reads the Windows event logs. Standard users can read the System and Application logs; the Security log needs elevation.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-WinEvent -LogName System -MaxEvents 10 |
+<div class="code-example" data-label="PowerShell example: Event logs"><pre tabindex="0" role="region" aria-label="PowerShell example: Event logs"><code class="language-powershell">Get-WinEvent -LogName System -MaxEvents 10 |
     Select-Object TimeCreated, Id, LevelDisplayName, ProviderName
 
 # Errors (level 2) in the last 24 hours
@@ -227,13 +234,13 @@ Get-WinEvent -FilterHashtable @{
 <p><code><span class="nw">-FilterHashtable</span></code> filters inside the event log service, which is much faster than piping every event to <code><span class="nw">Where-Object</span></code>. <code><span class="nw">-ErrorAction</span> SilentlyContinue</code> hides the error that appears when no events match.</p>
 <h2 id="registry">Registry</h2>
 <p>The registry appears as the <code>HKCU:</code> (current user) and <code>HKLM:</code> (local machine) drives. Read values with <code><span class="nw">Get-ItemProperty</span></code>.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' |
+<div class="code-example" data-label="PowerShell example: Registry"><pre tabindex="0" role="region" aria-label="PowerShell example: Registry"><code class="language-powershell">Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' |
     Select-Object CurrentBuild, DisplayVersion, EditionID
 
 Get-ChildItem -Path 'HKCU:\Software' | Select-Object -First 10 -Property PSChildName
 </code></pre></div>
 <p>Writing to <code>HKLM:</code> needs elevation. Back up a key before changing it, and practice under <code>HKCU:\Software</code> in a key you create yourself:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$key = 'HKCU:\Software\PowerShellTutorial'
+<div class="code-example" data-label="PowerShell example: Registry (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Registry (2)"><code class="language-powershell">$key = 'HKCU:\Software\PowerShellTutorial'
 New-Item -Path $key -Force | Out-Null
 New-ItemProperty -Path $key -Name 'Theme' -Value 'Pastel' -PropertyType String -Force | Out-Null
 Get-ItemProperty -Path $key -Name Theme
@@ -241,13 +248,13 @@ Remove-Item -Path $key -Recurse -WhatIf
 </code></pre></div>
 <h2 id="background-jobs">Background jobs</h2>
 <p>A background job runs a command in a separate PowerShell process while you keep working.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$job = Start-Job -ScriptBlock { Get-ChildItem -Path $env:windir -Recurse -File -ErrorAction SilentlyContinue | Measure-Object }
+<div class="code-example" data-label="PowerShell example: Background jobs"><pre tabindex="0" role="region" aria-label="PowerShell example: Background jobs"><code class="language-powershell">$job = Start-Job -ScriptBlock { Get-ChildItem -Path $env:windir -Recurse -File -ErrorAction SilentlyContinue | Measure-Object }
 Get-Job                            # State: Running, then Completed
 Receive-Job -Job $job -Wait        # wait for the result
 Remove-Job -Job $job
 </code></pre></div>
 <p>A background job has its own PowerShell process, so it cannot see your variables. Pass values it needs explicitly as arguments:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$folder = $env:TEMP
+<div class="code-example" data-label="PowerShell example: Background jobs (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Background jobs (2)"><code class="language-powershell">$folder = $env:TEMP
 $job = Start-Job -ScriptBlock {
     param($Path)
     (Get-ChildItem -LiteralPath $Path -File).Count
@@ -259,11 +266,11 @@ Receive-Job -Job $job -Wait -AutoRemoveJob
 <p><span class="yk-badge violet">PowerShell 7+</span> <code><span class="nw">ForEach-Object</span> <span class="nw">-Parallel</span></code> and <code><span class="nw">Start-ThreadJob</span></code> run work on threads, which start much faster than process-based jobs.</p>
 <h2 id="scheduled-tasks">Scheduled tasks</h2>
 <p>The <code>ScheduledTasks</code> module manages Task Scheduler. Reading tasks works without elevation.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-ScheduledTask | Where-Object State -eq 'Ready' | Select-Object -First 10 TaskName, TaskPath
+<div class="code-example" data-label="PowerShell example: Scheduled tasks"><pre tabindex="0" role="region" aria-label="PowerShell example: Scheduled tasks"><code class="language-powershell">Get-ScheduledTask | Where-Object State -eq 'Ready' | Select-Object -First 10 TaskName, TaskPath
 Get-ScheduledTaskInfo -TaskName 'MicrosoftEdgeUpdateTaskMachineCore' -ErrorAction SilentlyContinue
 </code></pre></div>
 <p>To run one of your scripts every morning, register a task. Review the action before you run this; it creates a task under your account.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$action  = New-ScheduledTaskAction -Execute 'powershell.exe' `
+<div class="code-example" data-label="PowerShell example: Scheduled tasks (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Scheduled tasks (2)"><code class="language-powershell">$action  = New-ScheduledTaskAction -Execute 'powershell.exe' `
            -Argument '-NoProfile -ExecutionPolicy Bypass -File &quot;C:\Scripts\Report.ps1&quot;'
 $trigger = New-ScheduledTaskTrigger -Daily -At '07:30'
 Register-ScheduledTask -TaskName 'Morning report' -Action $action -Trigger $trigger
@@ -271,7 +278,7 @@ Register-ScheduledTask -TaskName 'Morning report' -Action $action -Trigger $trig
 <p>Remove it with <code><span class="nw">Unregister-ScheduledTask</span> <span class="nw">-TaskName</span> 'Morning report'</code>.</p>
 <h2 id="remote-computers">Remote computers</h2>
 <p>PowerShell remoting runs commands on other computers over WinRM. It must be enabled on the target (it is on by default on Windows Server), and you need an account with rights there.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Invoke-Command -ComputerName Server01 -ScriptBlock { Get-Service -Name Spooler }
+<div class="code-example" data-label="PowerShell example: Remote computers"><pre tabindex="0" role="region" aria-label="PowerShell example: Remote computers"><code class="language-powershell">Invoke-Command -ComputerName Server01 -ScriptBlock { Get-Service -Name Spooler }
 Enter-PSSession -ComputerName Server01      # interactive; Exit-PSSession to leave
 </code></pre></div>
 <p><code><span class="nw">Invoke-Command</span></code> accepts several computer names and runs them in parallel, returning results tagged with <code>PSComputerName</code>.</p>
@@ -283,7 +290,7 @@ Enter-PSSession -ComputerName Server01      # interactive; Exit-PSSession to lea
 </ol>
 <details class="solution">
 <summary>Show solutions</summary>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">Get-Process |
+<div class="code-example" data-label="PowerShell example: Practice"><pre tabindex="0" role="region" aria-label="PowerShell example: Practice"><code class="language-powershell">Get-Process |
     Where-Object { $_.StartTime } |
     Sort-Object -Property StartTime |
     Select-Object -First 3 -Property ProcessName, Id, StartTime
@@ -304,8 +311,8 @@ Get-CimInstance -ClassName Win32_Service -Filter &quot;StartMode = 'Auto' AND St
 </ul>
 </div>
 <nav class="pager" aria-label="Previous and next page">
-<a class="pager-link prev" href="text.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Text & Regex</span></a>
-<a class="pager-link next" href="best_practices.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Best Practices</span></a>
+<a class="pager-link prev" href="text.html" rel="prev"><span class="pager-dir"><span class="icon i-arrow-left" aria-hidden="true"></span> Previous</span><span class="pager-title">Text & Regex</span></a>
+<a class="pager-link next" href="best_practices.html" rel="next"><span class="pager-dir">Next <span class="icon i-arrow-right" aria-hidden="true"></span></span><span class="pager-title">Best Practices</span></a>
 </nav>
   </main>
 </div>

@@ -5,66 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Control Flow · Windows PowerShell Tutorial</title>
     <meta name="description" content="Comparison operators, if, switch, loops and loop control.">
-    <script>document.documentElement.classList.add('js');</script>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script>
+      document.documentElement.classList.add('js');
+      // Pick the sidebar layout before first paint; js/site.js keeps it in sync afterwards
+      if (matchMedia('(min-width: 1001px)').matches) document.documentElement.classList.add('is-wide');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/site.css">
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js" integrity="sha384-q/8iVbv95DiFN+l7qeoBwJ0Wju7gozJemMfG3DdxiOR8CfA/2dKvKA3W5t4l/n9t" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dos.min.js" integrity="sha384-s10f61nScVyophx7eDq30HRz4VUaiwMkHFL+yAjwFUh22Dw6ArIevPx07+r0Dgoj" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script defer src="js/search-index.js"></script>
     <script defer src="js/site.js"></script>
 </head>
 <body data-page="control_flow">
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#page-title">Skip to main content</a>
 <header class="yk-header">
   <div class="yk-container site-bar">
-    <a class="yk-logo" href="index.html"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
-    <button class="menu-toggle yk-btn" type="button" aria-expanded="false" aria-controls="sidebar">
-      <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+    <a class="yk-logo" href="index.html"><span class="icon i-terminal" aria-hidden="true"></span> <span class="yk-gradient-text">Windows PowerShell Tutorial</span></a>
+    <button class="menu-toggle yk-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <span class="icon i-bars" aria-hidden="true"></span> Menu
     </button>
-    <div class="site-search" role="search">
+    <search class="site-search">
       <label for="search-input" class="visually-hidden">Search the tutorial</label>
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="icon i-magnifying-glass" aria-hidden="true"></span>
       <input id="search-input" class="yk-input" type="search" placeholder="Search (press /)" autocomplete="off" spellcheck="false" aria-describedby="search-status">
       <p id="search-status" class="visually-hidden" aria-live="polite"></p>
       <div id="search-results" class="search-results" hidden></div>
-    </div>
+    </search>
   </div>
 </header>
 <div class="yk-container layout">
-  <nav id="sidebar" class="sidebar" aria-label="Site pages">
+  <nav class="sidebar" aria-label="Site pages">
+    <div id="site-menu" class="site-menu" popover="auto">
 <h2 class="nav-group">Tutorial</h2>
 <ul>
-<li><a href="index.html"><i class="fa-solid fa-house fa-fw" aria-hidden="true"></i> Introduction</a></li>
-<li><a href="basics.html"><i class="fa-solid fa-code fa-fw" aria-hidden="true"></i> Basic Syntax</a></li>
-<li><a href="files.html"><i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i> Files & Paths</a></li>
-<li><a href="pipeline.html"><i class="fa-solid fa-diagram-project fa-fw" aria-hidden="true"></i> Objects & Pipeline</a></li>
-<li><a href="control_flow.html" aria-current="page"><i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i> Control Flow</a></li>
-<li><a href="functions.html"><i class="fa-solid fa-cube fa-fw" aria-hidden="true"></i> Functions & Scripts</a></li>
-<li><a href="text.html"><i class="fa-solid fa-filter fa-fw" aria-hidden="true"></i> Text & Regex</a></li>
-<li><a href="system.html"><i class="fa-solid fa-microchip fa-fw" aria-hidden="true"></i> Windows System</a></li>
-<li><a href="best_practices.html"><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Best Practices</a></li>
-<li><a href="debugging.html"><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Errors & Debugging</a></li>
+<li><a href="index.html"><span class="icon icon-fw i-house" aria-hidden="true"></span> Introduction</a></li>
+<li><a href="basics.html"><span class="icon icon-fw i-code" aria-hidden="true"></span> Basic Syntax</a></li>
+<li><a href="files.html"><span class="icon icon-fw i-folder-open" aria-hidden="true"></span> Files & Paths</a></li>
+<li><a href="pipeline.html"><span class="icon icon-fw i-diagram-project" aria-hidden="true"></span> Objects & Pipeline</a></li>
+<li><a href="control_flow.html" aria-current="page"><span class="icon icon-fw i-code-branch" aria-hidden="true"></span> Control Flow</a></li>
+<li><a href="functions.html"><span class="icon icon-fw i-cube" aria-hidden="true"></span> Functions & Scripts</a></li>
+<li><a href="text.html"><span class="icon icon-fw i-filter" aria-hidden="true"></span> Text & Regex</a></li>
+<li><a href="system.html"><span class="icon icon-fw i-microchip" aria-hidden="true"></span> Windows System</a></li>
+<li><a href="best_practices.html"><span class="icon icon-fw i-star" aria-hidden="true"></span> Best Practices</a></li>
+<li><a href="debugging.html"><span class="icon icon-fw i-bug" aria-hidden="true"></span> Errors & Debugging</a></li>
 </ul>
 <h2 class="nav-group">Reference</h2>
 <ul>
-<li><a href="cheatsheet.html"><i class="fa-solid fa-table-list fa-fw" aria-hidden="true"></i> Cheat Sheet</a></li>
-<li><a href="msdos.html"><i class="fa-solid fa-floppy-disk fa-fw" aria-hidden="true"></i> MS-DOS & cmd.exe</a></li>
-<li><a href="python_web.html"><i class="fa-brands fa-python fa-fw" aria-hidden="true"></i> For Python & Web Devs</a></li>
-<li><a href="database.html"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i> MySQL & PostgreSQL</a></li>
+<li><a href="cheatsheet.html"><span class="icon icon-fw i-table-list" aria-hidden="true"></span> Cheat Sheet</a></li>
+<li><a href="msdos.html"><span class="icon icon-fw i-floppy-disk" aria-hidden="true"></span> MS-DOS & cmd.exe</a></li>
+<li><a href="python_web.html"><span class="icon icon-fw i-python" aria-hidden="true"></span> For Python & Web Devs</a></li>
+<li><a href="database.html"><span class="icon icon-fw i-database" aria-hidden="true"></span> MySQL & PostgreSQL</a></li>
 </ul>
+    </div>
   </nav>
-  <main id="main" tabindex="-1">
+  <main id="main">
 <header class="page-head">
 <p class="eyebrow">Tutorial · Page 5 of 14</p>
-<h1><i class="fa-solid fa-code-branch" aria-hidden="true"></i> Control Flow</h1>
+<h1 id="page-title" tabindex="-1"><span class="icon i-code-branch" aria-hidden="true"></span> Control Flow</h1>
 <p class="lede">Comparison operators, if, switch, loops and loop control.</p>
 </header>
 <nav class="page-toc" aria-labelledby="toc-title">
-<h2 id="toc-title" class="toc-title"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> On this page</h2>
+<h2 id="toc-title" class="toc-title"><span class="icon i-list-ul" aria-hidden="true"></span> On this page</h2>
 <ol>
 <li><a href="#comparison-operators">Comparison operators</a></li>
 <li><a href="#if-statements">If statements</a></li>
@@ -82,7 +89,7 @@
 <h2 id="comparison-operators">Comparison operators</h2>
 <p>PowerShell uses words for comparisons, not symbols. <code>&gt;</code> and <code>&lt;</code> are <a href="pipeline.html#output-streams-and-redirection">redirection operators</a>, so <code>$a &gt; 5</code> would write <code>$a</code> to a file named <code>5</code>. Use <code><span class="nw">-gt</span></code> instead.</p>
 <h3 id="equality-and-ordering">Equality and ordering</h3>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Equality and ordering" tabindex="0" role="region" aria-label="Table: Equality and ordering"><table class="yk-table">
 <thead>
 <tr>
 <th>Operator</th>
@@ -124,7 +131,7 @@
 </tbody>
 </table></div>
 <h3 id="matching-and-containment">Matching and containment</h3>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Matching and containment" tabindex="0" role="region" aria-label="Table: Matching and containment"><table class="yk-table">
 <thead>
 <tr>
 <th>Operator</th>
@@ -162,12 +169,12 @@
 </table></div>
 <p>String comparisons <strong>ignore case</strong> by default: <code>'ABC' <span class="nw">-eq</span> 'abc'</code> is <code>True</code>. Add a <code>c</code> for a case-sensitive version (<code><span class="nw">-ceq</span></code>, <code><span class="nw">-clike</span></code>, <code><span class="nw">-cmatch</span></code>), or an <code>i</code> to make case-insensitivity explicit (<code><span class="nw">-ieq</span></code>).</p>
 <div class="yk-alert warning">
-<p><strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Two surprises</strong></p>
+<p><strong><span class="icon i-triangle-exclamation" aria-hidden="true"></span> Two surprises</strong></p>
 <p>When the left side is a <strong>collection</strong>, comparison operators filter it instead of returning <code>True</code> or <code>False</code>: <code>1, 2, 3, 2 <span class="nw">-eq</span> 2</code> returns <code>2, 2</code>. For that reason, put <code>$null</code> on the left when testing for null: <code>$null <span class="nw">-eq</span> $value</code>.</p>
 <p>The right side is converted to the type of the left side. <code>'10' <span class="nw">-lt</span> 9</code> compares as strings and is <code>True</code>; <code>10 <span class="nw">-lt</span> '9'</code> compares as numbers and is <code>False</code>.</p>
 </div>
 <h3 id="logical-operators">Logical operators</h3>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Logical operators" tabindex="0" role="region" aria-label="Table: Logical operators"><table class="yk-table">
 <thead>
 <tr>
 <th>Operator</th>
@@ -201,7 +208,7 @@
 <h3 id="what-counts-as-true">What counts as true?</h3>
 <p>In a condition, <code>$false</code>, <code>$null</code>, <code>0</code>, an empty string <code>''</code> and an empty array count as false. Almost everything else, including the string <code>'False'</code>, counts as true.</p>
 <h2 id="if-statements">If statements</h2>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$hour = (Get-Date).Hour
+<div class="code-example" data-label="PowerShell example: If statements"><pre tabindex="0" role="region" aria-label="PowerShell example: If statements"><code class="language-powershell">$hour = (Get-Date).Hour
 
 if ($hour -lt 12) {
     'Good morning'
@@ -215,7 +222,7 @@ else {
 </code></pre></div>
 <p>The condition goes in parentheses and the body in braces, which are always required, even for one line. There is no <code>then</code> or <code>fi</code>.</p>
 <p>Commands can be conditions. A command's output counts as true if it returns anything that is truthy:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$path = Join-Path -Path $HOME -ChildPath 'Documents'
+<div class="code-example" data-label="PowerShell example: If statements (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: If statements (2)"><code class="language-powershell">$path = Join-Path -Path $HOME -ChildPath 'Documents'
 if (Test-Path -LiteralPath $path -PathType Container) {
     &quot;Found $path&quot;
 }
@@ -227,7 +234,7 @@ if (Get-Process -Name notepad -ErrorAction SilentlyContinue) {
 <p><span class="yk-badge violet">PowerShell 7+</span> PowerShell 7 adds a ternary operator, <code>$x <span class="nw">-gt</span> 5 ? 'big' : 'small'</code>, and the null-coalescing operator <code>$name ?? 'default'</code>. In Windows PowerShell 5.1, write a full <code>if</code> statement instead.</p>
 <h2 id="switch-statements">Switch statements</h2>
 <p><code>switch</code> compares one value against several cases. It is PowerShell's equivalent of Bash's <code>case</code>, with extra powers.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$day = (Get-Date).DayOfWeek
+<div class="code-example" data-label="PowerShell example: Switch statements"><pre tabindex="0" role="region" aria-label="PowerShell example: Switch statements"><code class="language-powershell">$day = (Get-Date).DayOfWeek
 
 switch ($day) {
     'Saturday' { 'Weekend!' }
@@ -237,7 +244,7 @@ switch ($day) {
 </code></pre></div>
 <p>Unlike <code>case</code> in many languages, <code>switch</code> checks <strong>every</strong> case and runs each one that matches. Add <code>break</code> to stop after the first match.</p>
 <h3 id="wildcard-regex-and-expression-cases">Wildcard, regex and expression cases</h3>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$file = 'report-2026.csv'
+<div class="code-example" data-label="PowerShell example: Wildcard, regex and expression cases"><pre tabindex="0" role="region" aria-label="PowerShell example: Wildcard, regex and expression cases"><code class="language-powershell">$file = 'report-2026.csv'
 
 switch -Wildcard ($file) {
     '*.csv' { 'CSV file'; break }
@@ -259,7 +266,7 @@ switch ($size) {
 <p>A script block in braces as the case is evaluated as a condition, with <code>$_</code> holding the value being tested.</p>
 <h3 id="switch-over-a-collection-or-a-file">Switch over a collection or a file</h3>
 <p>Given an array, <code>switch</code> processes each element in turn. With <code><span class="nw">-File</span></code>, it reads a text file line by line:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">switch (1, 5, 12) {
+<div class="code-example" data-label="PowerShell example: Switch over a collection or a file"><pre tabindex="0" role="region" aria-label="PowerShell example: Switch over a collection or a file"><code class="language-powershell">switch (1, 5, 12) {
     { $_ % 2 -eq 0 } { &quot;$_ is even&quot; }
     default          { &quot;$_ is odd&quot; }
 }
@@ -273,7 +280,7 @@ switch -Wildcard -File $log {
 </code></pre></div>
 <h2 id="for-loops">For loops</h2>
 <p>The <code>for</code> loop has an initializer, a condition and a step, as in C or JavaScript.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">for ($i = 1; $i -le 5; $i++) {
+<div class="code-example" data-label="PowerShell example: For loops"><pre tabindex="0" role="region" aria-label="PowerShell example: For loops"><code class="language-powershell">for ($i = 1; $i -le 5; $i++) {
     &quot;Iteration $i&quot;
 }
 
@@ -285,7 +292,7 @@ for ($i = 10; $i -gt 0; $i -= 2) {
 <p>Use <code>for</code> when you need the index. When you just need each item, <code>foreach</code> is clearer.</p>
 <h2 id="foreach-loops">Foreach loops</h2>
 <p>The <code>foreach</code> statement loops over each item of a collection.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$colors = 'orchid', 'violet', 'sky', 'aqua'
+<div class="code-example" data-label="PowerShell example: Foreach loops"><pre tabindex="0" role="region" aria-label="PowerShell example: Foreach loops"><code class="language-powershell">$colors = 'orchid', 'violet', 'sky', 'aqua'
 foreach ($color in $colors) {
     &quot;Color: $color&quot;
 }
@@ -295,7 +302,7 @@ foreach ($file in Get-ChildItem -Path $env:TEMP -Filter '*.log' -File) {
 }
 </code></pre></div>
 <h3 id="foreach-versus-foreach-object">foreach versus ForEach-Object</h3>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: foreach versus ForEach-Object" tabindex="0" role="region" aria-label="Table: foreach versus ForEach-Object"><table class="yk-table">
 <thead>
 <tr>
 <th></th>
@@ -331,7 +338,7 @@ foreach ($file in Get-ChildItem -Path $env:TEMP -Filter '*.log' -File) {
 </tr>
 </tbody>
 </table></div>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell"># Statement: the whole list is in memory already
+<div class="code-example" data-label="PowerShell example: foreach versus ForEach-Object"><pre tabindex="0" role="region" aria-label="PowerShell example: foreach versus ForEach-Object"><code class="language-powershell"># Statement: the whole list is in memory already
 foreach ($n in 1..3) { $n * 10 }
 
 # Cmdlet: items flow from the previous command
@@ -339,7 +346,7 @@ Get-ChildItem -Path $env:TEMP -File | ForEach-Object { $_.Name }
 </code></pre></div>
 <h2 id="while-loops">While loops</h2>
 <p><code>while</code> checks its condition <strong>before</strong> each pass, so the body may never run.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$count = 0
+<div class="code-example" data-label="PowerShell example: While loops"><pre tabindex="0" role="region" aria-label="PowerShell example: While loops"><code class="language-powershell">$count = 0
 while ($count -lt 3) {
     $count++
     &quot;Count is $count&quot;
@@ -347,7 +354,7 @@ while ($count -lt 3) {
 </code></pre></div>
 <h3 id="do-while-and-do-until">Do-while and do-until</h3>
 <p>A <code>do</code> loop runs its body <strong>at least once</strong> and checks the condition afterwards. <code>do ... while</code> repeats while the condition is true; <code>do ... until</code> repeats until it becomes true.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">do {
+<div class="code-example" data-label="PowerShell example: Do-while and do-until"><pre tabindex="0" role="region" aria-label="PowerShell example: Do-while and do-until"><code class="language-powershell">do {
     $answer = Read-Host -Prompt 'Type yes to continue'
 } until ($answer -eq 'yes')
 
@@ -358,7 +365,7 @@ do {
 } while ($n -le 64)
 </code></pre></div>
 <p>A common use is waiting for something, with a time limit so the loop cannot run forever:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">$target = Join-Path -Path $env:TEMP -ChildPath 'ready.flag'
+<div class="code-example" data-label="PowerShell example: Do-while and do-until (2)"><pre tabindex="0" role="region" aria-label="PowerShell example: Do-while and do-until (2)"><code class="language-powershell">$target = Join-Path -Path $env:TEMP -ChildPath 'ready.flag'
 $deadline = (Get-Date).AddSeconds(30)
 while (-not (Test-Path -LiteralPath $target) -and (Get-Date) -lt $deadline) {
     Start-Sleep -Seconds 1
@@ -366,7 +373,7 @@ while (-not (Test-Path -LiteralPath $target) -and (Get-Date) -lt $deadline) {
 if (Test-Path -LiteralPath $target) { 'Ready' } else { 'Timed out' }
 </code></pre></div>
 <h2 id="loop-control">Loop control</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="yk-table">
+<div class="table-wrap" data-label="Table: Loop control" tabindex="0" role="region" aria-label="Table: Loop control"><table class="yk-table">
 <thead>
 <tr>
 <th>Keyword</th>
@@ -392,7 +399,7 @@ if (Test-Path -LiteralPath $target) { 'Ready' } else { 'Timed out' }
 </tr>
 </tbody>
 </table></div>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">foreach ($n in 1..10) {
+<div class="code-example" data-label="PowerShell example: Loop control"><pre tabindex="0" role="region" aria-label="PowerShell example: Loop control"><code class="language-powershell">foreach ($n in 1..10) {
     if ($n % 2 -eq 0) { continue }   # skip even numbers
     if ($n -gt 7)     { break }      # stop after 7
     $n                               # 1 3 5 7
@@ -400,7 +407,7 @@ if (Test-Path -LiteralPath $target) { 'Ready' } else { 'Timed out' }
 </code></pre></div>
 <h3 id="labeled-loops">Labeled loops</h3>
 <p>Put <code>:name</code> before a loop to give it a label. <code>break name</code> then exits that loop even from inside a nested one.</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">:outer foreach ($row in 1..3) {
+<div class="code-example" data-label="PowerShell example: Labeled loops"><pre tabindex="0" role="region" aria-label="PowerShell example: Labeled loops"><code class="language-powershell">:outer foreach ($row in 1..3) {
     foreach ($col in 1..3) {
         if ($row * $col -eq 4) {
             &quot;Found 4 at row $row, column $col&quot;
@@ -410,12 +417,12 @@ if (Test-Path -LiteralPath $target) { 'Ready' } else { 'Timed out' }
 }
 </code></pre></div>
 <div class="yk-alert warning">
-<p><strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> break and continue inside ForEach-Object</strong></p>
+<p><strong><span class="icon i-triangle-exclamation" aria-hidden="true"></span> break and continue inside ForEach-Object</strong></p>
 <p>A <code><span class="nw">ForEach-Object</span></code> script block is not a loop, so <code>break</code> and <code>continue</code> inside it act on the nearest <em>enclosing</em> loop, and if there is none they can stop your whole script. To skip one item in <code><span class="nw">ForEach-Object</span></code>, use <code>return</code>.</p>
 </div>
 <h2 id="build-a-simple-menu">Build a simple menu</h2>
 <p>Bash has a <code>select</code> statement for numbered menus. In PowerShell, combine a <code>do</code> loop, <code><span class="nw">Read-Host</span></code> and <code>switch</code>:</p>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">do {
+<div class="code-example" data-label="PowerShell example: Build a simple menu"><pre tabindex="0" role="region" aria-label="PowerShell example: Build a simple menu"><code class="language-powershell">do {
     Write-Host ''
     Write-Host '1) Show date'
     Write-Host '2) Show current folder'
@@ -438,7 +445,7 @@ if (Test-Path -LiteralPath $target) { 'Ready' } else { 'Timed out' }
 </ol>
 <details class="solution">
 <summary>Show solutions</summary>
-<div class="code-example"><pre tabindex="0"><code class="language-powershell">foreach ($i in 1..20) {
+<div class="code-example" data-label="PowerShell example: Practice"><pre tabindex="0" role="region" aria-label="PowerShell example: Practice"><code class="language-powershell">foreach ($i in 1..20) {
     if ($i % 15 -eq 0)    { 'FizzBuzz' }
     elseif ($i % 3 -eq 0) { 'Fizz' }
     elseif ($i % 5 -eq 0) { 'Buzz' }
@@ -465,8 +472,8 @@ $counts
 </ul>
 </div>
 <nav class="pager" aria-label="Previous and next page">
-<a class="pager-link prev" href="pipeline.html" rel="prev"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Objects & Pipeline</span></a>
-<a class="pager-link next" href="functions.html" rel="next"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Functions & Scripts</span></a>
+<a class="pager-link prev" href="pipeline.html" rel="prev"><span class="pager-dir"><span class="icon i-arrow-left" aria-hidden="true"></span> Previous</span><span class="pager-title">Objects & Pipeline</span></a>
+<a class="pager-link next" href="functions.html" rel="next"><span class="pager-dir">Next <span class="icon i-arrow-right" aria-hidden="true"></span></span><span class="pager-title">Functions & Scripts</span></a>
 </nav>
   </main>
 </div>
