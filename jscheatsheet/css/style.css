@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&display=swap');
+/* Sweet TS & JS cheat sheets.
+   Fonts are loaded with <link> tags in each page's <head> (not @import),
+   so the browser can fetch them in parallel with this stylesheet. */
 
 :root {
   --strawberry-pink: #FFB3BA;
@@ -15,6 +17,8 @@
   --caramel: #D2691E;
   --sweet-gradient-1: linear-gradient(45deg,rgba(255, 235, 245, 1) 0%, rgba(255, 214, 255, 1) 50%, rgba(252, 233, 241, 1) 100%);
   --sweet-gradient-2: linear-gradient(45deg,rgba(255, 235, 245, 1) 0%, rgba(255, 214, 255, 1) 50%, rgba(252, 233, 241, 1) 100%);
+  --subcard-bg: #d1d1ff;
+  --header-offset: 6.5rem;
 }
 
 * {
@@ -23,57 +27,92 @@
   box-sizing: border-box;
 }
 
+html {
+  /* Anchor links (table of contents, footer links) land below the sticky header */
+  scroll-padding-block-start: var(--header-offset);
+}
+
 body {
   font-family: 'Comfortaa', cursive;
   background: var(--sweet-gradient-1);
   background-size: 400% 400%;
-  animation: sweetFlow 15s ease infinite;
   color: var(--chocolate-brown);
   line-height: 1.6;
   min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
   overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-@keyframes sweetFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  25% {
-    background-position: 100% 50%;
-  }
-
-  50% {
-    background-position: 100% 100%;
-  }
-
-  75% {
-    background-position: 0% 100%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
+main {
+  flex: 1 0 auto;
 }
 
 /* Sweet floating treats */
 body::before {
   content: '🍭 🍬 🧁 🍰 🎂 🍪 🍩 🍨 🍦 🍓 🍒 🍑 🥧 🍮 🍯 🍫 🍿 🧈 🥛 ☁️ 💖 ✨ 🌟 💫 🎀 🦄';
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   font-size: 2.5rem;
   opacity: 0.4;
   z-index: -1;
-  animation: sweetFloat 30s linear infinite;
   word-spacing: 3rem;
   line-height: 5rem;
   overflow: hidden;
   pointer-events: none;
   transform: rotate(-10deg);
+}
+
+/* Ice cream cone decorations */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, var(--strawberry-pink) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, var(--mint-green) 0%, transparent 40%),
+    radial-gradient(circle at 70% 30%, var(--lavender-purple) 0%, transparent 30%),
+    radial-gradient(circle at 30% 70%, var(--peach-sorbet) 0%, transparent 35%);
+  opacity: 0.3;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* ---------- Motion ----------
+   Decorative loops only run when the visitor has not asked for reduced
+   motion, and stop when they press "Pause animations" in the footer
+   (which adds .motion-paused to <html>). Only transform/opacity loops run
+   continuously; the card border shimmer is the one deliberate exception. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.motion-paused) body::before {
+    animation: sweetFloat 30s linear infinite;
+  }
+
+  :root:not(.motion-paused) body::after {
+    animation: scoopFloat 20s ease-in-out infinite;
+  }
+
+  :root:not(.motion-paused) h1 {
+    animation: candyShimmer 4s ease-in-out infinite;
+  }
+
+  :root:not(.motion-paused) h1::before {
+    animation: scoopWiggle 3s ease-in-out infinite;
+  }
+
+  :root:not(.motion-paused) h1::after {
+    animation: candySwirl 4s ease-in-out infinite;
+  }
+
+  :root:not(.motion-paused) .card::before {
+    animation: candyBorder 6s ease infinite;
+  }
+
+  :root:not(.motion-paused) .card::after {
+    animation: scoopBob 4s ease-in-out infinite;
+  }
 }
 
 @keyframes sweetFloat {
@@ -86,26 +125,7 @@ body::before {
   }
 }
 
-/* Ice cream cone decorations */
-body::after {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image:
-    radial-gradient(circle at 10% 20%, var(--strawberry-pink) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, var(--mint-green) 0%, transparent 40%),
-    radial-gradient(circle at 70% 30%, var(--lavender-purple) 0%, transparent 30%),
-    radial-gradient(circle at 30% 70%, var(--peach-sorbet) 0%, transparent 35%);
-  opacity: 0.3;
-  z-index: -2;
-  animation: scoopFloat 20s ease-in-out infinite;
-}
-
 @keyframes scoopFloat {
-
   0%,
   100% {
     transform: scale(1) rotate(0deg);
@@ -116,40 +136,7 @@ body::after {
   }
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
-  position: relative;
-  z-index: 1;
-}
-
-/* Headers */
-h1 {
-  font-family: 'Comfortaa', cursive;
-  font-size: 4rem;
-  text-align: center;
-  margin-bottom: 2rem;
-  background: linear-gradient(45deg, var(--candy-red), var(--strawberry-pink), var(--cotton-candy), var(--bubblegum), var(--lavender-purple));
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: candyShimmer 4s ease-in-out infinite;
-  filter: drop-shadow(2px 2px 4px rgba(139, 69, 19, 0.3));
-  position: relative;
-}
-
-h1 i {
-  background: none;
-  -webkit-background-clip: initial;
-  background-clip: initial;
-  -webkit-text-fill-color: var(--candy-red);
-  color: var(--candy-red);
-}
-
 @keyframes candyShimmer {
-
   0%,
   100% {
     background-position: 0% 50%;
@@ -160,26 +147,7 @@ h1 i {
   }
 }
 
-h1::before {
-  content: '🍦';
-  position: absolute;
-  left: -5rem;
-  top: 0;
-  animation: scoopWiggle 3s ease-in-out infinite;
-  filter: drop-shadow(0 0 10px rgba(255, 179, 186, 0.7));
-}
-
-h1::after {
-  content: '🍭';
-  position: absolute;
-  right: -5rem;
-  top: 0;
-  animation: candySwirl 4s ease-in-out infinite;
-  filter: drop-shadow(0 0 10px rgba(248, 187, 217, 0.7));
-}
-
 @keyframes scoopWiggle {
-
   0%,
   100% {
     transform: rotate(-10deg) translateY(0);
@@ -200,124 +168,364 @@ h1::after {
   }
 }
 
-h2 {
-  font-family: 'Comfortaa', cursive;
-  font-size: 2rem;
-  color: var(--candy-red);
-  margin-bottom: 1rem;
-  filter: drop-shadow(1px 1px 2px rgba(139, 69, 19, 0.2));
-}
-
-/* Buttons */
-.btn {
-  display: inline-block;
-  padding: 1rem 2.5rem;
-  border: none;
-  border-radius: 50px;
-  font-family: 'Comfortaa', cursive;
-  font-weight: 600;
-  font-size: 1.1rem;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.4s ease;
-  position: relative;
-  overflow: hidden;
-  text-transform: capitalize;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-.btn-strawberry {
-  background: linear-gradient(45deg, var(--strawberry-pink), var(--cotton-candy));
-  color: var(--chocolate-brown);
-  border: 3px solid var(--white-chocolate);
-}
-
-.btn-mint {
-  background: linear-gradient(45deg, var(--mint-green), var(--lavender-purple));
-  color: var(--chocolate-brown);
-  border: 3px solid var(--white-chocolate);
-}
-
-.btn::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
-  transition: all 0.4s ease;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.btn:hover::before {
-  width: 300px;
-  height: 300px;
-}
-
-.btn:hover {
-  transform: translateY(-5px) scale(1.05);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
-  animation: sweetBounce 0.6s ease infinite;
-}
-
-@keyframes sweetBounce {
-
+@keyframes candyBorder {
   0%,
   100% {
-    transform: translateY(-5px) scale(1.05);
+    background-position: 0% 50%;
   }
 
   50% {
-    transform: translateY(-8px) scale(1.08);
+    background-position: 100% 50%;
   }
 }
 
-/* Navigation Bar */
-.navbar {
+@keyframes scoopBob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-5px) scale(1.1);
+  }
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 2000;
+  padding: 0.6rem 1.2rem;
+  border-radius: 15px;
+  background: var(--white-chocolate);
+  color: var(--chocolate-brown);
+  border: 2px solid var(--cotton-candy);
+  font-weight: 700;
+  text-decoration: none;
+  translate: 0 -200%;
+}
+
+.skip-link:focus-visible {
+  translate: 0 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--candy-red);
+  outline-offset: 3px;
+}
+
+/* The skip-link target receives focus programmatically; no ring around the whole page */
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+
+kbd {
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 0.85em;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--cotton-candy);
+  border-block-end-width: 3px;
+  border-radius: 6px;
+  background: var(--white-chocolate);
+}
+
+/* ---------- Headings ---------- */
+h1 {
+  font-family: 'Comfortaa', cursive;
+  font-size: clamp(2rem, 1.2rem + 3vw, 3rem);
+  line-height: 1.25;
+  text-align: center;
+  margin-block-end: 1.5rem;
+  padding-inline: clamp(2.25rem, 6vw, 4.5rem);
+  background: linear-gradient(45deg, var(--candy-red), var(--strawberry-pink), var(--cotton-candy), var(--bubblegum), var(--lavender-purple));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(2px 2px 4px rgba(139, 69, 19, 0.3));
+  position: relative;
+  text-wrap: balance;
+}
+
+h1 i {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: var(--candy-red);
+  color: var(--candy-red);
+}
+
+h1::before {
+  content: '🍦';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  filter: drop-shadow(0 0 10px rgba(255, 179, 186, 0.7));
+}
+
+h1::after {
+  content: '🍭';
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: 0;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  filter: drop-shadow(0 0 10px rgba(248, 187, 217, 0.7));
+}
+
+h2 {
+  font-family: 'Comfortaa', cursive;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  line-height: 1.3;
+  color: var(--candy-red);
+  margin-block-end: 1rem;
+  filter: drop-shadow(1px 1px 2px rgba(139, 69, 19, 0.2));
+  text-wrap: balance;
+}
+
+h2 i {
+  margin-inline-end: 0.5rem;
+  color: var(--candy-red);
+}
+
+h3 {
+  font-family: 'Comfortaa', cursive;
+  font-size: 1.3rem;
+  line-height: 1.35;
+  color: #5d4037;
+  margin-block-end: 0.75rem;
+  text-wrap: balance;
+}
+
+h3 i {
+  margin-inline-end: 0.5rem;
+  color: var(--candy-red);
+}
+
+h4 {
+  font-size: 1rem;
+  color: #5d4037;
+  margin-block: 1.5rem 0.4rem;
+}
+
+p,
+ul,
+ol {
+  margin-block-end: 0.9rem;
+}
+
+ul,
+ol {
+  padding-inline-start: 1.4rem;
+}
+
+li + li {
+  margin-block-start: 0.35rem;
+}
+
+a {
+  color: #a0461b;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--candy-red);
+}
+
+.lead {
+  text-align: center;
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  max-inline-size: 60ch;
+  margin-inline: auto;
+  margin-block-end: 2rem;
+  text-wrap: pretty;
+}
+
+/* ---------- Site header & navigation ----------
+   One <nav> for every width. Collapsed (default, and without JS): a "Menu"
+   button opens the list as a native popover. js/app.js adds .is-wide when
+   every link fits on one row, and the same list then renders inline. */
+.site-header {
+  position: sticky;
+  inset-block-start: 1rem;
+  z-index: 1000;
+  margin: 1rem clamp(0.75rem, 4vw, 5rem) 0;
+  padding: 0.6rem 1rem;
+  border-radius: 25px;
+  border: 2px solid var(--cotton-candy);
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(10px);
-  padding: 1rem 2rem;
-  margin: 1rem 5rem;
-  border-radius: 25px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 2rem;
-  border: 2px solid var(--cotton-candy);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-  position: sticky;
-  top: 1rem;
-  z-index: 1000;
 }
 
-.navbar a {
-  text-decoration: none;
-  color: var(--chocolate-brown);
-  font-family: 'Comfortaa', cursive;
-  font-size: 1.2rem;
-  transition: all 0.3s ease;
-  padding: 0.5rem 1rem;
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
   border-radius: 15px;
+  color: var(--candy-red);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
 }
 
-.navbar a i {
-  margin-right: 0.35rem;
-}
-
-.navbar a:hover {
+.site-logo:hover {
   color: var(--candy-red);
   background: var(--vanilla-cream);
-  transform: scale(1.1);
 }
 
-.navbar a.active {
+.menu-button {
+  anchor-name: --menu-button;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--cotton-candy);
+  border-radius: 15px;
+  background: var(--white-chocolate);
+  color: var(--chocolate-brown);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.menu-button:hover {
+  background: var(--vanilla-cream);
+}
+
+.site-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0.6rem;
+}
+
+.site-menu li + li {
+  margin: 0;
+}
+
+.site-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 15px;
+  color: var(--chocolate-brown);
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.site-menu a:hover {
+  color: var(--candy-red);
+  background: var(--vanilla-cream);
+}
+
+.site-menu a[aria-current="page"] {
   background: var(--cotton-candy);
-  color: white;
+  color: var(--chocolate-brown);
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--candy-red);
 }
 
-/* Cards */
+/* Collapsed layout: the list is a popover anchored under the Menu button */
+.site-header .site-menu[popover] {
+  position: fixed;
+  inset: auto;
+  /* Browsers without anchor positioning keep this fixed offset */
+  inset-block-start: 5rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: clamp(0.75rem, 4vw, 5rem);
+  inline-size: min(80dvw, 20rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 7rem);
+  margin-block-start: 0.6rem;
+  overflow: auto;
+  border: 2px solid var(--cotton-candy);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.97);
+  color: var(--chocolate-brown);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.site-header .site-menu[popover] li + li {
+  margin-block-start: 0.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .site-menu[popover] {
+    transition: opacity 0.2s ease-out, translate 0.2s ease-out, display 0.2s, overlay 0.2s;
+    transition-behavior: allow-discrete;
+  }
+
+  .site-header .site-menu[popover]:not(:popover-open) {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+
+  @starting-style {
+    .site-header .site-menu[popover]:popover-open {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+}
+
+/* Wide layout: every link fits, so show the same list inline */
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  translate: none;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+.site-header.is-measuring,
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+@media (forced-colors: active) {
+  .site-menu a[aria-current="page"] {
+    border: 2px solid CanvasText;
+  }
+}
+
+/* ---------- Cards ---------- */
 .card {
   background: linear-gradient(135deg,
   rgba(255, 248, 220, 0.95),
@@ -326,28 +534,13 @@ h2 {
   backdrop-filter: blur(15px);
   border: 3px solid rgba(255, 255, 255, 0.8);
   border-radius: 35px;
-  padding: 2.5rem 5rem;
-  margin: 2rem 5rem;
+  /* Narrow inner gutter so subcards use most of the card's width */
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(0.75rem, 2vw, 1.75rem);
+  margin: 2rem clamp(0.75rem, 4vw, 5rem);
   box-shadow:
     0 20px 40px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 0 0 1px rgba(255, 255, 255, 0.3);
-  transition: all 0.4s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.subcard {
-  background: #d1d1ff;
-  border: 3px solid rgba(255, 255, 255, 0.8);
-  border-radius: 35px;
-  padding: 2.5rem 5rem;
-  margin: 2rem 5rem;
-  box-shadow:
-    0 20px 40px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 0 0 1px rgba(255, 255, 255, 0.3);
-  transition: all 0.4s ease;
   position: relative;
   overflow: hidden;
 }
@@ -355,10 +548,7 @@ h2 {
 .card::before {
   content: '';
   position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
+  inset: -2px;
   background: linear-gradient(45deg,
   var(--strawberry-pink),
   var(--peach-sorbet),
@@ -368,51 +558,253 @@ h2 {
   background-size: 300% 300%;
   border-radius: 37px;
   z-index: -1;
-  animation: candyBorder 6s ease infinite;
 }
 
+/* Ice cream scoop decoration for cards */
+.card::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -20px;
+  inset-inline-end: -20px;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, var(--strawberry-pink), var(--cotton-candy));
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.subcard {
+  background: var(--subcard-bg);
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  border-radius: 30px;
+  padding: clamp(1.25rem, 2.5vw, 2.25rem) clamp(1rem, 3vw, 2.75rem);
+  margin-block: 1.5rem;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.subcard > :last-child {
+  margin-block-end: 0;
+}
+
+/* Don't add content-visibility: auto to cards: deferred cards render at a
+   different height than their placeholder, which makes "On this page"
+   anchor jumps land hundreds of pixels away from their target. */
+
+/* ---------- Topic sections ---------- */
+.topic-group {
+  margin-block-start: 3rem;
+}
+
+.group-header {
+  text-align: center;
+  max-inline-size: 70ch;
+  margin-inline: auto;
+}
+
+.group-header p {
+  text-wrap: pretty;
+}
+
+/* "On this page" table of contents */
+.toc h2 {
+  font-size: 1.35rem;
+}
+
+.toc ol {
+  columns: 14rem;
+  column-gap: 2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc ol > li {
+  break-inside: avoid;
+  margin: 0 0 0.6rem;
+}
+
+.toc a {
+  font-weight: 700;
+}
+
+.toc ul {
+  margin: 0.25rem 0 0;
+  padding-inline-start: 1.1rem;
+  font-size: 0.92rem;
+}
+
+.toc ul li + li {
+  margin-block-start: 0.1rem;
+}
+
+/* Callouts that explain why/when */
+.tip,
+.pitfall,
+.use-when {
+  border-radius: 18px;
+  padding: 0.9rem 1.1rem;
+  margin-block: 1rem;
+  border-inline-start: 6px solid var(--mint-green);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.tip > :last-child,
+.pitfall > :last-child,
+.use-when > :last-child {
+  margin-block-end: 0;
+}
+
+.tip i,
+.pitfall i,
+.use-when > strong i {
+  margin-inline-end: 0.4rem;
+}
+
+.pitfall {
+  border-inline-start-color: var(--candy-red);
+  background: rgba(255, 250, 205, 0.7);
+}
+
+.use-when {
+  border-inline-start-color: var(--sherbet-orange);
+}
+
+.use-when ul {
+  margin-block: 0.4rem 0;
+}
+
+/* Comparison tables */
+.table-wrap {
+  overflow-x: auto;
+  margin-block: 1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+caption {
+  text-align: start;
+  font-weight: 700;
+  padding: 0.8rem 1rem 0.2rem;
+}
+
+th,
+td {
+  padding: 0.6rem 1rem;
+  text-align: start;
+  vertical-align: top;
+}
+
+thead th {
+  background: var(--cotton-candy);
+}
+
+tbody tr + tr {
+  border-block-start: 1px solid var(--cotton-candy);
+}
+
+tbody th {
+  white-space: nowrap;
+}
+
+/* ---------- Home page grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+  margin-block: 1.5rem 2rem;
+}
+
+.grid .subcard {
+  margin: 0;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.grid .subcard h3 {
+  font-size: 1.35rem;
+  color: var(--candy-red);
+}
+
+.grid .subcard .card-link {
+  margin-block-start: auto;
+  font-weight: 700;
+}
+
+.learning-path {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+}
+
+.learning-path li {
+  counter-increment: step;
+  position: relative;
+  padding-inline-start: 2.6rem;
+}
+
+.learning-path li::before {
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cotton-candy);
+  font-weight: 700;
+}
+
+/* ---------- Code ---------- */
 code {
   font-family: 'Fira Code', 'Courier New', monospace;
-  padding: 0.2rem 0.4rem;
+  padding: 0.1rem 0.35rem;
   border-radius: 5px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 0.92em;
 }
 
 pre code {
   background: transparent !important;
   padding: 0 !important;
+  font-size: 0.9rem;
 }
 
 pre {
   background: #ffffff !important;
-  padding: 1.5rem;
+  padding: 1.25rem 1.5rem;
   border-radius: 20px;
   overflow-x: auto;
-  margin: 1.5rem 0;
-  border: 3px solid #ffdab9; /* Peach Sorbet placeholder */
+  margin-block: 1rem 1.25rem;
+  border: 3px solid #ffdab9;
   box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
-}
-
-h3 {
-  font-family: 'Comfortaa', cursive;
-  color: #5d4037; /* Chocolate Brown placeholder */
-  margin-top: 1.5rem;
-}
-
-h3 i {
-  margin-right: 0.5rem;
-  color: var(--candy-red);
+  tab-size: 2;
 }
 
 /* Copy-to-clipboard button on code blocks */
 pre.has-copy-btn {
   position: relative;
-  padding-top: 3.2rem;
+  padding-block-start: 3rem;
 }
 
 .copy-btn {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
+  inset-block-start: 0.65rem;
+  inset-inline-end: 0.75rem;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -426,7 +818,7 @@ pre.has-copy-btn {
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   z-index: 2;
 }
@@ -434,7 +826,6 @@ pre.has-copy-btn {
 .copy-btn:hover {
   background: var(--strawberry-pink);
   border-color: var(--strawberry-pink);
-  transform: translateY(-2px);
 }
 
 .copy-btn.copied {
@@ -442,11 +833,11 @@ pre.has-copy-btn {
   border-color: var(--mint-green);
 }
 
-/* Back-to-top button */
+/* ---------- Back-to-top button ---------- */
 #back-to-top {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
+  inset-block-end: 2rem;
+  inset-inline-end: 2rem;
   width: 3.2rem;
   height: 3.2rem;
   border-radius: 50%;
@@ -455,290 +846,118 @@ pre.has-copy-btn {
   color: var(--chocolate-brown);
   font-size: 1.1rem;
   cursor: pointer;
+  visibility: hidden;
   opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-  transition: all 0.3s ease;
+  translate: 0 10px;
+  transition: visibility 0.3s, opacity 0.3s ease, translate 0.3s ease;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
   z-index: 999;
 }
 
 #back-to-top.visible {
+  visibility: visible;
   opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
+  translate: 0 0;
 }
 
-#back-to-top:hover {
-  transform: translateY(-3px) scale(1.05);
-}
-
-@keyframes candyBorder {
-
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-/*.card:hover {
-  transform: translateY(-10px) rotate(1deg);
-  box-shadow:
-    0 30px 60px rgba(0, 0, 0, 0.2),
-    0 0 30px rgba(255, 179, 186, 0.4);
-}*/
-
-/* Ice cream scoops decoration for cards */
-.card::after {
-  content: '';
-  position: absolute;
-  top: -20px;
-  right: -20px;
-  width: 40px;
-  height: 40px;
-  background: radial-gradient(circle, var(--strawberry-pink), var(--cotton-candy));
-  border-radius: 50%;
-  opacity: 0.8;
-  animation: scoopBob 4s ease-in-out infinite;
-}
-
-@keyframes scoopBob {
-
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
-  }
-
-  50% {
-    transform: translateY(-5px) scale(1.1);
-  }
-}
-
-/* Input fields */
-.input-group {
-  margin: 1.5rem 0;
-}
-
-label {
-  display: block;
-  margin-bottom: 0.8rem;
-  font-weight: 600;
-  color: var(--chocolate-brown);
-  font-size: 1.1rem;
-  font-family: 'Comfortaa', cursive;
-}
-
-input[type="text"],
-input[type="email"],
-textarea {
-  width: 100%;
-  padding: 1.2rem 1.8rem;
-  border: 3px solid var(--cotton-candy);
-  border-radius: 25px;
-  font-family: 'Comfortaa', cursive;
-  font-size: 1rem;
-  font-weight: 400;
-  transition: all 0.3s ease;
-  background: linear-gradient(135deg, var(--vanilla-cream), var(--white-chocolate));
-  color: var(--chocolate-brown);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-input[type="text"]:focus,
-input[type="email"]:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--strawberry-pink);
-  box-shadow:
-    0 0 20px rgba(255, 179, 186, 0.4),
-    inset 0 2px 4px rgba(0, 0, 0, 0.1);
-  transform: scale(1.02);
-  background: linear-gradient(135deg, var(--white-chocolate), var(--vanilla-cream));
-}
-
-/* Sweet elements */
-.sweet-icon {
-  font-size: 3rem;
-  animation: sweetPulse 3s ease-in-out infinite;
-  display: inline-block;
-  filter: drop-shadow(0 0 10px rgba(255, 179, 186, 0.5));
-}
-
-@keyframes sweetPulse {
-
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.1);
-  }
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.6rem 1.2rem;
-  background: var(--sweet-gradient-2);
-  color: var(--chocolate-brown);
-  border: 2px solid var(--white-chocolate);
+/* ---------- Footer ---------- */
+.site-footer {
+  margin: 1rem clamp(0.75rem, 4vw, 5rem) 2rem;
+  padding: 1.75rem clamp(1rem, 3vw, 2.5rem);
   border-radius: 30px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin: 0.3rem;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
-  animation: candyFloat 4s ease-in-out infinite;
-  position: relative;
+  border: 2px solid var(--cotton-candy);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  font-size: 0.95rem;
 }
 
-@keyframes candyFloat {
-
-  0%,
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-
-  25% {
-    transform: translateY(-3px) rotate(1deg);
-  }
-
-  75% {
-    transform: translateY(3px) rotate(-1deg);
-  }
-}
-
-.badge::before {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  right: 2px;
-  height: 50%;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.3));
-  border-radius: 28px 28px 50% 50%;
-  pointer-events: none;
-}
-
-/* Grid layout */
-.grid {
+.footer-inner {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 2rem;
-  margin: 2rem 0;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
 }
 
-.grid .subcard {
-  margin: 0;
-  padding: 2rem;
-}
-
-h2 i {
-  margin-right: 0.5rem;
+.footer-brand {
+  font-weight: 700;
   color: var(--candy-red);
+  font-size: 1.1rem;
+  margin-block-end: 0.4rem;
 }
 
-/* Sprinkles effect */
-.sprinkles {
-  position: relative;
+.site-footer h2 {
+  font-size: 1rem;
+  color: var(--chocolate-brown);
+  filter: none;
+  margin-block-end: 0.5rem;
 }
 
-.sprinkles::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image:
-    linear-gradient(45deg, var(--candy-red) 2px, transparent 2px),
-    linear-gradient(-45deg, var(--mint-green) 2px, transparent 2px),
-    linear-gradient(90deg, var(--lavender-purple) 2px, transparent 2px);
-  background-size: 20px 20px, 25px 25px, 30px 30px;
-  background-position: 0 0, 10px 10px, 5px 15px;
-  opacity: 0.1;
-  pointer-events: none;
-  border-radius: inherit;
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-/* Tablets (iPad portrait/landscape and similar) — the 5rem side
-   margins/padding on .navbar, .card and .subcard were sized for
-   desktop and left almost no room for content on a ~768-1024px
-   screen, squeezing text and code blocks. Scale everything down. */
-@media (max-width: 1024px) {
-  .navbar {
-    margin: 1rem;
-    padding: 0.75rem 1rem;
-    gap: 0.75rem;
-  }
+.site-footer li + li {
+  margin-block-start: 0.25rem;
+}
 
-  .navbar a {
-    font-size: 1.05rem;
-    padding: 0.4rem 0.8rem;
-  }
+.site-footer li a {
+  display: inline-flex;
+  align-items: baseline;
+}
 
-  .card,
-  .subcard {
-    padding: 2rem;
-    margin: 1.5rem 1rem;
-  }
+.site-footer i {
+  inline-size: 1.25em;
+  text-align: center;
+  margin-inline-end: 0.25rem;
+}
 
-  .grid .subcard {
-    padding: 1.75rem;
-  }
+.footer-bottom {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--cotton-candy);
+}
 
-  h1 {
-    font-size: 2.75rem;
-  }
+.footer-bottom p {
+  margin: 0;
+}
 
-  h1::before,
-  h1::after {
-    font-size: 2rem;
-    left: -2rem;
-    right: -2rem;
-  }
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--cotton-candy);
+  border-radius: 50px;
+  background: var(--white-chocolate);
+  color: var(--chocolate-brown);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
 
-  pre {
-    padding: 1.25rem;
-  }
+.motion-toggle:hover {
+  background: var(--vanilla-cream);
+}
 
-  pre.has-copy-btn {
-    padding-top: 3rem;
+/* Nothing to pause when the OS already asks for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle {
+    display: none;
   }
 }
 
-/* Responsive design */
+/* ---------- Small screens ---------- */
 @media (max-width: 768px) {
-  .container {
-    padding: 1rem;
-  }
-
-  .navbar {
-    margin: 0.75rem;
-  }
-
-  .card,
-  .subcard {
-    padding: 1.5rem;
-    margin: 1rem 0.75rem;
-  }
-
-  .grid .subcard {
-    padding: 1.25rem;
-  }
-
-  h1 {
-    font-size: 2.2rem;
-  }
-
-  h1::before,
-  h1::after {
-    font-size: 1.75rem;
-    left: -1.75rem;
-    right: -1.75rem;
+  :root {
+    --header-offset: 5.5rem;
   }
 
   pre {
@@ -746,15 +965,16 @@ h2 i {
   }
 
   pre.has-copy-btn {
-    padding-top: 2.75rem;
+    padding-block-start: 2.75rem;
   }
 
   .copy-btn span {
     display: none;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
+  #back-to-top {
+    inset-block-end: 1.25rem;
+    inset-inline-end: 1.25rem;
   }
 
   body::before {
@@ -762,16 +982,6 @@ h2 i {
     word-spacing: 2rem;
     line-height: 4rem;
   }
-}
-
-th{
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-td{
-  padding-left: 5px;
-  padding-right: 5px;
 }
 
 /* Custom scrollbar */

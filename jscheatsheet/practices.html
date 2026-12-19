@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programming Practices - Sweet TS &amp; JS</title>
+  <meta name="description" content="Everyday JavaScript and TypeScript patterns, debugging techniques, and error handling, explained with examples.">
+  <meta name="theme-color" content="#F8BBD9">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/solid.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
+  <link rel="stylesheet" href="css/style.css?v=dad5c87037">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script defer src="js/app.js?v=df083c4d01"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Sweet TS &amp; JS</a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span></button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+          <li><a href="datastructures.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Data Structures</a></li>
+          <li><a href="paradigms.html"><i class="fa-solid fa-shapes" aria-hidden="true"></i> Paradigms</a></li>
+          <li><a href="practices.html" aria-current="page"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Practices</a></li>
+          <li><a href="async.html"><i class="fa-solid fa-clock" aria-hidden="true"></i> Async</a></li>
+          <li><a href="dom.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="card" tabindex="-1">
+    <h1><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Programming Practices</h1>
+
+<p class="lead">Good habits are what separate code that merely works from code that keeps working. This page covers the <strong>everyday patterns</strong> that make code shorter and safer, and the <strong>debugging &amp; error-handling</strong> skills that help you find out quickly why something broke.</p>
+
+    <nav class="toc subcard" aria-labelledby="toc-title">
+      <h2 id="toc-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> On this page</h2>
+      <ol>
+        <li><a href="#everyday">Everyday Patterns</a>
+          <ul>
+            <li><a href="#optional-chaining">Optional chaining <code>?.</code></a></li>
+            <li><a href="#nullish">Nullish coalescing <code>??</code></a></li>
+            <li><a href="#destructuring">Destructuring</a></li>
+            <li><a href="#spread-rest">Spread &amp; rest</a></li>
+            <li><a href="#template-literals">Template literals</a></li>
+            <li><a href="#conditionals">Ternary &amp; short-circuit</a></li>
+            <li><a href="#modules">Modules</a></li>
+          </ul>
+        </li>
+        <li><a href="#debugging">Debugging</a>
+          <ul>
+            <li><a href="#debug-mindset">A debugging routine</a></li>
+            <li><a href="#console">Console essentials</a></li>
+            <li><a href="#console-more">More console methods</a></li>
+            <li><a href="#devtools">Breakpoints &amp; DevTools</a></li>
+            <li><a href="#error-types">Common error types</a></li>
+          </ul>
+        </li>
+        <li><a href="#errors">Error Handling</a>
+          <ul>
+            <li><a href="#try-catch">try / catch / finally</a></li>
+            <li><a href="#custom-errors">Throwing &amp; custom errors</a></li>
+            <li><a href="#promise-errors">Promise errors</a></li>
+          </ul>
+        </li>
+      </ol>
+    </nav>
+
+    <section class="topic-group" id="everyday" aria-labelledby="everyday-title">
+      <div class="group-header">
+        <h2 id="everyday-title"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Everyday Patterns</h2>
+        <p>These are the habits that make TypeScript and JavaScript feel smooth: safer property access, reliable defaults, clean unpacking of objects and arrays, and flexible arguments. Each one replaces several lines of defensive <code>if</code> checks with a single, readable expression.</p>
+      </div>
+
+      <article class="subcard" id="optional-chaining">
+        <h3>Optional Chaining (<code>?.</code>)</h3>
+        <p>Data from APIs, forms, and storage is often incomplete. Reading <code>user.address.city</code> when <code>address</code> is missing throws <em>"Cannot read properties of undefined"</em> and can crash the page. <code>?.</code> stops and returns <code>undefined</code> as soon as it hits <code>null</code> or <code>undefined</code>, instead of throwing.</p><pre><code class="language-typescript">interface User {
+  profile?: { name: string; formatName?: () =&gt; string };
+  address?: { city: string };
+}
+
+const user: User = { profile: { name: 'Aiko' } };
+
+const name = user.profile?.name;  // 'Aiko'
+const city = user.address?.city;  // undefined — no crash
+
+// Before ?. existed:
+const cityOld = user.address &amp;&amp; user.address.city;
+
+// Also works for method calls and array indexes
+const label = user.profile?.formatName?.() ?? 'Anonymous';
+const firstTag = (user as { tags?: string[] }).tags?.[0];</code></pre>
+        <p class="pitfall"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Don't sprinkle <code>?.</code> everywhere. If a value should <em>always</em> exist, a loud error helps you find the real bug, while <code>?.</code> would hide it. Use it where "missing" is a legitimate state.</p>
+      </article>
+
+      <article class="subcard" id="nullish">
+        <h3>Nullish Coalescing (<code>??</code>)</h3>
+        <p><code>??</code> supplies a default <strong>only</strong> when the value is <code>null</code> or <code>undefined</code>. The older <code>||</code> also replaces <code>0</code>, <code>''</code>, and <code>false</code>, which are often perfectly valid values (a volume of 0, an empty search box, a setting turned off).</p><pre><code class="language-typescript">const scoops = 0;
+scoops || 2; // 2 — wrong! 0 was a real answer
+scoops ?? 2; // 0 — keeps the intentional zero
+
+const flavor = undefined;
+flavor ?? 'Vanilla'; // 'Vanilla'
+
+// Assign a default only if the value is missing
+const options: { retries?: number } = {};
+options.retries ??= 3; // { retries: 3 }</code></pre>
+        <div class="use-when">
+          <strong><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Rule of thumb</strong>
+          <ul>
+            <li><code>??</code>: "use this default if nothing was provided" (the usual case).</li>
+            <li><code>||</code>: "use this default if the value is empty or falsy" (e.g. treat an empty name as "Guest").</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="subcard" id="destructuring">
+        <h3>Destructuring</h3>
+        <p>Destructuring pulls values out of arrays and objects into variables in one line. It makes the data a function actually uses visible at a glance, and it pairs well with defaults and renaming.</p><pre><code class="language-typescript">// Arrays: by position (skip with an empty slot)
+const colors = ['Strawberry', 'Matcha', 'Mocha'];
+const [first, , third] = colors; // 'Strawberry', 'Mocha'
+
+// Swap two variables without a temp variable
+let a = 1, b = 2;
+[a, b] = [b, a]; // a = 2, b = 1
+
+// Objects: by name
+const order = { flavor: 'Mango', size: 'Large', topping: 'Boba' };
+const { flavor, topping } = order;
+const { size: cupSize = 'Medium' } = order; // rename + default
+
+// Functions that return several values
+function minMax(nums: number[]) {
+  return [Math.min(...nums), Math.max(...nums)] as const;
+}
+const [min, max] = minMax([4, 9, 1]); // 1, 9</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> The <a href="datastructures.html#object-destructure">Data Structures page</a> has more object destructuring patterns, including nested values and function parameters.</p>
+      </article>
+
+      <article class="subcard" id="spread-rest">
+        <h3>Spread &amp; Rest (<code>...</code>)</h3>
+        <p>Same three dots, opposite jobs. <strong>Spread</strong> <em>expands</em> a collection into individual items (copying, merging, passing arguments). <strong>Rest</strong> <em>gathers</em> leftover items into an array (variable-length arguments, "everything else" when destructuring).</p><pre><code class="language-typescript">// Spread: copy &amp; merge
+const base = { flavor: 'Vanilla', scoops: 2 };
+const deluxe = { ...base, topping: 'Sprinkles' };
+
+const list = [1, 2, 3];
+const extended = [...list, 4, 5];     // [1, 2, 3, 4, 5]
+Math.max(...list);                    // 3 — spread into arguments
+
+// Rest: collect the remaining values
+function buildSundae(flavor: string, ...toppings: string[]) {
+  return { flavor, toppings };
+}
+buildSundae('Mint', 'Fudge', 'Nuts'); // { flavor: 'Mint', toppings: ['Fudge', 'Nuts'] }
+
+const [head, ...tail] = extended;     // head = 1, tail = [2, 3, 4, 5]
+const { scoops, ...rest } = deluxe;   // rest = { flavor: 'Vanilla', topping: 'Sprinkles' }</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> A handy trick: <code>const { password, ...safeUser } = user;</code> gives you a copy of <code>user</code> without the <code>password</code> field, ready to send to the client.</p>
+      </article>
+
+      <article class="subcard" id="template-literals">
+        <h3>Template Literals</h3>
+        <p>Backtick strings embed any expression with <code>${...}</code> and can span multiple lines. They are much easier to read than joining strings with <code>+</code>, especially for messages, URLs, and HTML snippets.</p><pre><code class="language-javascript">const name = 'Aiko';
+const greeting = `Hello, ${name}!`;
+
+const price = 9.99;
+const message = `Total: $${(price * 1.1).toFixed(2)}`; // 'Total: $10.99'
+
+// Any expression works inside ${ }
+const items = ['apple', 'banana'];
+console.log(`I bought ${items.length} items: ${items.join(', ')}`);
+
+// Multi-line strings
+const email = `
+Hi ${name},
+Your order has shipped!
+`;
+
+// Building a URL safely
+const query = 'mint &amp; chip';
+const url = `/api/search?q=${encodeURIComponent(query)}`; // '/api/search?q=mint%20%26%20chip'</code></pre>
+        <p class="pitfall"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Building HTML with template literals and assigning it to <code>innerHTML</code> is unsafe when any value comes from a user: it opens the door to script injection (XSS). Use <code>textContent</code> or create elements instead (see <a href="dom.html#modifying">DOM &amp; Events</a>).</p>
+      </article>
+
+      <article class="subcard" id="conditionals">
+        <h3>Ternary &amp; Short-Circuit</h3>
+        <p>Compact conditionals that produce a <em>value</em>, which is ideal for assignments, return statements, and template strings. Keep them short: once a ternary needs nesting, a regular <code>if</code> is clearer.</p><pre><code class="language-javascript">// Ternary: condition ? valueIfTrue : valueIfFalse
+const age = 20;
+const status = age &gt;= 18 ? 'adult' : 'minor';
+
+// &amp;&amp; runs (or returns) the right side only if the left side is truthy
+const isLoggedIn = true;
+isLoggedIn &amp;&amp; showDashboard();
+
+// || returns the first truthy value
+const username = '';
+const display = username || 'Guest'; // 'Guest'
+
+// ?? chains fall through null/undefined values only
+const user = { nickname: null, name: 'Mina' };
+const label = user.nickname ?? user.name ?? 'Anonymous'; // 'Mina'
+
+function showDashboard() {
+  console.log('Showing dashboard');
+}</code></pre>
+      </article>
+
+      <article class="subcard" id="modules">
+        <h3>Modules: <code>import</code> &amp; <code>export</code></h3>
+        <p>Modules split code into files with explicit public surfaces. Each file shares only what it <code>export</code>s, and dependencies are visible at the top of every file. In the browser, load the entry file with <code>&lt;script type="module"&gt;</code>, which is also deferred automatically.</p><pre><code class="language-javascript">// math.js
+export const TAX_RATE = 0.08;
+export function addTax(price) {
+  return price * (1 + TAX_RATE);
+}
+export default function formatPrice(n) {
+  return `$${n.toFixed(2)}`;
+}
+
+// app.js
+import formatPrice, { addTax, TAX_RATE } from './math.js';
+console.log(formatPrice(addTax(10))); // '$10.80'
+
+// Load rarely used code only when needed (smaller first download)
+const { renderChart } = await import('./chart.js');</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Prefer <strong>named exports</strong> for most things. They autocomplete better and make renames safer. Use a default export for a module's single main thing.</p>
+      </article>
+    </section>
+
+    <section class="topic-group" id="debugging" aria-labelledby="debugging-title">
+      <div class="group-header">
+        <h2 id="debugging-title"><i class="fa-solid fa-bug" aria-hidden="true"></i> Debugging</h2>
+        <p>Debugging means <strong>shrinking the search space</strong>: reproduce the problem, isolate where it happens, inspect the actual state, and check your assumptions one at a time. The tools below get you to the truth faster than guessing.</p>
+      </div>
+
+      <article class="subcard" id="debug-mindset">
+        <h3>A Debugging Routine That Works</h3>
+        <ol class="learning-path">
+          <li><strong>Reproduce it reliably.</strong> Write down the exact steps. A bug you can trigger on demand is half fixed.</li>
+          <li><strong>Read the error message and stack trace.</strong> They name the error type, the message, and the file and line. Click the link in the console to jump there.</li>
+          <li><strong>Check your assumptions.</strong> Log or pause to see what a value <em>actually</em> is, not what you think it is.</li>
+          <li><strong>Narrow it down.</strong> Comment out half the code, or compare with the last working version, until the cause has nowhere to hide.</li>
+          <li><strong>Fix, then prevent.</strong> Add a test, a type, or a validation check so the same bug can't come back.</li>
+        </ol>
+      </article>
+
+      <article class="subcard" id="console">
+        <h3>Console Essentials</h3>
+        <p><code>console.log</code> is the quickest way to see state. Two habits make it far more useful: <strong>log objects with labels</strong> (wrap variables in <code>{ }</code> so the name prints with the value), and use <code>console.table</code> for arrays of objects.</p><pre><code class="language-typescript">const step = 'checkout';
+const userId = 42;
+const items = [
+  { id: 1, name: 'Vanilla Cone' },
+  { id: 2, name: 'Chocolate Shake' },
+];
+
+console.log('state', { step, userId }); // state { step: 'checkout', userId: 42 }
+console.table(items);                   // readable grid of rows and columns
+
+console.warn('Low stock');              // yellow, filterable in DevTools
+console.error('Payment failed');        // red, includes a stack trace
+
+// Measure how long something takes
+async function measureRequest() {
+  console.time('fetch');
+  await fetch('/api/data');
+  console.timeEnd('fetch'); // fetch: 123.4 ms
+}</code></pre>
+        <p class="pitfall"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Browsers show objects <em>live</em>: expanding a logged object later shows its current contents, not the contents at log time. To capture a snapshot, log <code>structuredClone(obj)</code> or <code>JSON.stringify(obj)</code>.</p>
+      </article>
+
+      <article class="subcard" id="console-more">
+        <h3>More Console Methods</h3>
+        <p>Beyond <code>log</code>: tools that organize noisy output and highlight what matters.</p><pre><code class="language-javascript">const user = { name: 'Aiko', email: 'aiko@example.com' };
+const age = 22;
+
+// Group related logs (collapsible in DevTools)
+console.group('User Details');
+console.log('Name:', user.name);
+console.log('Email:', user.email);
+console.groupEnd();
+
+// Log only when something is wrong
+console.assert(age &gt; 0, 'Age must be positive'); // silent when true
+
+// Count how many times code runs (great for "why does this render twice?")
+function handleClick() {
+  console.count('click'); // click: 1, click: 2, ...
+}
+
+// Where was this called from?
+console.trace('render called');
+
+// Styled output
+console.log('%cWarning!', 'color: orange; font-size: 20px;');
+
+// Inspect a DOM element as an object (properties instead of HTML)
+console.dir(document.body);</code></pre>
+      </article>
+
+      <article class="subcard" id="devtools">
+        <h3>Breakpoints &amp; Browser DevTools</h3>
+        <p>When logging turns into guesswork, <strong>pause the code</strong>. A breakpoint freezes execution on a line so you can inspect every variable, look at the call stack, and step through line by line. Open DevTools with <kbd>F12</kbd> (or <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> on a Mac).</p><pre><code class="language-typescript">// 1. Pause from code: execution stops here while DevTools is open
+function calculateTotal(values: number[]) {
+  debugger; // inspect values and the call stack
+  return values.reduce((sum, v) =&gt; sum + v, 0);
+}
+
+// 2. Sources panel → click a line number to set a breakpoint
+// 3. Right-click a line number → "Add conditional breakpoint"
+//    e.g.  item.price &lt; 0     (pause only for the suspicious case)
+// 4. Right-click a line number → "Add logpoint"
+//    logs a message without editing the code
+// 5. Network panel: failed requests are red; check status, payload &amp; timing
+// 6. Elements panel: select an element, then in the console:
+$0;        // the currently selected element
+$0.style;  // its inline styles</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Remove <code>debugger</code> statements before committing. Linters such as ESLint flag them with the <code>no-debugger</code> rule.</p>
+      </article>
+
+      <article class="subcard" id="error-types">
+        <h3>Common Error Types</h3>
+        <p>The error's <em>name</em> tells you which kind of mistake to look for. Each line below throws on its own, so try them one at a time in the console.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>What each error usually means</caption>
+            <thead>
+              <tr><th scope="col">Error</th><th scope="col">Usually means</th><th scope="col">First thing to check</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>ReferenceError</code></th><td>A variable doesn't exist (yet)</td><td>Typos, scope, using it before its declaration</td></tr>
+              <tr><th scope="row"><code>TypeError</code></th><td>Right name, wrong kind of value</td><td>Is it <code>undefined</code>/<code>null</code>? Is it really a function?</td></tr>
+              <tr><th scope="row"><code>SyntaxError</code></th><td>Code or JSON can't be parsed</td><td>Missing brackets or commas; invalid JSON from a server</td></tr>
+              <tr><th scope="row"><code>RangeError</code></th><td>A number is out of the allowed range</td><td>Negative lengths, infinite recursion ("call stack size exceeded")</td></tr>
+            </tbody>
+          </table>
+        </div><pre><code class="language-javascript">console.log(foo);          // ReferenceError: foo is not defined
+null.toString();           // TypeError: Cannot read properties of null
+const x = 5; x();          // TypeError: x is not a function
+JSON.parse('{bad}');       // SyntaxError: Expected property name...
+new Array(-1);             // RangeError: Invalid array length
+decodeURI('%');            // URIError: URI malformed</code></pre>
+      </article>
+    </section>
+
+    <section class="topic-group" id="errors" aria-labelledby="errors-title">
+      <div class="group-header">
+        <h2 id="errors-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Error Handling</h2>
+        <p>Errors will happen: networks fail and users type unexpected things. Good error handling means <strong>catching errors where you can actually do something about them</strong> (retry, show a message, use a fallback), letting everything else bubble up, and never failing silently.</p>
+      </div>
+
+      <article class="subcard" id="try-catch">
+        <h3><code>try</code> / <code>catch</code> / <code>finally</code></h3>
+        <p><code>try</code> wraps code that might fail. <code>catch</code> handles the failure. <code>finally</code> always runs afterwards, success or failure, which makes it the right place for cleanup such as hiding a loading spinner.</p><pre><code class="language-typescript">async function loadProfile() {
+  showSpinner();
+  try {
+    const res = await fetch('/api/profile');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`); // fetch doesn't throw on 404/500!
+    return await res.json();
+  } catch (error) {
+    // In TypeScript, the caught value is "unknown": check it before using it
+    const message = error instanceof Error ? error.message : String(error);
+    showMessage(`Could not load your profile: ${message}`);
+    return null;
+  } finally {
+    hideSpinner(); // runs on success AND failure
+  }
+}
+
+declare function showSpinner(): void;
+declare function hideSpinner(): void;
+declare function showMessage(text: string): void;</code></pre>
+        <p class="pitfall"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Never write an empty <code>catch {}</code>. Swallowing errors hides bugs. At minimum, log them; better, tell the user what happened.</p>
+      </article>
+
+      <article class="subcard" id="custom-errors">
+        <h3>Throwing &amp; Custom Errors</h3>
+        <p>Throw early when input is invalid, with a message that says what went wrong and how to fix it. Custom error classes let callers handle each kind of failure differently with <code>instanceof</code>, for example showing a validation error next to its form field.</p><pre><code class="language-typescript">class ValidationError extends Error {
+  constructor(public field: string, message: string) {
+    super(message);
+    this.name = 'ValidationError';
+  }
+}
+
+function parseAge(input: string): number {
+  const age = Number(input);
+  if (!Number.isFinite(age) || age &lt; 0) {
+    throw new ValidationError('age', 'Age must be a positive number');
+  }
+  return age;
+}
+
+try {
+  parseAge('abc');
+} catch (error) {
+  if (error instanceof ValidationError) {
+    console.log(`Fix the "${error.field}" field: ${error.message}`);
+  } else {
+    throw error; // not ours to handle — let it bubble up
+  }
+}
+
+// Wrap a low-level error without losing it (ES2022 "cause")
+async function loadSettings() {
+  try {
+    return await fetch('/api/settings').then((r) =&gt; r.json());
+  } catch (err) {
+    throw new Error('Could not load settings', { cause: err });
+  }
+}</code></pre>
+      </article>
+
+      <article class="subcard" id="promise-errors">
+        <h3>Promise Error Handling</h3>
+        <p>An error inside async code doesn't stop at a <code>try</code> block unless you <code>await</code> the promise inside it. Always end promise chains with <code>.catch</code>, or use <code>try</code>/<code>catch</code> around <code>await</code>. Otherwise you get an "Uncaught (in promise)" error that nobody handled.</p><pre><code class="language-javascript">// .then/.catch style
+fetch('/api/orders')
+  .then((res) =&gt; {
+    if (!res.ok) throw new Error('Request failed');
+    return res.json();
+  })
+  .then((data) =&gt; console.log(data))
+  .catch((error) =&gt; console.error('Orders error', error));
+
+// async/await style (same behavior, reads top-to-bottom)
+async function loadOrders() {
+  try {
+    const res = await fetch('/api/orders');
+    if (!res.ok) throw new Error('Request failed');
+    console.log(await res.json());
+  } catch (error) {
+    console.error('Orders error', error);
+  }
+}
+
+// Last-resort safety net: log anything that slipped through
+window.addEventListener('unhandledrejection', (event) =&gt; {
+  console.error('Unhandled promise rejection:', event.reason);
+});</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> The <a href="async.html">Async page</a> covers promises in depth, including retries and timeouts.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Sweet TS &amp; JS Cheat Sheets</p>
+        <p>Bite-sized TypeScript and JavaScript references that explain what each pattern does, and why and when to use it.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Cheat sheets</h2>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+          <li><a href="datastructures.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Data Structures</a></li>
+          <li><a href="paradigms.html"><i class="fa-solid fa-shapes" aria-hidden="true"></i> Paradigms</a></li>
+          <li><a href="practices.html"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Practices</a></li>
+          <li><a href="async.html"><i class="fa-solid fa-clock" aria-hidden="true"></i> Async</a></li>
+          <li><a href="dom.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="index.html#frameworks"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> Framework cheat sheets</a></li>
+          <li><a href="index.html#basics"><i class="fa-solid fa-book" aria-hidden="true"></i> Basic syntax</a></li>
+          <li><a href="../index.html"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i> mosubaga.github.io</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>Icons by <a href="https://fontawesome.com/">Font Awesome Free</a> · Syntax highlighting by <a href="https://highlightjs.org/">highlight.js</a></p>
+        <button type="button" class="motion-toggle" hidden>Pause animations</button>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

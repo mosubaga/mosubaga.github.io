@@ -205,21 +205,92 @@ pre.has-copy-btn {
   color: var(--cc-text);
   box-shadow: var(--cc-shadow);
   cursor: pointer;
+  visibility: hidden;
   opacity: 0;
-  pointer-events: none;
   transform: translateY(8px);
-  transition: opacity 200ms ease, transform 200ms ease;
+  transition: visibility 200ms, opacity 200ms ease, transform 200ms ease;
   z-index: 999;
 }
 
 #back-to-top.visible {
+  visibility: visible;
   opacity: 1;
-  pointer-events: auto;
   transform: translateY(0);
 }
 
 #back-to-top:hover {
   background: var(--cc-pink-hover);
+}
+
+/* Shared footer for the framework pages */
+.fw-footer {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto 40px;
+  padding: 24px clamp(20px, 4vw, 36px);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--cc-shadow);
+  font-size: 0.92rem;
+}
+
+.fw-footer-inner {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: start;
+}
+
+.fw-footer h2 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: var(--cc-text-strong);
+}
+
+.fw-footer p {
+  margin: 0 0 6px;
+}
+
+.fw-footer-brand {
+  font-weight: 800;
+  color: var(--cc-text-strong);
+}
+
+.fw-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fw-footer li + li {
+  margin-top: 4px;
+}
+
+.fw-footer li a {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.fw-footer a {
+  color: var(--cc-text-strong);
+  text-underline-offset: 0.2em;
+}
+
+.fw-footer a:hover {
+  color: var(--cc-pink-hot);
+}
+
+.fw-footer i {
+  width: 1.25em;
+  text-align: center;
+  margin-right: 0.25rem;
+}
+
+.fw-footer-meta {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+  border-top: 1px solid var(--cc-border);
+  color: var(--cc-text-muted);
 }
 
 .cc-page {
