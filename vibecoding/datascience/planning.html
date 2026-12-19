@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planning the App — DataPanda Guide</title>
+<meta name="description" content="How to turn a data-science app idea into a brief Claude Code and Codex can execute, and how to break the build into milestones.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="yume-navbar">
+  <a class="yume-brand" href="index.html"><span class="yume-brand-dot"></span>DataPanda Guide</a>
+  <div class="yume-nav-links">
+    <a class="yume-nav-link" href="index.html">Overview</a>
+    <a class="yume-nav-link is-active" href="planning.html">Planning</a>
+    <a class="yume-nav-link" href="backend.html">Backend</a>
+    <a class="yume-nav-link" href="frontend.html">Frontend</a>
+    <a class="yume-nav-link" href="deploy.html">Deploy</a>
+    <a class="yume-nav-link" href="usage.html">Using the App</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="yume-hero">
+    <p class="yume-eyebrow">Step 1</p>
+    <h1 class="yume-title yume-title--hero">Planning &amp; scoping</h1>
+    <p class="yume-subtitle">Claude Code and Codex are much more effective when they're given a clear, scoped brief instead of a vague idea. A little planning up front saves a lot of back-and-forth later.</p>
+  </section>
+
+  <section class="yume-section" id="brief">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Write a short brief first</p>
+      <h2 class="yume-title">Turn the idea into something promptable</h2>
+      <p class="yume-subtitle">Before opening Claude Code or Codex, write a few sentences covering: what analyses the app supports, what the input looks like, and what the output looks like. You don't need to write any code to do this.</p>
+    </div>
+    <div class="yume-card yume-card--wide">
+      <p>For our example app, the brief could be as simple as:</p>
+      <ul class="yume-list">
+        <li>Input: a CSV file with a header row, columns are numeric</li>
+        <li>Analyses: descriptive stats, correlation between two columns, t-test between two groups, simple linear regression</li>
+        <li>Output: a JSON result the frontend can render as a table, plus a one-sentence plain-language summary</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="yume-section" id="prompting-the-brief">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Hand it to Claude Code / Codex</p>
+      <h2 class="yume-title">Ask for a plan before asking for code</h2>
+      <p class="yume-subtitle">Both tools work well when you ask for a build plan first, then approve or adjust it, then let them implement it piece by piece.</p>
+    </div>
+    <div class="yume-code">
+      <div class="yume-code-head">
+        <span class="yume-code-label">PROMPT</span>
+        <button class="yume-copy-btn" type="button">Copy</button>
+      </div>
+      <pre>I'm building a small web app called DataPanda. Backend: Python
+(FastAPI) with endpoints for descriptive stats, correlation,
+a t-test, and simple linear regression on an uploaded CSV.
+Frontend: React, with a file upload, an analysis picker, and
+a results view. No database for now.
+
+Before writing any code, propose a short milestone plan:
+what to build first, in what order, and what each milestone
+should be able to do when it's done.</pre>
+    </div>
+    <div class="yume-alert">
+      <span>💡</span>
+      <span>Both Claude Code and Codex can read and follow a plan like this across many turns — review the plan they propose, adjust the scope if it feels too big, and only then say "go ahead."</span>
+    </div>
+  </section>
+
+  <section class="yume-section" id="milestones">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Build order</p>
+      <h2 class="yume-title">A sensible milestone sequence</h2>
+    </div>
+    <ol class="yume-steps">
+      <li class="yume-step">
+        <span class="yume-step-num">1</span>
+        <div class="yume-step-body">
+          <h3>Backend core</h3>
+          <p>A FastAPI project with one working endpoint (descriptive stats) and a test for it. Proves the shape of the API before adding more analyses.</p>
+        </div>
+      </li>
+      <li class="yume-step">
+        <span class="yume-step-num">2</span>
+        <div class="yume-step-body">
+          <h3>Remaining analyses</h3>
+          <p>Add correlation, t-test, and regression endpoints the same way, each with its own test.</p>
+        </div>
+      </li>
+      <li class="yume-step">
+        <span class="yume-step-num">3</span>
+        <div class="yume-step-body">
+          <h3>Frontend skeleton</h3>
+          <p>A React app with upload, analysis picker, and results view — talking to the backend you already have.</p>
+        </div>
+      </li>
+      <li class="yume-step">
+        <span class="yume-step-num">4</span>
+        <div class="yume-step-body">
+          <h3>Polish &amp; deploy</h3>
+          <p>Error states, loading states, plain-language result text, then shipping both halves. See <a href="deploy.html">Deploy</a>.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="yume-section" id="project-conventions">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Set conventions once</p>
+      <h2 class="yume-title">A CLAUDE.md / AGENTS.md file</h2>
+      <p class="yume-subtitle">Both Claude Code and Codex look for a project-level instructions file (<code>CLAUDE.md</code> for Claude Code, <code>AGENTS.md</code> for Codex). Put recurring preferences there once instead of repeating them in every prompt.</p>
+    </div>
+    <div class="yume-code">
+      <div class="yume-code-head">
+        <span class="yume-code-label">CLAUDE.md</span>
+        <button class="yume-copy-btn" type="button">Copy</button>
+      </div>
+      <pre># DataPanda
+
+- Backend: Python 3.11, FastAPI, pandas/numpy/scipy. Keep stats
+  logic in backend/stats/, one function per analysis.
+- Every stats function gets a pytest test with a known-answer
+  check (e.g. mean of [1,2,3] is 2).
+- Frontend: React, functional components, no class components.
+- Keep API responses small and flat: { "summary": str, "data": {...} }.
+- Don't add a database until the Planning doc says so.</pre>
+    </div>
+  </section>
+
+  <section class="yume-section" id="next">
+    <div class="yume-card yume-card--wide yume-card--mint">
+      <p class="yume-eyebrow">Next</p>
+      <p>With a brief, a milestone plan, and a conventions file in place, you're ready to build the backend. Continue to <a href="backend.html">Backend →</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="yume-footer">
+  <div class="yume-row" style="justify-content:center; margin-bottom:.75rem;">
+    <a href="../casestudy/index.html">TaskBloom case study</a>
+    <a href="../claudecode/index.html">Claude Code guide</a>
+    <a href="../codex/index.html">Codex guide</a>
+    <a href="https://mosubaga.github.io/wstats" target="_blank" rel="noopener">Live WStats app</a>
+    <a href="#top">Back to top</a>
+  </div>
+  <small>DataPanda is an illustrative project built for this guide. &copy; <span data-year></span></small>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

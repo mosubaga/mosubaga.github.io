@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deployment — DataPanda Guide</title>
+<meta name="description" content="How to deploy a React frontend, Python backend, and optional Postgres database built with Claude Code and Codex.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="yume-navbar">
+  <a class="yume-brand" href="index.html"><span class="yume-brand-dot"></span>DataPanda Guide</a>
+  <div class="yume-nav-links">
+    <a class="yume-nav-link" href="index.html">Overview</a>
+    <a class="yume-nav-link" href="planning.html">Planning</a>
+    <a class="yume-nav-link" href="backend.html">Backend</a>
+    <a class="yume-nav-link" href="frontend.html">Frontend</a>
+    <a class="yume-nav-link is-active" href="deploy.html">Deploy</a>
+    <a class="yume-nav-link" href="usage.html">Using the App</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="yume-hero">
+    <p class="yume-eyebrow">Step 4</p>
+    <h1 class="yume-title yume-title--hero">Deploying the app</h1>
+    <p class="yume-subtitle">You don't need elaborate infrastructure for a small app like this — just a place to serve the built frontend, and a place to run the Python backend.</p>
+  </section>
+
+  <section class="yume-section" id="targets">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">One reasonable split</p>
+      <h2 class="yume-title">Static frontend + small backend host</h2>
+      <p class="yume-subtitle">This isn't the only way to deploy — just a simple, common one worth starting with.</p>
+    </div>
+    <div class="yume-grid">
+      <div class="yume-card">
+        <p class="yume-eyebrow">Frontend</p>
+        <h3 style="margin:0 0 .4rem;">Static build</h3>
+        <p class="yume-subtitle" style="margin-bottom:0;">Build the React app and serve the static files from something like Netlify, Vercel, or GitHub Pages.</p>
+      </div>
+      <div class="yume-card yume-card--sky">
+        <p class="yume-eyebrow">Backend + DB</p>
+        <h3 style="margin:0 0 .4rem;">Small app host</h3>
+        <p class="yume-subtitle" style="margin-bottom:0;">Run FastAPI (and Postgres, if used) on a host like Render or Fly.io that can keep a long-running process alive.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="yume-section" id="config">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Configuration</p>
+      <h2 class="yume-title">Environment variables to set</h2>
+    </div>
+    <div class="yume-table-wrap">
+      <table class="yume-table">
+        <thead>
+          <tr><th>Variable</th><th>Set where</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>VITE_API_BASE_URL</td><td>Frontend build</td><td>Where the React app sends its API requests</td></tr>
+          <tr><td>DATABASE_URL</td><td>Backend host</td><td>Postgres connection string (only if using a database)</td></tr>
+          <tr><td>CORS_ORIGINS</td><td>Backend host</td><td>Allows the deployed frontend's domain to call the API</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="yume-section" id="deploy-config">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Let Claude Code / Codex write the glue</p>
+      <h2 class="yume-title">Dockerfile, CI, and a deploy checklist</h2>
+    </div>
+    <div class="yume-code">
+      <div class="yume-code-head">
+        <span class="yume-code-label">PROMPT</span>
+        <button class="yume-copy-btn" type="button">Copy</button>
+      </div>
+      <pre>Write a Dockerfile for the backend/ FastAPI app (Python 3.11,
+production-ready with uvicorn). Also add a GitHub Actions
+workflow that, on every push, installs dependencies, runs the
+pytest suite, and fails the build if any test fails.</pre>
+    </div>
+  </section>
+
+  <section class="yume-section" id="checklist">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Before you ship</p>
+      <h2 class="yume-title">Pre-deploy checklist</h2>
+    </div>
+    <ul class="yume-list">
+      <li>All backend tests pass locally</li>
+      <li>Frontend builds without errors (<code>npm run build</code>)</li>
+      <li>CORS_ORIGINS includes the deployed frontend's domain</li>
+      <li>VITE_API_BASE_URL points at the deployed backend, not localhost</li>
+      <li>If using Postgres, migrations have been run against the production database</li>
+    </ul>
+  </section>
+
+  <section class="yume-section" id="next">
+    <div class="yume-card yume-card--wide yume-card--mint">
+      <p class="yume-eyebrow">Next</p>
+      <p>Once it's live, the last piece is helping people actually use it well. Continue to <a href="usage.html">Using the App →</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="yume-footer">
+  <div class="yume-row" style="justify-content:center; margin-bottom:.75rem;">
+    <a href="../casestudy/index.html">TaskBloom case study</a>
+    <a href="../claudecode/index.html">Claude Code guide</a>
+    <a href="../codex/index.html">Codex guide</a>
+    <a href="https://mosubaga.github.io/wstats" target="_blank" rel="noopener">Live WStats app</a>
+    <a href="#top">Back to top</a>
+  </div>
+  <small>DataPanda is an illustrative project built for this guide. &copy; <span data-year></span></small>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

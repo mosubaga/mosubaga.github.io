@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataPanda — Building a Data-Science App with Claude Code &amp; Codex</title>
+<meta name="description" content="A beginner-friendly guide to planning, building, and deploying a simple statistics web app using Claude Code and Codex: Python backend, React frontend, Postgres database.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="yume-navbar">
+  <a class="yume-brand" href="index.html"><span class="yume-brand-dot"></span>DataPanda Guide</a>
+  <div class="yume-nav-links">
+    <a class="yume-nav-link is-active" href="index.html">Overview</a>
+    <a class="yume-nav-link" href="planning.html">Planning</a>
+    <a class="yume-nav-link" href="backend.html">Backend</a>
+    <a class="yume-nav-link" href="frontend.html">Frontend</a>
+    <a class="yume-nav-link" href="deploy.html">Deploy</a>
+    <a class="yume-nav-link" href="usage.html">Using the App</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="yume-hero">
+    <p class="yume-eyebrow">Claude Code &amp; Codex · Data Science Web App</p>
+    <h1 class="yume-title yume-title--hero">Build a simple stats app, from plan to deploy</h1>
+    <p class="yume-subtitle">A step-by-step guide to using Claude Code and Codex to build a small, SAS-like data-analysis web app — no deep stats or engineering background required.</p>
+    <div class="yume-row" style="justify-content:center;">
+      <span class="yume-badge">Python backend</span>
+      <span class="yume-badge yume-badge--lavender">React frontend</span>
+      <span class="yume-badge yume-badge--mint">Postgres (optional)</span>
+    </div>
+  </section>
+
+  <section class="yume-section" id="overview">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">What we're building</p>
+      <h2 class="yume-title">A friendlier "stats program" in the browser</h2>
+      <p class="yume-subtitle">Think of a lightweight SAS or SPSS — but as a web app. A person uploads a spreadsheet of numbers, picks a simple analysis, and gets a plain-language result back.</p>
+    </div>
+    <div class="yume-card yume-card--wide">
+      <p>The app we'll describe mirrors <a href="https://mosubaga.github.io/wstats" target="_blank" rel="noopener">WStats</a>, a small browser-based statistics helper. Throughout this guide, our example app lets a user:</p>
+      <ul class="yume-list">
+        <li>Upload a CSV of numbers</li>
+        <li>Run a quick descriptive summary (mean, median, standard deviation)</li>
+        <li>Check if two columns are correlated</li>
+        <li>Compare two groups with a t-test</li>
+        <li>Fit a simple linear regression line</li>
+      </ul>
+      <p>None of this requires you to be a statistician or a senior engineer going in — the whole point of this guide is that Claude Code and Codex can carry most of the implementation load once you know how to direct them.</p>
+    </div>
+  </section>
+
+  <section class="yume-section" id="audience">
+    <div class="yume-card yume-card--wide yume-card--sky">
+      <p class="yume-eyebrow">Who this guide is for</p>
+      <p>You should be comfortable with very basic statistics ideas — averages, what a correlation roughly means, what "two groups are different" might look like in data. You do <strong>not</strong> need to know how to implement a t-test by hand, write React from scratch, or administer a database. Claude Code and Codex handle the "how," you direct the "what" and the "why."</p>
+    </div>
+  </section>
+
+  <section class="yume-section" id="stack">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">The stack at a glance</p>
+      <h2 class="yume-title">Three simple pieces</h2>
+    </div>
+    <div class="yume-grid">
+      <div class="yume-card">
+        <p class="yume-eyebrow">Backend</p>
+        <h3 style="margin:0 0 .4rem;">Python</h3>
+        <p class="yume-subtitle" style="margin-bottom:0;">A small FastAPI service that does the actual math with pandas/numpy/scipy and returns results as JSON. See <a href="backend.html">Backend</a>.</p>
+      </div>
+      <div class="yume-card yume-card--mint">
+        <p class="yume-eyebrow">Frontend</p>
+        <h3 style="margin:0 0 .4rem;">React</h3>
+        <p class="yume-subtitle" style="margin-bottom:0;">Upload a file, pick an analysis, see the results as tables and simple charts. See <a href="frontend.html">Frontend</a>.</p>
+      </div>
+      <div class="yume-card yume-card--sky">
+        <p class="yume-eyebrow">Database (optional)</p>
+        <h3 style="margin:0 0 .4rem;">Postgres</h3>
+        <p class="yume-subtitle" style="margin-bottom:0;">Only needed if you want to save uploaded datasets or past results between visits. See <a href="backend.html#database">Database</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="yume-section" id="map">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">How this guide is organized</p>
+      <h2 class="yume-title">Follow it in order, or jump to what you need</h2>
+    </div>
+    <ol class="yume-steps">
+      <li class="yume-step">
+        <span class="yume-step-num">1</span>
+        <div class="yume-step-body">
+          <h3><a href="planning.html">Planning</a></h3>
+          <p>Turn "build me a stats app" into a brief Claude Code and Codex can actually execute.</p>
+        </div>
+      </li>
+      <li class="yume-step">
+        <span class="yume-step-num">2</span>
+        <div class="yume-step-body">
+          <h3><a href="backend.html">Backend</a></h3>
+          <p>Prompt your way to a Python API that runs the actual statistics, plus optional Postgres storage.</p>
+        </div>
+      </li>
+      <li class="yume-step">
+        <span class="yume-step-num">3</span>
+        <div class="yume-step-body">
+          <h3><a href="frontend.html">Frontend</a></h3>
+          <p>Build a React UI component-by-component and wire it up to the backend.</p>
+        </div>
+      </li>
+      <li class="yume-step">
+        <span class="yume-step-num">4</span>
+        <div class="yume-step-body">
+          <h3><a href="deploy.html">Deploy</a></h3>
+          <p>Ship the frontend and backend so anyone can use the app from a browser.</p>
+        </div>
+      </li>
+      <li class="yume-step">
+        <span class="yume-step-num">5</span>
+        <div class="yume-step-body">
+          <h3><a href="usage.html">Using the App</a></h3>
+          <p>A plain-language walkthrough of the finished app and what its results mean.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer class="yume-footer">
+  <div class="yume-row" style="justify-content:center; margin-bottom:.75rem;">
+    <a href="../casestudy/index.html">TaskBloom case study</a>
+    <a href="../claudecode/index.html">Claude Code guide</a>
+    <a href="../codex/index.html">Codex guide</a>
+    <a href="https://mosubaga.github.io/wstats" target="_blank" rel="noopener">Live WStats app</a>
+    <a href="#top">Back to top</a>
+  </div>
+  <small>DataPanda is an illustrative project built for this guide. &copy; <span data-year></span></small>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

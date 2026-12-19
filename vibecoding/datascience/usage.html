@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Using the App — DataPanda Guide</title>
+<meta name="description" content="A plain-language walkthrough of using the finished DataPanda app and what each statistical result actually means.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="yume-navbar">
+  <a class="yume-brand" href="index.html"><span class="yume-brand-dot"></span>DataPanda Guide</a>
+  <div class="yume-nav-links">
+    <a class="yume-nav-link" href="index.html">Overview</a>
+    <a class="yume-nav-link" href="planning.html">Planning</a>
+    <a class="yume-nav-link" href="backend.html">Backend</a>
+    <a class="yume-nav-link" href="frontend.html">Frontend</a>
+    <a class="yume-nav-link" href="deploy.html">Deploy</a>
+    <a class="yume-nav-link is-active" href="usage.html">Using the App</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="yume-hero">
+    <p class="yume-eyebrow">Step 5</p>
+    <h1 class="yume-title yume-title--hero">Using the finished app</h1>
+    <p class="yume-subtitle">No statistics degree required. Here's what to do, and what the results are actually telling you.</p>
+  </section>
+
+  <section class="yume-section" id="walkthrough">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">The basic flow</p>
+      <h2 class="yume-title">Upload → pick → read</h2>
+    </div>
+    <ol class="yume-steps">
+      <li class="yume-step">
+        <span class="yume-step-num">1</span>
+        <div class="yume-step-body">
+          <h3>Upload a CSV</h3>
+          <p>A spreadsheet file exported as CSV, with column names in the first row and numbers underneath.</p>
+        </div>
+      </li>
+      <li class="yume-step">
+        <span class="yume-step-num">2</span>
+        <div class="yume-step-body">
+          <h3>Pick an analysis</h3>
+          <p>Choose a summary, a relationship check, a group comparison, or a prediction line — and the column(s) it applies to.</p>
+        </div>
+      </li>
+      <li class="yume-step">
+        <span class="yume-step-num">3</span>
+        <div class="yume-step-body">
+          <h3>Read the result</h3>
+          <p>A plain-language sentence plus a small table. No need to decode raw statistics on your own.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="yume-section" id="meanings">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">What the results mean</p>
+      <h2 class="yume-title">In plain language</h2>
+    </div>
+    <div class="yume-table-wrap">
+      <table class="yume-table">
+        <thead>
+          <tr><th>Analysis</th><th>What it tells you</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Descriptive summary</td><td>The typical value (mean/median) and how spread out your numbers are (standard deviation).</td></tr>
+          <tr><td>Correlation</td><td>A number near +1 means two columns rise together; near -1, one rises as the other falls; near 0, little relationship. The p-value hints at how likely this is just random chance.</td></tr>
+          <tr><td>T-test</td><td>Whether the average of one group is likely genuinely different from another, or whether the difference you see could just be random noise.</td></tr>
+          <tr><td>Regression</td><td>Whether one column can be roughly predicted from another using a straight line, and how good that prediction tends to be (r-squared).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="yume-section" id="faq">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Common questions</p>
+      <h2 class="yume-title">FAQ</h2>
+    </div>
+    <div class="yume-stack">
+      <div class="yume-alert">
+        <span>❓</span>
+        <span><strong>What sample size do I need?</strong> More rows generally give more trustworthy results, especially for the t-test and regression. A handful of rows can still run, but treat the result as a rough hint rather than a firm conclusion.</span>
+      </div>
+      <div class="yume-alert">
+        <span>❓</span>
+        <span><strong>What if my data isn't numeric?</strong> These four analyses expect numbers. Text or category columns need to be converted (e.g. counted, or turned into a 0/1 flag) before they can be analyzed this way.</span>
+      </div>
+      <div class="yume-alert">
+        <span>❓</span>
+        <span><strong>What does a small p-value actually mean?</strong> Roughly: "this pattern probably isn't just random chance." It's not proof, and it doesn't tell you the pattern is large or important — just that it's unlikely to be a coincidence.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="yume-section" id="wrap-up">
+    <div class="yume-card yume-card--wide">
+      <p class="yume-eyebrow">That's the whole loop</p>
+      <p>Plan a scoped brief, prompt the backend into existence with tests, build the frontend component-by-component, deploy both halves, and give people results they can actually understand. Revisit <a href="index.html">the Overview</a> any time, or try the live reference app at <a href="https://mosubaga.github.io/wstats" target="_blank" rel="noopener">WStats</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="yume-footer">
+  <div class="yume-row" style="justify-content:center; margin-bottom:.75rem;">
+    <a href="../casestudy/index.html">TaskBloom case study</a>
+    <a href="../claudecode/index.html">Claude Code guide</a>
+    <a href="../codex/index.html">Codex guide</a>
+    <a href="https://mosubaga.github.io/wstats" target="_blank" rel="noopener">Live WStats app</a>
+    <a href="#top">Back to top</a>
+  </div>
+  <small>DataPanda is an illustrative project built for this guide. &copy; <span data-year></span></small>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

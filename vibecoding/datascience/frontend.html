@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>React Frontend — DataPanda Guide</title>
+<meta name="description" content="How to prompt Claude Code and Codex to build a React frontend for uploading data, picking an analysis, and showing results.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="yume-navbar">
+  <a class="yume-brand" href="index.html"><span class="yume-brand-dot"></span>DataPanda Guide</a>
+  <div class="yume-nav-links">
+    <a class="yume-nav-link" href="index.html">Overview</a>
+    <a class="yume-nav-link" href="planning.html">Planning</a>
+    <a class="yume-nav-link" href="backend.html">Backend</a>
+    <a class="yume-nav-link is-active" href="frontend.html">Frontend</a>
+    <a class="yume-nav-link" href="deploy.html">Deploy</a>
+    <a class="yume-nav-link" href="usage.html">Using the App</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="yume-hero">
+    <p class="yume-eyebrow">Step 3</p>
+    <h1 class="yume-title yume-title--hero">The React frontend</h1>
+    <p class="yume-subtitle">The UI only needs to do three things well: let someone upload a file, let them pick an analysis, and show the result clearly.</p>
+  </section>
+
+  <section class="yume-section" id="pieces">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">What the UI needs</p>
+      <h2 class="yume-title">Three components</h2>
+    </div>
+    <div class="yume-grid">
+      <div class="yume-card">
+        <p class="yume-eyebrow">1. UploadPanel</p>
+        <p class="yume-subtitle" style="margin-bottom:0;">A file picker for the CSV, with a preview of detected column names.</p>
+      </div>
+      <div class="yume-card yume-card--mint">
+        <p class="yume-eyebrow">2. AnalysisPicker</p>
+        <p class="yume-subtitle" style="margin-bottom:0;">Pick which analysis to run and which column(s) it applies to.</p>
+      </div>
+      <div class="yume-card yume-card--sky">
+        <p class="yume-eyebrow">3. ResultsView</p>
+        <p class="yume-subtitle" style="margin-bottom:0;">Shows the plain-language summary plus a small results table/chart.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="yume-section" id="component-by-component">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Prompting strategy</p>
+      <h2 class="yume-title">Build it one component at a time</h2>
+      <p class="yume-subtitle">Asking for the whole app in one prompt tends to produce something harder to review. Asking for one component at a time keeps each change small enough to check.</p>
+    </div>
+    <div class="yume-code">
+      <div class="yume-code-head">
+        <span class="yume-code-label">PROMPT</span>
+        <button class="yume-copy-btn" type="button">Copy</button>
+      </div>
+      <pre>Create a React app in frontend/ with Vite. First component:
+UploadPanel — a file input that accepts .csv, parses the
+header row client-side to list column names, and calls an
+onUploaded(file, columns) prop when done. No styling library,
+plain CSS is fine for now.</pre>
+    </div>
+    <div class="yume-code">
+      <div class="yume-code-head">
+        <span class="yume-code-label">PROMPT</span>
+        <button class="yume-copy-btn" type="button">Copy</button>
+      </div>
+      <pre>Now add AnalysisPicker: given the column list from
+UploadPanel, let the user choose one of descriptive,
+correlation, ttest, or regression, and pick the one or two
+columns each needs. Call onSubmit(analysisType, columns)
+when the user clicks "Run analysis".</pre>
+    </div>
+  </section>
+
+  <section class="yume-section" id="wiring">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Calling the backend</p>
+      <h2 class="yume-title">Wire the UI to the API</h2>
+      <p class="yume-subtitle">Once both halves exist, connect them — and make sure loading and error states are visible, not just the happy path.</p>
+    </div>
+    <div class="yume-code">
+      <div class="yume-code-head">
+        <span class="yume-code-label">PROMPT</span>
+        <button class="yume-copy-btn" type="button">Copy</button>
+      </div>
+      <pre>Add a ResultsView component and a useAnalysis hook that
+POSTs the uploaded file and chosen columns to the matching
+backend endpoint (base URL from an env var), shows a loading
+spinner while waiting, and displays an error message if the
+request fails. On success, show the "summary" text and render
+"data" as a simple table.</pre>
+    </div>
+    <div class="yume-alert">
+      <span>💡</span>
+      <span>Ask explicitly for the loading and error states — they're easy for an AI pair to skip if you only describe the success case.</span>
+    </div>
+  </section>
+
+  <section class="yume-section" id="plain-language">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Keep it beginner-friendly</p>
+      <h2 class="yume-title">Favor plain labels over statistical jargon</h2>
+    </div>
+    <div class="yume-card yume-card--wide">
+      <p>Since the audience has only basic statistics knowledge, prefer UI copy like "Are these two columns related?" over "Pearson correlation coefficient," and add a short help tooltip next to each analysis explaining what it's for in one sentence. The result text from the backend (the <code>summary</code> field) should already read like a sentence, not a raw number dump.</p>
+    </div>
+  </section>
+
+  <section class="yume-section" id="next">
+    <div class="yume-card yume-card--wide yume-card--mint">
+      <p class="yume-eyebrow">Next</p>
+      <p>With both halves working together locally, it's time to put the app somewhere other people can reach it. Continue to <a href="deploy.html">Deploy →</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="yume-footer">
+  <div class="yume-row" style="justify-content:center; margin-bottom:.75rem;">
+    <a href="../casestudy/index.html">TaskBloom case study</a>
+    <a href="../claudecode/index.html">Claude Code guide</a>
+    <a href="../codex/index.html">Codex guide</a>
+    <a href="https://mosubaga.github.io/wstats" target="_blank" rel="noopener">Live WStats app</a>
+    <a href="#top">Back to top</a>
+  </div>
+  <small>DataPanda is an illustrative project built for this guide. &copy; <span data-year></span></small>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

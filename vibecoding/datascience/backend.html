@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Backend — DataPanda Guide</title>
+<meta name="description" content="How to prompt Claude Code and Codex to build a Python FastAPI backend that runs simple statistical analyses, plus an optional Postgres layer.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="yume-navbar">
+  <a class="yume-brand" href="index.html"><span class="yume-brand-dot"></span>DataPanda Guide</a>
+  <div class="yume-nav-links">
+    <a class="yume-nav-link" href="index.html">Overview</a>
+    <a class="yume-nav-link" href="planning.html">Planning</a>
+    <a class="yume-nav-link is-active" href="backend.html">Backend</a>
+    <a class="yume-nav-link" href="frontend.html">Frontend</a>
+    <a class="yume-nav-link" href="deploy.html">Deploy</a>
+    <a class="yume-nav-link" href="usage.html">Using the App</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="yume-hero">
+    <p class="yume-eyebrow">Step 2</p>
+    <h1 class="yume-title yume-title--hero">The Python backend</h1>
+    <p class="yume-subtitle">This is where the actual statistics happen. pandas/numpy/scipy do the math; FastAPI exposes it over HTTP as a small set of endpoints.</p>
+  </section>
+
+  <section class="yume-section" id="scaffold">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Scaffold the project</p>
+      <h2 class="yume-title">Start with one working endpoint</h2>
+      <p class="yume-subtitle">Resist the urge to ask for everything at once. Ask for a minimal, runnable backend with a single analysis first.</p>
+    </div>
+    <div class="yume-code">
+      <div class="yume-code-head">
+        <span class="yume-code-label">PROMPT</span>
+        <button class="yume-copy-btn" type="button">Copy</button>
+      </div>
+      <pre>Scaffold a FastAPI project in backend/. Add one endpoint,
+POST /api/analyze/descriptive, that accepts an uploaded CSV
+and a column name, and returns count, mean, median, std dev,
+min, and max for that column using pandas. Include a pytest
+test with a small hand-made CSV and known expected values.
+Add a README with how to run it locally.</pre>
+    </div>
+  </section>
+
+  <section class="yume-section" id="analyses">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">The four analyses</p>
+      <h2 class="yume-title">What each endpoint does, in plain language</h2>
+    </div>
+    <div class="yume-table-wrap">
+      <table class="yume-table">
+        <thead>
+          <tr><th>Endpoint</th><th>Plain-language meaning</th><th>Library</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>/api/analyze/descriptive</td><td>Summarizes one column: typical value, spread, range</td><td>pandas</td></tr>
+          <tr><td>/api/analyze/correlation</td><td>Do two columns tend to move together?</td><td>numpy / scipy.stats</td></tr>
+          <tr><td>/api/analyze/ttest</td><td>Is the average of one group meaningfully different from another?</td><td>scipy.stats</td></tr>
+          <tr><td>/api/analyze/regression</td><td>Can one column be roughly predicted from another with a straight line?</td><td>scipy.stats / numpy</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="yume-code">
+      <div class="yume-code-head">
+        <span class="yume-code-label">PROMPT</span>
+        <button class="yume-copy-btn" type="button">Copy</button>
+      </div>
+      <pre>Add the remaining three endpoints the same way as the
+descriptive one: correlation (two column names in, Pearson
+correlation + p-value out), ttest (two column names treated
+as two groups, independent t-test out), and regression (two
+column names, slope/intercept/r-squared out). Each gets its
+own pytest test with a known-answer check. Keep the response
+shape consistent: { "summary": str, "data": {...} }.</pre>
+    </div>
+  </section>
+
+  <section class="yume-section" id="tests">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Testing</p>
+      <h2 class="yume-title">Let Claude Code / Codex write the tests too</h2>
+      <p class="yume-subtitle">Since the right numeric answer is checkable (a mean of [1,2,3] is always 2), ask for tests with known-answer inputs rather than just "add some tests."</p>
+    </div>
+    <div class="yume-alert">
+      <span>💡</span>
+      <span>A good check before moving to the frontend: "run the test suite and show me the results" — don't move on until everything is green.</span>
+    </div>
+  </section>
+
+  <section class="yume-section" id="database">
+    <div class="yume-section-head">
+      <p class="yume-eyebrow">Optional: adding Postgres</p>
+      <h2 class="yume-title">Only if you want to save things between visits</h2>
+      <p class="yume-subtitle">A stats app doesn't need a database to work — the first version can analyze a file and forget it. Add Postgres only once you want to keep uploaded datasets or past results around.</p>
+    </div>
+    <div class="yume-table-wrap">
+      <table class="yume-table">
+        <thead>
+          <tr><th>Table</th><th>Holds</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>datasets</td><td>Uploaded file metadata (name, uploaded_at, column names)</td></tr>
+          <tr><td>analyses</td><td>One row per analysis run (dataset_id, type, result JSON, created_at)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="yume-code">
+      <div class="yume-code-head">
+        <span class="yume-code-label">PROMPT</span>
+        <button class="yume-copy-btn" type="button">Copy</button>
+      </div>
+      <pre>Add Postgres support using SQLAlchemy. Create two tables:
+datasets (id, name, uploaded_at, columns as JSON) and
+analyses (id, dataset_id, type, result as JSON, created_at).
+Add an Alembic migration for both. When an analysis endpoint
+runs, save the result to analyses and return its id alongside
+the usual response.</pre>
+    </div>
+  </section>
+
+  <section class="yume-section" id="next">
+    <div class="yume-card yume-card--wide yume-card--mint">
+      <p class="yume-eyebrow">Next</p>
+      <p>With working, tested endpoints, it's time to build something a person can actually click on. Continue to <a href="frontend.html">Frontend →</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="yume-footer">
+  <div class="yume-row" style="justify-content:center; margin-bottom:.75rem;">
+    <a href="../casestudy/index.html">TaskBloom case study</a>
+    <a href="../claudecode/index.html">Claude Code guide</a>
+    <a href="../codex/index.html">Codex guide</a>
+    <a href="https://mosubaga.github.io/wstats" target="_blank" rel="noopener">Live WStats app</a>
+    <a href="#top">Back to top</a>
+  </div>
+  <small>DataPanda is an illustrative project built for this guide. &copy; <span data-year></span></small>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

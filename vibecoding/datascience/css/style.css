@@ -1,0 +1,670 @@
+/* Yume Kawa (Dreamy Cute) Pastel Theme */
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap');
+
+:root {
+  /* Yume Kawaii Pastel Palette */
+  --yume-pink: #ffb7d5;
+  --yume-pink-deep: #ff7eb3;
+  --yume-lavender: #d8b4f8;
+  --yume-lavender-deep: #a88beb;
+  --yume-mint: #b5f2ea;
+  --yume-mint-deep: #6fd6c8;
+  --yume-cream: #fff9fb;
+  --yume-sky: #bde0fe;
+  --yume-sky-deep: #7ab8f5;
+  --yume-lemon: #fff3b0;
+
+  /* Typography & Effects */
+  --yume-text: #6b4c6e; /* Soft plum instead of harsh black */
+  --yume-text-muted: #937697;
+  --yume-border: #ffffff;
+  --yume-glow: rgba(255, 183, 213, 0.65);
+  --yume-lavender-glow: rgba(216, 180, 248, 0.75);
+  --yume-surface: rgba(255, 249, 251, 0.85);
+  --yume-radius-lg: 24px;
+  --yume-radius-md: 16px;
+  --yume-radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Quicksand', 'Nunito', sans-serif;
+  color: var(--yume-text);
+  line-height: 1.65;
+  /* Dreamy cotton-candy sky gradient with soft cloud highlights */
+  background:
+    radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.75) 0%, transparent 32%),
+    radial-gradient(circle at 85% 22%, rgba(181, 242, 234, 0.5) 0%, transparent 35%),
+    radial-gradient(circle at 75% 82%, rgba(255, 183, 213, 0.45) 0%, transparent 38%),
+    linear-gradient(135deg, #ffe3f1 0%, #e5d4ff 50%, #d4f1ff 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem 1.25rem 3rem;
+}
+
+a {
+  color: var(--yume-lavender-deep);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--yume-pink-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--yume-lavender);
+  outline-offset: 3px;
+}
+
+/* Layout Helpers */
+.yume-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.yume-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.yume-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.yume-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Floating Navbar */
+.yume-navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--yume-surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid var(--yume-border);
+  border-radius: var(--yume-radius-pill);
+  padding: 0.65rem 1.25rem;
+  margin: 0 auto 2rem;
+  max-width: 960px;
+  box-shadow:
+    0 8px 20px var(--yume-glow),
+    inset 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+.yume-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--yume-text);
+}
+
+.yume-brand-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--yume-pink-deep), var(--yume-lavender-deep));
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 10px var(--yume-glow);
+}
+
+.yume-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.yume-nav-link {
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--yume-radius-pill);
+  color: var(--yume-text);
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yume-nav-link:hover,
+.yume-nav-link.is-active {
+  background: linear-gradient(135deg, rgba(255, 183, 213, 0.45), rgba(216, 180, 248, 0.45));
+  color: var(--yume-text);
+  box-shadow: inset 0 0 0 1.5px #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Dreamy Frosted Card */
+.yume-card {
+  background: var(--yume-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid var(--yume-border);
+  border-radius: var(--yume-radius-lg);
+  padding: 1.5rem 2rem;
+  box-shadow:
+    0 8px 20px var(--yume-glow),
+    inset 0 0 12px rgba(255, 255, 255, 0.9);
+  max-width: 500px;
+  margin: 0 auto;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.yume-card--wide {
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+.yume-card--mint {
+  background: rgba(239, 253, 251, 0.85);
+  box-shadow:
+    0 8px 20px rgba(181, 242, 234, 0.7),
+    inset 0 0 12px rgba(255, 255, 255, 0.95);
+}
+
+.yume-card--sky {
+  background: rgba(240, 248, 255, 0.85);
+  box-shadow:
+    0 8px 20px rgba(189, 224, 254, 0.75),
+    inset 0 0 12px rgba(255, 255, 255, 0.95);
+}
+
+.yume-card--interactive:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 28px var(--yume-lavender-glow),
+    inset 0 0 14px rgba(255, 255, 255, 0.95);
+}
+
+/* Pastel Gradient Text Heading */
+.yume-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  background: linear-gradient(90deg, var(--yume-pink-deep), var(--yume-lavender-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 10px rgba(255, 183, 213, 0.4);
+  margin: 0 0 0.5rem;
+}
+
+.yume-title--hero {
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+}
+
+.yume-subtitle {
+  margin: 0 0 1rem;
+  color: var(--yume-text-muted);
+  font-size: 0.98rem;
+}
+
+.yume-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--yume-pink-deep);
+  margin-bottom: 0.35rem;
+}
+
+/* Pill Buttons with Soft Glow */
+.yume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--yume-pink), var(--yume-lavender));
+  border: 2px solid #ffffff;
+  border-radius: var(--yume-radius-pill);
+  padding: 0.6rem 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--yume-glow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.yume-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 18px rgba(216, 180, 248, 0.85);
+}
+
+.yume-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.yume-btn--mint {
+  color: var(--yume-text);
+  background: linear-gradient(135deg, var(--yume-mint), var(--yume-sky));
+  box-shadow: 0 4px 12px rgba(181, 242, 234, 0.75);
+}
+
+.yume-btn--mint:hover {
+  box-shadow: 0 6px 18px rgba(189, 224, 254, 0.9);
+}
+
+.yume-btn--ghost {
+  color: var(--yume-text);
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px dashed var(--yume-pink);
+  box-shadow: 0 4px 10px rgba(255, 183, 213, 0.3);
+}
+
+.yume-btn--ghost:hover {
+  background: #ffffff;
+  border-style: solid;
+  box-shadow: 0 6px 16px var(--yume-glow);
+}
+
+/* Pastel Badges & Pills */
+.yume-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yume-text);
+  background: var(--yume-pink);
+  border: 1.5px solid #ffffff;
+  border-radius: var(--yume-radius-pill);
+  box-shadow: 0 2px 8px rgba(255, 183, 213, 0.45);
+}
+
+.yume-badge--lavender {
+  background: var(--yume-lavender);
+  box-shadow: 0 2px 8px rgba(216, 180, 248, 0.45);
+}
+
+.yume-badge--mint {
+  background: var(--yume-mint);
+  box-shadow: 0 2px 8px rgba(181, 242, 234, 0.55);
+}
+
+.yume-badge--sky {
+  background: var(--yume-sky);
+  box-shadow: 0 2px 8px rgba(189, 224, 254, 0.55);
+}
+
+.yume-badge--lemon {
+  background: var(--yume-lemon);
+  box-shadow: 0 2px 8px rgba(255, 243, 176, 0.7);
+}
+
+/* Lace / Dashed Divider */
+.yume-divider {
+  border: none;
+  border-top: 2px dashed var(--yume-pink);
+  margin: 1.2rem 0;
+}
+
+.yume-divider--star {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--yume-pink-deep);
+  font-size: 0.85rem;
+  margin: 1.25rem 0;
+}
+
+.yume-divider--star::before,
+.yume-divider--star::after {
+  content: '';
+  flex: 1;
+  border-top: 2px dashed var(--yume-pink);
+}
+
+/* Form Controls */
+.yume-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.yume-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--yume-text);
+}
+
+.yume-input,
+.yume-select,
+.yume-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--yume-text);
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid rgba(255, 183, 213, 0.75);
+  border-radius: var(--yume-radius-md);
+  padding: 0.65rem 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.yume-input::placeholder,
+.yume-textarea::placeholder {
+  color: #b89cbc;
+}
+
+.yume-input:focus,
+.yume-select:focus,
+.yume-textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--yume-lavender-deep);
+  box-shadow: 0 0 0 4px rgba(216, 180, 248, 0.35);
+}
+
+.yume-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.yume-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.yume-check input[type='checkbox'] {
+  accent-color: var(--yume-pink-deep);
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: pointer;
+}
+
+/* Pastel Callout / Alert */
+.yume-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--yume-radius-md);
+  background: linear-gradient(135deg, rgba(255, 183, 213, 0.24), rgba(189, 224, 254, 0.28));
+  border: 2px dashed var(--yume-lavender);
+  font-size: 0.92rem;
+}
+
+/* Candy Progress Bar */
+.yume-progress {
+  width: 100%;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid #ffffff;
+  border-radius: var(--yume-radius-pill);
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(107, 76, 110, 0.12);
+}
+
+.yume-progress-bar {
+  height: 100%;
+  border-radius: var(--yume-radius-pill);
+  background: linear-gradient(90deg, var(--yume-pink), var(--yume-lavender), var(--yume-mint));
+  transition: width 0.35s ease;
+}
+
+/* Swatches & Lists */
+.yume-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+}
+
+.yume-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: var(--yume-radius-md);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px solid #ffffff;
+}
+
+.yume-swatch-chip {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(107, 76, 110, 0.14);
+}
+
+.yume-swatch-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.yume-swatch-hex {
+  font-size: 0.75rem;
+  color: var(--yume-text-muted);
+}
+
+.yume-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.yume-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.yume-list li::before {
+  content: '✦';
+  color: var(--yume-pink-deep);
+  font-size: 0.85rem;
+}
+
+.yume-footer {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-size: 0.88rem;
+  color: var(--yume-text-muted);
+}
+
+/* Section scaffolding */
+.yume-section {
+  margin: 0 auto 3rem;
+  max-width: 960px;
+}
+
+.yume-section-head {
+  margin-bottom: 1.5rem;
+}
+
+.yume-hero {
+  text-align: center;
+  margin: 1rem auto 3rem;
+  max-width: 720px;
+}
+
+/* Prompt / Terminal Code Card */
+.yume-code {
+  background: #3a2740;
+  border: 2px solid var(--yume-border);
+  border-radius: var(--yume-radius-lg);
+  box-shadow:
+    0 8px 20px var(--yume-lavender-glow),
+    inset 0 0 12px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin: 1.25rem 0;
+}
+
+.yume-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 1.1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom: 2px dashed rgba(255, 183, 213, 0.4);
+}
+
+.yume-code-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--yume-pink);
+}
+
+.yume-copy-btn {
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--yume-text);
+  background: var(--yume-cream);
+  border: none;
+  border-radius: var(--yume-radius-pill);
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+}
+
+.yume-code pre {
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  color: #ffe9f5;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* Numbered Step List */
+.yume-steps {
+  list-style: none;
+  margin: 1.25rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.yume-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  background: var(--yume-surface);
+  border: 2px solid var(--yume-border);
+  border-radius: var(--yume-radius-md);
+  padding: 0.9rem 1.1rem;
+  box-shadow: 0 4px 12px var(--yume-glow);
+}
+
+.yume-step-num {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--yume-pink-deep), var(--yume-lavender-deep));
+  border: 2px solid #ffffff;
+}
+
+.yume-step-body h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.yume-step-body p {
+  margin: 0;
+  color: var(--yume-text-muted);
+  font-size: 0.92rem;
+}
+
+/* Pastel Table */
+.yume-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--yume-radius-md);
+  border: 2px solid var(--yume-border);
+  box-shadow: 0 8px 20px var(--yume-glow);
+  margin: 1.25rem 0;
+}
+
+.yume-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--yume-surface);
+  font-size: 0.9rem;
+}
+
+.yume-table th,
+.yume-table td {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1.5px dashed rgba(255, 183, 213, 0.5);
+}
+
+.yume-table th {
+  background: rgba(255, 183, 213, 0.25);
+  font-weight: 800;
+  color: var(--yume-text);
+  white-space: nowrap;
+}
+
+.yume-table tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 1.25rem 0.9rem 2rem;
+  }
+
+  .yume-card {
+    padding: 1.25rem;
+  }
+
+  .yume-code pre {
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
