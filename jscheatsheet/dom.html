@@ -1,298 +1,336 @@
 <!doctype html>
-<html class="no-js" lang="">
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DOM & Events - Sweet TS & JS</title>
-  <link rel="stylesheet" href="css/style.css">
-  <meta name="description" content="A sweet cheat sheet for DOM manipulation and browser events in JavaScript.">
+  <title>DOM &amp; Events - Sweet TS &amp; JS</title>
+  <meta name="description" content="Select, update and create elements, handle events and forms in JavaScript, with explanations.">
+  <meta name="theme-color" content="#F8BBD9">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/solid.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/typescript.min.js"></script>
-  <script>hljs.highlightAll();</script>
+  <link rel="stylesheet" href="css/style.css?v=dad5c87037">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script defer src="js/app.js?v=df083c4d01"></script>
 </head>
 
 <body>
-  <nav class="navbar">
-    <a href="index.html">Home</a>
-    <a href="arrays.html">Arrays</a>
-    <a href="objects.html">Objects</a>
-    <a href="oop.html">OOP</a>
-    <a href="everyday.html">Everyday</a>
-    <a href="debug.html">Debug</a>
-    <a href="async.html">Async</a>
-    <a href="fp.html">FP</a>
-    <a href="dom.html" class="active">DOM</a>
-    <a href="framework/reacthooks.html">Frameworks</a>
-  </nav>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <div class="card">
-    <h1 style="font-family: 'Comfortaa', cursive; font-size: 3rem; text-align: center; margin-bottom: 2rem;"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM & Events Cheat Sheet</h1>
-
-    <div class="subcard">
-      The DOM (Document Object Model) is the browser's representation of your HTML page as a tree of objects. Every element, attribute, and piece of text becomes a node that JavaScript can read and modify. When you change the DOM, the browser immediately updates what the user sees on screen. Understanding DOM manipulation and events is the foundation of interactive web programming — it is how buttons respond to clicks, forms validate input, and content updates without a full page reload.
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Sweet TS &amp; JS</a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span></button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+          <li><a href="datastructures.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Data Structures</a></li>
+          <li><a href="paradigms.html"><i class="fa-solid fa-shapes" aria-hidden="true"></i> Paradigms</a></li>
+          <li><a href="practices.html"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Practices</a></li>
+          <li><a href="async.html"><i class="fa-solid fa-clock" aria-hidden="true"></i> Async</a></li>
+          <li><a href="dom.html" aria-current="page"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
 
-    <div class="subcard">
-      <h3>Selecting Elements</h3>
-      <div class="method-section">
-        <p><code>querySelector(selector)</code>: Returns the first element matching a CSS selector</p>
-        <pre><code class="language-javascript">const btn = document.querySelector('.submit-btn');
+  <main id="main" class="card" tabindex="-1">
+    <h1><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM &amp; Events</h1>
+
+<p class="lead">The <strong>DOM</strong> (Document Object Model) is the browser's live, object version of your HTML page. Every element, attribute, and piece of text is a node JavaScript can read and change, and the screen updates as soon as you do. <strong>Events</strong> are how the page reacts to people: clicks, typing, submitting forms. Together they are the foundation of every interactive website.</p>
+
+    <nav class="toc subcard" aria-labelledby="toc-title">
+      <h2 id="toc-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> On this page</h2>
+      <ol>
+        <li><a href="#selecting">Selecting elements</a></li>
+        <li><a href="#modifying">Modifying elements</a></li>
+        <li><a href="#creating">Creating &amp; removing elements</a></li>
+        <li><a href="#events">Event handling</a></li>
+        <li><a href="#forms">Forms &amp; user input</a></li>
+        <li><a href="#traversing">Traversing the DOM</a></li>
+      </ol>
+    </nav>
+
+    <section class="topic-group" id="dom-basics" aria-labelledby="dom-basics-title">
+      <div class="group-header">
+        <h2 id="dom-basics-title"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Working with Elements</h2>
+        <p>Almost every DOM task follows the same three steps: <strong>find</strong> the element, <strong>change</strong> it (or create a new one), and <strong>listen</strong> for what the user does next.</p>
+      </div>
+
+      <article class="subcard" id="selecting">
+        <h3>Selecting Elements</h3>
+        <p>You can't change an element until you have a reference to it. <code>querySelector</code> and <code>querySelectorAll</code> accept any CSS selector, so if you can style it, you can select it. They cover almost every need.</p>
+        <h4><code>querySelector(selector)</code>: the first match</h4>
+        <p>Returns the element, or <code>null</code> if nothing matches. Check for <code>null</code> before using the result.</p><pre><code class="language-javascript">const btn = document.querySelector('.submit-btn');
 const header = document.querySelector('#main-header');
-const firstItem = document.querySelector('ul > li:first-child');</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>querySelectorAll(selector)</code>: Returns a NodeList of all matching elements</p>
-        <pre><code class="language-javascript">const items = document.querySelectorAll('.menu-item');
+const firstItem = document.querySelector('ul &gt; li:first-child');
 
-// Loop through all matches
-items.forEach(item => {
-  item.style.color = 'darkblue';
-});</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>getElementById(id)</code>: Returns the element with the given id</p>
-        <pre><code class="language-javascript">const app = document.getElementById('app');
-// Equivalent to querySelector('#app'), but slightly faster</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>getElementsByClassName(name)</code>: Returns a live HTMLCollection</p>
-        <pre><code class="language-javascript">const cards = document.getElementsByClassName('card');
-// This is a live collection — it updates automatically
-// when elements are added or removed from the DOM</code></pre>
-      </div>
-    </div>
+if (btn) btn.disabled = true; // guard against null</code></pre>
+        <h4><code>querySelectorAll(selector)</code>: every match</h4>
+        <p>Returns a static <code>NodeList</code> (a snapshot) that supports <code>forEach</code> and <code>for...of</code>. Convert it with <code>Array.from</code> when you need <code>map</code> or <code>filter</code>.</p><pre><code class="language-javascript">const items = document.querySelectorAll('.menu-item');
 
-    <div class="subcard">
-      <h3>Modifying Elements</h3>
-      <div class="method-section">
-        <p><code>textContent</code>: Get or set the text of an element (safe, no HTML parsing)</p>
-        <pre><code class="language-javascript">const title = document.querySelector('h1');
-title.textContent = 'Welcome!'; // Sets plain text</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>innerHTML</code>: Get or set the HTML content (be careful with user input)</p>
-        <pre><code class="language-javascript">const list = document.querySelector('.list');
-list.innerHTML = '&lt;li&gt;Item 1&lt;/li&gt;&lt;li&gt;Item 2&lt;/li&gt;';
-// Warning: never use innerHTML with untrusted user input</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>style</code>: Set inline CSS styles directly</p>
-        <pre><code class="language-javascript">const box = document.querySelector('.box');
-box.style.backgroundColor = '#fce4ec';
-box.style.padding = '1rem';
-box.style.borderRadius = '8px';</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>classList</code>: Add, remove, toggle, or check CSS classes</p>
-        <pre><code class="language-javascript">const nav = document.querySelector('.navbar');
+items.forEach((item) =&gt; item.classList.add('ready'));
 
-nav.classList.add('sticky');        // Add a class
-nav.classList.remove('hidden');     // Remove a class
-nav.classList.toggle('open');       // Toggle on/off
-nav.classList.contains('sticky');   // true</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>setAttribute / getAttribute</code>: Work with HTML attributes</p>
-        <pre><code class="language-javascript">const link = document.querySelector('a');
+const labels = Array.from(items, (item) =&gt; item.textContent.trim());</code></pre>
+        <h4><code>getElementById(id)</code> &amp; <code>getElementsByClassName(name)</code></h4><pre><code class="language-javascript">const app = document.getElementById('app'); // same as querySelector('#app')
+
+const cards = document.getElementsByClassName('card');
+// A LIVE HTMLCollection: it updates automatically when matching
+// elements are added or removed. That's surprising inside loops,
+// so querySelectorAll's static snapshot is usually easier.</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Select an element <em>once</em> and keep the reference in a variable instead of re-querying inside loops or event handlers.</p>
+      </article>
+
+      <article class="subcard" id="modifying">
+        <h3>Modifying Elements</h3>
+        <p>Once you have an element, change its text, its classes, or its attributes. Prefer <strong>toggling CSS classes</strong> over setting inline styles: your styling stays in CSS, where it is easy to theme and override.</p>
+        <h4><code>textContent</code>: set text safely</h4><pre><code class="language-javascript">const title = document.querySelector('h1');
+title.textContent = 'Welcome!'; // treated as plain text, never as HTML</code></pre>
+        <h4><code>innerHTML</code>: set HTML (carefully)</h4><pre><code class="language-javascript">const list = document.querySelector('.list');
+list.innerHTML = '&lt;li&gt;Item 1&lt;/li&gt;&lt;li&gt;Item 2&lt;/li&gt;'; // fine for your own static markup</code></pre>
+        <p class="pitfall"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Never put user input or API data into <code>innerHTML</code>. A comment like <code>&lt;img src=x onerror="stealCookies()"&gt;</code> would run as code (an XSS attack). Use <code>textContent</code> or create elements instead.</p>
+        <h4><code>classList</code>: the cleanest way to change appearance</h4><pre><code class="language-javascript">const nav = document.querySelector('.navbar');
+const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+
+nav.classList.add('sticky');
+nav.classList.remove('hidden');
+nav.classList.toggle('open');               // add if missing, remove if present
+nav.classList.toggle('dark', prefersDark);  // force on/off with a boolean
+nav.classList.contains('sticky');           // true</code></pre>
+        <h4><code>style</code>: inline styles for values computed at runtime</h4><pre><code class="language-javascript">const bar = document.querySelector('.progress-bar');
+const percent = 72;
+bar.style.width = `${percent}%`;           // dynamic value: inline style is right
+bar.style.setProperty('--hue', '330');     // or feed a CSS custom property</code></pre>
+        <h4>Attributes &amp; <code>dataset</code></h4>
+        <p>Use attributes for standard HTML features, and <code>data-*</code> attributes to stash your own small values on an element (an id, a state), which is very handy with event delegation.</p><pre><code class="language-javascript">const link = document.querySelector('a');
 link.setAttribute('href', 'https://example.com');
-link.setAttribute('target', '_blank');
+link.getAttribute('href'); // 'https://example.com'
 
-const url = link.getAttribute('href'); // 'https://example.com'</code></pre>
-      </div>
-    </div>
+// &lt;button data-product-id="42" data-size="large"&gt;
+const button = document.querySelector('[data-product-id]');
+button.dataset.productId; // '42' (always a string)
+button.dataset.size = 'small';
 
-    <div class="subcard">
-      <h3>Creating & Removing Elements</h3>
-      <div class="method-section">
-        <p><code>createElement / appendChild</code>: Create and add a new element</p>
-        <pre><code class="language-javascript">const ul = document.querySelector('.todo-list');
+// Accessibility state belongs in ARIA attributes
+button.setAttribute('aria-expanded', 'true');</code></pre>
+      </article>
+
+      <article class="subcard" id="creating">
+        <h3>Creating &amp; Removing Elements</h3>
+        <p>Building elements with <code>createElement</code> is safe (text is never parsed as HTML) and gives you a reference to each new node, so you can attach listeners right away.</p>
+        <h4><code>createElement</code> + <code>append</code></h4><pre><code class="language-javascript">const ul = document.querySelector('.todo-list');
 const li = document.createElement('li');
 li.textContent = 'Buy milk';
 li.classList.add('todo-item');
-ul.appendChild(li); // Adds to the end of the list</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>prepend</code>: Insert as the first child</p>
-        <pre><code class="language-javascript">const container = document.querySelector('.messages');
-const notice = document.createElement('div');
-notice.textContent = 'New message!';
-container.prepend(notice); // Adds to the beginning</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>remove()</code>: Remove an element from the DOM</p>
-        <pre><code class="language-javascript">const popup = document.querySelector('.popup');
-popup.remove(); // Gone from the page</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>replaceWith(newElement)</code>: Replace an element with another</p>
-        <pre><code class="language-javascript">const oldBtn = document.querySelector('.old-button');
+ul.append(li);      // add to the end (append also accepts text and several nodes)
+ul.prepend(li);     // ...or move it to the start (a node lives in one place only)</code></pre>
+        <h4>Adding many elements efficiently</h4>
+        <p>Build everything first, then insert it in <strong>one</strong> operation. Each separate insertion can trigger layout work, and a single insert keeps long lists fast.</p><pre><code class="language-javascript">const names = ['Mint', 'Mango', 'Matcha'];
+const items = names.map((name) =&gt; {
+  const li = document.createElement('li');
+  li.textContent = name;
+  return li;
+});
+ul.replaceChildren(...items); // swap all children in one go</code></pre>
+        <h4><code>remove()</code>, <code>replaceWith()</code> &amp; <code>cloneNode()</code></h4><pre><code class="language-javascript">document.querySelector('.popup')?.remove(); // gone from the page
+
+const oldBtn = document.querySelector('.old-button');
 const newBtn = document.createElement('button');
 newBtn.textContent = 'Click Me';
-oldBtn.replaceWith(newBtn);</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>cloneNode(deep)</code>: Clone an element (pass true to include children)</p>
-        <pre><code class="language-javascript">const template = document.querySelector('.card-template');
-const copy = template.cloneNode(true); // Deep clone
-copy.querySelector('h2').textContent = 'New Card';
-document.querySelector('.grid').appendChild(copy);</code></pre>
-      </div>
-    </div>
+oldBtn.replaceWith(newBtn);
 
-    <div class="subcard">
-      <h3>Event Handling</h3>
-      <div class="method-section">
-        <p><code>addEventListener(event, handler)</code>: Attach an event listener</p>
-        <pre><code class="language-javascript">const btn = document.querySelector('.btn');
-btn.addEventListener('click', () => {
-  alert('Button clicked!');
-});</code></pre>
+// Templates: define markup once in HTML, clone it for every item
+// &lt;template id="card-tpl"&gt;&lt;article class="card"&gt;&lt;h2&gt;&lt;/h2&gt;&lt;/article&gt;&lt;/template&gt;
+const tpl = document.querySelector('#card-tpl');
+const copy = tpl.content.cloneNode(true); // deep clone of the template contents
+copy.querySelector('h2').textContent = 'New Card';
+document.querySelector('.grid').append(copy);</code></pre>
+      </article>
+    </section>
+
+    <section class="topic-group" id="events" aria-labelledby="events-title">
+      <div class="group-header">
+        <h2 id="events-title"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Event Handling</h2>
+        <p>An event is the browser announcing that something happened: a click, a key press, the page finishing loading. You <strong>subscribe</strong> with <code>addEventListener</code>, and your function receives an <code>event</code> object describing what happened.</p>
       </div>
-      <div class="method-section">
-        <p><code>Event object</code>: Access details about the event</p>
-        <pre><code class="language-javascript">document.addEventListener('click', (event) => {
-  console.log(event.target);    // The element that was clicked
-  console.log(event.type);      // 'click'
-  console.log(event.clientX);   // Mouse X position
-});</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>Common events</code>: Frequently used event types</p>
-        <pre><code class="language-javascript">// Page loaded and DOM ready
-document.addEventListener('DOMContentLoaded', () => {
-  console.log('DOM is ready');
+
+      <article class="subcard">
+        <h3>Listening for Events</h3>
+        <p>Always use <code>addEventListener</code> rather than <code>onclick=</code> attributes. It keeps JavaScript out of your HTML, allows several listeners on one element, and accepts useful options.</p><pre><code class="language-javascript">const btn = document.querySelector('.btn');
+
+btn.addEventListener('click', (event) =&gt; {
+  console.log(event.target);  // the element that was clicked
+  console.log(event.type);    // 'click'
 });
 
-// Keyboard events
-document.addEventListener('keydown', (e) => {
+// Options
+btn.addEventListener('click', () =&gt; console.log('only once'), { once: true });
+window.addEventListener('scroll', onScroll, { passive: true }); // promise not to block scrolling
+
+// Removing a listener needs the SAME function reference
+function onScroll() { /* ... */ }
+window.removeEventListener('scroll', onScroll);</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> For anything clickable, use a real <code>&lt;button&gt;</code>. It is focusable and works with <kbd>Enter</kbd> and <kbd>Space</kbd> for free, while a clickable <code>&lt;div&gt;</code> locks out keyboard users.</p>
+      </article>
+
+      <article class="subcard">
+        <h3>Common Events</h3>
+        <p>A handful of events cover most interactive features.</p><pre><code class="language-javascript">// Keyboard: event.key is the readable key name
+document.addEventListener('keydown', (e) =&gt; {
   if (e.key === 'Escape') closeModal();
 });
 
-// Input event — fires on every keystroke
-const searchInput = document.querySelector('#search');
+// 'input' fires on every change while typing; 'change' fires when the user commits
+const search = document.querySelector('#search');
+search.addEventListener('input', (e) =&gt; filterResults(e.target.value));
 
-function closeModal() {
-  console.log('Closing modal');
-}
+// Page lifecycle: HTML parsed (images may still be loading)
+document.addEventListener('DOMContentLoaded', () =&gt; console.log('DOM is ready'));
 
-function filterResults(query) {
-  console.log('Filtering for:', query);
-}
+function closeModal() { console.log('Closing modal'); }
+function filterResults(query) { console.log('Filtering for:', query); }</code></pre>
+      </article>
 
-searchInput.addEventListener('input', (e) => {
-  filterResults(e.target.value);
-});</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>Event delegation</code>: Handle events on dynamic or many child elements</p>
-        <pre><code class="language-javascript">// Instead of adding listeners to each button,
-// listen on the parent and check event.target
-const list = document.querySelector('.todo-list');
-list.addEventListener('click', (e) => {
-  if (e.target.matches('.delete-btn')) {
-    e.target.closest('li').remove();
-  }
-  if (e.target.matches('.toggle-btn')) {
-    e.target.closest('li').classList.toggle('done');
+      <article class="subcard">
+        <h3>Event Delegation</h3>
+        <p>Events <strong>bubble</strong> up from the clicked element through each of its ancestors. So instead of adding a listener to each of 500 list items (including ones that don't exist yet), add <strong>one</strong> listener to their parent and check which child was clicked. It uses less memory, and new items work automatically.</p><pre><code class="language-javascript">const list = document.querySelector('.todo-list');
+
+list.addEventListener('click', (e) =&gt; {
+  const item = e.target.closest('li');
+  if (!item) return;
+
+  if (e.target.closest('.delete-btn')) {
+    item.remove();
+  } else if (e.target.closest('.toggle-btn')) {
+    item.classList.toggle('done');
   }
 });</code></pre>
-      </div>
-    </div>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Use <code>closest()</code> instead of <code>matches()</code> on <code>e.target</code>. If the button contains an icon, the click target is the icon, and <code>closest</code> still finds the button.</p>
+      </article>
+    </section>
 
-    <div class="subcard">
-      <h3>Forms & User Input</h3>
-      <div class="method-section">
-        <p><code>Reading input values</code>: Get what the user typed</p>
-        <pre><code class="language-javascript">const nameInput = document.querySelector('#name');
+    <section class="topic-group" id="forms" aria-labelledby="forms-title">
+      <div class="group-header">
+        <h2 id="forms-title"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Forms &amp; User Input</h2>
+        <p>Forms are how users send you data. Let the browser do as much as possible (labels, built-in validation, the <code>submit</code> event, Enter-to-submit) and add JavaScript on top.</p>
+      </div>
+
+      <article class="subcard">
+        <h3>Reading Input Values</h3><pre><code class="language-javascript">const nameInput = document.querySelector('#name');
+nameInput.value;            // current text (always a string)
+nameInput.valueAsNumber;    // for &lt;input type="number"&gt;: a real number
+
+const agree = document.querySelector('#agree');
+agree.checked;              // checkboxes &amp; radios: true / false</code></pre>
+      </article>
+
+      <article class="subcard">
+        <h3>Handling Form Submission</h3>
+        <p>Listen for <code>submit</code> on the <strong>form</strong>, not <code>click</code> on the button. That way pressing <kbd>Enter</kbd> in a field works too. <code>FormData</code> collects every named field in one go.</p><pre><code class="language-javascript">const form = document.querySelector('#signup-form');
+
+form.addEventListener('submit', async (e) =&gt; {
+  e.preventDefault(); // stop the full-page reload
+
+  const data = Object.fromEntries(new FormData(form)); // { name: '...', email: '...' }
+
+  const res = await fetch('/api/signup', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  form.querySelector('.status').textContent = res.ok ? 'Thanks for signing up!' : 'Something went wrong.';
+});</code></pre>
+      </article>
+
+      <article class="subcard">
+        <h3>Validation</h3>
+        <p>Start with HTML attributes (<code>required</code>, <code>type="email"</code>, <code>minlength</code>, <code>pattern</code>). The browser then checks input and shows accessible messages without any JavaScript. Add a custom message only for rules HTML can't express.</p><pre><code class="language-javascript">// &lt;input id="email" name="email" type="email" required&gt;
+const form = document.querySelector('#signup-form');
 const email = document.querySelector('#email');
 
-console.log(nameInput.value);  // Current text in the input
-console.log(email.value);
-
-// For checkboxes and radio buttons
-const agree = document.querySelector('#agree');
-console.log(agree.checked); // true or false</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>Handling form submission</code>: Prevent default and process data</p>
-        <pre><code class="language-javascript">const form = document.querySelector('#signup-form');
-form.addEventListener('submit', (e) => {
-  e.preventDefault(); // Stop the page from reloading
-
-  const formData = new FormData(form);
-  const name = formData.get('name');
-  const email = formData.get('email');
-
-  console.log({ name, email });
-  // Send to server with fetch()...
-});</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>Basic form validation</code>: Check input before submitting</p>
-        <pre><code class="language-javascript">const form = document.querySelector('#signup-form');
-
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-
-  const email = document.querySelector('#email');
-  const errorMsg = document.querySelector('.error');
-
-  if (!email.value.includes('@')) {
-    errorMsg.textContent = 'Please enter a valid email';
-    email.classList.add('input-error');
-    return;
+email.addEventListener('input', () =&gt; {
+  // Custom rule on top of the built-in checks
+  if (email.value.endsWith('@example.com')) {
+    email.setCustomValidity('Please use your real email address.');
+  } else {
+    email.setCustomValidity(''); // empty string = valid
   }
+});
 
-  errorMsg.textContent = '';
-  email.classList.remove('input-error');
-  form.submit();
+form.addEventListener('submit', (e) =&gt; {
+  if (!form.checkValidity()) {
+    e.preventDefault();
+    form.reportValidity(); // shows the browser's messages
+  }
 });</code></pre>
-      </div>
-    </div>
+        <p class="pitfall"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Front-end validation is for convenience only. Anyone can bypass it, so the server must validate the data again.</p>
+      </article>
+    </section>
 
-    <div class="subcard">
-      <h3>Traversing the DOM</h3>
-      <div class="method-section">
-        <p><code>parentElement</code>: Get the parent of an element</p>
-        <pre><code class="language-javascript">const item = document.querySelector('.list-item');
-const list = item.parentElement; // The &lt;ul&gt; or &lt;ol&gt;</code></pre>
+    <section class="topic-group" id="traversing" aria-labelledby="traversing-title">
+      <div class="group-header">
+        <h2 id="traversing-title"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> Traversing the DOM</h2>
+        <p>Sometimes you start from one element (often <code>event.target</code>) and need a related one: its container, its children, or the next item in a list. These properties walk the tree without another document-wide search.</p>
       </div>
-      <div class="method-section">
-        <p><code>children</code>: Get all child elements</p>
-        <pre><code class="language-javascript">const nav = document.querySelector('nav');
-const links = nav.children; // HTMLCollection of child elements
-console.log(links.length);  // Number of direct children</code></pre>
-      </div>
-      <div class="method-section">
-        <p><code>nextElementSibling / previousElementSibling</code>: Navigate between siblings</p>
-        <pre><code class="language-javascript">const current = document.querySelector('.active');
-const next = current.nextElementSibling;
-const prev = current.previousElementSibling;
 
-// Move "active" class to the next sibling
+      <article class="subcard">
+        <h3>Parents, Children &amp; Siblings</h3><pre><code class="language-javascript">const item = document.querySelector('.list-item');
+
+item.parentElement;          // the &lt;ul&gt; or &lt;ol&gt;
+item.closest('.card');       // nearest ancestor matching a selector (or null)
+item.children;               // HTMLCollection of direct child elements
+item.firstElementChild;      // first child element
+item.nextElementSibling;     // next element at the same level (or null)
+item.previousElementSibling; // previous element (or null)
+
+// Move an "active" class to the next item, e.g. for arrow-key navigation
+const current = document.querySelector('.active');
+const next = current?.nextElementSibling;
 if (next) {
   current.classList.remove('active');
   next.classList.add('active');
 }</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Use the <em>Element</em> versions (<code>nextElementSibling</code>, <code>children</code>). The plain versions (<code>nextSibling</code>, <code>childNodes</code>) also return the whitespace text nodes between tags, which is rarely what you want.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Sweet TS &amp; JS Cheat Sheets</p>
+        <p>Bite-sized TypeScript and JavaScript references that explain what each pattern does, and why and when to use it.</p>
       </div>
-      <div class="method-section">
-        <p><code>closest(selector)</code>: Find the nearest ancestor matching a selector</p>
-        <pre><code class="language-javascript">// Useful with event delegation
-document.addEventListener('click', (e) => {
-  const card = e.target.closest('.card');
-  if (card) {
-    card.classList.toggle('selected');
-  }
-});</code></pre>
+      <nav aria-label="Footer">
+        <h2>Cheat sheets</h2>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+          <li><a href="datastructures.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Data Structures</a></li>
+          <li><a href="paradigms.html"><i class="fa-solid fa-shapes" aria-hidden="true"></i> Paradigms</a></li>
+          <li><a href="practices.html"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Practices</a></li>
+          <li><a href="async.html"><i class="fa-solid fa-clock" aria-hidden="true"></i> Async</a></li>
+          <li><a href="dom.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="index.html#frameworks"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> Framework cheat sheets</a></li>
+          <li><a href="index.html#basics"><i class="fa-solid fa-book" aria-hidden="true"></i> Basic syntax</a></li>
+          <li><a href="../index.html"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i> mosubaga.github.io</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>Icons by <a href="https://fontawesome.com/">Font Awesome Free</a> · Syntax highlighting by <a href="https://highlightjs.org/">highlight.js</a></p>
+        <button type="button" class="motion-toggle" hidden>Pause animations</button>
       </div>
     </div>
-  </div>
-
-  <script src="js/app.js"></script>
-
+  </footer>
 </body>
 
 </html>

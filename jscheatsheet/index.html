@@ -1,219 +1,313 @@
 <!doctype html>
-<html class="no-js" lang="">
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TypeScript & JavaScript Cheat Sheets</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Sweet TypeScript &amp; JavaScript Cheat Sheets</title>
+  <meta name="description" content="Beginner-friendly TypeScript and JavaScript cheat sheets with explained examples: data structures, paradigms, practices, async, and the DOM.">
+  <meta name="theme-color" content="#F8BBD9">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/solid.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/typescript.min.js"></script>
-  <script>hljs.highlightAll();</script>
-  <meta name="description" content="A sweet collection of TypeScript and JavaScript cheat sheets.">
-
-  <meta property="og:title" content="">
-  <meta property="og:type" content="">
-  <meta property="og:url" content="">
-  <meta property="og:image" content="">
-  <meta property="og:image:alt" content="">
-
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.png">
-
-  <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#fafafa">
+  <link rel="stylesheet" href="css/style.css?v=dad5c87037">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script defer src="js/app.js?v=df083c4d01"></script>
 </head>
 
 <body>
-  <nav class="navbar">
-    <a href="index.html" class="active">Home</a>
-    <a href="arrays.html">Arrays</a>
-    <a href="objects.html">Objects</a>
-    <a href="oop.html">OOP</a>
-    <a href="everyday.html">Everyday</a>
-    <a href="debug.html">Debug</a>
-    <a href="async.html">Async</a>
-    <a href="fp.html">FP</a>
-    <a href="dom.html">DOM</a>
-    <a href="framework/reacthooks.html">Frameworks</a>
-  </nav>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-
-
-  <div class="card">
-    <h1 style="font-family: 'Comfortaa', cursive; font-size: 3rem; text-align: center; margin-bottom: 2rem;"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Sweet Typescript & Javascript Cheat Sheets</h1>
-    <p style="text-align: center; font-size: 1.2rem;">Welcome to the most delicious resource for mastering TypeScript and JavaScript! Explore our sugary cheat sheets below.</p>
-    <div class="subcard">
-      <p style="text-align: left; font-size: 1.2rem;">JavaScript, created by Brendan Eich in just 10 days back in 1995, has evolved from a simple scripting language for adding basic interactivity to web pages into one of the most influential programming languages in the world.
-        Originally designed to run exclusively in web browsers, JavaScript now powers everything from server-side applications (thanks to Node.js) to mobile apps, desktop software, and even IoT devices. As JavaScript projects grew more complex,
-        Microsoft introduced TypeScript in 2012 as a superset of JavaScript that adds optional static typing and modern development tools, helping developers catch errors before runtime and build more maintainable large-scale applications.
-        Today, learning JavaScript and TypeScript opens doors to virtually every area of software development—it's the only language that runs natively in all web browsers, boasts the largest package ecosystem (npm), and is consistently ranked
-        among the most popular and in-demand programming languages worldwide. Whether you're building interactive websites, full-stack web applications, mobile apps with React Native, or cloud functions, JavaScript and TypeScript provide the versatile
-        foundation you need to bring your ideas to life.</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Sweet TS &amp; JS</a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span></button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+          <li><a href="datastructures.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Data Structures</a></li>
+          <li><a href="paradigms.html"><i class="fa-solid fa-shapes" aria-hidden="true"></i> Paradigms</a></li>
+          <li><a href="practices.html"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Practices</a></li>
+          <li><a href="async.html"><i class="fa-solid fa-clock" aria-hidden="true"></i> Async</a></li>
+          <li><a href="dom.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
 
-    <div class="grid">
-      <div class="subcard">
-        <h2><i class="fa-solid fa-list" aria-hidden="true"></i> Arrays</h2>
-        <p>Master the built-in array toolkit — push, pop, map, filter, reduce, sort, and the newer non-mutating methods like toSorted().</p>
-        <p><a href="arrays.html">Go to Arrays →</a></p>
+  <main id="main" class="card" tabindex="-1">
+    <h1><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Sweet TypeScript &amp; JavaScript Cheat Sheets</h1>
+
+<p class="lead">Welcome to the most delicious resource for mastering TypeScript and JavaScript! Every cheat sheet pairs copy-ready code with a short explanation of <strong>what it does, why it matters, and when to use it</strong>.</p>
+
+    <section class="subcard" aria-labelledby="about-title">
+      <h2 id="about-title"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Why JavaScript &amp; TypeScript?</h2>
+      <p>JavaScript, created by Brendan Eich in just 10 days back in 1995, has grown from a simple scripting language for adding basic interactivity to web pages into one of the most influential programming languages in the world. It was originally designed to run only in web browsers, but now it powers everything from servers (thanks to Node.js) to mobile apps, desktop software, and even IoT devices.</p>
+      <p>As JavaScript projects grew more complex, Microsoft introduced <strong>TypeScript</strong> in 2012. It is a superset of JavaScript that adds optional static types, so mistakes are caught in your editor before the code ever runs, and large applications stay easier to maintain.</p>
+      <p>JavaScript is the only language that runs natively in every web browser, and it has the largest package ecosystem (npm). Learning it and TypeScript opens doors to almost every area of software development, from interactive websites and full-stack apps to mobile apps with React Native and cloud functions.</p>
+    </section>
+
+    <section class="topic-group" id="topics" aria-labelledby="topics-title">
+      <div class="group-header">
+        <h2 id="topics-title"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> The Cheat Sheets</h2>
+        <p>Five topics, each one page long, ordered from first steps to building interactive pages.</p>
       </div>
 
-      <div class="subcard">
-        <h2><i class="fa-solid fa-cube" aria-hidden="true"></i> Objects</h2>
-        <p>Create, access, and reshape key-value data with destructuring, spread, computed properties, and Map/Set.</p>
-        <p><a href="objects.html">Go to Objects →</a></p>
+      <div class="grid">
+        <article class="subcard">
+          <h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Data Structures</h3>
+          <p>Arrays, objects, Map, and Set: how each one organizes data, which one to choose, and the methods you'll use every day (<code>map</code>, <code>filter</code>, destructuring, spread, and more).</p>
+          <p class="card-link"><a href="datastructures.html">Explore Data Structures <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+        </article>
+
+        <article class="subcard">
+          <h3><i class="fa-solid fa-shapes" aria-hidden="true"></i> Programming Paradigms</h3>
+          <p>Object-oriented and functional programming side by side: classes, prototypes, encapsulation, and composition, plus pure functions, immutability, and closures. Learn how to mix them well.</p>
+          <p class="card-link"><a href="paradigms.html">Explore Paradigms <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+        </article>
+
+        <article class="subcard">
+          <h3><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Programming Practices</h3>
+          <p>Everyday patterns that make code shorter and safer (<code>?.</code>, <code>??</code>, spread/rest, modules), plus a debugging routine, console and DevTools tricks, and solid error handling.</p>
+          <p class="card-link"><a href="practices.html">Explore Practices <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+        </article>
+
+        <article class="subcard">
+          <h3><i class="fa-solid fa-clock" aria-hidden="true"></i> Asynchronous JavaScript</h3>
+          <p>Why async exists, then callbacks, promises, and <code>async</code>/<code>await</code>, the Fetch API, running requests in parallel, timeouts, and retries.</p>
+          <p class="card-link"><a href="async.html">Explore Async <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+        </article>
+
+        <article class="subcard">
+          <h3><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM &amp; Events</h3>
+          <p>Select elements, update the page safely, react to clicks and typing with event delegation, and handle forms with built-in validation. This is the core of web programming.</p>
+          <p class="card-link"><a href="dom.html">Explore DOM &amp; Events <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+        </article>
+
+        <article class="subcard">
+          <h3><i class="fa-solid fa-route" aria-hidden="true"></i> Suggested Learning Path</h3>
+          <ol class="learning-path">
+            <li><a href="#basics">Basic syntax</a> (below)</li>
+            <li><a href="datastructures.html">Data Structures</a></li>
+            <li><a href="practices.html">Programming Practices</a></li>
+            <li><a href="dom.html">DOM &amp; Events</a></li>
+            <li><a href="async.html">Asynchronous JavaScript</a></li>
+            <li><a href="paradigms.html">Programming Paradigms</a></li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="topic-group" id="basics" aria-labelledby="basics-title">
+      <div class="group-header">
+        <h2 id="basics-title"><i class="fa-solid fa-book" aria-hidden="true"></i> Basic Syntax</h2>
+        <p>The building blocks every other page relies on: storing values, making decisions, repeating work, and packaging logic into functions.</p>
       </div>
 
-      <div class="subcard">
-        <h2><i class="fa-solid fa-sitemap" aria-hidden="true"></i> Object-Oriented JavaScript</h2>
-        <p>Learn how JavaScript approaches OOP through objects, prototypes, classes, encapsulation, and composition instead of the fully class-centric model you might know from Java or Python.</p>
-        <p><a href="oop.html">Go to Object-Oriented JavaScript →</a></p>
-      </div>
+      <article class="subcard" id="variables">
+        <h3>Variables &amp; Types</h3>
+        <p>A variable is a named box for a value. Declare it with <code>const</code> by default. That only means the <em>name</em> can't be pointed at a new value; the contents of an object or array can still change. Use <code>let</code> when you will reassign it (counters, totals). Avoid the older <code>var</code>, whose function-wide scope causes confusing bugs.</p><pre><code class="language-javascript">const name = 'Alice'; // can't be reassigned
+let score = 0;        // can be reassigned
+score = 10;
 
-      <div class="subcard">
-        <h2><i class="fa-solid fa-bolt" aria-hidden="true"></i> Everyday Patterns</h2>
-        <p>Make your code cleaner and safer with optional chaining, nullish coalescing, destructuring, and spread/rest. Quick examples and practical reminders are waiting in the Everyday section.</p>
-        <p><a href="everyday.html">Go to Everyday Patterns →</a></p>
-      </div>
+// const ≠ frozen: the contents of objects/arrays can still change
+const user = { name: 'Bob' };
+user.name = 'Robert'; // OK — changed a property, not the variable
+// user = {};         // TypeError: Assignment to constant variable
 
-      <div class="subcard">
-        <h2><i class="fa-solid fa-bug" aria-hidden="true"></i> Debugging & Errors</h2>
-        <p>Sharpen your debugging instincts with console tricks, breakpoints, and clean error handling patterns.</p>
-        <p><a href="debug.html">Go to Debugging & Errors →</a></p>
-      </div>
+// The primitive types
+const message = 'hello';   // string
+const count = 42;          // number (integers and decimals share one type)
+const isActive = true;     // boolean
+const nothing = null;      // null — "intentionally empty"
+let missing;               // undefined — "not assigned yet"
+const big = 2n ** 64n;     // bigint — integers beyond Number's safe range
 
-      <div class="subcard">
-        <h2><i class="fa-solid fa-clock" aria-hidden="true"></i> Asynchronous JavaScript</h2>
-        <p>Handle time-consuming tasks without freezing the browser using callbacks, Promises, async/await, and the Fetch API.</p>
-        <p><a href="async.html">Go to Asynchronous JavaScript →</a></p>
-      </div>
+typeof message; // 'string'
+typeof nothing; // 'object' — a famous historical quirk!</code></pre>
+        <p>In TypeScript, add a type after the name with a colon. Most of the time TypeScript <em>infers</em> the type from the value, so annotate function parameters and anything that starts empty.</p><pre><code class="language-typescript">let total: number = 0;
+const tags: string[] = [];                       // empty: TS needs to know what goes in
+let status: 'idle' | 'loading' | 'done' = 'idle'; // union: only these three values allowed
+status = 'loading';  // OK
+// status = 'oops';  // Error caught before the code runs
 
-      <div class="subcard">
-        <h2><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM & Events</h2>
-        <p>Learn to select elements, handle user interactions, and dynamically update the page — the core of web programming with JavaScript.</p>
-        <p><a href="dom.html">Go to DOM & Events →</a></p>
-      </div>
+const price = 9.99;  // inferred as number, no annotation needed</code></pre>
+      </article>
 
-      <div class="subcard">
-        <h2><i class="fa-solid fa-code-branch" aria-hidden="true"></i> Functional Programming</h2>
-        <p>Write cleaner code with pure functions, immutable data, and composition patterns.</p>
-        <p><a href="fp.html">Go to Functional Programming →</a></p>
-      </div>
+      <article class="subcard" id="control-flow">
+        <h3>Control Flow: <code>if</code>, <code>else</code> &amp; <code>switch</code></h3>
+        <p>Conditionals let your program make decisions. JavaScript treats some values as "falsy" in a condition (<code>false</code>, <code>0</code>, <code>''</code>, <code>null</code>, <code>undefined</code>, and <code>NaN</code>). Everything else is "truthy", which makes checks like "did the user type anything?" short.</p><pre><code class="language-typescript">const temperature = 25;
 
-      <div class="subcard">
-        <h2><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> Frameworks</h2>
-        <p>Jump into focused cheat sheets for React Hooks, Redux Toolkit, and Playwright end-to-end testing.</p>
-        <p><a href="framework/reacthooks.html">Go to Frameworks →</a></p>
-      </div>
-    </div>
-
-    <div class="subcard">
-      <h2><i class="fa-solid fa-book" aria-hidden="true"></i> Basic Syntax</h2>
-    </div>
-
-    <div class="subcard">
-      <h3>Control Flow (If...Else)</h3>
-      <pre><code class="language-typescript">
-const temperature = 25;
-
-if (temperature > 30) {
+if (temperature &gt; 30) {
   console.log("It's a scorcher! ☀️");
-} else if (temperature > 20) {
-  console.log("Perfect weather for coding. 🍦");
+} else if (temperature &gt; 20) {
+  console.log('Perfect weather for coding. 🍦');
 } else {
-  console.log("Grab a sweater! 🧥");
+  console.log('Grab a sweater! 🧥');
 }
-        </code></pre>
-    </div>
 
-    <div class="subcard">
-      <h3>Loops</h3>
-      <pre><code class="language-typescript">
-// Standard for loop
-for (let i = 0; i < 3; i++) {
+// Truthy/falsy check: an empty string is falsy
+const input = '';
+if (!input) console.log('Please type something');
+
+// switch: compare one value against many cases
+const day: string = 'sat';
+switch (day) {
+  case 'sat':
+  case 'sun':
+    console.log('Weekend!');
+    break;           // without break, execution "falls through" to the next case
+  default:
+    console.log('Weekday');
+}</code></pre>
+        <p class="pitfall"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Always compare with <code>===</code> and <code>!==</code>. The loose <code>==</code> converts types first, so <code>0 == ''</code> and <code>null == undefined</code> are both <code>true</code>, a classic source of bugs.</p>
+      </article>
+
+      <article class="subcard" id="loops">
+        <h3>Loops</h3>
+        <p>Loops repeat work. Choose the loop by what you are walking through: a count, the items of a list, or the keys of an object. When the goal is to <em>build a new array</em>, array methods like <code>map</code> and <code>filter</code> are usually clearer (see <a href="datastructures.html#array-transform">Data Structures</a>).</p><pre><code class="language-typescript">// Classic for: when you need a counter
+for (let i = 0; i &lt; 3; i++) {
   console.log(`Scoop number ${i + 1}`);
 }
 
-// For...of (Iterating over arrays)
+// for...of: the values of an array (or string, Map, Set)
 const toppings = ['Sprinkles', 'Chocolate', 'Cherry'];
 for (const topping of toppings) {
+  if (topping === 'Chocolate') continue; // skip this one
   console.log(`Adding ${topping}...`);
 }
-        </code></pre>
-    </div>
 
-    <div class="subcard">
-      <h3>TypeScript Interfaces</h3>
-      <p>Interfaces define the "shape" of an object, ensuring type safety.</p>
-      <pre><code class="language-typescript">
-interface Sundae {
+// Object.entries + for...of: the keys and values of an object
+const stock = { cone: 12, cup: 4 };
+for (const [item, qty] of Object.entries(stock)) {
+  console.log(`${item}: ${qty}`);
+}
+
+// while: repeat until a condition changes (you don't know how many times)
+let scoops = 3;
+while (scoops &gt; 0) {
+  scoops--;
+}</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Don't confuse <code>for...of</code> (values) with <code>for...in</code> (property <em>names</em>, including inherited ones). For arrays, you almost always want <code>for...of</code>.</p>
+      </article>
+
+      <article class="subcard" id="functions">
+        <h3>Functions</h3>
+        <p>Functions package a piece of logic under a name so you can reuse it, test it, and read the code at a higher level. JavaScript has two main forms. <strong>Function declarations</strong> are hoisted, so you can call them before they appear in the file. <strong>Arrow functions</strong> are shorter and don't have their own <code>this</code>, which makes them ideal for callbacks.</p><pre><code class="language-typescript">// Function declaration (hoisted)
+function greet(name: string): string {
+  return `Hello, ${name}!`;
+}
+
+// Arrow function: implicit return for a single expression
+const add = (a: number, b: number) =&gt; a + b;
+
+// Arrow function with a body
+const createUser = (name: string, age: number) =&gt; {
+  return { name, age };
+};
+
+// Default and optional parameters
+function serve(flavor = 'Vanilla', scoops = 1, note?: string) {
+  return `${scoops} scoop(s) of ${flavor}${note ? ` (${note})` : ''}`;
+}
+serve();                     // '1 scoop(s) of Vanilla'
+serve('Mango', 2, 'no cone'); // '2 scoop(s) of Mango (no cone)'
+
+// Functions are values: pass them to other functions
+[1, 2, 3].map((n) =&gt; add(n, 10)); // [11, 12, 13]</code></pre>
+        <p class="pitfall"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Don't use arrow functions as object <em>methods</em> that need <code>this</code>. An arrow function takes <code>this</code> from its surrounding scope, not from the object it belongs to.</p>
+      </article>
+
+      <article class="subcard" id="interfaces">
+        <h3>TypeScript Interfaces &amp; Types</h3>
+        <p>An <code>interface</code> describes the <em>shape</em> of an object: which properties it has and what type each one is. Once you declare it, TypeScript checks every object that claims to match it, autocompletes its properties, and flags typos immediately.</p><pre><code class="language-typescript">interface Sundae {
   flavor: string;
   scoops: number;
   hasSyrup: boolean;
-  extraInstructions?: string; // Optional property
+  extraInstructions?: string; // optional property
 }
 
 const myOrder: Sundae = {
   flavor: 'Vanilla',
   scoops: 2,
-  hasSyrup: true
-};
-        </code></pre>
-    </div>
-
-    <div class="subcard">
-      <h3>Variables & Types</h3>
-      <pre><code class="language-javascript">
-// const: can't reassign (use by default)
-const name = 'Alice';
-
-// let: can reassign (use when value changes)
-let score = 0;
-score = 10;
-
-// var: old style, function-scoped (avoid in modern code)
-
-// Common types
-const message = 'hello';      // string
-const count = 42;              // number
-const isActive = true;         // boolean
-const nothing = null;          // null
-const missing = undefined;     // undefined
-const items = [1, 2, 3];      // array
-const user = { name: 'Bob' }; // object
-      </code></pre>
-    </div>
-
-    <div class="subcard">
-      <h3>Functions</h3>
-      <pre><code class="language-javascript">
-// Function declaration (hoisted)
-function greet(name) {
-  return `Hello, ${name}!`;
-}
-
-// Arrow function (concise, no own 'this')
-const add = (a, b) => a + b;
-
-// Arrow with body
-const createUser = (name, age) => {
-  return { name, age };
+  hasSyrup: true,
 };
 
-// Default parameters
-function serve(flavor = 'Vanilla', scoops = 1) {
-  return `${scoops} scoop(s) of ${flavor}`;
+// myOrder.scops = 3;  // Error: did you mean 'scoops'?
+
+// Use the type in function signatures
+function describe(order: Sundae): string {
+  return `${order.scoops} × ${order.flavor}`;
 }
-      </code></pre>
+
+// "type" can do the same, and also unions and other combinations
+type Size = 'small' | 'medium' | 'large';
+type SizedSundae = Sundae &amp; { size: Size };</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <code>interface</code> or <code>type</code>? For object shapes either works, so pick one and be consistent. You need <code>type</code> for unions such as <code>'small' | 'large'</code>.</p>
+      </article>
+    </section>
+
+    <section class="topic-group" id="frameworks" aria-labelledby="frameworks-title">
+      <div class="group-header">
+        <h2 id="frameworks-title"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> Framework Cheat Sheets</h2>
+        <p>Comfortable with the fundamentals? These focused references cover popular tools built on top of JavaScript and TypeScript.</p>
+      </div>
+
+      <div class="grid">
+        <article class="subcard">
+          <h3><i class="fa-solid fa-atom" aria-hidden="true"></i> React Hooks</h3>
+          <p>When to use each hook, the rules of hooks, common pitfalls, and production-style examples.</p>
+          <p class="card-link"><a href="framework/reacthooks.html">Open React Hooks <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+        </article>
+        <article class="subcard">
+          <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Redux Toolkit</h3>
+          <p>Store, slices, <code>useSelector</code>/<code>useDispatch</code>, async thunks, RTK Query, and the gotchas to avoid in app-wide state.</p>
+          <p class="card-link"><a href="framework/redux.html">Open Redux Toolkit <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+        </article>
+        <article class="subcard">
+          <h3><i class="fa-solid fa-vial" aria-hidden="true"></i> Playwright</h3>
+          <p>End-to-end browser testing: CLI commands, locators, assertions, auto-waiting, API testing, tracing, and config.</p>
+          <p class="card-link"><a href="framework/playwright.html">Open Playwright <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Sweet TS &amp; JS Cheat Sheets</p>
+        <p>Bite-sized TypeScript and JavaScript references that explain what each pattern does, and why and when to use it.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Cheat sheets</h2>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+          <li><a href="datastructures.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Data Structures</a></li>
+          <li><a href="paradigms.html"><i class="fa-solid fa-shapes" aria-hidden="true"></i> Paradigms</a></li>
+          <li><a href="practices.html"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Practices</a></li>
+          <li><a href="async.html"><i class="fa-solid fa-clock" aria-hidden="true"></i> Async</a></li>
+          <li><a href="dom.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="index.html#frameworks"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> Framework cheat sheets</a></li>
+          <li><a href="index.html#basics"><i class="fa-solid fa-book" aria-hidden="true"></i> Basic syntax</a></li>
+          <li><a href="../index.html"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i> mosubaga.github.io</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>Icons by <a href="https://fontawesome.com/">Font Awesome Free</a> · Syntax highlighting by <a href="https://highlightjs.org/">highlight.js</a></p>
+        <button type="button" class="motion-toggle" hidden>Pause animations</button>
+      </div>
     </div>
-  </div>
-
-  <script src="js/app.js"></script>
-
+  </footer>
 </body>
 
 </html>

@@ -1,162 +1,229 @@
 <!doctype html>
-<html class="no-js" lang="">
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Async JavaScript - Cheat Sheets</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Asynchronous JavaScript - Sweet TS &amp; JS</title>
+  <meta name="description" content="Callbacks, promises, async/await, fetch, parallel requests, timeouts and retries in JavaScript, explained.">
+  <meta name="theme-color" content="#F8BBD9">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/solid.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/typescript.min.js"></script>
-  <script>hljs.highlightAll();</script>
+  <link rel="stylesheet" href="css/style.css?v=dad5c87037">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script defer src="js/app.js?v=df083c4d01"></script>
 </head>
 
 <body>
-<nav class="navbar">
-  <a href="index.html">Home</a>
-  <a href="arrays.html">Arrays</a>
-  <a href="objects.html">Objects</a>
-  <a href="oop.html">OOP</a>
-  <a href="everyday.html">Everyday</a>
-  <a href="debug.html">Debug</a>
-  <a href="async.html" class="active">Async</a>
-  <a href="fp.html">FP</a>
-  <a href="dom.html">DOM</a>
-  <a href="framework/reacthooks.html">Frameworks</a>
-</nav>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Sweet TS &amp; JS</a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span></button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+          <li><a href="datastructures.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Data Structures</a></li>
+          <li><a href="paradigms.html"><i class="fa-solid fa-shapes" aria-hidden="true"></i> Paradigms</a></li>
+          <li><a href="practices.html"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Practices</a></li>
+          <li><a href="async.html" aria-current="page"><i class="fa-solid fa-clock" aria-hidden="true"></i> Async</a></li>
+          <li><a href="dom.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <main id="main" class="card" tabindex="-1">
+    <h1><i class="fa-solid fa-clock" aria-hidden="true"></i> Asynchronous JavaScript</h1>
 
-<div class="card">
-  <h1 style="font-family: 'Comfortaa', cursive; font-size: 3rem; text-align: center; margin-bottom: 2rem;"><i class="fa-solid fa-clock" aria-hidden="true"></i> Asynchronous JavaScript</h1>
+<p class="lead">Imagine an ice cream shop where the server stands perfectly still while the freezer chills the gelato. That's <em>synchronous</em> code. <strong>Asynchronous</strong> JavaScript lets the server take other orders while slow tasks finish in the background, so the page never freezes while it waits for the network, a timer, or a file.</p>
 
-  <div class="subcard">
-    <p style="text-align: left; font-size: 1.2rem;">
-      In the world of JavaScript, things don't always happen one after another. Imagine an ice cream shop where the server
-      stands perfectly still while the freezer chills the gelato—that's synchronous code! Asynchronous JavaScript is what
-      allows our "server" to take other orders or chat with customers while waiting for time-consuming tasks to finish.
-      Whether you're fetching data from an API or waiting for a timer, mastering async patterns is essential for creating
-      smooth, responsive web experiences that never keep your users waiting.
-    </p>
-  </div>
+    <nav class="toc subcard" aria-labelledby="toc-title">
+      <h2 id="toc-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> On this page</h2>
+      <ol>
+        <li><a href="#why-async">Why async exists</a></li>
+        <li><a href="#basics">The three styles</a>
+          <ul>
+            <li><a href="#callbacks">Callbacks</a></li>
+            <li><a href="#promises">Promises</a></li>
+            <li><a href="#async-await">async / await</a></li>
+          </ul>
+        </li>
+        <li><a href="#fetch">Fetch API</a>
+          <ul>
+            <li><a href="#fetch-get">GET requests</a></li>
+            <li><a href="#fetch-post">POST with JSON</a></li>
+            <li><a href="#fetch-wrapper">A reusable wrapper</a></li>
+          </ul>
+        </li>
+        <li><a href="#parallel">Running promises in parallel</a></li>
+        <li><a href="#patterns">Common async patterns</a></li>
+      </ol>
+    </nav>
 
-  <div class="subcard">
-    <p>Handling tasks that take time (like fetching data or waiting for a timer) without freezing the browser.</p>
+    <section class="topic-group" id="why-async" aria-labelledby="why-title">
+      <div class="group-header">
+        <h2 id="why-title"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Why Async Exists</h2>
+        <p>JavaScript runs your code on a <strong>single thread</strong>: it can only do one thing at a time. If it waited for a 2-second network request, nothing else could happen for those 2 seconds: no scrolling, no clicks, no animations. Instead, slow work is handed to the browser (or Node.js), and your code is <em>called back</em> when the result is ready.</p>
+      </div>
 
-    <h3>1. Callback Functions</h3>
-    <p>The "old school" way: passing a function as an argument to be executed later.</p>
-    <pre><code class="language-javascript">
-function orderIceCream(flavor, callback) {
+      <article class="subcard">
+        <h3>What "non-blocking" looks like</h3>
+        <p>Run this and notice the order of the logs. <code>setTimeout</code> doesn't pause the program; it schedules work for later, and the rest of the code keeps going.</p><pre><code class="language-javascript">console.log('1. Take order');
+
+setTimeout(() =&gt; {
+  console.log('3. Ice cream ready!'); // runs later, even with a 0 ms delay
+}, 0);
+
+console.log('2. Take the next order');
+
+// Output: 1 → 2 → 3</code></pre>
+        <div class="use-when">
+          <strong><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Things that are async in JavaScript</strong>
+          <ul>
+            <li>Network requests (<code>fetch</code>), timers (<code>setTimeout</code>, <code>setInterval</code>), and user events (clicks, key presses).</li>
+            <li>Reading files and databases in Node.js, and browser storage like IndexedDB.</li>
+            <li>Anything that returns a <code>Promise</code>.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="topic-group" id="basics" aria-labelledby="basics-title">
+      <div class="group-header">
+        <h2 id="basics-title"><i class="fa-solid fa-clock" aria-hidden="true"></i> The Three Styles</h2>
+        <p>JavaScript's async story evolved in three steps. You'll meet all three in real codebases, but new code should use <strong>async/await</strong>, which is built on promises, which replaced deeply nested callbacks.</p>
+      </div>
+
+      <article class="subcard" id="callbacks">
+        <h3>1. Callback Functions</h3>
+        <p>The original way: pass a function that gets called when the work is done. That's fine for one step, but several dependent steps nest inside each other (the "pyramid of doom"), and error handling has to be repeated at every level.</p><pre><code class="language-javascript">function orderIceCream(flavor, callback) {
   console.log(`Preparing ${flavor} ice cream...`);
-  setTimeout(() => {
+  setTimeout(() =&gt; {
     callback(flavor);
   }, 2000);
 }
 
-orderIceCream('Chocolate', (item) => {
+orderIceCream('Chocolate', (item) =&gt; {
   console.log(`${item} is ready! 🍦`);
-});
-      </code></pre>
+});</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Callbacks are still the right tool for <em>events that happen many times</em>, like <code>addEventListener('click', ...)</code>. Promises represent a single future result.</p>
+      </article>
 
-    <h3>2. Promises</h3>
-    <p>A Promise represents a value that might be available now, later, or never. It can be <code>pending</code>, <code>fulfilled</code>, or <code>rejected</code>.</p>
-    <pre><code class="language-javascript">
-const getScoops = new Promise((resolve, reject) => {
+      <article class="subcard" id="promises">
+        <h3>2. Promises</h3>
+        <p>A Promise is an object that stands for a value you'll get <em>later</em>. It is always in one of three states: <code>pending</code> (still working), <code>fulfilled</code> (got a value), or <code>rejected</code> (failed with an error). Once settled, it never changes. Promises can be chained with <code>.then()</code> and share a single <code>.catch()</code> for errors, which flattens the callback pyramid.</p><pre><code class="language-javascript">const getScoops = new Promise((resolve, reject) =&gt; {
   const stockAvailable = true;
   if (stockAvailable) {
-    resolve("Here are your scoops! 🍧");
+    resolve('Here are your scoops! 🍧');
   } else {
-    reject("Sorry, out of stock! ❌");
+    reject(new Error('Sorry, out of stock! ❌'));
   }
 });
 
 getScoops
-  .then(message => console.log(message))
-  .catch(error => console.error(error));
-      </code></pre>
+  .then((message) =&gt; console.log(message))
+  .catch((error) =&gt; console.error(error.message))
+  .finally(() =&gt; console.log('Shop closed for the night'));</code></pre>
+        <h4>Turning a callback API into a promise</h4>
+        <p>You'll mostly <em>consume</em> promises (from <code>fetch</code>, libraries, and so on). Creating one with <code>new Promise</code> is mainly for wrapping older callback-style APIs:</p><pre><code class="language-javascript">const wait = (ms) =&gt; new Promise((resolve) =&gt; setTimeout(resolve, ms));
 
-    <h3>3. Async / Await</h3>
-    <p>Syntactic sugar built on top of Promises, making asynchronous code look and behave more like synchronous code.</p>
-    <pre><code class="language-typescript">
-async function serveCustomer() {
+wait(1000).then(() =&gt; console.log('One second later'));</code></pre>
+      </article>
+
+      <article class="subcard" id="async-await">
+        <h3>3. async / await</h3>
+        <p><code>async</code>/<code>await</code> is syntax on top of promises that lets asynchronous code read top-to-bottom like normal code. <code>await</code> pauses <em>this function only</em> (the rest of the page keeps running) until the promise settles, then gives you its value. A rejection becomes a thrown error, so you handle it with an ordinary <code>try</code>/<code>catch</code>.</p><pre><code class="language-typescript">async function serveCustomer(): Promise&lt;string&gt; {
   try {
-    console.log("Taking order...");
-    const result = await getScoops; // Wait for the promise to resolve
+    console.log('Taking order...');
+    const result = await getScoops; // wait for the promise to settle
     console.log(result);
-    return "Happy customer!";
+    return 'Happy customer!';
   } catch (err) {
-    console.log("Customer left unhappy: " + err);
+    console.log(`Customer left unhappy: ${(err as Error).message}`);
+    return 'Refund issued';
   }
 }
 
-serveCustomer();
-      </code></pre>
-  </div>
+serveCustomer().then((outcome) =&gt; console.log(outcome));
 
-  <div class="subcard">
-    <h3>4. Fetch API</h3>
-    <p>The Fetch API is the modern way to make HTTP requests in the browser. It returns a Promise that resolves to a <code>Response</code> object.</p>
+declare const getScoops: Promise&lt;string&gt;;</code></pre>
+        <p class="pitfall"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> An <code>async</code> function <strong>always returns a promise</strong>, even when you <code>return</code> a plain value. Callers must <code>await</code> it (or use <code>.then</code>) to get the value. Forgetting <code>await</code> is the most common async bug: you get <code>Promise {&lt;pending&gt;}</code> instead of data.</p>
+      </article>
+    </section>
 
-    <p><strong>Basic GET request</strong></p>
-    <pre><code class="language-javascript">
-// Fetch user data from an API
-async function getUser(id) {
+    <section class="topic-group" id="fetch" aria-labelledby="fetch-title">
+      <div class="group-header">
+        <h2 id="fetch-title"><i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i> Fetch API</h2>
+        <p><code>fetch</code> is the built-in way to make HTTP requests in browsers and modern Node.js. It returns a promise for a <code>Response</code>; reading the body (<code>.json()</code>, <code>.text()</code>) is a <em>second</em> async step, so you'll usually see two <code>await</code>s.</p>
+      </div>
+
+      <article class="subcard" id="fetch-get">
+        <h3>Basic GET Request</h3>
+        <p>A GET request asks the server for data, which is how you load a user, a product list, or search results.</p><pre><code class="language-javascript">async function getUser(id) {
   const res = await fetch(`https://api.example.com/users/${id}`);
 
-  // Always check if the request was successful
+  // fetch only rejects on network failure — NOT on 404 or 500.
   if (!res.ok) {
     throw new Error(`HTTP error! Status: ${res.status}`);
   }
 
-  const user = await res.json();
-  console.log(user.name);
+  const user = await res.json(); // second await: read and parse the body
   return user;
 }
 
-getUser(1);
-    </code></pre>
+getUser(1).then((user) =&gt; console.log(user.name));</code></pre>
+        <p class="pitfall"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Always check <code>res.ok</code>. A "404 Not Found" still <em>fulfills</em> the promise, so without that check your code would try to parse an error page as data.</p>
+      </article>
 
-    <p><strong>POST request with JSON body</strong></p>
-    <pre><code class="language-javascript">
-// Create a new user
-async function createUser(userData) {
+      <article class="subcard" id="fetch-post">
+        <h3>POST Request with a JSON Body</h3>
+        <p>To send data (create a user, submit a form, save settings), set the <code>method</code>, tell the server you're sending JSON, and turn your object into a string with <code>JSON.stringify</code>.</p><pre><code class="language-javascript">async function createUser(userData) {
   const res = await fetch('https://api.example.com/users', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer YOUR_TOKEN'
+      Authorization: `Bearer ${getToken()}`,
     },
-    body: JSON.stringify(userData)
+    body: JSON.stringify(userData),
   });
 
   if (!res.ok) {
-    const errorBody = await res.text();
+    const errorBody = await res.text(); // servers often explain the problem
     throw new Error(`Failed to create user: ${errorBody}`);
   }
 
-  return await res.json();
+  return res.json();
 }
 
 createUser({ name: 'Alice', email: 'alice@example.com' });
-    </code></pre>
 
-    <p><strong>Reusable fetch wrapper with error handling</strong></p>
-    <pre><code class="language-javascript">
-// A handy wrapper you can reuse across your app
-async function api(endpoint, options = {}) {
-  const base = 'https://api.example.com';
-  const res = await fetch(`${base}${endpoint}`, {
+function getToken() {
+  return sessionStorage.getItem('token') ?? '';
+}</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Never hard-code secret API keys in front-end code. Anyone can read them in DevTools. Keep secrets on a server and have the browser call your server.</p>
+      </article>
+
+      <article class="subcard" id="fetch-wrapper">
+        <h3>A Reusable Fetch Wrapper</h3>
+        <p>Once an app makes more than a couple of requests, wrap <code>fetch</code> in one helper. The base URL, default headers, JSON parsing, and error checks then live in a single place instead of being repeated in every call.</p><pre><code class="language-javascript">async function api(endpoint, options = {}) {
+  const res = await fetch(`https://api.example.com${endpoint}`, {
+    ...options,
+    // Merge headers last, so a caller's custom headers don't erase the defaults
     headers: { 'Content-Type': 'application/json', ...options.headers },
-    ...options
   });
 
   if (!res.ok) {
     throw new Error(`API ${res.status}: ${res.statusText}`);
   }
 
-  return res.json();
+  return res.status === 204 ? null : res.json(); // 204 = success, no body
 }
 
 // Usage
@@ -164,29 +231,45 @@ async function loadData() {
   const users = await api('/users');
   const newPost = await api('/posts', {
     method: 'POST',
-    body: JSON.stringify({ title: 'Hello World' })
+    body: JSON.stringify({ title: 'Hello World' }),
   });
-
   console.log(users, newPost);
-}
+}</code></pre>
+      </article>
+    </section>
 
-loadData();
-    </code></pre>
-  </div>
+    <section class="topic-group" id="parallel" aria-labelledby="parallel-title">
+      <div class="group-header">
+        <h2 id="parallel-title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Running Promises in Parallel</h2>
+        <p>When several requests don't depend on each other, <strong>start them all at once</strong> and wait for them together. Three 300 ms requests take about 300 ms in parallel, not 900 ms. The <code>Promise</code> combinators differ in how they treat failures, so choose one by the question you're asking.</p>
+      </div>
 
-  <div class="subcard">
-    <h3>5. Running Promises in Parallel</h3>
-    <p>When you have multiple async operations that don't depend on each other, run them in parallel for better performance.</p>
+      <article class="subcard">
+        <h3>Picking a combinator</h3>
+        <div class="table-wrap">
+          <table>
+            <caption>Promise.all, allSettled, race and any</caption>
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col">Resolves when…</th><th scope="col">Use it for</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>Promise.all</code></th><td>All succeed (rejects on the first failure)</td><td>Everything is required: a page that needs the user <em>and</em> their posts</td></tr>
+              <tr><th scope="row"><code>Promise.allSettled</code></th><td>All finish, success or failure</td><td>Independent tasks where partial success is fine</td></tr>
+              <tr><th scope="row"><code>Promise.race</code></th><td>The first one settles (either way)</td><td>Timeouts; "whichever answers first"</td></tr>
+              <tr><th scope="row"><code>Promise.any</code></th><td>The first one <em>succeeds</em></td><td>Mirrors and fallbacks: try several servers, use the first that works</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
 
-    <p><strong>Promise.all</strong> &mdash; waits for all promises; fails immediately if any one rejects.</p>
-    <pre><code class="language-javascript">
-// Fetch user profile and their posts at the same time
-async function loadDashboard(userId) {
+      <article class="subcard">
+        <h3><code>Promise.all</code>: all or nothing</h3>
+        <p>Results come back in the same order as the input array, so array destructuring lines up neatly.</p><pre><code class="language-javascript">async function loadDashboard(userId) {
   try {
     const [user, posts, notifications] = await Promise.all([
-      fetch(`/api/users/${userId}`).then(r => r.json()),
-      fetch(`/api/users/${userId}/posts`).then(r => r.json()),
-      fetch(`/api/users/${userId}/notifications`).then(r => r.json())
+      fetch(`/api/users/${userId}`).then((r) =&gt; r.json()),
+      fetch(`/api/users/${userId}/posts`).then((r) =&gt; r.json()),
+      fetch(`/api/users/${userId}/notifications`).then((r) =&gt; r.json()),
     ]);
 
     console.log(`${user.name} has ${posts.length} posts`);
@@ -194,131 +277,166 @@ async function loadDashboard(userId) {
   } catch (err) {
     console.error('One of the requests failed:', err);
   }
-}
-    </code></pre>
+}</code></pre>
+      </article>
 
-    <p><strong>Promise.allSettled</strong> &mdash; waits for all promises and reports the status of each, never short-circuits.</p>
-    <pre><code class="language-javascript">
-// Try to send notifications to multiple services
-async function notifyAll(data) {
-  const results = await Promise.allSettled([
-    fetch('/api/notify/email', { method: 'POST', body: data }),
-    fetch('/api/notify/sms',   { method: 'POST', body: data }),
-    fetch('/api/notify/slack', { method: 'POST', body: data })
-  ]);
+      <article class="subcard">
+        <h3><code>Promise.allSettled</code>: report on every task</h3>
+        <p>It never rejects. Each result says whether that task was <code>fulfilled</code> (with a <code>value</code>) or <code>rejected</code> (with a <code>reason</code>), so one failure doesn't throw away the others.</p><pre><code class="language-javascript">async function notifyAll(data) {
+  const services = ['email', 'sms', 'slack'];
+  const results = await Promise.allSettled(
+    services.map((s) =&gt; fetch(`/api/notify/${s}`, { method: 'POST', body: data }))
+  );
 
-  results.forEach((result, i) => {
+  results.forEach((result, i) =&gt; {
     if (result.status === 'fulfilled') {
-      console.log(`Service ${i}: sent successfully`);
+      console.log(`${services[i]}: sent`);
     } else {
-      console.warn(`Service ${i}: failed -`, result.reason);
+      console.warn(`${services[i]}: failed -`, result.reason);
     }
   });
 }
 
-notifyAll(JSON.stringify({ message: 'Hello team' }));
-    </code></pre>
+notifyAll(JSON.stringify({ message: 'Hello team' }));</code></pre>
+      </article>
 
-    <p><strong>Promise.race</strong> &mdash; resolves or rejects as soon as the first promise settles.</p>
-    <pre><code class="language-javascript">
-// Add a timeout to any fetch request
-function fetchWithTimeout(url, ms = 5000) {
-  const timeout = new Promise((_, reject) =>
-    setTimeout(() => reject(new Error('Request timed out')), ms)
-  );
-
-  return Promise.race([fetch(url), timeout]);
-}
-
+      <article class="subcard">
+        <h3>Timeouts: <code>AbortSignal.timeout</code> and <code>Promise.race</code></h3>
+        <p>A request that hangs forever leaves the user staring at a spinner. The modern fix is an <strong>abort signal</strong>, which actually cancels the request after a deadline. <code>Promise.race</code> shows the general idea and works for any promise, but the losing request keeps running in the background.</p><pre><code class="language-javascript">// Preferred for fetch: cancels the request after 3 seconds
 async function loadWithTimeout() {
   try {
-    const res = await fetchWithTimeout('/api/slow-endpoint', 3000);
-    const data = await res.json();
-    console.log(data);
+    const res = await fetch('/api/slow-endpoint', { signal: AbortSignal.timeout(3000) });
+    console.log(await res.json());
   } catch (err) {
-    console.error(err.message); // "Request timed out" if > 3s
+    if (err.name === 'TimeoutError') console.error('Request timed out');
+    else throw err;
   }
 }
 
-loadWithTimeout();
-    </code></pre>
-  </div>
+// General pattern for any promise
+function withTimeout(promise, ms = 5000) {
+  const timeout = new Promise((_, reject) =&gt;
+    setTimeout(() =&gt; reject(new Error('Timed out')), ms)
+  );
+  return Promise.race([promise, timeout]);
+}</code></pre>
+      </article>
+    </section>
 
-  <div class="subcard">
-    <h3>6. Common Async Patterns</h3>
+    <section class="topic-group" id="patterns" aria-labelledby="patterns-title">
+      <div class="group-header">
+        <h2 id="patterns-title"><i class="fa-solid fa-repeat" aria-hidden="true"></i> Common Async Patterns</h2>
+        <p>Recipes you'll reach for again and again in real apps.</p>
+      </div>
 
-    <p><strong>Loading data on page load</strong></p>
-    <pre><code class="language-javascript">
-// Load and display data when the page is ready
-document.addEventListener('DOMContentLoaded', async () => {
+      <article class="subcard">
+        <h3>Loading Data When the Page Opens</h3>
+        <p>Show a loading state, fetch, then render, and always handle the failure case so users aren't left with a blank area. The list is built with <code>textContent</code> instead of an HTML string, so names from the server can't inject markup.</p><pre><code class="language-javascript">async function showUsers() {
   const container = document.getElementById('user-list');
+  container.textContent = 'Loading...';
 
   try {
-    container.textContent = 'Loading...';
     const res = await fetch('/api/users');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const users = await res.json();
 
-    container.innerHTML = users
-      .map(u => `<li>${u.name} (${u.email})</li>`)
-      .join('');
+    const items = users.map((u) =&gt; {
+      const li = document.createElement('li');
+      li.textContent = `${u.name} (${u.email})`; // safe: treated as text, not HTML
+      return li;
+    });
+    container.replaceChildren(...items);
   } catch (err) {
     container.textContent = 'Failed to load users.';
     console.error(err);
   }
-});
-    </code></pre>
-
-    <p><strong>Sequential vs Parallel fetching</strong></p>
-    <pre><code class="language-javascript">
-// SLOW: Sequential - each request waits for the previous one
-async function loadSequential() {
-  const user  = await fetch('/api/user').then(r => r.json());   // ~300ms
-  const posts = await fetch('/api/posts').then(r => r.json());  // ~300ms
-  const stats = await fetch('/api/stats').then(r => r.json());  // ~300ms
-  // Total: ~900ms
-  return { user, posts, stats };
 }
 
-// FAST: Parallel - all requests start at the same time
+// Scripts with "defer" or type="module" run after the HTML is parsed,
+// so you can call this directly; otherwise wait for DOMContentLoaded.
+showUsers();</code></pre>
+      </article>
+
+      <article class="subcard">
+        <h3>Sequential vs. Parallel</h3>
+        <p>Each <code>await</code> in a row waits for the previous one to finish. That's correct when a step <em>needs</em> the previous result (you need the user's id before fetching their orders), and wasted time when it doesn't.</p><pre><code class="language-javascript">// SLOW: sequential — each request waits for the previous one
+async function loadSequential() {
+  const user = await fetch('/api/user').then((r) =&gt; r.json());   // ~300ms
+  const posts = await fetch('/api/posts').then((r) =&gt; r.json()); // ~300ms
+  const stats = await fetch('/api/stats').then((r) =&gt; r.json()); // ~300ms
+  return { user, posts, stats }; // total ≈ 900ms
+}
+
+// FAST: parallel — all requests start at the same time
 async function loadParallel() {
   const [user, posts, stats] = await Promise.all([
-    fetch('/api/user').then(r => r.json()),   // ~300ms
-    fetch('/api/posts').then(r => r.json()),  // ~300ms (runs at same time)
-    fetch('/api/stats').then(r => r.json())   // ~300ms (runs at same time)
+    fetch('/api/user').then((r) =&gt; r.json()),
+    fetch('/api/posts').then((r) =&gt; r.json()),
+    fetch('/api/stats').then((r) =&gt; r.json()),
   ]);
-  // Total: ~300ms
-  return { user, posts, stats };
+  return { user, posts, stats }; // total ≈ 300ms
 }
-    </code></pre>
 
-    <p><strong>Simple retry pattern</strong></p>
-    <pre><code class="language-javascript">
-// Retry a fetch request up to N times before giving up
-async function fetchWithRetry(url, retries = 3, delay = 1000) {
-  for (let attempt = 1; attempt <= retries; attempt++) {
+// NEEDED: sequential because step 2 depends on step 1
+async function loadOrders() {
+  const user = await fetch('/api/me').then((r) =&gt; r.json());
+  return fetch(`/api/users/${user.id}/orders`).then((r) =&gt; r.json());
+}</code></pre>
+      </article>
+
+      <article class="subcard">
+        <h3>Retrying a Flaky Request</h3>
+        <p>Networks hiccup. Retrying a few times with a growing delay (<em>backoff</em>) smooths over brief outages without hammering a server that's already struggling.</p><pre><code class="language-javascript">async function fetchWithRetry(url, retries = 3, delay = 1000) {
+  for (let attempt = 1; attempt &lt;= retries; attempt++) {
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (err) {
       console.warn(`Attempt ${attempt} failed: ${err.message}`);
-      if (attempt === retries) throw err;
-      await new Promise(r => setTimeout(r, delay * attempt));
+      if (attempt === retries) throw err; // out of attempts: give up
+      await new Promise((r) =&gt; setTimeout(r, delay * attempt)); // wait 1s, 2s, ...
     }
   }
 }
 
-// Usage
-async function loadFlakyData() {
-  const data = await fetchWithRetry('/api/flaky-endpoint');
-  console.log(data);
-}
+fetchWithRetry('/api/flaky-endpoint').then((data) =&gt; console.log(data));</code></pre>
+        <p class="pitfall"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Only retry requests that are safe to repeat (GET, or requests the server treats as idempotent). Retrying a "charge credit card" POST could charge the customer twice.</p>
+      </article>
+    </section>
+  </main>
 
-loadFlakyData();
-    </code></pre>
-  </div>
-</div>
-
-<script src="js/app.js"></script>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Sweet TS &amp; JS Cheat Sheets</p>
+        <p>Bite-sized TypeScript and JavaScript references that explain what each pattern does, and why and when to use it.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Cheat sheets</h2>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+          <li><a href="datastructures.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Data Structures</a></li>
+          <li><a href="paradigms.html"><i class="fa-solid fa-shapes" aria-hidden="true"></i> Paradigms</a></li>
+          <li><a href="practices.html"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Practices</a></li>
+          <li><a href="async.html"><i class="fa-solid fa-clock" aria-hidden="true"></i> Async</a></li>
+          <li><a href="dom.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="index.html#frameworks"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> Framework cheat sheets</a></li>
+          <li><a href="index.html#basics"><i class="fa-solid fa-book" aria-hidden="true"></i> Basic syntax</a></li>
+          <li><a href="../index.html"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i> mosubaga.github.io</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>Icons by <a href="https://fontawesome.com/">Font Awesome Free</a> · Syntax highlighting by <a href="https://highlightjs.org/">highlight.js</a></p>
+        <button type="button" class="motion-toggle" hidden>Pause animations</button>
+      </div>
+    </div>
+  </footer>
 </body>
+
 </html>

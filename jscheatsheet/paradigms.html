@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programming Paradigms - Sweet TS &amp; JS</title>
+  <meta name="description" content="Object-oriented and functional programming in JavaScript and TypeScript, compared and explained with examples.">
+  <meta name="theme-color" content="#F8BBD9">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/solid.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
+  <link rel="stylesheet" href="css/style.css?v=dad5c87037">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script defer src="js/app.js?v=df083c4d01"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Sweet TS &amp; JS</a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span></button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+          <li><a href="datastructures.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Data Structures</a></li>
+          <li><a href="paradigms.html" aria-current="page"><i class="fa-solid fa-shapes" aria-hidden="true"></i> Paradigms</a></li>
+          <li><a href="practices.html"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Practices</a></li>
+          <li><a href="async.html"><i class="fa-solid fa-clock" aria-hidden="true"></i> Async</a></li>
+          <li><a href="dom.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="card" tabindex="-1">
+    <h1><i class="fa-solid fa-shapes" aria-hidden="true"></i> Programming Paradigms</h1>
+
+<p class="lead">A <em>programming paradigm</em> is a style of organizing code. JavaScript is multi-paradigm: you can bundle state and behavior into <strong>objects</strong> (object-oriented programming), or build programs from small <strong>functions that transform data</strong> (functional programming). Most real code mixes both.</p>
+
+    <nav class="toc subcard" aria-labelledby="toc-title">
+      <h2 id="toc-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> On this page</h2>
+      <ol>
+        <li><a href="#at-a-glance">OOP vs. FP at a glance</a></li>
+        <li><a href="#oop">Object-Oriented Programming</a>
+          <ul>
+            <li><a href="#oop-core">The core idea</a></li>
+            <li><a href="#oop-classes">Classes</a></li>
+            <li><a href="#oop-prototypes">Prototypes</a></li>
+            <li><a href="#oop-encapsulation">Encapsulation</a></li>
+            <li><a href="#oop-inheritance">Inheritance</a></li>
+            <li><a href="#oop-composition">Composition</a></li>
+            <li><a href="#oop-factories">Factory functions</a></li>
+            <li><a href="#oop-typescript">TypeScript &amp; OOP</a></li>
+          </ul>
+        </li>
+        <li><a href="#fp">Functional Programming</a>
+          <ul>
+            <li><a href="#fp-pure">Pure functions</a></li>
+            <li><a href="#fp-immutable">Immutable updates</a></li>
+            <li><a href="#fp-transform">map, filter, reduce</a></li>
+            <li><a href="#fp-higher-order">Higher-order functions</a></li>
+            <li><a href="#fp-closures">Closures &amp; partial application</a></li>
+            <li><a href="#fp-composition">Function composition</a></li>
+          </ul>
+        </li>
+        <li><a href="#mixing">Mixing both styles</a></li>
+      </ol>
+    </nav>
+
+    <section class="topic-group" id="at-a-glance" aria-labelledby="glance-title">
+      <div class="group-header">
+        <h2 id="glance-title"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> OOP vs. FP at a Glance</h2>
+        <p>Neither style is "better". They are tools for different problems. Knowing both helps you read other people's code and pick the clearest approach for the task in front of you.</p>
+      </div>
+
+      <article class="subcard">
+        <h3>Two ways to think about a program</h3>
+        <div class="table-wrap">
+          <table>
+            <caption>How the two paradigms compare</caption>
+            <thead>
+              <tr><th scope="col"></th><th scope="col">Object-Oriented (OOP)</th><th scope="col">Functional (FP)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Building block</th><td>Objects that hold data <em>and</em> the methods that change it</td><td>Small functions that take data in and return new data</td></tr>
+              <tr><th scope="row">State</th><td>Lives inside objects and changes over time</td><td>Kept immutable; each change makes a new value</td></tr>
+              <tr><th scope="row">Reuse via</th><td>Classes, composition, (light) inheritance</td><td>Higher-order functions and composition</td></tr>
+              <tr><th scope="row">Shines for</th><td>Things with identity and a lifecycle: a game character, a shopping cart, a WebSocket connection</td><td>Data transformations: filtering lists, calculating totals, formatting values, state reducers</td></tr>
+              <tr><th scope="row">Seen in</th><td>Web Components, Angular services, Node.js streams, error classes</td><td>Array methods, React components &amp; hooks, Redux reducers</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="topic-group" id="oop" aria-labelledby="oop-title">
+      <div class="group-header">
+        <h2 id="oop-title"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> Object-Oriented Programming</h2>
+        <p>JavaScript can absolutely be written in an object-oriented style, but it does not work exactly like Java or Python. Under the hood it is <strong>prototype-based</strong>: objects inherit behavior directly from other objects, and the modern <code>class</code> syntax is a cleaner layer on top of prototypes. In practice, OOP in JavaScript means objects that hold state, methods that act on that state, hidden implementation details, and behavior that is composed carefully rather than built from deep inheritance trees.</p>
+      </div>
+
+      <article class="subcard" id="oop-core">
+        <h3>The Core Idea: Data + Behavior Together</h3>
+        <p>An object keeps its data and the operations on that data in one place. Code outside calls <code>deposit()</code> instead of editing <code>balance</code> directly, so the rules (no overdrafts!) are enforced in exactly one spot.</p><pre><code class="language-javascript">const account = {
+  owner: 'Mina',
+  balance: 0,
+  deposit(amount) {
+    this.balance += amount;
+  },
+  withdraw(amount) {
+    if (amount &gt; this.balance) {
+      throw new Error('Insufficient funds');
+    }
+    this.balance -= amount;
+  },
+};
+
+account.deposit(50);
+account.withdraw(20);
+console.log(account.balance); // 30</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> A single object literal is perfect when you need exactly one of something. When you need many objects with the same shape and behavior, use a class or a factory function (below).</p>
+      </article>
+
+      <article class="subcard" id="oop-classes">
+        <h3>Classes: The Usual Starting Point</h3>
+        <p>A class is a blueprint for creating many similar objects (instances). It is the most familiar syntax if you come from Java, C#, or Python, and it is the most readable starting point for teams.</p><pre><code class="language-javascript">class User {
+  constructor(name, role = 'member') {
+    this.name = name;
+    this.role = role;
+  }
+
+  describe() {
+    return `${this.name} has role ${this.role}`;
+  }
+}
+
+const user = new User('Aiko');
+user.describe(); // 'Aiko has role member'
+
+const admin = new User('Ren', 'admin');
+admin.describe(); // 'Ren has role admin'</code></pre>
+        <p><code>constructor</code> runs once per <code>new</code> and sets up the instance's data. Methods such as <code>describe</code> live on the shared prototype, so 1,000 users share one copy of the method instead of each carrying its own.</p>
+        <div class="use-when">
+          <strong><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Use a class when…</strong>
+          <ul>
+            <li>You create many instances that share behavior (users, enemies in a game, UI widgets).</li>
+            <li>The object has a lifecycle: created, used, then closed or destroyed (a connection, a timer, a player).</li>
+            <li>A framework or API expects one (Web Components, custom <code>Error</code> types).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="subcard" id="oop-prototypes">
+        <h3>What Classes Really Use: Prototypes</h3>
+        <p>When you read <code>cat.speak</code>, JavaScript first looks on <code>cat</code> itself. If the property isn't there, it follows a hidden link to the object's <strong>prototype</strong>, then that object's prototype, and so on. That lookup path is called the prototype chain. Before classes existed (ES2015), it was written by hand like this:</p><pre><code class="language-javascript">function Animal(name) {
+  this.name = name;
+}
+
+Animal.prototype.speak = function () {
+  return `${this.name} makes a sound`;
+};
+
+const cat = new Animal('Mochi');
+cat.speak();                                       // 'Mochi makes a sound'
+Object.getPrototypeOf(cat) === Animal.prototype;   // true</code></pre>
+        <p>You rarely write code this way anymore, but knowing about prototypes explains how <code>class</code>, method lookup, and inheritance actually work. It also helps when you read older libraries.</p>
+      </article>
+
+      <article class="subcard" id="oop-encapsulation">
+        <h3>Encapsulation: Hide the Internals</h3>
+        <p>Encapsulation means outside code can only use the parts you choose to expose. That lets you change internals later without breaking callers, and it stops invalid states such as a negative counter. Fields that start with <code>#</code> are truly private: they can't be read from outside, even by accident.</p><pre><code class="language-javascript">class Counter {
+  #count = 0; // private field
+
+  increment() {
+    this.#count += 1;
+  }
+
+  get value() { // getter: read like a property, no ()
+    return this.#count;
+  }
+}
+
+const counter = new Counter();
+counter.increment();
+counter.value;    // 1
+// counter.#count // SyntaxError — not accessible outside the class</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> TypeScript's <code>private</code> keyword is only checked at compile time. The value is still visible at runtime. Use <code>#private</code> fields when the data must really be hidden.</p>
+      </article>
+
+      <article class="subcard" id="oop-inheritance">
+        <h3>Inheritance: Use It, But Lightly</h3>
+        <p><code>extends</code> creates a subclass that reuses its parent's behavior and can override parts of it. It fits clear <em>"is-a"</em> relationships (a <code>Dog</code> <em>is an</em> <code>Animal</code>, a <code>ValidationError</code> <em>is an</em> <code>Error</code>). Deep hierarchies become brittle, though: a change in a base class ripples into every child.</p><pre><code class="language-javascript">class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+
+  speak() {
+    return `${this.name} makes a sound`;
+  }
+}
+
+class Dog extends Animal {
+  speak() {
+    return `${this.name} barks`; // override
+  }
+
+  describe() {
+    return `${super.speak()} — specifically, it barks`; // call the parent version
+  }
+}
+
+const dog = new Dog('Cookie');
+dog.speak(); // 'Cookie barks'
+dog instanceof Animal; // true</code></pre>
+      </article>
+
+      <article class="subcard" id="oop-composition">
+        <h3>Composition: Usually the Better Default</h3>
+        <p>Instead of asking "what <em>is</em> it?", composition asks "what can it <em>do</em>?". You build objects by combining small, independent behaviors. An electric car that also needs to fly doesn't require a new class hierarchy; you just add a <code>canFly</code> behavior.</p><pre><code class="language-javascript">const canDrive = (state) =&gt; ({
+  drive() {
+    return `${state.name} is driving`;
+  },
+});
+
+const canCharge = (state) =&gt; ({
+  charge() {
+    state.battery = 100;
+    return `${state.name} is fully charged`;
+  },
+});
+
+function createElectricCar(name) {
+  const state = { name, battery: 20 };
+  return {
+    ...canDrive(state),
+    ...canCharge(state),
+    getBattery() {
+      return state.battery;
+    },
+  };
+}
+
+const car = createElectricCar('Volt');
+car.drive();      // 'Volt is driving'
+car.charge();     // 'Volt is fully charged'
+car.getBattery(); // 100</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> The rule "favor composition over inheritance" applies across languages, and it is especially natural in JavaScript, where functions and objects are so easy to combine.</p>
+      </article>
+
+      <article class="subcard" id="oop-factories">
+        <h3>Factory Functions: Objects Without <code>new</code></h3>
+        <p>A factory is a plain function that returns a new object. Variables declared inside it stay private through a <a href="#fp-closures">closure</a>, so you get encapsulation without classes, <code>this</code>, or <code>new</code>.</p><pre><code class="language-javascript">function createTimer(label) {
+  let seconds = 0; // private: only the methods below can see it
+
+  return {
+    tick() {
+      seconds += 1;
+    },
+    read() {
+      return `${label}: ${seconds}s`;
+    },
+  };
+}
+
+const timer = createTimer('Workout');
+timer.tick();
+timer.read(); // 'Workout: 1s'</code></pre>
+        <p>Classes and factories solve the same problem. Classes are a little more memory-efficient when you create thousands of instances. Factories avoid <code>this</code>-binding surprises when methods are passed around as callbacks.</p>
+      </article>
+
+      <article class="subcard" id="oop-typescript">
+        <h3>TypeScript Makes OOP Safer</h3>
+        <p>Interfaces describe a <em>contract</em>: what an object can do, regardless of how it does it. Code that depends on the interface accepts any object that fulfills it, so you can swap implementations (a real API client vs. a fake one in tests) without changing the caller.</p><pre><code class="language-typescript">interface Shape {
+  area(): number;
+}
+
+class Rectangle implements Shape {
+  // "parameter properties": declares and assigns the fields in one line
+  constructor(private width: number, private height: number) {}
+
+  area(): number {
+    return this.width * this.height;
+  }
+}
+
+class Circle implements Shape {
+  constructor(private radius: number) {}
+
+  area(): number {
+    return Math.PI * this.radius ** 2;
+  }
+}
+
+const shapes: Shape[] = [new Rectangle(4, 5), new Circle(1)];
+const totalArea = shapes.reduce((sum, s) =&gt; sum + s.area(), 0); // ≈ 23.14</code></pre>
+        <div class="use-when">
+          <strong><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Practical OOP defaults</strong>
+          <ul>
+            <li>Start with plain objects for simple data.</li>
+            <li>Use classes when instances share a clear lifecycle and behavior.</li>
+            <li>Prefer composition over deep inheritance (more than about 2 levels is a warning sign).</li>
+            <li>Hide state with <code>#private</code> fields or closures.</li>
+            <li>Keep each class focused on one responsibility.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="topic-group" id="fp" aria-labelledby="fp-title">
+      <div class="group-header">
+        <h2 id="fp-title"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> Functional Programming</h2>
+        <p>Functional programming in JavaScript is less about academic purity and more about writing code that is <strong>easier to read, test, and change</strong>. The main idea is to build programs from small functions that transform data instead of mutating shared state. In practice, that means preferring pure functions, immutable updates, array methods like <code>map</code> and <code>filter</code>, and composing simple steps into bigger ones.</p>
+      </div>
+
+      <article class="subcard" id="fp-pure">
+        <h3>Pure Functions</h3>
+        <p>A pure function (1) always returns the same output for the same input and (2) changes nothing outside itself: no global variables, DOM updates, or network calls. Pure functions are trivial to test (no setup, no mocks), safe to reuse anywhere, and easy to reason about, because everything they depend on is in their parameters.</p><pre><code class="language-javascript">// Pure: depends only on its inputs
+function addTax(price, taxRate) {
+  return price + price * taxRate;
+}
+addTax(20, 0.08); // 21.6 — every single time
+
+// Impure: reads and changes outside state
+let total = 0;
+function addToTotal(price) {
+  total += price;   // side effect
+  return total;     // result depends on previous calls
+}</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Programs need side effects (saving data, updating the screen). The goal is to push them to the <em>edges</em> of your app and keep the core logic pure.</p>
+      </article>
+
+      <article class="subcard" id="fp-immutable">
+        <h3>Immutable Updates</h3>
+        <p>Instead of changing arrays or objects in place, create new ones with the updated values. Nothing that holds the old value is ever surprised by a change. Comparing old and new becomes cheap (<code>oldCart !== newCart</code>), which is exactly how React and Redux detect updates. You also get things like undo history almost for free.</p><pre><code class="language-javascript">const cart = [
+  { name: 'Mochi', price: 4 },
+  { name: 'Taiyaki', price: 6 },
+];
+
+// Add an item
+const withCookie = [...cart, { name: 'Matcha Cookie', price: 3 }];
+
+// Update one item
+const discounted = cart.map((item) =&gt;
+  item.name === 'Mochi' ? { ...item, price: 3 } : item
+);
+
+// Remove an item
+const withoutTaiyaki = cart.filter((item) =&gt; item.name !== 'Taiyaki');
+
+// Update an object
+const order = { status: 'pending', total: 10 };
+const completedOrder = { ...order, status: 'complete' };</code></pre>
+      </article>
+
+      <article class="subcard" id="fp-transform">
+        <h3>Transform Data with <code>map</code>, <code>filter</code>, <code>reduce</code></h3>
+        <p>These array methods are the workhorses of functional JavaScript: <strong>declarative</strong> (you say <em>what</em> you want, not how to loop), and they never mutate the input. The <a href="datastructures.html#array-transform">Data Structures page</a> covers each one in detail.</p><pre><code class="language-javascript">const numbers = [1, 2, 3, 4, 5];
+
+const doubled = numbers.map((n) =&gt; n * 2);           // [2, 4, 6, 8, 10]
+const evens = numbers.filter((n) =&gt; n % 2 === 0);    // [2, 4]
+const sum = numbers.reduce((total, n) =&gt; total + n, 0); // 15
+
+// Imperative version of "sum of doubled evens" for comparison:
+let result = 0;
+for (let i = 0; i &lt; numbers.length; i++) {
+  if (numbers[i] % 2 === 0) result += numbers[i] * 2;
+}
+// Functional version reads like the sentence:
+const result2 = numbers.filter((n) =&gt; n % 2 === 0).map((n) =&gt; n * 2).reduce((a, b) =&gt; a + b, 0); // 12</code></pre>
+      </article>
+
+      <article class="subcard" id="fp-higher-order">
+        <h3>Higher-Order Functions</h3>
+        <p>A higher-order function takes a function as an argument or returns one. That lets you write behavior once and wrap it around anything, such as logging, timing, retrying, or caching, without touching the original function.</p><pre><code class="language-javascript">function withLogger(fn) {
+  return function (...args) {
+    console.log('Calling with', args);
+    return fn(...args);
+  };
+}
+
+const multiply = (a, b) =&gt; a * b;
+const loggedMultiply = withLogger(multiply);
+
+loggedMultiply(3, 4); // logs "Calling with [3, 4]" and returns 12</code></pre>
+        <p>You already use higher-order functions all the time: <code>map</code>, <code>filter</code>, <code>addEventListener</code>, and <code>setTimeout</code> all take a function as an argument.</p>
+      </article>
+
+      <article class="subcard" id="fp-closures">
+        <h3>Closures &amp; Partial Application</h3>
+        <p>A <strong>closure</strong> is a function that remembers the variables from the place where it was created, even after that outer function has finished. Closures power factory functions, private state, and "pre-configured" functions.</p><pre><code class="language-javascript">// The returned function "closes over" rate
+function makeDiscount(rate) {
+  return (price) =&gt; price * (1 - rate);
+}
+
+const studentPrice = makeDiscount(0.2);
+const memberPrice = makeDiscount(0.1);
+
+studentPrice(10); // 8
+memberPrice(10);  // 9
+
+// Pre-configured functions slot neatly into map/filter
+const prices = [10, 20, 30];
+prices.map(studentPrice); // [8, 16, 24]</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Fixing some arguments now and supplying the rest later is called <em>partial application</em>. It turns general functions into specific, reusable ones.</p>
+      </article>
+
+      <article class="subcard" id="fp-composition">
+        <h3>Function Composition</h3>
+        <p>Break a task into tiny single-purpose functions, then chain them into a pipeline. Each step is easy to test on its own, and you can reorder or reuse steps freely. <code>pipe</code> runs functions left to right, which reads naturally. <code>compose</code> runs right to left, mirroring how math writes <code>f(g(x))</code>.</p><pre><code class="language-javascript">const trim = (text) =&gt; text.trim();
+const toLower = (text) =&gt; text.toLowerCase();
+const slugify = (text) =&gt; text.replaceAll(' ', '-');
+
+// Left to right
+const pipe = (...fns) =&gt; (value) =&gt; fns.reduce((current, fn) =&gt; fn(current), value);
+// Right to left
+const compose = (...fns) =&gt; (value) =&gt; fns.reduceRight((current, fn) =&gt; fn(current), value);
+
+const makeSlug = pipe(trim, toLower, slugify);
+makeSlug('  Functional JavaScript Rocks  ');
+// 'functional-javascript-rocks'
+
+compose(slugify, toLower, trim)('  Same Result  '); // 'same-result'</code></pre>
+        <div class="use-when">
+          <strong><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Practical FP rules</strong>
+          <ul>
+            <li>Prefer <code>const</code>; return new values instead of mutating inputs.</li>
+            <li>Keep functions small and focused on one job.</li>
+            <li>Push side effects (I/O, DOM, logging) to the edges of the app.</li>
+            <li>Use FP where it improves clarity, not as a rigid rulebook. A plain loop is fine when it is clearer.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="topic-group" id="mixing" aria-labelledby="mixing-title">
+      <div class="group-header">
+        <h2 id="mixing-title"><i class="fa-solid fa-blender" aria-hidden="true"></i> Mixing Both Styles</h2>
+        <p>Professional JavaScript usually combines the two: <strong>objects (or classes) manage state and lifecycle</strong>, while <strong>pure functions do the calculations</strong>. You get a clear owner for the data and logic that is trivial to test.</p>
+      </div>
+
+      <article class="subcard">
+        <h3>A Shopping Cart Using Both</h3><pre><code class="language-typescript">interface CartItem {
+  name: string;
+  price: number;
+  qty: number;
+}
+
+// FP: pure, reusable, testable without creating a cart
+const subtotal = (items: CartItem[]) =&gt;
+  items.reduce((sum, i) =&gt; sum + i.price * i.qty, 0);
+
+const applyDiscount = (amount: number, rate: number) =&gt; amount * (1 - rate);
+
+// OOP: one object owns the state and guards how it changes
+class Cart {
+  #items: CartItem[] = [];
+
+  add(item: CartItem) {
+    this.#items = [...this.#items, item]; // immutable update inside
+  }
+
+  remove(name: string) {
+    this.#items = this.#items.filter((i) =&gt; i.name !== name);
+  }
+
+  total(discountRate = 0) {
+    return applyDiscount(subtotal(this.#items), discountRate);
+  }
+}
+
+const cart = new Cart();
+cart.add({ name: 'Mochi', price: 4, qty: 2 });
+cart.add({ name: 'Taiyaki', price: 6, qty: 1 });
+cart.total();    // 14
+cart.total(0.5); // 7</code></pre>
+        <p class="tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Ask "does this thing have an identity and change over time?" If yes, model it as an object. If it is a calculation, write a pure function.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Sweet TS &amp; JS Cheat Sheets</p>
+        <p>Bite-sized TypeScript and JavaScript references that explain what each pattern does, and why and when to use it.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Cheat sheets</h2>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+          <li><a href="datastructures.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Data Structures</a></li>
+          <li><a href="paradigms.html"><i class="fa-solid fa-shapes" aria-hidden="true"></i> Paradigms</a></li>
+          <li><a href="practices.html"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Practices</a></li>
+          <li><a href="async.html"><i class="fa-solid fa-clock" aria-hidden="true"></i> Async</a></li>
+          <li><a href="dom.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> DOM</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="index.html#frameworks"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> Framework cheat sheets</a></li>
+          <li><a href="index.html#basics"><i class="fa-solid fa-book" aria-hidden="true"></i> Basic syntax</a></li>
+          <li><a href="../index.html"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i> mosubaga.github.io</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>Icons by <a href="https://fontawesome.com/">Font Awesome Free</a> · Syntax highlighting by <a href="https://highlightjs.org/">highlight.js</a></p>
+        <button type="button" class="motion-toggle" hidden>Pause animations</button>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
