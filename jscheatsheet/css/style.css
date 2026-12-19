@@ -491,6 +491,13 @@ a:hover {
   display: none;
 }
 
+/* Wide layout: the nav takes the space after the logo and centers its links in it. */
+.site-header.is-wide .site-nav {
+  flex: 1 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
 .site-header.is-wide .site-menu {
   position: static;
   display: flex;
