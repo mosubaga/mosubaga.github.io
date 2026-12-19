@@ -110,17 +110,20 @@ document.addEventListener('DOMContentLoaded', () => {
       icon.classList.toggle('fa-bars', !isOpen);
       icon.classList.toggle('fa-xmark', isOpen);
     };
-    toggle.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('open');
+    const setOpen = (isOpen) => {
+      nav.classList.toggle('open', isOpen);
       toggle.setAttribute('aria-expanded', String(isOpen));
       setIcon(isOpen);
-    });
+    };
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
     nav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        setIcon(false);
-      });
+      link.addEventListener('click', () => setOpen(false));
+    });
+    // Escape closes the open menu and returns focus to its button.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !nav.classList.contains('open')) return;
+      setOpen(false);
+      toggle.focus();
     });
   }
 
@@ -199,9 +202,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          navLinks.forEach((a) => a.classList.remove('active'));
           const link = linkFor(entry.target.id);
-          if (link) link.classList.add('active');
+          navLinks.forEach((a) => {
+            const current = a === link;
+            a.classList.toggle('active', current);
+            // Mirror the visual state for assistive technology.
+            if (current) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          });
         }
       });
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });

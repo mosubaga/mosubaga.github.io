@@ -14,9 +14,14 @@
   --yume-sky-deep: #7ab8f5;
   --yume-lemon: #fff3b0;
 
+  /* Text-safe inks: >= 4.5:1 on every pastel surface. The *-deep tones above
+     stay for decoration (dots, glows, bullets) only. */
+  --yume-pink-ink: #a8275d;
+  --yume-lavender-ink: #6b3fa0;
+
   /* Typography & Effects */
   --yume-text: #6b4c6e; /* Soft plum instead of harsh black */
-  --yume-text-muted: #937697;
+  --yume-text-muted: #70546f; /* 4.8:1 on the darkest gradient stop */
   --yume-border: #ffffff;
   --yume-glow: rgba(255, 183, 213, 0.65);
   --yume-lavender-glow: rgba(216, 180, 248, 0.75);
@@ -53,18 +58,18 @@ body {
 }
 
 a {
-  color: var(--yume-lavender-deep);
+  color: var(--yume-lavender-ink);
   text-decoration: none;
   font-weight: 700;
   transition: color 0.2s ease;
 }
 
 a:hover {
-  color: var(--yume-pink-deep);
+  color: var(--yume-pink-ink);
 }
 
 :focus-visible {
-  outline: 3px solid var(--yume-lavender);
+  outline: 3px solid var(--yume-lavender-ink);
   outline-offset: 3px;
 }
 
@@ -146,6 +151,13 @@ a:hover {
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.yume-nav-link[aria-current="page"] {
+  /* Shape cue as well as colour, so the current page survives forced colours */
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
 .yume-nav-link:hover,
 .yume-nav-link.is-active {
   background: linear-gradient(135deg, rgba(255, 183, 213, 0.45), rgba(216, 180, 248, 0.45));
@@ -202,7 +214,7 @@ a:hover {
   font-size: 1.8rem;
   font-weight: 700;
   line-height: 1.25;
-  background: linear-gradient(90deg, var(--yume-pink-deep), var(--yume-lavender-deep));
+  background: linear-gradient(90deg, var(--yume-pink-ink), var(--yume-lavender-ink));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -228,7 +240,7 @@ a:hover {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--yume-pink-deep);
+  color: var(--yume-pink-ink);
   margin-bottom: 0.35rem;
 }
 
@@ -374,10 +386,11 @@ a:hover {
   color: #b89cbc;
 }
 
-.yume-input:focus,
-.yume-select:focus,
-.yume-textarea:focus {
-  outline: none;
+.yume-input:focus-visible,
+.yume-select:focus-visible,
+.yume-textarea:focus-visible {
+  outline: 3px solid var(--yume-lavender-ink);
+  outline-offset: 2px;
   background: #ffffff;
   border-color: var(--yume-lavender-deep);
   box-shadow: 0 0 0 4px rgba(216, 180, 248, 0.35);
@@ -597,7 +610,7 @@ a:hover {
   border-radius: 50%;
   font-weight: 800;
   color: #ffffff;
-  background: linear-gradient(135deg, var(--yume-pink-deep), var(--yume-lavender-deep));
+  background: linear-gradient(135deg, var(--yume-pink-ink), var(--yume-lavender-ink));
   border: 2px solid #ffffff;
 }
 
@@ -666,5 +679,14 @@ a:hover {
   *::after {
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Gradient text uses a transparent fill; restore a real colour where
+   forced colours drop the background gradient. */
+@media (forced-colors: active) {
+  .yume-title {
+    background: none;
+    -webkit-text-fill-color: currentColor;
   }
 }

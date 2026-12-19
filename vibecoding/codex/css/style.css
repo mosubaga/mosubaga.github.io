@@ -140,7 +140,7 @@ input, select, textarea {
   border-radius: var(--radius-sm); padding: 0.65rem 0.9rem; margin-bottom: 1rem;
 }
 input::placeholder, textarea::placeholder { color: #a99fae; }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--lavender-deep); box-shadow: 0 0 0 4px var(--ice); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #705183; outline-offset: 2px; border-color: var(--lavender-deep); }
 input[type="checkbox"] { width: auto; accent-color: var(--lavender-deep); margin: 0 0.4rem 0 0; }
 
 /* ---------- Blockquote ---------- */
