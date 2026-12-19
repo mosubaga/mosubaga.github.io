@@ -5,6 +5,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const buttons = Array.from(document.querySelectorAll('#cli-buttons button'));
   const replayBtn = document.getElementById('replay-btn');
   const skipBtn = document.getElementById('skip-btn');
+  // Lines stream into an aria-live="off" log; this status announces start and finish only.
+  const statusEl = document.getElementById('sim-status');
+  let currentName = '';
+  const announce = (msg) => { if (statusEl) statusEl.textContent = msg; };
+  const announceDone = () => announce(`/${currentName} finished: ${currentLines.length} lines of output in the terminal log.`);
 
   if (!body || !buttons.length) return;
 
@@ -93,6 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const id = setTimeout(() => {
         renderLine(currentLines[i]);
         currentStep = i + 1;
+        if (currentStep === currentLines.length) announceDone();
       }, delay);
       activeTimeouts.push(id);
     }
@@ -104,6 +110,8 @@ document.addEventListener('DOMContentLoaded', () => {
     body.innerHTML = '';
     currentLines = script;
     currentStep = 0;
+    currentName = name;
+    announce(`Running /${name}…`);
     buttons.forEach((b) => b.classList.toggle('running', b.dataset.cmd === name));
     playFrom(0);
   }
@@ -114,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
     body.innerHTML = '';
     currentLines.forEach(renderLine);
     currentStep = currentLines.length;
+    announceDone();
   }
 
   buttons.forEach((btn) => {

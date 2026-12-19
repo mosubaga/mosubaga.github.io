@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TaskBloom — Building a To-Do App with Claude Code &amp; Codex</title>
 <meta name="description" content="A practical, start-to-finish case study: building a FastAPI + MySQL + Vite/React to-do app with Claude Code and Codex — prompts, context engineering, workflow loops, CI/CD testing, Skills, and MCP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&amp;family=Nunito:wght@400;600;700&amp;family=Zen+Maru+Gothic:wght@400;700&amp;display=swap">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -17,6 +20,7 @@
     <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
       <i class="fa-solid fa-bars" aria-hidden="true"></i>
     </button>
+    <nav class="site-nav" aria-label="Case study sections">
     <ul class="nav" id="site-nav">
       <li><a href="#overview">Overview</a></li>
       <li><a href="#context">Context Engineering</a></li>
@@ -27,6 +31,7 @@
       <li><a href="#mcp">MCP</a></li>
       <li><a href="#cc-features">Claude Code</a></li>
     </ul>
+    </nav>
   </div>
 </header>
 
@@ -100,7 +105,7 @@
       <li><i class="fa-solid fa-square-check" aria-hidden="true"></i>Use local MySQL for development and a separate disposable MySQL service for tests. Connect managed cloud MySQL at deployment time.</li>
     </ul>
 <div class="code-block">
-      <div class="code-block-head"><span>bootstrap prompt · run from the empty taskbloom folder</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>bootstrap prompt · run from the empty taskbloom folder</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="text">Scaffold TaskBloom with FastAPI, synchronous SQLAlchemy 2 + PyMySQL,
 Alembic, and Vite + React + TypeScript. Use Python 3.12 and Node 22.12+.
 Create the folder layout shown in this guide, including __init__.py files.
@@ -142,7 +147,7 @@ checks, and the next step; do not claim unrun commands passed.</pre>
     </div>
     <p style="margin-top:1.5rem;">After reviewing the generated files, install dependencies from the project root. The agent must generate the files before these commands can run. Commit lockfiles and the resolved Python requirements.</p>
 <div class="code-block">
-      <div class="code-block-head"><span>terminal · project root</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>terminal · project root</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="bash">python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r backend/requirements.txt
@@ -153,21 +158,21 @@ docker compose up -d --wait mysql</pre>
     </div>
     <p style="margin-top:1.5rem;">Use these local example values in the two separate files. The MySQL credentials here are disposable development values.</p>
 <div class="code-block">
-      <div class="code-block-head"><span>backend/.env.example</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>backend/.env.example</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="bash">DATABASE_URL=mysql+pymysql://taskbloom:taskbloom_dev@127.0.0.1:3306/taskbloom
 CORS_ORIGINS=http://localhost:5173</pre>
     </div><div class="code-block">
-      <div class="code-block-head"><span>frontend/.env.example</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>frontend/.env.example</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="bash">VITE_API_BASE_URL=http://localhost:8000</pre>
     </div>
     <p style="margin-top:1.5rem;">After the schema prompt in section 02 creates the initial migration, run these in separate terminals with the virtual environment active. Open <code class="inline-code">http://localhost:8000/docs</code> and <code class="inline-code">http://localhost:5173</code>. A health response and an empty task list are the first checkpoint.</p>
 <div class="code-block">
-      <div class="code-block-head"><span>terminal 1 · project root</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>terminal 1 · project root</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="bash">cd backend
 python -m alembic upgrade head
 python -m uvicorn app.main:app --reload</pre>
     </div><div class="code-block">
-      <div class="code-block-head"><span>terminal 2 · project root</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>terminal 2 · project root</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="bash">npm run dev --prefix frontend -- --port 5173 --strictPort</pre>
     </div>
     <div class="section-head" style="margin-top:3rem;">
@@ -229,7 +234,7 @@ python -m uvicorn app.main:app --reload</pre>
     </p>
 
     <div class="code-block">
-      <div class="code-block-head"><span><i class="fa-regular fa-file-lines" aria-hidden="true"></i> CLAUDE.md</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span><i class="fa-regular fa-file-lines" aria-hidden="true"></i> CLAUDE.md</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="markdown"># TaskBloom
 
 FastAPI backend (`backend/`) + Vite/React frontend (`frontend/`), MySQL in the cloud.
@@ -340,15 +345,15 @@ and a 404 for an unknown id."</p>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Prompt examples by phase">
-      <button class="tab-btn active" data-tab="t-schema" id="tab-t-schema" type="button" role="tab" aria-controls="t-schema" aria-selected="true" tabindex="0">DB schema</button>
-      <button class="tab-btn" data-tab="t-endpoint" id="tab-t-endpoint" type="button" role="tab" aria-controls="t-endpoint" aria-selected="false" tabindex="-1">API endpoint</button>
-      <button class="tab-btn" data-tab="t-component" id="tab-t-component" type="button" role="tab" aria-controls="t-component" aria-selected="false" tabindex="-1">React component</button>
-      <button class="tab-btn" data-tab="t-fix" id="tab-t-fix" type="button" role="tab" aria-controls="t-fix" aria-selected="false" tabindex="-1">Fixing a failure</button>
+      <button class="tab-btn active" data-tab="t-schema" id="tab-t-schema" type="button" role="tab" aria-selected="true" tabindex="0">DB schema</button>
+      <button class="tab-btn" data-tab="t-endpoint" id="tab-t-endpoint" type="button" role="tab" aria-selected="false" tabindex="-1">API endpoint</button>
+      <button class="tab-btn" data-tab="t-component" id="tab-t-component" type="button" role="tab" aria-selected="false" tabindex="-1">React component</button>
+      <button class="tab-btn" data-tab="t-fix" id="tab-t-fix" type="button" role="tab" aria-selected="false" tabindex="-1">Fixing a failure</button>
     </div>
 
     <div class="tab-panel active" id="t-schema" role="tabpanel" aria-labelledby="tab-t-schema" tabindex="0">
       <div class="code-block">
-        <div class="code-block-head"><span>prompt</span><button class="copy-btn" data-copy>Copy</button></div>
+        <div class="code-block-head"><span>prompt</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
         <pre data-lang="text">Create an Alembic migration in backend/migrations/ that adds a
 `tasks` table: id (PK, auto-increment), title (varchar(255), not null),
 is_done (boolean, default false), created_at (datetime, default now).
@@ -357,9 +362,9 @@ From backend/, run `python -m alembic upgrade head` against local MySQL and
 paste the resulting `DESCRIBE tasks;` output so I can confirm the shape.</pre>
       </div>
     </div>
-    <div class="tab-panel" id="t-endpoint" role="tabpanel" aria-labelledby="tab-t-endpoint" tabindex="0" hidden>
+    <div class="tab-panel" id="t-endpoint" role="tabpanel" aria-labelledby="tab-t-endpoint" tabindex="0" hidden="until-found">
       <div class="code-block">
-        <div class="code-block-head"><span>prompt</span><button class="copy-btn" data-copy>Copy</button></div>
+        <div class="code-block-head"><span>prompt</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
         <pre data-lang="text">Add POST /tasks to backend/app/routers/tasks.py. Request body is
 {title: string}. Create a row with is_done=false, return the created
 Task (id, title, is_done, created_at) as JSON, status 201. Validate
@@ -370,9 +375,9 @@ Add pytest cases for 201, persistence, empty/whitespace-only titles,
 and a 256-character title (422). Use the isolated client fixture.</pre>
       </div>
     </div>
-    <div class="tab-panel" id="t-component" role="tabpanel" aria-labelledby="tab-t-component" tabindex="0" hidden>
+    <div class="tab-panel" id="t-component" role="tabpanel" aria-labelledby="tab-t-component" tabindex="0" hidden="until-found">
       <div class="code-block">
-        <div class="code-block-head"><span>prompt</span><button class="copy-btn" data-copy>Copy</button></div>
+        <div class="code-block-head"><span>prompt</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
         <pre data-lang="text">In frontend/src/components/, add TaskForm.tsx: a controlled text
 input and submit button that calls api.createTask(title) from
 src/api/client.ts, clears the input on success, and calls the
@@ -385,9 +390,9 @@ without clearing the title. Test success, duplicate-click prevention,
 and a rejected API call.</pre>
       </div>
     </div>
-    <div class="tab-panel" id="t-fix" role="tabpanel" aria-labelledby="tab-t-fix" tabindex="0" hidden>
+    <div class="tab-panel" id="t-fix" role="tabpanel" aria-labelledby="tab-t-fix" tabindex="0" hidden="until-found">
       <div class="code-block">
-        <div class="code-block-head"><span>prompt</span><button class="copy-btn" data-copy>Copy</button></div>
+        <div class="code-block-head"><span>prompt</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
         <pre data-lang="text">`pytest tests/test_tasks.py::test_create_task` is failing with the
 traceback below. Don't change the test — it reflects the intended
 contract. Find the cause in routers/tasks.py or models.py and fix it.
@@ -426,7 +431,7 @@ Re-run the test file after the fix and show me the result.
       <div class="accordion-body">
         <p>Before adding completion, run the schema, POST /tasks, and TaskForm prompts from section 02, in that order. Then connect them with this prompt:</p>
 <div class="code-block">
-      <div class="code-block-head"><span>integration prompt</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>integration prompt</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="text">Wire TaskForm to App's task state: prepend the returned Task in onCreated.
 On mount, load existing tasks with api.listTasks(). Render loading, empty,
 and error states. The typed API client must check response.ok, expose
@@ -477,7 +482,7 @@ with the TestClient default, this bug would instead raise in the test.</span>
     </div>
 
 <div class="code-block">
-      <div class="code-block-head"><span>independent review prompt · after the backend checkpoint</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>independent review prompt · after the backend checkpoint</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="text">Use a separate review agent if this session supports sub-agents; otherwise
 run this in a second CLI session on the same checkout. Review only the
 current diff; do not edit files. Check PATCH /tasks/{id}/complete for 404
@@ -509,14 +514,14 @@ Wait for the review result before merging. Keep concurrent reviewers read-only.<
     </div>
 
     <div class="tabs" role="tablist" aria-label="Testing examples">
-      <button class="tab-btn active" data-tab="t-pytest" id="tab-t-pytest" type="button" role="tab" aria-controls="t-pytest" aria-selected="true" tabindex="0">Backend · pytest</button>
-      <button class="tab-btn" data-tab="t-vitest" id="tab-t-vitest" type="button" role="tab" aria-controls="t-vitest" aria-selected="false" tabindex="-1">Frontend · Vitest</button>
-      <button class="tab-btn" data-tab="t-ci" id="tab-t-ci" type="button" role="tab" aria-controls="t-ci" aria-selected="false" tabindex="-1">GitHub Actions</button>
+      <button class="tab-btn active" data-tab="t-pytest" id="tab-t-pytest" type="button" role="tab" aria-selected="true" tabindex="0">Backend · pytest</button>
+      <button class="tab-btn" data-tab="t-vitest" id="tab-t-vitest" type="button" role="tab" aria-selected="false" tabindex="-1">Frontend · Vitest</button>
+      <button class="tab-btn" data-tab="t-ci" id="tab-t-ci" type="button" role="tab" aria-selected="false" tabindex="-1">GitHub Actions</button>
     </div>
 
     <div class="tab-panel active" id="t-pytest" role="tabpanel" aria-labelledby="tab-t-pytest" tabindex="0">
       <div class="code-block">
-        <div class="code-block-head"><span>backend/tests/test_tasks.py</span><button class="copy-btn" data-copy>Copy</button></div>
+        <div class="code-block-head"><span>backend/tests/test_tasks.py</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
         <pre data-lang="python">def test_create_task(client):
     resp = client.post("/tasks", json={"title": "Water the plants"})
     assert resp.status_code == 201
@@ -535,9 +540,9 @@ def test_complete_unknown_id(client):
       </p>
     </div>
 
-    <div class="tab-panel" id="t-vitest" role="tabpanel" aria-labelledby="tab-t-vitest" tabindex="0" hidden>
+    <div class="tab-panel" id="t-vitest" role="tabpanel" aria-labelledby="tab-t-vitest" tabindex="0" hidden="until-found">
       <div class="code-block">
-        <div class="code-block-head"><span>frontend/tests/TaskForm.test.tsx</span><button class="copy-btn" data-copy>Copy</button></div>
+        <div class="code-block-head"><span>frontend/tests/TaskForm.test.tsx</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
         <pre data-lang="js">// Vitest must use environment: "jsdom". Run from frontend/.
 import { afterEach, expect, test, vi } from "vitest";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
@@ -573,9 +578,9 @@ test("submits a new task title", async () =&gt; {
       </div>
     </div>
 
-    <div class="tab-panel" id="t-ci" role="tabpanel" aria-labelledby="tab-t-ci" tabindex="0" hidden>
+    <div class="tab-panel" id="t-ci" role="tabpanel" aria-labelledby="tab-t-ci" tabindex="0" hidden="until-found">
       <div class="code-block">
-        <div class="code-block-head"><span>.github/workflows/ci.yml</span><button class="copy-btn" data-copy>Copy</button></div>
+        <div class="code-block-head"><span>.github/workflows/ci.yml</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
         <pre data-lang="yaml">name: CI
 on: [pull_request, workflow_dispatch]
 permissions:
@@ -659,14 +664,14 @@ jobs:
     </div>
 
     <div class="tabs" role="tablist" aria-label="Skill examples">
-      <button class="tab-btn active" data-tab="s-endpoint" id="tab-s-endpoint" type="button" role="tab" aria-controls="s-endpoint" aria-selected="true" tabindex="0">fastapi-endpoint</button>
-      <button class="tab-btn" data-tab="s-component" id="tab-s-component" type="button" role="tab" aria-controls="s-component" aria-selected="false" tabindex="-1">react-component</button>
-      <button class="tab-btn" data-tab="s-migration" id="tab-s-migration" type="button" role="tab" aria-controls="s-migration" aria-selected="false" tabindex="-1">migration-review</button>
+      <button class="tab-btn active" data-tab="s-endpoint" id="tab-s-endpoint" type="button" role="tab" aria-selected="true" tabindex="0">fastapi-endpoint</button>
+      <button class="tab-btn" data-tab="s-component" id="tab-s-component" type="button" role="tab" aria-selected="false" tabindex="-1">react-component</button>
+      <button class="tab-btn" data-tab="s-migration" id="tab-s-migration" type="button" role="tab" aria-selected="false" tabindex="-1">migration-review</button>
     </div>
 
     <div class="tab-panel active" id="s-endpoint" role="tabpanel" aria-labelledby="tab-s-endpoint" tabindex="0">
       <div class="code-block">
-        <div class="code-block-head"><span>.claude/skills/fastapi-endpoint/SKILL.md</span><button class="copy-btn" data-copy>Copy</button></div>
+        <div class="code-block-head"><span>.claude/skills/fastapi-endpoint/SKILL.md</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
         <pre data-lang="markdown">---
 name: fastapi-endpoint
 description: Add a new REST endpoint to the TaskBloom FastAPI backend,
@@ -684,9 +689,9 @@ description: Add a new REST endpoint to the TaskBloom FastAPI backend,
    stale, say so explicitly rather than editing it silently.</pre>
       </div>
     </div>
-    <div class="tab-panel" id="s-component" role="tabpanel" aria-labelledby="tab-s-component" tabindex="0" hidden>
+    <div class="tab-panel" id="s-component" role="tabpanel" aria-labelledby="tab-s-component" tabindex="0" hidden="until-found">
       <div class="code-block">
-        <div class="code-block-head"><span>.claude/skills/react-component/SKILL.md</span><button class="copy-btn" data-copy>Copy</button></div>
+        <div class="code-block-head"><span>.claude/skills/react-component/SKILL.md</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
         <pre data-lang="markdown">---
 name: react-component
 description: Add a new presentational component under
@@ -704,9 +709,9 @@ description: Add a new presentational component under
    and report the result.</pre>
       </div>
     </div>
-    <div class="tab-panel" id="s-migration" role="tabpanel" aria-labelledby="tab-s-migration" tabindex="0" hidden>
+    <div class="tab-panel" id="s-migration" role="tabpanel" aria-labelledby="tab-s-migration" tabindex="0" hidden="until-found">
       <div class="code-block">
-        <div class="code-block-head"><span>.claude/skills/migration-review/SKILL.md</span><button class="copy-btn" data-copy>Copy</button></div>
+        <div class="code-block-head"><span>.claude/skills/migration-review/SKILL.md</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
         <pre data-lang="markdown">---
 name: migration-review
 description: Review a new Alembic migration for TaskBloom before it
@@ -726,7 +731,7 @@ description: Review a new Alembic migration for TaskBloom before it
     </div>
 
 <div class="code-block">
-      <div class="code-block-head"><span>invoke a Skill · inside your agent session</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>invoke a Skill · inside your agent session</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="text"># Claude Code (after saving .claude/skills/fastapi-endpoint/SKILL.md)
 /fastapi-endpoint Add PATCH /tasks/{id}/complete with success and 404 tests.
 
@@ -792,7 +797,7 @@ $fastapi-endpoint Add PATCH /tasks/{id}/complete with success and 404 tests.</pr
     </div>
 
 <div class="code-block">
-      <div class="code-block-head"><span>connect Context7 · terminal at the project root</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>connect Context7 · terminal at the project root</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="bash"># Claude Code: local stdio process launched by the client
 claude mcp add --transport stdio context7 -- npx -y @upstash/context7-mcp
 claude mcp list
@@ -808,7 +813,7 @@ codex mcp list</pre>
       <p class="eyebrow">Match the connection to the task</p>
       <h2>Don't connect everything — connect what today's task needs</h2>
     </div>
-    <div class="table-wrap" style="overflow-x:auto;">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Don&#39;t connect everything — connect what today&#39;s task needs">
       <table class="table">
         <thead><tr><th>Context you need</th><th>MCP to reach for</th><th>On TaskBloom</th></tr></thead>
         <tbody>
@@ -845,7 +850,7 @@ codex mcp list</pre>
       </p>
     </div>
 
-    <div class="table-wrap" style="overflow-x:auto;">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Turn the brief&#39;s rules into settings the tool enforces">
       <table class="table">
         <thead><tr><th>Feature</th><th>Reach for it when</th><th>On TaskBloom</th></tr></thead>
         <tbody>
@@ -860,17 +865,17 @@ codex mcp list</pre>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Claude Code feature examples" style="margin-top:2.5rem;">
-      <button class="tab-btn active" data-tab="c-plan" id="tab-c-plan" type="button" role="tab" aria-controls="c-plan" aria-selected="true" tabindex="0">Plan mode</button>
-      <button class="tab-btn" data-tab="c-perms" id="tab-c-perms" type="button" role="tab" aria-controls="c-perms" aria-selected="false" tabindex="-1">Permissions</button>
-      <button class="tab-btn" data-tab="c-hooks" id="tab-c-hooks" type="button" role="tab" aria-controls="c-hooks" aria-selected="false" tabindex="-1">Hooks</button>
-      <button class="tab-btn" data-tab="c-rewind" id="tab-c-rewind" type="button" role="tab" aria-controls="c-rewind" aria-selected="false" tabindex="-1">Checkpoints</button>
-      <button class="tab-btn" data-tab="c-agent" id="tab-c-agent" type="button" role="tab" aria-controls="c-agent" aria-selected="false" tabindex="-1">Review sub-agent</button>
-      <button class="tab-btn" data-tab="c-ci" id="tab-c-ci" type="button" role="tab" aria-controls="c-ci" aria-selected="false" tabindex="-1">Headless &amp; CI</button>
+      <button class="tab-btn active" data-tab="c-plan" id="tab-c-plan" type="button" role="tab" aria-selected="true" tabindex="0">Plan mode</button>
+      <button class="tab-btn" data-tab="c-perms" id="tab-c-perms" type="button" role="tab" aria-selected="false" tabindex="-1">Permissions</button>
+      <button class="tab-btn" data-tab="c-hooks" id="tab-c-hooks" type="button" role="tab" aria-selected="false" tabindex="-1">Hooks</button>
+      <button class="tab-btn" data-tab="c-rewind" id="tab-c-rewind" type="button" role="tab" aria-selected="false" tabindex="-1">Checkpoints</button>
+      <button class="tab-btn" data-tab="c-agent" id="tab-c-agent" type="button" role="tab" aria-selected="false" tabindex="-1">Review sub-agent</button>
+      <button class="tab-btn" data-tab="c-ci" id="tab-c-ci" type="button" role="tab" aria-selected="false" tabindex="-1">Headless &amp; CI</button>
     </div>
 
     <div class="tab-panel active" id="c-plan" role="tabpanel" aria-labelledby="tab-c-plan" tabindex="0">
       <div class="code-block">
-      <div class="code-block-head"><span>claude code · project root</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>claude code · project root</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="bash"># Start the whole session in plan mode (or press Shift+Tab to cycle to it)
 claude --permission-mode plan
 
@@ -883,9 +888,9 @@ pytest and Vitest cases you would add. Do not edit anything yet.</pre>
       <p style="margin-top:1.5rem;">In plan mode Claude reads files and runs read-only commands to explore, then writes a plan. It doesn't edit your source until you approve. When the plan is ready you can approve it with auto mode, approve and review each edit yourself, or keep planning. Press <code class="inline-code">Ctrl+G</code> to edit the plan in your editor before approving.</p>
       <p>Use it for any TaskBloom change that touches the schema. A wrong guess about a column is cheap to fix in a plan and expensive to fix after a migration has run.</p>
     </div>
-    <div class="tab-panel" id="c-perms" role="tabpanel" aria-labelledby="tab-c-perms" tabindex="0" hidden>
+    <div class="tab-panel" id="c-perms" role="tabpanel" aria-labelledby="tab-c-perms" tabindex="0" hidden="until-found">
       <div class="code-block">
-      <div class="code-block-head"><span>.claude/settings.json · commit this file</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>.claude/settings.json · commit this file</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="js">{
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
@@ -910,9 +915,9 @@ pytest and Vitest cases you would add. Do not edit anything yet.</pre>
       <p style="margin-top:1.5rem;">Claude Code checks deny rules first, then ask, then allow. Here routine checks run without a prompt, migrations and pushes always ask, and downgrades and <code class="inline-code">.env</code> reads are refused. A <code class="inline-code">Read</code> deny rule also blocks editing or creating that file. <code class="inline-code">.env.example</code> is unaffected because its name differs.</p>
       <p>Commit the file so everyone working on TaskBloom gets the same rules. Personal exceptions go in <code class="inline-code">.claude/settings.local.json</code>, which stays out of git. Each person must accept the workspace trust prompt before the project's allow rules apply. Deny and ask rules apply right away. Run <code class="inline-code">/permissions</code> to see every rule and which file it came from.</p>
     </div>
-    <div class="tab-panel" id="c-hooks" role="tabpanel" aria-labelledby="tab-c-hooks" tabindex="0" hidden>
+    <div class="tab-panel" id="c-hooks" role="tabpanel" aria-labelledby="tab-c-hooks" tabindex="0" hidden="until-found">
       <div class="code-block">
-      <div class="code-block-head"><span>.claude/settings.json · hooks</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>.claude/settings.json · hooks</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="js">{
   "hooks": {
     "PostToolUse": [
@@ -929,7 +934,7 @@ pytest and Vitest cases you would add. Do not edit anything yet.</pre>
   }
 }</pre>
     </div><div class="code-block">
-      <div class="code-block-head"><span>.claude/hooks/ruff-check.sh · chmod +x</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>.claude/hooks/ruff-check.sh · chmod +x</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="bash">#!/bin/bash
 # Lint each Python file Claude edits. Exit 2 sends Ruff's output back
 # to Claude as feedback so it fixes the problem in the same turn.
@@ -948,9 +953,9 @@ exit 0</pre>
       <p style="margin-top:1.5rem;">A <code class="inline-code">PostToolUse</code> hook runs after every successful edit. It can't undo the edit, but exit code 2 feeds the error back to Claude, which then fixes it. That makes "lint before you finish" automatic instead of a reminder in CLAUDE.md. The script needs <code class="inline-code">jq</code>, and Claude Code should be launched with the project's virtual environment active so <code class="inline-code">python -m ruff</code> resolves.</p>
       <p>Keep slow checks such as the full pytest suite out of per-edit hooks; leave them to the Skill or to CI. To block an action outright, prefer a permission deny rule. A <code class="inline-code">PreToolUse</code> hook can block too, but the docs recommend the permission system for hard allow and deny rules.</p>
     </div>
-    <div class="tab-panel" id="c-rewind" role="tabpanel" aria-labelledby="tab-c-rewind" tabindex="0" hidden>
+    <div class="tab-panel" id="c-rewind" role="tabpanel" aria-labelledby="tab-c-rewind" tabindex="0" hidden="until-found">
       <div class="code-block">
-      <div class="code-block-head"><span>claude code · inside a session</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>claude code · inside a session</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="text"># Inside the session: press Esc twice on an empty prompt, or run
 /rewind
 
@@ -963,9 +968,9 @@ exit 0</pre>
         <strong>What rewind does not undo on TaskBloom.</strong> Files created only by shell commands aren't tracked, and that includes a migration generated with <code class="inline-code">alembic revision</code>. Rewind also doesn't touch the database, so a migration that already ran stays applied. Edits made by a sub-agent are usually not restored either. Downgrade or reset the disposable database yourself, and keep committing at each green state as section 03 describes.
       </div>
     </div>
-    <div class="tab-panel" id="c-agent" role="tabpanel" aria-labelledby="tab-c-agent" tabindex="0" hidden>
+    <div class="tab-panel" id="c-agent" role="tabpanel" aria-labelledby="tab-c-agent" tabindex="0" hidden="until-found">
       <div class="code-block">
-      <div class="code-block-head"><span>.claude/agents/diff-reviewer.md</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>.claude/agents/diff-reviewer.md</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="markdown">---
 name: diff-reviewer
 description: Read-only reviewer for TaskBloom diffs. Use after a backend
@@ -985,7 +990,7 @@ Only run read-only commands such as `git diff`, `git log` and
 5. Report findings with file:line references and reproduction steps.
    Say "no findings" if there are none.</pre>
     </div><div class="code-block">
-      <div class="code-block-head"><span>claude code · invoke the reviewer</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>claude code · invoke the reviewer</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="text"># Mention the agent by name
 @agent-diff-reviewer review the PATCH /tasks/{id}/complete change
 
@@ -994,14 +999,14 @@ Use the diff-reviewer subagent to check the backend half before I commit.</pre>
     </div>
       <p style="margin-top:1.5rem;">This saves section 03's independent review prompt as a reusable reviewer. A sub-agent starts with a fresh context window, so it doesn't share the main session's assumptions about the change. It receives your CLAUDE.md, and only its summary comes back to the main conversation. The <code class="inline-code">tools</code> list leaves out Write and Edit. Bash can still change files, so the prompt limits it to read-only commands and your settings' deny rules still apply. Run <code class="inline-code">/agents</code> to list and edit your sub-agents.</p>
     </div>
-    <div class="tab-panel" id="c-ci" role="tabpanel" aria-labelledby="tab-c-ci" tabindex="0" hidden>
+    <div class="tab-panel" id="c-ci" role="tabpanel" aria-labelledby="tab-c-ci" tabindex="0" hidden="until-found">
       <div class="code-block">
-      <div class="code-block-head"><span>terminal · project root</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>terminal · project root</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="bash"># From the project root: run the migration-review Skill without a session
 claude -p "/migration-review Review migrations changed since main." \
   --allowedTools "Read,Grep,Glob,Bash(git diff *),Bash(git log *)"</pre>
     </div><div class="code-block">
-      <div class="code-block-head"><span>.github/workflows/migration-review.yml</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>.github/workflows/migration-review.yml</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="yaml">name: Migration review
 on:
   pull_request:
@@ -1063,7 +1068,7 @@ jobs:
       <summary>Prompt for a provider-specific deployment plan</summary>
       <div class="accordion-body">
 <div class="code-block">
-      <div class="code-block-head"><span>deployment prompt · replace the bracketed values</span><button class="copy-btn" data-copy>Copy</button></div>
+      <div class="code-block-head"><span>deployment prompt · replace the bracketed values</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
       <pre data-lang="text">Prepare deployment configuration for [Python host], [static host], and
 [managed MySQL provider]. Read their current official documentation.
 List required environment variables, build/start/release commands, TLS
@@ -1082,7 +1087,7 @@ to the environment I explicitly authorize; report unavailable checks.</pre>
       <p class="eyebrow">When a checkpoint fails</p>
       <h2>Debug the boundary that failed</h2>
     </div>
-    <div class="table-wrap" style="overflow-x:auto;">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Debug the boundary that failed">
       <table class="table">
         <thead><tr><th>Symptom</th><th>Check first</th><th>Next action</th></tr></thead>
         <tbody>

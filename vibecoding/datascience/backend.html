@@ -5,10 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Python Backend — DataPanda Guide</title>
 <meta name="description" content="How to prompt Claude Code and Codex to build a Python FastAPI backend that runs simple statistical analyses, plus an optional Postgres layer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&amp;display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<nav class="yume-navbar">
+<a class="skip-link" href="#top">Skip to content</a>
+<header>
+<nav class="yume-navbar" aria-label="Guide pages">
   <a class="yume-brand" href="index.html"><span class="yume-brand-dot"></span>DataPanda Guide</a>
   <div class="yume-nav-links">
     <a class="yume-nav-link" href="index.html">Overview</a>
@@ -19,6 +24,7 @@
     <a class="yume-nav-link" href="usage.html">Using the App</a>
   </div>
 </nav>
+</header>
 
 <main id="top">
   <section class="yume-hero">
@@ -52,7 +58,7 @@ Add a README with how to run it locally.</pre>
       <p class="yume-eyebrow">The four analyses</p>
       <h2 class="yume-title">What each endpoint does, in plain language</h2>
     </div>
-    <div class="yume-table-wrap">
+    <div class="yume-table-wrap" tabindex="0" role="region" aria-label="What each endpoint does">
       <table class="yume-table">
         <thead>
           <tr><th>Endpoint</th><th>Plain-language meaning</th><th>Library</th></tr>
@@ -98,7 +104,7 @@ shape consistent: { "summary": str, "data": {...} }.</pre>
       <h2 class="yume-title">Only if you want to save things between visits</h2>
       <p class="yume-subtitle">A stats app doesn't need a database to work — the first version can analyze a file and forget it. Add Postgres only once you want to keep uploaded datasets or past results around.</p>
     </div>
-    <div class="yume-table-wrap">
+    <div class="yume-table-wrap" tabindex="0" role="region" aria-label="Optional database tables">
       <table class="yume-table">
         <thead>
           <tr><th>Table</th><th>Holds</th></tr>
