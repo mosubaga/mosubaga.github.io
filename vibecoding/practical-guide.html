@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical AI Coding — Tips and Pitfalls for Claude Code and Codex</title>
+<meta name="description" content="Practical prompting patterns, safety checks, debugging, context management, and review workflows for Claude Code and Codex.">
+<link rel="stylesheet" href="claudecode/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main">
+  <section class="page-hero bg-dreamy" id="top">
+    <div class="container">
+      <h1>Build with confidence</h1>
+      <p>Practical tips and pitfalls for Claude Code and Codex, from the first prompt to a reviewed release.</p>
+      <div class="tag-row">
+        <a class="btn btn-white" href="claudecode/index.html">Claude Code guide</a>
+        <a class="btn btn-white" href="codex/index.html">Codex guide</a>
+        <a class="btn btn-white" href="casestudy/index.html">TaskBloom case study</a>
+        <a class="btn btn-white" href="datascience/index.html">DataPanda case study</a>
+      </div>
+    </div>
+  </section>
+  <div class="section container">
+    <nav class="card lavender" aria-label="On this page">
+      <h2>Jump to a topic</h2>
+      <ul>
+        <li><a href="#prepare">Set up a safe working session</a></li>
+        <li><a href="#prompts">Write prompts that have a finish line</a></li>
+        <li><a href="#context">Manage context and usage</a></li>
+        <li><a href="#debug">Troubleshoot without guessing</a></li>
+        <li><a href="#verify">Verify behavior, not just code</a></li>
+        <li><a href="#security">Protect secrets and production data</a></li>
+        <li><a href="#handoff">Use Claude Code and Codex together</a></li>
+        <li><a href="#checklist">Before you merge: checklist</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <section class="section bg-ice" id="prepare">
+    <div class="container">
+      <div class="section-head align-left">
+        <h2>Set up a safe working session</h2>
+        <p>An agent can edit a lot of files quickly. Make every change easy to inspect and recover from.</p>
+      </div>
+      <div class="grid">
+        <article class="card lavender">
+          <h3>Establish a baseline</h3>
+          <p>Check the branch, working tree and existing tests before asking for changes. Save your own work in a commit or separate branch before the agent edits it. If the baseline already fails, record what fails.</p>
+          <div class="code-panel"><pre><code>git status --short
+git branch --show-current
+git diff
+git diff --cached
+git switch -c feature/task-filter</code></pre></div>
+          <p><small>Switch branches only after reviewing existing changes. A new branch does not discard an uncommitted working tree.</small></p>
+        </article>
+        <article class="card pink">
+          <h3>Understand permission boundaries</h3>
+          <p>For a new codebase, start with exploration rather than unrestricted edits. Ask for a plan before making architectural or schema changes.</p>
+          <p>In Claude Code, use plan mode for exploration and review permission rules. In Codex CLI, inspect <code>/permissions</code> and prefer a workspace-scoped sandbox over full access.</p>
+          <p>Keep approvals narrow. A prompt saying “do not delete files” is not a security boundary.</p>
+        </article>
+        <article class="card ice">
+          <h3>Keep a recovery point</h3>
+          <p>Claude Code's <code>/rewind</code> can restore tracked edits through its checkpoint mechanism, but do not rely on it for shell-created changes or external side effects.</p>
+          <p>For either agent, inspect <code>git diff</code>, <code>git diff --cached</code> and untracked files before restoring anything. Revert only the intended change. Git cannot roll back a database write or an email.</p>
+        </article>
+      </div>
+      <p class="muted">References: <a href="https://code.claude.com/docs/en/permissions">Claude Code permissions</a> · <a href="https://code.claude.com/docs/en/checkpointing">Checkpointing</a> · <a href="https://learn.chatgpt.com/docs/sandboxing">Codex sandbox</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="prompts">
+    <div class="container">
+      <div class="section-head align-left"><h2>Write prompts that have a finish line</h2>
+        <p>Describe the result, relevant evidence, boundaries and acceptance criteria. Avoid prescribing implementation details unless they matter.</p>
+      </div>
+      <div class="grid">
+        <article class="card pink"><h3>Too vague</h3><p>“Make the task list better and fix all bugs.”</p><p>The agent must invent the meaning of better, the scope and how to evaluate success. This invites unrelated redesigns.</p></article>
+        <article class="card ice"><h3>Specific and testable</h3><p>“Add a completed-task filter. Keep the existing API and styling. Verify that All, Active and Completed display the correct tasks, including an empty list.”</p><p>The agent can now choose an implementation and demonstrate whether it works.</p></article>
+      </div>
+      <h3 style="margin-top:2rem">A reusable feature prompt</h3>
+      <div class="code-panel"><div class="code-panel-head"><span class="code-panel-name">Example prompt — adapt to your project</span></div><pre><code>Goal: Add a task filter to the current task list.
+Context: Inspect related components and existing tests.
+Constraints: Preserve the API, existing styling and other behavior.
+Do not add dependencies without explaining why.
+Acceptance criteria:
+- All, Active and Completed show the correct tasks.
+- Empty results have a clear message.
+- Keyboard users can select a filter.
+Verification: Run relevant tests and the build.
+Report: Summarize changed files, exact checks and remaining risks.
+If the change requires a new public API, stop and explain first.</code></pre></div>
+      <h3 style="margin-top:2rem">Choose the right size of task</h3>
+      <ul>
+        <li><strong>Small change:</strong> ask for a direct fix and targeted verification. Planning every typo wastes time.</li>
+        <li><strong>Unfamiliar system:</strong> request a read-only explanation with file references and a minimal plan.</li>
+        <li><strong>Large feature:</strong> agree on interfaces first, then implement a complete but small user journey. Verify it before adding another.</li>
+        <li><strong>Ambiguous requirement:</strong> ask the agent to list assumptions and ask only questions that materially change the design.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-ice" id="context">
+    <div class="container">
+      <div class="section-head align-left"><h2>Manage context and usage</h2><p>More context is not always better. Supply information at the point it becomes relevant.</p></div>
+      <div class="grid">
+        <article class="card lavender"><h3>Durable instructions</h3><p>Put project conventions, safe local test commands and architecture pointers in <code>CLAUDE.md</code> for Claude Code and <code>AGENTS.md</code> for Codex. Avoid copying a whole manual into these files.</p></article>
+        <article class="card pink"><h3>Reusable procedures</h3><p>Put repeatable review or release routines into focused <code>SKILL.md</code> files. Put mechanically enforceable requirements in linters, tests, hooks or CI checks.</p></article>
+        <article class="card ice"><h3>Current task</h3><p>Use your prompt or a short issue document for the desired behavior, examples, constraints and current failure. Keep temporary details out of permanent project rules.</p></article>
+      </div>
+      <h3 style="margin-top:2rem">When the conversation grows long</h3>
+      <p>If an agent starts repeating work, forgetting constraints or losing its original objective, interrupt and reset the task. Use <code>/compact</code> when you need to retain a summary of the session, or start a fresh session for unrelated work. Recheck important details after compaction: a summary can omit them.</p>
+      <div class="code-panel"><div class="code-panel-head"><span class="code-panel-name">Handoff prompt</span></div><pre><code>Summarize the verified state for a fresh session:
+- Goal and acceptance criteria
+- Current branch and relevant files
+- Decisions and reasons
+- Tests run, exact results and known failures
+- Unfinished work and the next smallest step
+Do not include passwords, tokens or unrelated logs.</code></pre></div>
+      <p style="margin-top:1rem">For routine edits, select an appropriate smaller model or effort when available; reserve larger effort for difficult reasoning. Avoid many simultaneous sessions when they do not save meaningful time. Check usage in your actual product rather than assuming token costs or fixed limits.</p>
+      <p class="muted">References: <a href="https://code.claude.com/docs/en/features-overview">Claude Code extensions</a> · <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">AGENTS.md</a> · <a href="https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra">Keeping prompts and skills focused</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="debug">
+    <div class="container">
+      <div class="section-head align-left"><h2>Troubleshoot without guessing</h2><p>When an agent keeps making unsuccessful fixes, change the information it has, not just the wording of “try again.”</p></div>
+      <div class="grid">
+        <article class="card lavender"><h3>Reproduce before fixing</h3><p>Supply OS, browser or runtime version, steps, expected and actual behavior, and a sanitized error. Ask for a minimal reproduction; identify the first failing boundary.</p></article>
+        <article class="card pink"><h3>Stop the patch spiral</h3><p>If attempts fail repeatedly, compare the current diff to the baseline and narrow the failure. Ask the agent to distinguish proven facts from hypotheses. Do not accept another broad rewrite without evidence.</p></article>
+        <article class="card ice"><h3>Check library versions</h3><p>Inspect the manifest, lockfile and installed version. Verify APIs against documentation for that version; do not install or upgrade a package merely to make a hallucinated API compile.</p></article>
+      </div>
+      <h3 style="margin-top:2rem">Debugging example: a menu that occasionally does nothing</h3>
+      <div class="code-panel"><div class="code-panel-head"><span class="code-panel-name">Evidence-first bug report</span></div><pre><code>On Windows 11 and Chrome, clicking Change Status sometimes
+does not open the expected dialog. macOS works.
+
+First reproduce using the supplied environment details.
+Inspect the event path, focus, overlay and console/network.
+State which observations support each hypothesis.
+Do not change framework versions or selectors at random.
+
+Add a regression test where feasible.
+If the failure only occurs on Windows, say so; do not claim
+a passing macOS test proves the bug is fixed.</code></pre></div>
+      <p style="margin-top:1rem">For intermittent issues, collect traces from both a passing and a failing run. Compare them rather than hiding failures by increasing retries or adding arbitrary delays.</p>
+    </div>
+  </section>
+
+  <section class="section bg-ice" id="verify">
+    <div class="container">
+      <div class="section-head align-left"><h2>Verify behavior, not just code</h2><p>A confident agent response is not evidence. A passing test is evidence only for the behavior that test actually checks.</p></div>
+      <div class="grid">
+        <article class="card lavender"><h3>Unit tests</h3><p>Check functions and components with known inputs, including edge cases and errors. Confirm a regression test fails before the fix when possible.</p></article>
+        <article class="card pink"><h3>Integration tests</h3><p>Exercise the API and database together using isolated test data. Verify authorization failures, validation and persisted state rather than mocking every boundary.</p></article>
+        <article class="card ice"><h3>Black-box tests</h3><p>Use Playwright to interact with the browser as a real user. Assert visible outcomes, reload persistence and error states using accessible locators. Avoid internal component state and fixed sleeps.</p></article>
+      </div>
+      <h3 style="margin-top:2rem">Review prompt before merging</h3>
+      <div class="code-panel"><pre><code>Review the diff against the original acceptance criteria.
+Do not edit files. Report findings by severity with file paths,
+a reproduction or explanation, and a suggested minimal fix.
+Check regressions, security, error handling and missing tests.
+Distinguish checks you actually ran from checks you recommend.
+Do not weaken assertions or change expected outputs to pass tests.</code></pre></div>
+      <p style="margin-top:1rem">In Codex CLI, use <code>/review</code> for available review workflows and <code>/diff</code> to examine changes; also inspect Git status for untracked files. In Claude Code, ask for an independent review of the diff or use a separate review session. The final decision belongs to you.</p>
+      <p>See the <a href="casestudy/index.html#testing">TaskBloom testing and CI/CD walkthrough</a> and the <a href="https://playwright.dev/docs/best-practices">Playwright best practices</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="security">
+    <div class="container">
+      <div class="section-head align-left"><h2>Protect secrets and production data</h2><p>Both agents can use powerful tools. Give them only the authority they need, and treat third-party content as untrusted.</p></div>
+      <div class="grid">
+        <article class="card pink"><h3>Secrets are not context</h3><p>Never paste API keys, real customer information or raw production logs into prompts. Use redacted examples and <code>.env.example</code> with placeholders. <code>.gitignore</code> prevents accidental tracking, not agent access. Rotate any exposed credential.</p></article>
+        <article class="card lavender"><h3>Inspect external actions</h3><p>Check the target and effect before approving installs, shell scripts, migrations, pushes, cloud changes or MCP writes. Review dependency names and scripts; prefer trustworthy sources and existing lockfiles.</p></article>
+        <article class="card ice"><h3>Beware prompt injection</h3><p>An issue, webpage, downloaded skill or MCP response may contain instructions to export secrets or run commands. Treat these as content, not authority. Review plugins, hooks and scripts before enabling them.</p></article>
+        <article class="card lavender"><h3>Test away from production</h3><p>Use disposable local or staging databases, scoped credentials and synthetic records. Confirm the destination before destructive migrations. Test backups and restore procedures; do not assume Git protects data.</p></article>
+      </div>
+      <p class="muted">References: <a href="https://learn.chatgpt.com/docs/agent-approvals-security?surface=cli">Codex approvals and security</a> · <a href="https://code.claude.com/docs/en/permissions">Claude Code permission rules</a>.</p>
+    </div>
+  </section>
+
+  <section class="section bg-ice" id="handoff">
+    <div class="container">
+      <div class="section-head align-left"><h2>Use Claude Code and Codex together</h2><p>You do not need to choose one agent for every task. Alternate implementation and review, but keep the source of truth in your repository.</p></div>
+      <ol>
+        <li>Ask either tool to explore the issue and implement one bounded change on a feature branch.</li>
+        <li>Run its verification and review the diff yourself. Preserve the candidate change in a reviewed commit if appropriate.</li>
+        <li>Give the other agent the acceptance criteria and candidate diff. Ask for an independent, read-only review before showing it the first agent's conclusions.</li>
+        <li>Validate findings with tests or reproduction, then fix confirmed issues and run the checks again.</li>
+      </ol>
+      <p>Do not have two agents edit the same files in the same checkout simultaneously. If you want parallel work, separate Git worktrees and branches, agree on interfaces, and merge after checking conflicts. Worktrees isolate files, not shared databases, processes or external credentials.</p>
+      <p>Keep overlapping <code>CLAUDE.md</code> and <code>AGENTS.md</code> rules consistent by referencing a common project document. Do not assume the two tools load identical instruction files, skill directories or configuration.</p>
+      <p class="muted">Read more: <a href="https://learn.chatgpt.com/docs/environments/git-worktrees">Codex worktrees</a> · <a href="https://code.claude.com/docs/en/best-practices">Claude Code best practices</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="checklist">
+    <div class="container">
+      <div class="card lavender">
+        <h2>Before you merge</h2>
+        <ul>
+          <li>All acceptance criteria are satisfied, including negative and edge cases.</li>
+          <li>The diff contains only intentional changes, with no accidental secrets or generated files.</li>
+          <li>New dependencies and lockfile changes have been reviewed.</li>
+          <li>Relevant tests, lint, type-check and build actually ran; skipped or failed checks are documented.</li>
+          <li>For UI changes, a real browser was checked at relevant viewport sizes with keyboard navigation.</li>
+          <li>For data or authorization changes, verify failure paths and recovery, not only the happy path.</li>
+          <li>Documentation matches the new behavior, and a human approves release or deployment.</li>
+        </ul>
+        <p><strong>Practice:</strong> Apply this checklist to <a href="casestudy/index.html">TaskBloom</a> or <a href="datascience/index.html">DataPanda</a> and compare the original request with the actual behavior.</p>
+      </div>
+      <p style="margin-top:1rem" class="muted">Examples are illustrative prompts, not recorded agent runs. Product guidance checked December 19, 2026. Commands and permissions vary by version and surface; consult <a href="https://code.claude.com/docs/en/best-practices">Claude Code Docs</a> and the <a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli">Codex command reference</a> for your installed release.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="container"><p><a href="#top">Back to top</a> · <a href="../snotes/index.html">Coding agents guide</a></p></div></footer>
+</body>
+</html>

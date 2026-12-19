@@ -129,6 +129,20 @@ the usual response.</pre>
     </div>
   </section>
 
+  <section class="yume-section" id="statistical-verification">
+    <div class="yume-section-head"><h2 class="yume-title">Check the mathematics independently</h2><p class="yume-subtitle">An agent can implement a formula that runs successfully but answers the wrong statistical question.</p></div>
+    <div class="yume-card yume-card--wide yume-card--sky">
+      <ul class="yume-list">
+        <li>Use a tiny hand-calculated dataset: for [1, 2, 3], the mean is 2, sample standard deviation is 1, and population standard deviation is √(2/3). Label which definition the API returns.</li>
+        <li>For paired x = [1, 2, 3], y = [3, 5, 7], ordinary simple linear regression with an intercept should return slope 2 and intercept 1. Pearson correlation should be 1.</li>
+        <li>Test empty input, missing values, non-numeric text, constant columns and insufficient sample sizes. Undefined results should be explained, not silently reported as zero.</li>
+        <li>For t-tests, state whether samples are independent or paired and which variance assumption is used. Check assumptions and confidence intervals; a small p-value does not establish practical importance.</li>
+        <li>Validate expected results against independent calculations or trusted statistical software; do not generate expected values using the same function under test.</li>
+      </ul>
+      <p>Use synthetic or de-identified data when prompting, and ask the agent to report the method, assumptions, missing-value handling and sample size with each result. <a href="../practical-guide.html#verify">Read the verification guide.</a></p>
+    </div>
+  </section>
+
   <section class="yume-section" id="next">
     <div class="yume-card yume-card--wide yume-card--mint">
       <p class="yume-eyebrow">Next</p>
