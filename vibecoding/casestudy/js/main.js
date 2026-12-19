@@ -110,17 +110,20 @@ document.addEventListener('DOMContentLoaded', () => {
       icon.classList.toggle('fa-bars', !isOpen);
       icon.classList.toggle('fa-xmark', isOpen);
     };
-    toggle.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('open');
+    const setOpen = (isOpen) => {
+      nav.classList.toggle('open', isOpen);
       toggle.setAttribute('aria-expanded', String(isOpen));
       setIcon(isOpen);
-    });
+    };
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
     nav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        setIcon(false);
-      });
+      link.addEventListener('click', () => setOpen(false));
+    });
+    // Escape closes the open menu and returns focus to its button.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !nav.classList.contains('open')) return;
+      setOpen(false);
+      toggle.focus();
     });
   }
 
@@ -148,10 +151,20 @@ document.addEventListener('DOMContentLoaded', () => {
       panels.forEach((panel) => {
         const selected = panel.id === button.dataset.tab;
         panel.classList.toggle('active', selected);
-        panel.hidden = !selected;
+        // until-found keeps inactive panels searchable with find-in-page.
+        if (selected) panel.removeAttribute('hidden');
+        else panel.setAttribute('hidden', 'until-found');
       });
       if (focus) button.focus();
     };
+
+    // Find-in-page revealed a hidden panel: select its tab to match.
+    panels.forEach((panel) => {
+      panel.addEventListener('beforematch', () => {
+        const tab = buttons.find((b) => b.dataset.tab === panel.id);
+        if (tab) activate(tab);
+      });
+    });
 
     buttons.forEach((button, index) => {
       button.addEventListener('click', () => activate(button));
@@ -170,23 +183,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Copy-to-clipboard buttons
+  // Copy-to-clipboard buttons. One polite live region announces the result,
+  // the button label gives the same feedback visually.
+  const copyStatus = document.createElement('p');
+  copyStatus.className = 'visually-hidden';
+  copyStatus.setAttribute('role', 'status');
+  document.body.append(copyStatus);
+  const copyTimers = new WeakMap();
+  const reportCopy = (btn, ok, original) => {
+    clearTimeout(copyTimers.get(btn));
+    btn.textContent = ok ? 'Copied' : 'Press ⌘/Ctrl+C';
+    btn.classList.toggle('copied', ok);
+    copyStatus.textContent = ok ? 'Copied to clipboard.' : 'Copy failed. The text is selected; press Command or Control plus C.';
+    copyTimers.set(btn, setTimeout(() => {
+      btn.textContent = original;
+      btn.classList.remove('copied');
+      copyStatus.textContent = '';
+    }, 2000));
+  };
   document.querySelectorAll('.copy-btn').forEach((btn) => {
+    const original = btn.textContent;
     btn.addEventListener('click', async () => {
       const block = btn.closest('.code-block');
       const codeEl = block ? block.querySelector('pre') : null;
       if (!codeEl) return;
       try {
         await navigator.clipboard.writeText(codeEl.textContent);
-        const original = btn.textContent;
-        btn.textContent = 'Copied';
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = original;
-          btn.classList.remove('copied');
-        }, 1500);
+        reportCopy(btn, true, original);
       } catch (err) {
-        btn.textContent = 'Press ⌘/Ctrl+C';
+        window.getSelection().selectAllChildren(codeEl);
+        reportCopy(btn, false, original);
       }
     });
   });
@@ -199,9 +225,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          navLinks.forEach((a) => a.classList.remove('active'));
           const link = linkFor(entry.target.id);
-          if (link) link.classList.add('active');
+          navLinks.forEach((a) => {
+            const current = a === link;
+            a.classList.toggle('active', current);
+            // Mirror the visual state for assistive technology.
+            if (current) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          });
         }
       });
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });

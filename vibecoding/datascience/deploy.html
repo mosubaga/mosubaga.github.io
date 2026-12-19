@@ -5,20 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Deployment — DataPanda Guide</title>
 <meta name="description" content="How to deploy a React frontend, Python backend, and optional Postgres database built with Claude Code and Codex.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&amp;display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<nav class="yume-navbar">
+<a class="skip-link" href="#top">Skip to content</a>
+<header>
+<nav class="yume-navbar" aria-label="Guide pages">
   <a class="yume-brand" href="index.html"><span class="yume-brand-dot"></span>DataPanda Guide</a>
   <div class="yume-nav-links">
     <a class="yume-nav-link" href="index.html">Overview</a>
     <a class="yume-nav-link" href="planning.html">Planning</a>
     <a class="yume-nav-link" href="backend.html">Backend</a>
     <a class="yume-nav-link" href="frontend.html">Frontend</a>
-    <a class="yume-nav-link is-active" href="deploy.html">Deploy</a>
+    <a class="yume-nav-link is-active" aria-current="page" href="deploy.html">Deploy</a>
     <a class="yume-nav-link" href="usage.html">Using the App</a>
   </div>
 </nav>
+</header>
 
 <main id="top">
   <section class="yume-hero">
@@ -52,7 +58,7 @@
       <p class="yume-eyebrow">Configuration</p>
       <h2 class="yume-title">Environment variables to set</h2>
     </div>
-    <div class="yume-table-wrap">
+    <div class="yume-table-wrap" tabindex="0" role="region" aria-label="Environment variables to set">
       <table class="yume-table">
         <thead>
           <tr><th>Variable</th><th>Set where</th><th>Purpose</th></tr>

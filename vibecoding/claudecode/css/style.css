@@ -19,6 +19,8 @@
   --pink-dark:     #e2b6cf;
   --ice-dark:      #b9d6ef;
   --line:          #e6dcec;
+  /* Focus indicator: >= 3:1 against every page surface (6.9:1 on white) */
+  --focus:         #6e4d80;
 
   --text:          #1f1b24;
   --text-muted:    rgba(31, 27, 36, 0.68);
@@ -74,6 +76,7 @@ a:hover { text-decoration-color: var(--pink-dark); }
 
 hr { border: 0; height: 2px; margin: 2.5rem 0; background: linear-gradient(90deg, var(--pink), var(--lavender), var(--ice-blue)); }
 ::selection { background: var(--lavender); color: var(--text); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 /* ---------- Layout ---------- */
 .container { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
@@ -117,6 +120,8 @@ hr { border: 0; height: 2px; margin: 2.5rem 0; background: linear-gradient(90deg
     padding: 0.75rem; margin-top: 0.5rem; box-shadow: var(--shadow);
   }
   .nav.open { display: flex; }
+  /* The nav landmark wraps the list; it takes the full row only while open. */
+  .site-nav:has(> .nav.open) { flex-basis: 100%; }
   .nav a { display: flex; padding: 0.55rem 0.6rem; border-bottom: none; border-radius: var(--radius-sm); }
   .nav a:hover, .nav a.active { background: var(--pink); border-bottom-color: transparent; }
 }
@@ -143,7 +148,7 @@ hr { border: 0; height: 2px; margin: 2.5rem 0; background: linear-gradient(90deg
 .btn-ice:hover      { background: var(--ice-dark); }
 .btn-white    { background: var(--white); border-color: var(--lavender); }
 .btn-white:hover    { border-color: var(--lavender-dark); box-shadow: var(--shadow); }
-.btn:focus-visible { outline: 2px solid var(--lavender-dark); outline-offset: 3px; }
+.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn i { margin-right: 0.5rem; }
 
@@ -193,7 +198,8 @@ input, select, textarea {
   border-radius: var(--radius-sm); padding: 0.65rem 0.9rem; margin-bottom: 1rem;
 }
 input::placeholder, textarea::placeholder { color: var(--text-muted); }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--lavender-dark); box-shadow: 0 0 0 4px var(--pink); }
+/* Real outline (not box-shadow) so the ring survives forced-colors mode */
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-color: var(--lavender-dark); }
 input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--lavender-dark); margin: 0 0.4rem 0 0; }
 
 /* ---------- Blockquote ---------- */
@@ -260,7 +266,10 @@ blockquote { margin: 0; padding: 1.25rem 1.5rem; border-radius: var(--radius-sm)
 .term-line.muted { color: var(--code-muted); }
 .term-line.ok { color: var(--code-green); }
 .term-line.cmd { color: var(--code-text); font-weight: 600; }
-.term-cursor { display: inline-block; width: 8px; height: 1em; background: var(--code-pink); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+.term-cursor { display: inline-block; width: 8px; height: 1em; background: var(--code-pink); vertical-align: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .term-cursor { animation: blink 1s steps(1) infinite; }
+}
 @keyframes blink { 50% { opacity: 0; } }
 
 .cli-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin-top: 1.5rem; }
@@ -273,12 +282,23 @@ blockquote { margin: 0; padding: 1.25rem 1.5rem; border-radius: var(--radius-sm)
 /* ---------- Workflow loop ---------- */
 .workflow-loop { display: flex; align-items: stretch; gap: 0.5rem; margin: 2.5rem 0; }
 .workflow-loop .stage-card {
-  flex: 1; text-align: center; transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  flex: 1; text-align: center; position: relative;
   border-top-width: 4px;
 }
+/* The heading's button is the control; its ::after stretches the hit area over the card */
+.stage-btn { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.stage-btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.stage-btn:focus-visible { outline: none; }
+.stage-card:has(.stage-btn:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.workflow-loop-controls { text-align: center; margin: -1rem 0 1.5rem; }
+#loop-detail .card.is-current { outline: 2px solid var(--focus); outline-offset: 2px; }
 .workflow-loop .stage-num { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--ice-blue); font-weight: 700; margin-bottom: 0.75rem; }
-.workflow-loop .stage-card.active { transform: translateY(-6px) scale(1.04); box-shadow: 0 10px 30px rgba(160,130,180,0.3); }
-.workflow-loop .stage-card.active .stage-num { background: var(--pink-dark); color: var(--white); }
+.workflow-loop .stage-card.active { box-shadow: 0 10px 30px rgba(160,130,180,0.3); border-color: var(--focus); }
+.workflow-loop .stage-card.active .stage-num { background: var(--focus); color: var(--white); }
+@media (prefers-reduced-motion: no-preference) {
+  .workflow-loop .stage-card { transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; }
+  .workflow-loop .stage-card.active { transform: translateY(-6px) scale(1.04); }
+}
 .workflow-arrow { display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--lavender-dark); flex: 0 0 auto; }
 .workflow-loop-back { text-align: center; margin: -1rem 0 2rem; color: var(--text-muted); font-size: 0.9rem; }
 .workflow-loop-back .arrow-circle { font-size: 1.4rem; display: inline-block; margin-right: 0.4rem; }
@@ -295,7 +315,13 @@ blockquote { margin: 0; padding: 1.25rem 1.5rem; border-radius: var(--radius-sm)
   padding: 1.25rem; cursor: pointer; text-align: left; font: inherit; color: var(--text);
   transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
-.blueprint-option:hover { border-color: var(--lavender-dark); transform: translateY(-2px); }
+.blueprint-option:hover { border-color: var(--lavender-dark); }
+@media (prefers-reduced-motion: no-preference) {
+  .blueprint-option:hover { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .blueprint-option, .cmd-filter-btn { transition: none; }
+}
 .blueprint-option.selected { border-color: var(--lavender-dark); box-shadow: var(--shadow); background: var(--pink); }
 .blueprint-option .bp-icon { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; color: var(--lavender-dark); }
 .blueprint-option .bp-title { font-weight: 700; display: block; margin-bottom: 0.3rem; }
@@ -354,3 +380,10 @@ td code, .inline-code { font-family: var(--font-mono); background: var(--ice-blu
   .terminal-body { font-size: 0.78rem; }
   .code-panel pre { font-size: 0.76rem; }
 }
+
+/* Visually hidden but still read by screen readers (live regions, skip-link text). */
+.visually-hidden:not(:focus):not(:active) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ---------- Skip link ---------- */
+.skip-link { position: absolute; inset-inline-start: 0.5rem; inset-block-start: -10rem; z-index: 200; padding: 0.6em 1.2em; border-radius: 10px; background: #2e2533; color: #ffffff; font-weight: 700; text-decoration: none; }
+.skip-link:focus { inset-block-start: 0.5rem; }

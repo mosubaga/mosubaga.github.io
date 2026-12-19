@@ -6,7 +6,7 @@
    Suggested balance ≈ Base 62% / Accent 7% / Sub 31%
    ========================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Nunito:wght@400;600;700&family=Zen+Maru+Gothic:wght@400;700&display=swap");
+/* Web fonts are loaded with <link> tags in each page head (no @import chain). */
 
 :root {
   /* --- The three palette colors --- */
@@ -36,7 +36,8 @@
   /* --- Semantic roles --- */
   --bg-page:    var(--color-paper);
   --border:     var(--color-sub);
-  --focus-ring: 0 0 0 3px rgba(201, 194, 224, 0.8);
+  --focus-ring: 0 0 0 3px rgba(201, 194, 224, 0.8);   /* decorative halo only */
+  --focus-color: var(--color-sub-deep);                 /* 6.4:1 on paper */
 
   /* --- Typography --- */
   --font-display: "Josefin Sans", "Zen Maru Gothic", "Hiragino Sans", sans-serif;
@@ -80,7 +81,8 @@ a {
 }
 a:hover { color: var(--color-base-deep); }
 
-:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+/* Real outline so focus stays visible in forced-colors mode */
+:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 2px; }
 ::selection { background: var(--color-sub); color: var(--color-text); }
 
 /* ---------- Layout ---------- */
@@ -213,14 +215,15 @@ a:hover { color: var(--color-base-deep); }
   border-radius: var(--radius-sm);
   transition: border-color .2s, box-shadow .2s;
 }
-.input:focus, .select:focus, .textarea:focus {
-  outline: none;
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
   border-color: var(--color-sub-dark);
   box-shadow: var(--focus-ring);
 }
 
 /* ---------- Table ---------- */
-.table-wrap { margin: 1.75rem 0; }
+.table-wrap { margin: 1.75rem 0; overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; background: var(--color-white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
 .table th { background: var(--color-sub); text-align: left; padding: 0.8em 1em; font-family: var(--font-display); letter-spacing: 0.06em; }
 .table td { padding: 0.8em 1em; border-bottom: 1px solid var(--color-sub-light); }
@@ -346,11 +349,14 @@ a:hover { color: var(--color-base-deep); }
 .compare-card ul { margin: 0; padding-left: 1.1rem; color: var(--color-text-muted); font-size: 0.92rem; }
 
 /* ---------- Tabs ---------- */
-.tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.tab-btn { background: var(--color-white); border: 2px solid var(--color-sub-light); border-radius: var(--radius-pill); padding: 0.45em 1.1em; font: 700 0.78rem var(--font-display); letter-spacing: 0.04em; cursor: pointer; color: var(--color-text-muted); }
-.tab-btn.active { background: var(--color-sub); border-color: var(--color-sub); color: var(--color-text); }
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
+.tabs { display: flex; gap: 0.4rem; margin-bottom: 1rem; padding: 0.25rem 0.25rem 0.5rem; overflow-x: auto; scroll-snap-type: inline proximity; scrollbar-width: thin; }
+/* One row; the row scrolls instead of wrapping (wrapped tab rows are hard to follow). */
+.tab-btn { flex: none; position: relative; scroll-snap-align: start; background: var(--color-white); border: 2px solid var(--color-sub-light); border-radius: var(--radius-pill); padding: 0.45em 1.1em; font: 700 0.78rem var(--font-display); letter-spacing: 0.04em; cursor: pointer; color: var(--color-text-muted); }
+/* Style from aria-selected so the visual and accessible state always agree. */
+.tab-btn[aria-selected="true"] { background: var(--color-sub); border-color: var(--color-sub); color: var(--color-text); }
+/* Shape cue (underline) as well as colour; a border survives forced-colors mode. */
+.tab-btn[aria-selected="true"]::after { content: ""; position: absolute; inset-inline: 1.1em; inset-block-end: 0.2em; border-block-end: 2px solid currentColor; }
+/* Inactive panels use hidden="until-found"; no box styles on the panel itself. */
 
 /* ---------- MCP / resource cards ---------- */
 .mcp-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
@@ -378,14 +384,15 @@ details.accordion .accordion-body { padding: 0 1.4rem 1.3rem; color: var(--color
 .checklist li i { color: var(--color-accent-deep); margin-top: 0.2em; }
 
 /* ---------- Back to top ---------- */
-.back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--color-sub); color: var(--color-text); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; text-decoration: none; }
-.back-top.visible { opacity: 1; pointer-events: auto; }
+.back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--color-sub); color: var(--color-text); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility 0s linear .2s; text-decoration: none; }
+.back-top.visible { opacity: 1; visibility: visible; transition-delay: 0s; }
 .back-top:hover { transform: translateY(-2px); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .nav { position: fixed; inset: 64px 0 0 0; background: var(--color-paper); flex-direction: column; align-items: flex-start; padding: 1.5rem 1.5rem; gap: 0.3rem; transform: translateX(100%); transition: transform .25s ease; overflow-y: auto; }
-  .nav.open { transform: translateX(0); }
+  .nav { position: fixed; inset: 64px 0 0 0; background: var(--color-paper); flex-direction: column; align-items: flex-start; padding: 1.5rem 1.5rem; gap: 0.3rem; transform: translateX(100%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; overflow-y: auto; }
+  /* visibility removes the closed menu's links from the tab order and accessibility tree */
+  .nav.open { transform: translateX(0); visibility: visible; transition-delay: 0s; }
   .nav a { width: 100%; padding: 0.7em 0; border-bottom: 1px solid var(--color-sub-light); }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .loop-ring { grid-template-columns: repeat(2, 1fr); }
@@ -402,3 +409,12 @@ details.accordion .accordion-body { padding: 0 1.4rem 1.3rem; color: var(--color
 @media (min-width: 601px) and (max-width: 1024px) {
   .container { width: min(900px, 100% - 3rem); }
 }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .input, .select, .textarea, .back-top, .nav { transition: none; }
+  .btn:active, .back-top:hover { transform: none; }
+}
+
+/* Visually hidden but still read by screen readers (live regions, skip-link text). */
+.visually-hidden:not(:focus):not(:active) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

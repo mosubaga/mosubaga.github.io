@@ -223,7 +223,8 @@ Node.js/Express (or FastAPI), PostgreSQL
     btn.addEventListener('click', () => {
       optionButtons.forEach((b) => b.classList.toggle('selected', b === btn));
       renderOutput(btn.dataset.key);
-      outputEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      outputEl.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'nearest' });
     });
   });
 

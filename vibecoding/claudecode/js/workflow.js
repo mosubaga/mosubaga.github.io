@@ -49,14 +49,19 @@ document.addEventListener('DOMContentLoaded', () => {
   `).join('');
 
   const detailCards = Array.from(detailEl.querySelectorAll('[data-detail]'));
+  const stageButtons = stages.map((s) => s.querySelector('.stage-btn'));
+  const toggleBtn = document.getElementById('loop-toggle');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let timer = null;
+  // Auto-play is opt-out: off by default for reduced-motion users, and any
+  // manual stage selection or the pause button stops it.
+  let playing = !reducedMotion.matches;
 
   function setActive(index) {
     stages.forEach((s, i) => s.classList.toggle('active', i === index));
-    detailCards.forEach((c, i) => {
-      c.style.outline = i === index ? '2px solid var(--lavender-dark)' : 'none';
-    });
+    stageButtons.forEach((b, i) => b && b.setAttribute('aria-pressed', String(i === index)));
+    detailCards.forEach((c, i) => c.classList.toggle('is-current', i === index));
     current = index;
   }
 
@@ -64,29 +69,41 @@ document.addEventListener('DOMContentLoaded', () => {
     setActive((current + 1) % stages.length);
   }
 
-  function startAuto() {
-    stopAuto();
-    timer = setInterval(advance, 2600);
-  }
-
-  function stopAuto() {
+  function stopTimer() {
     if (timer) clearInterval(timer);
     timer = null;
   }
 
-  stages.forEach((stage, i) => {
-    stage.style.cursor = 'pointer';
-    stage.addEventListener('click', () => {
+  function syncTimer() {
+    stopTimer();
+    if (playing && !document.hidden) timer = setInterval(advance, 2600);
+  }
+
+  function setPlaying(value) {
+    playing = value;
+    if (toggleBtn) {
+      toggleBtn.querySelector('span').textContent = playing ? 'Pause auto-play' : 'Play auto-play';
+      const icon = toggleBtn.querySelector('i');
+      icon.classList.toggle('fa-pause', playing);
+      icon.classList.toggle('fa-play', !playing);
+    }
+    syncTimer();
+  }
+
+  stageButtons.forEach((btn, i) => {
+    if (!btn) return;
+    btn.addEventListener('click', () => {
       setActive(i);
-      startAuto();
+      setPlaying(false);
     });
   });
 
-  setActive(0);
-  startAuto();
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => setPlaying(!playing));
+  }
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopAuto();
-    else startAuto();
-  });
+  setActive(0);
+  setPlaying(playing);
+
+  document.addEventListener('visibilitychange', syncTimer);
 });

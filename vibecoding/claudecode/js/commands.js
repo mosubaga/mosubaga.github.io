@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.getElementById('cmd-search');
   const filterBtns = Array.from(document.querySelectorAll('[data-filter]'));
   const emptyEl = document.getElementById('cmd-empty');
+  const countEl = document.getElementById('cmd-count');
   if (!tbody) return;
 
   const categoryLabels = {
@@ -99,11 +100,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     emptyEl.classList.toggle('show', visibleCount === 0);
+    // role="status" announces the result count after each filter or search change.
+    if (countEl) countEl.textContent = `${visibleCount} of ${trs.length} commands shown`;
   }
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      filterBtns.forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       activeFilter = btn.dataset.filter;
       applyFilters();
     });
