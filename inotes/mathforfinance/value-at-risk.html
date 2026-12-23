@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Value at Risk and Expected Shortfall · Math for Finance</title>
+  <meta name="description" content="What Value at Risk measures, the normal-model formula, square-root-of-time scaling, its blind spots, and Expected Shortfall, with Python examples.">
+  <meta name="theme-color" content="#FCF4F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha512-cY01S0EQUwBvX+qFNs77UQcmePAaTnsTKoipGYgOQUXwCdqtQcW+bnxg5r9iFnFgMUEoGapXXOWUw8WlSoIdZw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js" integrity="sha512-qce0j+v3Ze4WEtoxsx79Qa+yFoD/F9LWbkwpyTTl2+vdCcCX18J3yozpT++S5PzN7fhUUxZje+Qk+u1LRT8RYA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/contrib/auto-render.min.js" integrity="sha512-0HzJcHCD+wBh9kNUUcm3DWH9IbNDfudsYyMD5EHwSuFK6aEsaa/UEPqqk4t0pm4bbmwR6A11yNsD7Q+nz6XF+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-core.min.js" integrity="sha512-Uw06iFFf9hwoN77+kPl/1DZL66tKsvZg6EWm7n6QxInyptVuycfrO52hATXDRozk7KWeXnrSueiglILct8IkkA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+        Math for Finance
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+        <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i>
+        <span class="menu-toggle-text">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a></li>
+          <li><a href="index.html#foundations"><i class="fa-solid fa-dice" aria-hidden="true"></i>Foundations</a></li>
+          <li><a href="index.html#risk"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Risk &amp; Time Series</a></li>
+          <li><a href="index.html#portfolios"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Portfolios</a></li>
+          <li><a href="index.html#options"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Options</a></li>
+          <li><a href="math-appendix.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math Refresher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#risk">Risk &amp; Time Series</a></li>
+          <li aria-current="page">Value at Risk</li>
+        </ol>
+      </nav>
+      <header class="article-head">
+        <p class="eyebrow"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Topic 5 of 12 · Risk &amp; Time Series</p>
+        <h1 id="page-title">Value at Risk and Expected Shortfall</h1>
+        <p class="lead">“On 99 days out of 100, we won’t lose more than this.” Value at Risk turns a whole loss distribution into one number that managers and regulators can act on. It is useful, and it has a famous blind spot.</p>
+        <p class="prereqs"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Brush up on:</span> <a href="math-appendix.html#probability">Quantiles and the normal CDF</a> <a href="math-appendix.html#statistics">Standard deviation</a></p>
+      </header>
+      <div class="article-layout">
+      <details class="toc" open>
+        <summary><i class="fa-solid fa-list" aria-hidden="true"></i>On this page</summary>
+        <nav aria-label="On this page">
+        <ol>
+          <li><a href="#big-idea">The big idea</a></li>
+          <li><a href="#formula">The math</a></li>
+          <li><a href="#properties">Why it works: scaling and limits</a></li>
+          <li><a href="#finance">Where it shows up in finance</a></li>
+          <li><a href="#python">Try it in Python</a></li>
+          <li><a href="#practice">Practice problems</a></li>
+          <li><a href="#takeaways">Key takeaways</a></li>
+        </ol>
+        </nav>
+      </details>
+        <article class="article-body" aria-labelledby="page-title">
+<section id="big-idea" aria-labelledby="big-idea-h">
+  <h2 id="big-idea-h"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>The big idea</h2>
+  <p>Line up every possible loss for tomorrow from best to worst. <strong>Value at Risk</strong> (VaR) at 99% is the loss that marks the boundary of the worst 1% of days. It answers “how bad can a normal bad day get?”, not “how bad can it get?”</p>
+  <p><strong>Expected Shortfall</strong> (ES) fills the gap: given that we are in that worst 1%, how much do we lose on average?</p>
+</section>
+
+<section id="formula" aria-labelledby="formula-h">
+  <h2 id="formula-h"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>The math</h2>
+  <p>Let \(L\) be the loss over a horizon (positive means losing money). At confidence level \(c\):</p>
+  <div class="formula">
+    <span class="formula-label">VaR is a quantile of the loss</span>
+    <div class="math-block">\[\operatorname{VaR}_c(L) = \inf\{\ell : P(L \le \ell) \ge c\}, \qquad P\big(L > \operatorname{VaR}_c\big) = 1 - c\]</div>
+  </div>
+  <p>If losses are normal, \(L \sim \mathcal N(\mu_L, \sigma_L^2)\), the quantile has a closed form:</p>
+  <div class="formula">
+    <span class="formula-label">Parametric (normal) VaR</span>
+    <div class="math-block">\[\operatorname{VaR}_c = \mu_L + z_c\,\sigma_L, \qquad z_c = \Phi^{-1}(c)\]</div>
+  </div>
+  <p>Common values: \(z_{0.95} \approx 1.645\), \(z_{0.99} \approx 2.326\).</p>
+  <div class="formula">
+    <span class="formula-label">Expected Shortfall (normal losses)</span>
+    <div class="math-block">\[\operatorname{ES}_c = \mathbb{E}\big[L \mid L > \operatorname{VaR}_c\big] = \mu_L + \sigma_L\,\frac{\phi(z_c)}{1-c}\]</div>
+  </div>
+  <div class="table-wrap" role="region" aria-labelledby="sym-05" tabindex="0">
+    <table>
+      <caption id="sym-05">Symbols used on this page</caption>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>\(L\)</td><td>Loss over the horizon (negative return)</td></tr>
+        <tr><td>\(c,\ \alpha = 1-c\)</td><td>Confidence level and tail probability</td></tr>
+        <tr><td>\(\mu_L,\ \sigma_L\)</td><td>Mean and standard deviation of the loss</td></tr>
+        <tr><td>\(\Phi,\ \phi\)</td><td>Standard normal CDF and PDF</td></tr>
+        <tr><td>\(z_c\)</td><td>Standard normal quantile, \(\Phi^{-1}(c)\)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="properties" aria-labelledby="properties-h">
+  <h2 id="properties-h"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Why it works: scaling and limits</h2>
+  <h3>The square-root-of-time rule</h3>
+  <p>If daily losses are IID normal with mean zero, variances add over days, so the standard deviation grows like \(\sqrt{T}\):</p>
+  <div class="math-block">\[\operatorname{VaR}_{T\text{-day}} = \operatorname{VaR}_{1\text{-day}} \cdot \sqrt{T}\]</div>
+  <h3>Blind spots</h3>
+  <div class="callout warn">
+    <p class="callout-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>What VaR doesn’t tell you</p>
+    <ul>
+      <li><strong>Tail blindness:</strong> VaR gives the edge of the tail, not its depth. Two portfolios with the same VaR can have very different worst cases.</li>
+      <li><strong>Not always subadditive:</strong> for fat-tailed or lopsided risks, \(\operatorname{VaR}(A + B)\) can exceed \(\operatorname{VaR}(A) + \operatorname{VaR}(B)\), which makes diversification look bad on paper. VaR is therefore not a “coherent” risk measure, while ES is.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="finance" aria-labelledby="finance-h">
+  <h2 id="finance-h"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Where it shows up in finance</h2>
+  <ul class="uses">
+    <li><h3><i class="fa-solid fa-building-columns" aria-hidden="true"></i>Bank capital</h3><p>Basel rules use VaR and, more recently, ES to set minimum capital.</p></li>
+    <li><h3><i class="fa-solid fa-gauge-high" aria-hidden="true"></i>Risk limits</h3><p>Trading desks get daily VaR budgets they must stay within.</p></li>
+    <li><h3><i class="fa-solid fa-bolt" aria-hidden="true"></i>Stress testing</h3><p>VaR is a baseline that stress scenarios are compared against.</p></li>
+  </ul>
+</section>
+
+<section id="python" aria-labelledby="python-h">
+  <h2 id="python-h"><i class="fa-solid fa-code" aria-hidden="true"></i>Try it in Python</h2>
+  <p>We compute normal VaR and ES for a \$50 million portfolio, then do a historical-style VaR on simulated fat-tailed returns with the same volatility. (The dollar VaR differs slightly from Problem 1 below because the code uses the exact \(z\) rather than 2.3263.)</p>
+<div class="code-block">
+  <div class="code-toolbar"><span class="code-label"><i class="fa-solid fa-code" aria-hidden="true"></i>Python</span></div>
+  <pre class="source" tabindex="0" aria-label="Python code"><code class="language-python">import numpy as np
+from statistics import NormalDist
+
+N = NormalDist()
+V0, mu_R, sigma_R, c = 50_000_000, 0.0004, 0.012, 0.99
+
+# Parametric (normal) VaR: loss = -return
+z = N.inv_cdf(c)
+var_pct = -mu_R + z * sigma_R
+print(f"z_0.99 = {z:.4f}")
+print(f"1-day 99% VaR = {var_pct:.4%} = ${V0 * var_pct:,.0f}")
+
+# Expected shortfall for normal losses
+es_pct = -mu_R + sigma_R * N.pdf(z) / (1 - c)
+print(f"1-day 99% ES  = {es_pct:.4%} = ${V0 * es_pct:,.0f}")
+
+# Historical-simulation VaR on fat-tailed (Student-t) returns with the same volatility
+rng = np.random.default_rng(seed=11)
+dof = 4
+returns = mu_R + sigma_R * rng.standard_t(dof, 100_000) / np.sqrt(dof / (dof - 2))
+losses = -returns
+hist_var = np.quantile(losses, c)
+hist_es = losses[losses &gt; hist_var].mean()
+print(f"historical VaR (fat tails) = {hist_var:.4%}, ES = {hist_es:.4%}")
+</code></pre>
+  <div class="code-output">
+    <span class="code-output-label">Output</span>
+    <pre tabindex="0" aria-label="Program output"><samp>z_0.99 = 2.3263
+1-day 99% VaR = 2.7516% = $1,375,809
+1-day 99% ES  = 3.1583% = $1,579,129
+historical VaR (fat tails) = 3.1132%, ES = 4.3782%</samp></pre>
+  </div>
+</div>
+  <p>With fat tails, both numbers grow, and ES grows the most: exactly the risk that normal VaR hides.</p>
+</section>
+
+<section id="practice" aria-labelledby="practice-h">
+  <h2 id="practice-h"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Practice problems</h2>
+
+  <div class="exercise">
+    <h3>1. Daily VaR for a \$50M portfolio</h3>
+    <p>Daily returns are normal with mean \(0.04\%\) and volatility \(1.2\%\). Find the 1-day 99% VaR as a percentage and in dollars for \(V_0 = \$50{,}000{,}000\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>Loss is negative return: \(\mu_L = -0.0004\), \(\sigma_L = 0.012\), \(z_{0.99} = 2.3263\).</li>
+          <li>\(\operatorname{VaR} = -0.0004 + 2.3263(0.012) =\) <span class="answer">0.027516 (2.75%)</span></li>
+          <li>In dollars: \(50{,}000{,}000 \times 0.027516 \approx\) <span class="answer">$1,375,780</span></li>
+        </ol>
+        <p>There is a 1% chance of losing more than about \$1.38 million on a given day.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>2. Changing confidence and horizon</h3>
+    <p>A fund’s 1-day 95% VaR is \$400,000 (zero-mean normal returns). Find the 1-day 99% VaR and the 10-day 99% VaR.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>Back out the daily dollar volatility: \(\sigma = 400{,}000/1.6449 \approx \$243{,}176\).</li>
+          <li>1-day 99%: \(2.3263 \times 243{,}176 \approx\) <span class="answer">$565,700</span></li>
+          <li>10-day 99%: \(565{,}700 \times \sqrt{10} \approx\) <span class="answer">$1,788,900</span></li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>3. VaR versus Expected Shortfall</h3>
+    <p>Daily loss \(L \sim \mathcal N(0, \sigma^2)\) with \(\sigma = \$1{,}000{,}000\). Find the 1-day 99% VaR and ES.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(\operatorname{VaR}_{0.99} = 2.3263 \times 1{,}000{,}000 =\) <span class="answer">$2,326,300</span></li>
+          <li>\(\phi(2.3263) = \tfrac{1}{\sqrt{2\pi}}e^{-2.7058} \approx 0.026656\).</li>
+          <li>\(\operatorname{ES}_{0.99} = 1{,}000{,}000 \times 0.026656/0.01 =\) <span class="answer">$2,665,600</span></li>
+        </ol>
+        <p>Once you are in the worst 1% of days, you lose on average about \$339,300 more than the VaR line.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="takeaways" aria-labelledby="takeaways-h">
+  <h2 id="takeaways-h"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>Key takeaways</h2>
+  <ul class="takeaways">
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>VaR is a quantile of the loss distribution; under normality, \(\operatorname{VaR} = \mu_L + z_c\sigma_L\).</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Scale by \(\sqrt{T}\) across horizons only if returns are independent with zero mean.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Expected Shortfall measures how deep the tail goes, which VaR ignores.</span></li>
+  </ul>
+</section>
+        </article>
+      </div>
+      <nav aria-label="Previous and next topic">
+        <ul class="pager">
+          <li><a href="optional-stopping-theorem.html"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Optional Stopping Theorem</span></a></li>
+          <li><a class="next" href="ar1-model.html"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">The AR(1) Model</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Math for Finance</h2>
+        <p>Twelve short guides to the math behind modern finance, written for students who know some calculus, linear algebra and probability.</p>
+        <p>For learning only. Nothing here is investment advice.</p>
+      </div>
+      <div>
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="index.html#topics">All topics</a></li>
+          <li><a href="log-normal-prices.html">First topic: Log-Normal Prices</a></li>
+          <li><a href="math-appendix.html">Math Refresher</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li><a href="https://fontawesome.com/license/free">Icons: Font Awesome Free</a></li>
+          <li><a href="https://katex.org/">Math: KaTeX</a></li>
+          <li><a href="https://prismjs.com/">Code colors: Prism</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

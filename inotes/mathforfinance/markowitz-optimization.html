@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markowitz Mean–Variance Optimization · Math for Finance</title>
+  <meta name="description" content="How to choose portfolio weights that minimize risk for a target return: the optimization problem, Lagrange solution, two-asset formulas, diversification and Python.">
+  <meta name="theme-color" content="#FCF4F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha512-cY01S0EQUwBvX+qFNs77UQcmePAaTnsTKoipGYgOQUXwCdqtQcW+bnxg5r9iFnFgMUEoGapXXOWUw8WlSoIdZw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js" integrity="sha512-qce0j+v3Ze4WEtoxsx79Qa+yFoD/F9LWbkwpyTTl2+vdCcCX18J3yozpT++S5PzN7fhUUxZje+Qk+u1LRT8RYA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/contrib/auto-render.min.js" integrity="sha512-0HzJcHCD+wBh9kNUUcm3DWH9IbNDfudsYyMD5EHwSuFK6aEsaa/UEPqqk4t0pm4bbmwR6A11yNsD7Q+nz6XF+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-core.min.js" integrity="sha512-Uw06iFFf9hwoN77+kPl/1DZL66tKsvZg6EWm7n6QxInyptVuycfrO52hATXDRozk7KWeXnrSueiglILct8IkkA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+        Math for Finance
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+        <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i>
+        <span class="menu-toggle-text">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a></li>
+          <li><a href="index.html#foundations"><i class="fa-solid fa-dice" aria-hidden="true"></i>Foundations</a></li>
+          <li><a href="index.html#risk"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Risk &amp; Time Series</a></li>
+          <li><a href="index.html#portfolios"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Portfolios</a></li>
+          <li><a href="index.html#options"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Options</a></li>
+          <li><a href="math-appendix.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math Refresher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#portfolios">Building Portfolios</a></li>
+          <li aria-current="page">Markowitz Optimization</li>
+        </ol>
+      </nav>
+      <header class="article-head">
+        <p class="eyebrow"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Topic 8 of 12 · Building Portfolios</p>
+        <h1 id="page-title">Markowitz Mean–Variance Optimization</h1>
+        <p class="lead">Two risky assets can combine into something less risky than either one. Markowitz turned that observation into an optimization problem, and it is still the backbone of how portfolios are built.</p>
+        <p class="prereqs"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Brush up on:</span> <a href="math-appendix.html#linear-algebra">Vectors and matrices</a> <a href="math-appendix.html#calculus">Lagrange multipliers</a> <a href="math-appendix.html#statistics">Covariance</a></p>
+      </header>
+      <div class="article-layout">
+      <details class="toc" open>
+        <summary><i class="fa-solid fa-list" aria-hidden="true"></i>On this page</summary>
+        <nav aria-label="On this page">
+        <ol>
+          <li><a href="#big-idea">The big idea</a></li>
+          <li><a href="#formula">The math</a></li>
+          <li><a href="#properties">Why it works: two assets</a></li>
+          <li><a href="#finance">Where it shows up in finance</a></li>
+          <li><a href="#python">Try it in Python</a></li>
+          <li><a href="#practice">Practice problems</a></li>
+          <li><a href="#takeaways">Key takeaways</a></li>
+        </ol>
+        </nav>
+      </details>
+        <article class="article-body" aria-labelledby="page-title">
+<section id="big-idea" aria-labelledby="big-idea-h">
+  <h2 id="big-idea-h"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>The big idea</h2>
+  <p>Every portfolio has an expected return and a risk (variance). You can’t pick both freely: more return usually costs more risk. But for any target return, there is a <em>best</em> mix, the one with the lowest possible variance. Plot those best mixes and you get the <strong>efficient frontier</strong>.</p>
+  <p>The key ingredient is covariance. When assets don’t move in lockstep, their ups and downs partly cancel, so the portfolio is calmer than the average of its parts.</p>
+</section>
+
+<section id="formula" aria-labelledby="formula-h">
+  <h2 id="formula-h"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>The math</h2>
+  <div class="formula">
+    <span class="formula-label">The optimization problem</span>
+    <div class="math-block">\[\min_{w}\ \tfrac12\, w^\top \Sigma\, w \quad \text{subject to} \quad w^\top \mu = \mu^*, \qquad \mathbf 1^\top w = 1\]</div>
+  </div>
+  <p>(Add \(w_i \ge 0\) if short selling is not allowed; then a numerical solver is needed.) With the two equality constraints, use Lagrange multipliers:</p>
+  <div class="math-block">\[\mathcal L = \tfrac12 w^\top\Sigma w - \lambda_1\,(w^\top\mu - \mu^*) - \lambda_2\,(w^\top\mathbf 1 - 1)\]</div>
+  <p>Setting \(\partial\mathcal L/\partial w = \Sigma w - \lambda_1\mu - \lambda_2\mathbf 1 = 0\) gives</p>
+  <div class="formula">
+    <span class="formula-label">Optimal weights</span>
+    <div class="math-block">\[w^* = \lambda_1\,\Sigma^{-1}\mu + \lambda_2\,\Sigma^{-1}\mathbf 1,\]</div>
+  </div>
+  <p>where \(\lambda_1, \lambda_2\) are found by plugging \(w^*\) back into the two constraints (a 2×2 linear system).</p>
+  <div class="table-wrap" role="region" aria-labelledby="sym-08" tabindex="0">
+    <table>
+      <caption id="sym-08">Symbols used on this page</caption>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>\(N\)</td><td>Number of assets</td></tr>
+        <tr><td>\(w\)</td><td>Vector of portfolio weights (\(N \times 1\))</td></tr>
+        <tr><td>\(\mu\)</td><td>Vector of expected returns</td></tr>
+        <tr><td>\(\Sigma\)</td><td>Covariance matrix (symmetric, positive definite)</td></tr>
+        <tr><td>\(\mu^*\)</td><td>Target portfolio return</td></tr>
+        <tr><td>\(\sigma_p^2 = w^\top\Sigma w\)</td><td>Portfolio variance</td></tr>
+        <tr><td>\(\mathbf 1\)</td><td>Vector of ones, so \(\mathbf 1^\top w = \sum_i w_i\)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="properties" aria-labelledby="properties-h">
+  <h2 id="properties-h"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Why it works: two assets</h2>
+  <p>With weights \(w_1\) and \(w_2 = 1 - w_1\), and covariance \(\sigma_{12} = \rho_{12}\sigma_1\sigma_2\):</p>
+  <div class="math-block">\[\mu_p = w_1\mu_1 + (1-w_1)\mu_2, \qquad \sigma_p^2 = w_1^2\sigma_1^2 + (1-w_1)^2\sigma_2^2 + 2w_1(1-w_1)\sigma_{12}\]</div>
+  <h3>Global minimum variance portfolio</h3>
+  <p>Differentiate \(\sigma_p^2\) with respect to \(w_1\) and set it to zero:</p>
+  <div class="math-block">\[w_1^* = \frac{\sigma_2^2 - \sigma_{12}}{\sigma_1^2 + \sigma_2^2 - 2\sigma_{12}}\]</div>
+  <h3>The diversification effect</h3>
+  <p>If \(\rho_{12} \lt 1\), then \(\sigma_p \lt w_1\sigma_1 + w_2\sigma_2\). If \(\rho_{12} = -1\), choosing \(w_1 = \sigma_2/(\sigma_1 + \sigma_2)\) removes risk entirely.</p>
+</section>
+
+<section id="finance" aria-labelledby="finance-h">
+  <h2 id="finance-h"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Where it shows up in finance</h2>
+  <ul class="uses">
+    <li><h3><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Asset allocation</h3><p>Choosing the stock, bond and real-asset mix for pension funds and endowments.</p></li>
+    <li><h3><i class="fa-solid fa-robot" aria-hidden="true"></i>Robo-advisors</h3><p>Efficient frontiers matched to a client’s risk tolerance.</p></li>
+    <li><h3><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>Risk budgeting</h3><p>Breaking portfolio variance into pieces by asset class.</p></li>
+  </ul>
+  <div class="callout note">
+    <p class="callout-title"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>A practical warning</p>
+    <p>The optimizer trusts \(\mu\) completely, and expected returns are very hard to estimate (see the <a href="central-limit-theorem.html">CLT page</a>). Small errors in \(\mu\) can swing the weights wildly, which is one motivation for <a href="risk-parity.html">risk parity</a>.</p>
+  </div>
+</section>
+
+<section id="python" aria-labelledby="python-h">
+  <h2 id="python-h"><i class="fa-solid fa-code" aria-hidden="true"></i>Try it in Python</h2>
+  <p>We solve the bond/stock example with matrices: the global minimum variance portfolio, then three points on the efficient frontier using the closed-form Lagrange solution.</p>
+<div class="code-block">
+  <div class="code-toolbar"><span class="code-label"><i class="fa-solid fa-code" aria-hidden="true"></i>Python</span></div>
+  <pre class="source" tabindex="0" aria-label="Python code"><code class="language-python">import numpy as np
+
+mu = np.array([0.04, 0.10])                # bonds, stocks
+vol = np.array([0.10, 0.20])
+rho = 0.0
+Sigma = np.array([[vol[0]**2, rho * vol[0] * vol[1]],
+                  [rho * vol[0] * vol[1], vol[1]**2]])
+ones = np.ones(2)
+Sinv = np.linalg.inv(Sigma)
+
+# Global minimum variance portfolio: w = Sigma^-1 1 / (1' Sigma^-1 1)
+w_mvp = Sinv @ ones / (ones @ Sinv @ ones)
+print("GMVP weights:", np.round(w_mvp, 4), f"vol = {np.sqrt(w_mvp @ Sigma @ w_mvp):.4f}")
+
+# Minimum-variance portfolio for a target return (closed-form Lagrange solution)
+def frontier_weights(target):
+    A = ones @ Sinv @ ones
+    B = ones @ Sinv @ mu
+    C = mu @ Sinv @ mu
+    D = A * C - B**2
+    lam1 = (A * target - B) / D
+    lam2 = (C - B * target) / D
+    return lam1 * Sinv @ mu + lam2 * Sinv @ ones
+
+for target in (0.05, 0.07, 0.09):
+    w = frontier_weights(target)
+    print(f"target {target:.0%}: weights {np.round(w, 3)}, vol {np.sqrt(w @ Sigma @ w):.4f}")
+</code></pre>
+  <div class="code-output">
+    <span class="code-output-label">Output</span>
+    <pre tabindex="0" aria-label="Program output"><samp>GMVP weights: [0.8 0.2] vol = 0.0894
+target 5%: weights [0.833 0.167], vol 0.0898
+target 7%: weights [0.5 0.5], vol 0.1118
+target 9%: weights [0.167 0.833], vol 0.1675</samp></pre>
+  </div>
+</div>
+  <p>The 7% target gives the 50/50 mix from Problem 1, and the minimum variance portfolio matches Problem 2.</p>
+</section>
+
+<section id="practice" aria-labelledby="practice-h">
+  <h2 id="practice-h"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Practice problems</h2>
+
+  <div class="exercise">
+    <h3>1. Hitting a target return</h3>
+    <p>Bonds: \(\mu_1 = 4\%\), \(\sigma_1 = 10\%\). Stocks: \(\mu_2 = 10\%\), \(\sigma_2 = 20\%\). They are uncorrelated. Find the weights for a 7% target, the portfolio volatility, and compare with the weighted-average volatility.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(0.04w_1 + 0.10(1 - w_1) = 0.07 \Rightarrow w_1 =\) <span class="answer">0.50</span>, \(w_2 = 0.50\).</li>
+          <li>\(\sigma_p^2 = 0.25(0.01) + 0.25(0.04) = 0.0125\), so \(\sigma_p \approx\) <span class="answer">11.18%</span></li>
+          <li>Weighted average: \(0.5(10\%) + 0.5(20\%) = 15\%\). Diversification saves 3.82 percentage points.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>2. The minimum variance portfolio</h3>
+    <p>For the same two assets, find the global minimum variance weights and volatility.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>With \(\sigma_{12} = 0\): \(w_1^* = 0.04/(0.01 + 0.04) =\) <span class="answer">0.80</span>, \(w_2^* = 0.20\).</li>
+          <li>\(\sigma_p^2 = 0.64(0.01) + 0.04(0.04) = 0.008\), so \(\sigma_p \approx\) <span class="answer">8.94%</span>, lower than the bonds alone.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>3. How correlation changes everything</h3>
+    <p>Two assets each have \(\sigma = 15\%\), held 50/50. Find \(\sigma_p\) for \(\rho = +0.5\), \(-0.5\) and \(-1\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <p>Each variance term is \(0.25 \times 0.0225 = 0.005625\), and the covariance term is \(2(0.25)\rho(0.0225) = 0.01125\rho\).</p>
+        <ol>
+          <li>\(\rho = 0.5\): \(0.016875\), \(\sigma_p \approx\) <span class="answer">12.99%</span></li>
+          <li>\(\rho = -0.5\): \(0.005625\), \(\sigma_p =\) <span class="answer">7.50%</span></li>
+          <li>\(\rho = -1\): \(0\), \(\sigma_p =\) <span class="answer">0%</span>, risk eliminated entirely.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="takeaways" aria-labelledby="takeaways-h">
+  <h2 id="takeaways-h"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>Key takeaways</h2>
+  <ul class="takeaways">
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Portfolio risk is the quadratic form \(w^\top\Sigma w\); covariances matter as much as individual volatilities.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>With budget and return constraints, optimal weights are a mix of \(\Sigma^{-1}\mu\) and \(\Sigma^{-1}\mathbf 1\).</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>The lower the correlation, the bigger the free lunch from diversification.</span></li>
+  </ul>
+</section>
+        </article>
+      </div>
+      <nav aria-label="Previous and next topic">
+        <ul class="pager">
+          <li><a href="garch-model.html"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">The GARCH(1,1) Model</span></a></li>
+          <li><a class="next" href="factor-models.html"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Factor Models</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Math for Finance</h2>
+        <p>Twelve short guides to the math behind modern finance, written for students who know some calculus, linear algebra and probability.</p>
+        <p>For learning only. Nothing here is investment advice.</p>
+      </div>
+      <div>
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="index.html#topics">All topics</a></li>
+          <li><a href="log-normal-prices.html">First topic: Log-Normal Prices</a></li>
+          <li><a href="math-appendix.html">Math Refresher</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li><a href="https://fontawesome.com/license/free">Icons: Font Awesome Free</a></li>
+          <li><a href="https://katex.org/">Math: KaTeX</a></li>
+          <li><a href="https://prismjs.com/">Code colors: Prism</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Itô’s Lemma · Math for Finance</title>
+  <meta name="description" content="The chain rule for random processes: why Brownian motion needs an extra second-derivative term, the multiplication rules, and derivations of geometric Brownian motion, with Python checks.">
+  <meta name="theme-color" content="#FCF4F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha512-cY01S0EQUwBvX+qFNs77UQcmePAaTnsTKoipGYgOQUXwCdqtQcW+bnxg5r9iFnFgMUEoGapXXOWUw8WlSoIdZw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js" integrity="sha512-qce0j+v3Ze4WEtoxsx79Qa+yFoD/F9LWbkwpyTTl2+vdCcCX18J3yozpT++S5PzN7fhUUxZje+Qk+u1LRT8RYA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/contrib/auto-render.min.js" integrity="sha512-0HzJcHCD+wBh9kNUUcm3DWH9IbNDfudsYyMD5EHwSuFK6aEsaa/UEPqqk4t0pm4bbmwR6A11yNsD7Q+nz6XF+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-core.min.js" integrity="sha512-Uw06iFFf9hwoN77+kPl/1DZL66tKsvZg6EWm7n6QxInyptVuycfrO52hATXDRozk7KWeXnrSueiglILct8IkkA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+        Math for Finance
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+        <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i>
+        <span class="menu-toggle-text">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a></li>
+          <li><a href="index.html#foundations"><i class="fa-solid fa-dice" aria-hidden="true"></i>Foundations</a></li>
+          <li><a href="index.html#risk"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Risk &amp; Time Series</a></li>
+          <li><a href="index.html#portfolios"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Portfolios</a></li>
+          <li><a href="index.html#options"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Options</a></li>
+          <li><a href="math-appendix.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math Refresher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#options">Continuous Time &amp; Options</a></li>
+          <li aria-current="page">Itô’s Lemma</li>
+        </ol>
+      </nav>
+      <header class="article-head">
+        <p class="eyebrow"><i class="fa-solid fa-route" aria-hidden="true"></i>Topic 11 of 12 · Continuous Time &amp; Options</p>
+        <h1 id="page-title">Itô’s Lemma</h1>
+        <p class="lead">The ordinary chain rule breaks down for random paths, because Brownian motion is so jagged that squared tiny steps don’t vanish. Itô’s lemma is the corrected chain rule, and it powers everything from stock price models to Black–Scholes.</p>
+        <p class="prereqs"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Brush up on:</span> <a href="math-appendix.html#calculus">Taylor series</a> <a href="math-appendix.html#calculus">Partial derivatives</a> <a href="math-appendix.html#probability">Normal distribution</a></p>
+      </header>
+      <div class="article-layout">
+      <details class="toc" open>
+        <summary><i class="fa-solid fa-list" aria-hidden="true"></i>On this page</summary>
+        <nav aria-label="On this page">
+        <ol>
+          <li><a href="#big-idea">The big idea</a></li>
+          <li><a href="#formula">The math</a></li>
+          <li><a href="#properties">Why it works</a></li>
+          <li><a href="#finance">Where it shows up in finance</a></li>
+          <li><a href="#python">Try it in Python</a></li>
+          <li><a href="#practice">Practice problems</a></li>
+          <li><a href="#takeaways">Key takeaways</a></li>
+        </ol>
+        </nav>
+      </details>
+        <article class="article-body" aria-labelledby="page-title">
+<section id="big-idea" aria-labelledby="big-idea-h">
+  <h2 id="big-idea-h"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>The big idea</h2>
+  <p>In ordinary calculus, a small change \(dx\) squared is negligible: \((dx)^2 \approx 0\). That is why the chain rule only needs the first derivative.</p>
+  <p>Brownian motion \(B_t\) is different. Over a time step \(dt\), it moves about \(\sqrt{dt}\), which is much bigger than \(dt\) when \(dt\) is small. So \((dB_t)^2\) is about \(dt\), not zero, and the second-derivative term of the Taylor expansion survives. That extra term is the whole story of Itô’s lemma.</p>
+</section>
+
+<section id="formula" aria-labelledby="formula-h">
+  <h2 id="formula-h"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>The math</h2>
+  <div class="formula">
+    <span class="formula-label">For a function of Brownian motion, \(f \in C^2\)</span>
+    <div class="math-block">\[df(B_t) = f'(B_t)\,dB_t + \tfrac12 f''(B_t)\,dt\]</div>
+  </div>
+  <p>More generally, let \(X_t\) follow the stochastic differential equation (SDE) \(dX_t = a(t, X_t)\,dt + b(t, X_t)\,dB_t\). For \(Y_t = f(t, X_t)\):</p>
+  <div class="formula">
+    <span class="formula-label">Itô’s lemma for an Itô process</span>
+    <div class="math-block">\[df = \left(\frac{\partial f}{\partial t} + a\,\frac{\partial f}{\partial x} + \frac12 b^2\,\frac{\partial^2 f}{\partial x^2}\right)dt + b\,\frac{\partial f}{\partial x}\,dB_t\]</div>
+  </div>
+  <div class="table-wrap" role="region" aria-labelledby="sym-11" tabindex="0">
+    <table>
+      <caption id="sym-11">Symbols used on this page</caption>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>\(B_t\)</td><td>Standard Brownian motion: \(B_0 = 0\), \(B_t \sim \mathcal N(0, t)\), independent normal increments</td></tr>
+        <tr><td>\(dB_t,\ dt\)</td><td>Random increment and time increment</td></tr>
+        <tr><td>\(a(t, X_t)\)</td><td>Drift (the predictable trend)</td></tr>
+        <tr><td>\(b(t, X_t)\)</td><td>Diffusion (the volatility of the noise)</td></tr>
+        <tr><td>\(f_t,\ f_x,\ f_{xx}\)</td><td>Partial derivatives of \(f(t, x)\)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="properties" aria-labelledby="properties-h">
+  <h2 id="properties-h"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Why it works</h2>
+  <h3>Quadratic variation</h3>
+  <p>Add up \((\Delta B)^2\) over many small steps in \([0, t]\): each term has mean \(\Delta t\), and the total concentrates at \(t\). In shorthand, \([B, B]_t = t\), i.e. \((dB_t)^2 = dt\).</p>
+  <h3>Taylor expansion with the new rule</h3>
+  <div class="math-block">\[f(B_t + dB_t) - f(B_t) = f'(B_t)\,dB_t + \tfrac12 f''(B_t)\,(dB_t)^2 + \cdots \;=\; f'(B_t)\,dB_t + \tfrac12 f''(B_t)\,dt\]</div>
+  <h3>The multiplication table</h3>
+  <div class="math-block">\[\begin{array}{c|cc} \times &amp; dB_t &amp; dt \\ \hline dB_t &amp; dt &amp; 0 \\ dt &amp; 0 &amp; 0 \end{array}\]</div>
+  <p>Keep anything of size \(dt\), drop anything smaller: \((dB_t)^2 = dt\), \(dB_t\,dt = 0\), \((dt)^2 = 0\).</p>
+</section>
+
+<section id="finance" aria-labelledby="finance-h">
+  <h2 id="finance-h"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Where it shows up in finance</h2>
+  <ul class="uses">
+    <li><h3><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>Stock price models</h3><p>Solving geometric Brownian motion gives the <a href="log-normal-prices.html">log-normal price formula</a>.</p></li>
+    <li><h3><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Black–Scholes</h3><p>Expanding an option value \(V(t, S_t)\) and hedging away \(dB_t\) gives the <a href="black-scholes.html">Black–Scholes PDE</a>.</p></li>
+    <li><h3><i class="fa-solid fa-percent" aria-hidden="true"></i>Interest rates</h3><p>Turning short-rate models (Vasicek, CIR) into bond pricing equations.</p></li>
+  </ul>
+</section>
+
+<section id="python" aria-labelledby="python-h">
+  <h2 id="python-h"><i class="fa-solid fa-code" aria-hidden="true"></i>Try it in Python</h2>
+  <p>We simulate 20,000 Brownian paths and check three things numerically: \(\sum (dB)^2 \approx T\); the identity \(B_T^2 = 2\int_0^T B\,dB + T\); and that small Euler steps of the GBM equation agree with the exact Itô solution.</p>
+<div class="code-block">
+  <div class="code-toolbar"><span class="code-label"><i class="fa-solid fa-code" aria-hidden="true"></i>Python</span></div>
+  <pre class="source" tabindex="0" aria-label="Python code"><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(seed=13)
+T, n_steps, n_paths = 1.0, 1_000, 20_000
+dt = T / n_steps
+
+# Brownian increments dB ~ N(0, dt)
+dB = rng.normal(0.0, np.sqrt(dt), size=(n_paths, n_steps))
+B = dB.cumsum(axis=1)
+
+# 1) Quadratic variation: the sum of (dB)^2 over [0, T] is close to T
+print(f"sum of (dB)^2 = {np.mean((dB**2).sum(axis=1)):.4f}   (Ito: T = {T})")
+
+# 2) d(B^2) = 2 B dB + dt  -&gt;  B_T^2 = 2 * integral(B dB) + T
+B_left = np.hstack([np.zeros((n_paths, 1)), B[:, :-1]])   # Ito uses the left endpoint
+ito_integral = (B_left * dB).sum(axis=1)
+print(f"mean of B_T^2 = {np.mean(B[:, -1]**2):.4f}, "
+      f"mean of 2*int(B dB) + T = {np.mean(2 * ito_integral + T):.4f}")
+
+# 3) GBM: Euler steps of dS = mu S dt + sigma S dB vs. the exact Ito solution
+S0, mu, sigma = 100.0, 0.08, 0.25
+S_euler = S0 * np.prod(1 + mu * dt + sigma * dB, axis=1)
+S_exact = S0 * np.exp((mu - 0.5 * sigma**2) * T + sigma * B[:, -1])
+print(f"median Euler = {np.median(S_euler):.2f}, median exact = {np.median(S_exact):.2f}, "
+      f"theory = {S0 * np.exp((mu - 0.5 * sigma**2) * T):.2f}")
+</code></pre>
+  <div class="code-output">
+    <span class="code-output-label">Output</span>
+    <pre tabindex="0" aria-label="Program output"><samp>sum of (dB)^2 = 1.0000   (Ito: T = 1.0)
+mean of B_T^2 = 1.0125, mean of 2*int(B dB) + T = 1.0125
+median Euler = 104.81, median exact = 104.79, theory = 105.00</samp></pre>
+  </div>
+</div>
+  <p>Notice that the integral uses the <em>left</em> endpoint of each step. That choice is what defines the Itô integral, and it is why the \(+T\) appears.</p>
+</section>
+
+<section id="practice" aria-labelledby="practice-h">
+  <h2 id="practice-h"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Practice problems</h2>
+
+  <div class="exercise">
+    <h3>1. The differential of \(B_t^2\)</h3>
+    <p>Apply Itô’s lemma to \(f(x) = x^2\), write \(B_t^2\) as an integral, and find \(\mathbb{E}[B_t^2]\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(f' = 2x\), \(f'' = 2\), so \(d(B_t^2) = 2B_t\,dB_t + dt\).</li>
+          <li>Integrate from 0 to \(t\) (with \(B_0 = 0\)): \(B_t^2 = 2\int_0^t B_s\,dB_s + t\).</li>
+          <li>Itô integrals have mean zero, so \(\mathbb{E}[B_t^2] =\) <span class="answer">\(t\)</span>, matching \(B_t \sim \mathcal N(0, t)\). \(\blacksquare\)</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>2. Solving geometric Brownian motion</h3>
+    <p>The stock follows \(dS_t = \mu S_t\,dt + \sigma S_t\,dB_t\). Apply Itô’s lemma to \(f = \ln S_t\) and solve for \(S_T\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(f_t = 0\), \(f_x = 1/x\), \(f_{xx} = -1/x^2\); \(a = \mu S_t\), \(b = \sigma S_t\).</li>
+          <li>\(d(\ln S_t) = \left(\mu - \tfrac12\sigma^2\right)dt + \sigma\,dB_t\). The \(-\tfrac12\sigma^2\) is Itô’s correction.</li>
+          <li>Integrate: \(\ln(S_T/S_0) = (\mu - \tfrac12\sigma^2)T + \sigma B_T\).</li>
+          <li>Exponentiate: <span class="answer">\(S_T = S_0\exp\!\big((\mu - \tfrac12\sigma^2)T + \sigma B_T\big)\)</span> \(\blacksquare\)</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>3. A time-dependent function</h3>
+    <p>Let \(Y_t = e^{rt}B_t\) with constant \(r \gt 0\). Find \(dY_t\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(f(t, x) = e^{rt}x\): \(f_t = re^{rt}x\), \(f_x = e^{rt}\), \(f_{xx} = 0\). Here \(X_t = B_t\), so \(a = 0\), \(b = 1\).</li>
+          <li><span class="answer">\(d(e^{rt}B_t) = re^{rt}B_t\,dt + e^{rt}\,dB_t\)</span>. Since \(f_{xx} = 0\), there is no correction term, just like ordinary calculus.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="takeaways" aria-labelledby="takeaways-h">
+  <h2 id="takeaways-h"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>Key takeaways</h2>
+  <ul class="takeaways">
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Brownian motion has \((dB_t)^2 = dt\), so second derivatives matter.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Itô’s lemma = ordinary chain rule + \(\tfrac12 b^2 f_{xx}\,dt\).</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Applied to \(\ln S_t\), it explains the \(-\tfrac12\sigma^2\) drift in log-normal prices.</span></li>
+  </ul>
+</section>
+        </article>
+      </div>
+      <nav aria-label="Previous and next topic">
+        <ul class="pager">
+          <li><a href="risk-parity.html"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Risk Parity</span></a></li>
+          <li><a class="next" href="black-scholes.html"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Black–Scholes Option Pricing</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Math for Finance</h2>
+        <p>Twelve short guides to the math behind modern finance, written for students who know some calculus, linear algebra and probability.</p>
+        <p>For learning only. Nothing here is investment advice.</p>
+      </div>
+      <div>
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="index.html#topics">All topics</a></li>
+          <li><a href="log-normal-prices.html">First topic: Log-Normal Prices</a></li>
+          <li><a href="math-appendix.html">Math Refresher</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li><a href="https://fontawesome.com/license/free">Icons: Font Awesome Free</a></li>
+          <li><a href="https://katex.org/">Math: KaTeX</a></li>
+          <li><a href="https://prismjs.com/">Code colors: Prism</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

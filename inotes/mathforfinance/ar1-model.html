@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The AR(1) Model · Math for Finance</title>
+  <meta name="description" content="The first-order autoregressive model for mean-reverting series: stationarity, long-run mean and variance, autocorrelation, forecasting, and estimation in Python.">
+  <meta name="theme-color" content="#FCF4F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha512-cY01S0EQUwBvX+qFNs77UQcmePAaTnsTKoipGYgOQUXwCdqtQcW+bnxg5r9iFnFgMUEoGapXXOWUw8WlSoIdZw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js" integrity="sha512-qce0j+v3Ze4WEtoxsx79Qa+yFoD/F9LWbkwpyTTl2+vdCcCX18J3yozpT++S5PzN7fhUUxZje+Qk+u1LRT8RYA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/contrib/auto-render.min.js" integrity="sha512-0HzJcHCD+wBh9kNUUcm3DWH9IbNDfudsYyMD5EHwSuFK6aEsaa/UEPqqk4t0pm4bbmwR6A11yNsD7Q+nz6XF+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-core.min.js" integrity="sha512-Uw06iFFf9hwoN77+kPl/1DZL66tKsvZg6EWm7n6QxInyptVuycfrO52hATXDRozk7KWeXnrSueiglILct8IkkA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+        Math for Finance
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+        <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i>
+        <span class="menu-toggle-text">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a></li>
+          <li><a href="index.html#foundations"><i class="fa-solid fa-dice" aria-hidden="true"></i>Foundations</a></li>
+          <li><a href="index.html#risk"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Risk &amp; Time Series</a></li>
+          <li><a href="index.html#portfolios"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Portfolios</a></li>
+          <li><a href="index.html#options"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Options</a></li>
+          <li><a href="math-appendix.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math Refresher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#risk">Risk &amp; Time Series</a></li>
+          <li aria-current="page">The AR(1) Model</li>
+        </ol>
+      </nav>
+      <header class="article-head">
+        <p class="eyebrow"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Topic 6 of 12 · Risk &amp; Time Series</p>
+        <h1 id="page-title">The AR(1) Model</h1>
+        <p class="lead">Some financial series have memory: interest rate spreads, inflation, the gap between two related stocks. They wander but keep getting pulled back toward a long-run level. AR(1) is the simplest model of that pull.</p>
+        <p class="prereqs"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Brush up on:</span> <a href="math-appendix.html#statistics">Variance rules</a> <a href="math-appendix.html#calculus">Geometric series</a> <a href="math-appendix.html#linear-algebra">Least squares</a></p>
+      </header>
+      <div class="article-layout">
+      <details class="toc" open>
+        <summary><i class="fa-solid fa-list" aria-hidden="true"></i>On this page</summary>
+        <nav aria-label="On this page">
+        <ol>
+          <li><a href="#big-idea">The big idea</a></li>
+          <li><a href="#formula">The math</a></li>
+          <li><a href="#properties">Why it works: key properties</a></li>
+          <li><a href="#finance">Where it shows up in finance</a></li>
+          <li><a href="#python">Try it in Python</a></li>
+          <li><a href="#practice">Practice problems</a></li>
+          <li><a href="#takeaways">Key takeaways</a></li>
+        </ol>
+        </nav>
+      </details>
+        <article class="article-body" aria-labelledby="page-title">
+<section id="big-idea" aria-labelledby="big-idea-h">
+  <h2 id="big-idea-h"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>The big idea</h2>
+  <p>Today’s value is a fraction \(\phi\) of yesterday’s value plus a fresh random shock. If \(\phi = 0.8\), 80% of any deviation from the mean survives one step, 64% survives two steps, and so on. The series has a memory that fades exponentially.</p>
+  <p>That single number \(\phi\) decides everything: how sticky the series is, whether it settles down at all, and how fast forecasts drift back to the long-run mean.</p>
+</section>
+
+<section id="formula" aria-labelledby="formula-h">
+  <h2 id="formula-h"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>The math</h2>
+  <div class="formula">
+    <span class="formula-label">Zero-mean form</span>
+    <div class="math-block">\[x_t = \phi\,x_{t-1} + \varepsilon_t\]</div>
+  </div>
+  <div class="formula">
+    <span class="formula-label">With a long-run mean \(m\)</span>
+    <div class="math-block">\[x_t - m = \phi\,(x_{t-1} - m) + \varepsilon_t \iff x_t = c + \phi\,x_{t-1} + \varepsilon_t, \quad c = m(1-\phi)\]</div>
+  </div>
+  <p>The shocks \(\varepsilon_t\) are <strong>white noise</strong>: mean 0, variance \(\sigma_\varepsilon^2\), and uncorrelated across time.</p>
+  <div class="table-wrap" role="region" aria-labelledby="sym-06" tabindex="0">
+    <table>
+      <caption id="sym-06">Symbols used on this page</caption>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>\(x_t\)</td><td>Value of the series at time \(t\)</td></tr>
+        <tr><td>\(\phi\)</td><td>Persistence (memory) coefficient</td></tr>
+        <tr><td>\(m\)</td><td>Long-run mean, \(m = c/(1-\phi)\)</td></tr>
+        <tr><td>\(c\)</td><td>Intercept, \(c = m(1-\phi)\)</td></tr>
+        <tr><td>\(\varepsilon_t\)</td><td>Shock at time \(t\), white noise with variance \(\sigma_\varepsilon^2\)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="properties" aria-labelledby="properties-h">
+  <h2 id="properties-h"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Why it works: key properties</h2>
+  <h3>Stationarity</h3>
+  <p>The process is stable (covariance-stationary) exactly when \(|\phi| \lt 1\).</p>
+  <ul>
+    <li>\(|\phi| \lt 1\): shocks fade and the series reverts to \(m\).</li>
+    <li>\(\phi = 1\): a random walk; shocks are permanent.</li>
+    <li>\(\phi \lt 0\): the series overshoots back and forth (a sawtooth pattern).</li>
+  </ul>
+  <h3>Long-run variance</h3>
+  <p>Take variances of \(x_t = \phi x_{t-1} + \varepsilon_t\). Stationarity means \(\operatorname{Var}(x_t) = \operatorname{Var}(x_{t-1}) = \gamma_0\), and the shock is independent of the past:</p>
+  <div class="math-block">\[\gamma_0 = \phi^2\gamma_0 + \sigma_\varepsilon^2 \;\Longrightarrow\; \operatorname{Var}(x_t) = \frac{\sigma_\varepsilon^2}{1-\phi^2}\]</div>
+  <h3>Autocorrelation decays geometrically</h3>
+  <div class="math-block">\[\rho_k = \operatorname{Corr}(x_t, x_{t-k}) = \phi^{k}\]</div>
+  <h3>Forecasts head back to the mean</h3>
+  <div class="math-block">\[\mathbb{E}[x_{t+k} \mid x_t] = m + \phi^{k}\,(x_t - m) \;\xrightarrow{k\to\infty}\; m\]</div>
+</section>
+
+<section id="finance" aria-labelledby="finance-h">
+  <h2 id="finance-h"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Where it shows up in finance</h2>
+  <ul class="uses">
+    <li><h3><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i>Pairs trading</h3><p>The spread between two related stocks is modeled as AR(1); trade when it stretches far from \(m\).</p></li>
+    <li><h3><i class="fa-solid fa-percent" aria-hidden="true"></i>Interest rates</h3><p>The discrete-time Vasicek model is an AR(1) for short rates.</p></li>
+    <li><h3><i class="fa-solid fa-globe" aria-hidden="true"></i>Macro forecasting</h3><p>Inflation, GDP growth and commodity spreads.</p></li>
+  </ul>
+</section>
+
+<section id="python" aria-labelledby="python-h">
+  <h2 id="python-h"><i class="fa-solid fa-code" aria-hidden="true"></i>Try it in Python</h2>
+  <p>We forecast a spread, simulate 200,000 steps to check the theory, and then recover \(c\) and \(\phi\) from the data with least squares (regress \(x_t\) on \(x_{t-1}\)).</p>
+<div class="code-block">
+  <div class="code-toolbar"><span class="code-label"><i class="fa-solid fa-code" aria-hidden="true"></i>Python</span></div>
+  <pre class="source" tabindex="0" aria-label="Python code"><code class="language-python">import numpy as np
+
+c, phi, sigma_eps = 0.01, 0.80, 0.03     # x_t = c + phi * x_{t-1} + eps_t
+m = c / (1 - phi)                          # long-run mean
+
+# k-step forecasts from x_0 = 0.08
+x0 = 0.08
+for k in (1, 3, 10):
+    print(f"E[x_{k} | x_0] = {m + phi**k * (x0 - m):.5f}")
+
+# Simulate a long path and compare with theory
+rng = np.random.default_rng(seed=5)
+n = 200_000
+x = np.empty(n); x[0] = x0
+eps = rng.normal(0, sigma_eps, n)
+for t in range(1, n):
+    x[t] = c + phi * x[t - 1] + eps[t]
+
+print(f"sample mean = {x.mean():.4f}   (theory {m:.4f})")
+print(f"sample var  = {x.var():.6f} (theory {sigma_eps**2 / (1 - phi**2):.6f})")
+for k in (1, 2, 5):
+    rho = np.corrcoef(x[:-k], x[k:])[0, 1]
+    print(f"lag-{k} autocorrelation = {rho:.3f} (theory {phi**k:.3f})")
+
+# Estimate phi back from the data with least squares
+X = np.column_stack([np.ones(n - 1), x[:-1]])
+c_hat, phi_hat = np.linalg.lstsq(X, x[1:], rcond=None)[0]
+print(f"estimated c = {c_hat:.4f}, phi = {phi_hat:.4f}")
+</code></pre>
+  <div class="code-output">
+    <span class="code-output-label">Output</span>
+    <pre tabindex="0" aria-label="Program output"><samp>E[x_1 | x_0] = 0.07400
+E[x_3 | x_0] = 0.06536
+E[x_10 | x_0] = 0.05322
+sample mean = 0.0503   (theory 0.0500)
+sample var  = 0.002487 (theory 0.002500)
+lag-1 autocorrelation = 0.798 (theory 0.800)
+lag-2 autocorrelation = 0.637 (theory 0.640)
+lag-5 autocorrelation = 0.326 (theory 0.328)
+estimated c = 0.0101, phi = 0.7982</samp></pre>
+  </div>
+</div>
+</section>
+
+<section id="practice" aria-labelledby="practice-h">
+  <h2 id="practice-h"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Practice problems</h2>
+
+  <div class="exercise">
+    <h3>1. Forecasting a spread</h3>
+    <p>\(x_t = 0.01 + 0.80\,x_{t-1} + \varepsilon_t\) with \(\sigma_\varepsilon^2 = 0.0009\), and today \(x_0 = 0.08\). Find (a) the long-run mean, (b) \(\mathbb{E}[x_1 \mid x_0]\), (c) \(\mathbb{E}[x_3 \mid x_0]\), (d) \(\operatorname{Var}(x_t)\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(m = 0.01/(1 - 0.8) =\) <span class="answer">0.05</span></li>
+          <li>\(0.01 + 0.8(0.08) =\) <span class="answer">0.074</span> (check: \(0.05 + 0.8 \cdot 0.03\))</li>
+          <li>\(0.05 + 0.8^3(0.03) = 0.05 + 0.512 \cdot 0.03 =\) <span class="answer">0.06536</span></li>
+          <li>\(0.0009/(1 - 0.64) =\) <span class="answer">0.0025</span>, a long-run standard deviation of 5%.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>2. Stable or explosive?</h3>
+    <p>Model A: \(y_t = 0.40 + 0.95\,y_{t-1} + \varepsilon_t\). Model B: \(z_t = 0.10 + 1.05\,z_{t-1} + \varepsilon_t\). Classify each, and for Model A find how much of a one-time shock of \(+1\) remains after 10 periods.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>A: \(|0.95| \lt 1\), <span class="answer">stationary</span>. B: \(|1.05| \gt 1\), <span class="answer">explosive</span>.</li>
+          <li>Remaining effect: \(0.95^{10} \approx\) <span class="answer">0.5987</span>. About 60% of the shock is still there after 10 periods: a very persistent series.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>3. Forecast error variance</h3>
+    <p>Show that the \(k\)-step forecast error \(e_{t+k\mid t} = x_{t+k} - \mathbb{E}[x_{t+k} \mid x_t]\) of a zero-mean AR(1) has variance \(\sigma_\varepsilon^2\,\dfrac{1-\phi^{2k}}{1-\phi^2}\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>Unroll the recursion: \(x_{t+k} = \phi^{k}x_t + \sum_{j=0}^{k-1}\phi^{j}\varepsilon_{t+k-j}\).</li>
+          <li>Future shocks have mean zero, so \(\mathbb{E}[x_{t+k}\mid x_t] = \phi^{k}x_t\) and \(e_{t+k\mid t} = \sum_{j=0}^{k-1}\phi^{j}\varepsilon_{t+k-j}\).</li>
+          <li>The shocks are uncorrelated, so variances add: \(\operatorname{Var}(e) = \sigma_\varepsilon^2\sum_{j=0}^{k-1}(\phi^2)^{j}\).</li>
+          <li>Finite geometric series: \(\sum_{j=0}^{k-1}(\phi^2)^j = \dfrac{1-\phi^{2k}}{1-\phi^2}\). \(\blacksquare\)</li>
+        </ol>
+        <p>As \(k \to \infty\) this tends to \(\sigma_\varepsilon^2/(1-\phi^2)\): far-ahead forecasts are as uncertain as the series itself.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="takeaways" aria-labelledby="takeaways-h">
+  <h2 id="takeaways-h"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>Key takeaways</h2>
+  <ul class="takeaways">
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>\(\phi\) is the memory: deviations shrink by a factor \(\phi\) each period.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Stationary if \(|\phi| \lt 1\); then mean \(m\), variance \(\sigma_\varepsilon^2/(1-\phi^2)\), autocorrelation \(\phi^k\).</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Forecasts \(m + \phi^k(x_t - m)\) glide back to the long-run mean.</span></li>
+  </ul>
+</section>
+        </article>
+      </div>
+      <nav aria-label="Previous and next topic">
+        <ul class="pager">
+          <li><a href="value-at-risk.html"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Value at Risk</span></a></li>
+          <li><a class="next" href="garch-model.html"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">The GARCH(1,1) Model</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Math for Finance</h2>
+        <p>Twelve short guides to the math behind modern finance, written for students who know some calculus, linear algebra and probability.</p>
+        <p>For learning only. Nothing here is investment advice.</p>
+      </div>
+      <div>
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="index.html#topics">All topics</a></li>
+          <li><a href="log-normal-prices.html">First topic: Log-Normal Prices</a></li>
+          <li><a href="math-appendix.html">Math Refresher</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li><a href="https://fontawesome.com/license/free">Icons: Font Awesome Free</a></li>
+          <li><a href="https://katex.org/">Math: KaTeX</a></li>
+          <li><a href="https://prismjs.com/">Code colors: Prism</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log-Normal Prices · Math for Finance</title>
+  <meta name="description" content="Why stock prices are modeled as log-normal: the formula, mean versus median, probabilities of hitting a price, and a Python simulation.">
+  <meta name="theme-color" content="#FCF4F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha512-cY01S0EQUwBvX+qFNs77UQcmePAaTnsTKoipGYgOQUXwCdqtQcW+bnxg5r9iFnFgMUEoGapXXOWUw8WlSoIdZw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js" integrity="sha512-qce0j+v3Ze4WEtoxsx79Qa+yFoD/F9LWbkwpyTTl2+vdCcCX18J3yozpT++S5PzN7fhUUxZje+Qk+u1LRT8RYA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/contrib/auto-render.min.js" integrity="sha512-0HzJcHCD+wBh9kNUUcm3DWH9IbNDfudsYyMD5EHwSuFK6aEsaa/UEPqqk4t0pm4bbmwR6A11yNsD7Q+nz6XF+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-core.min.js" integrity="sha512-Uw06iFFf9hwoN77+kPl/1DZL66tKsvZg6EWm7n6QxInyptVuycfrO52hATXDRozk7KWeXnrSueiglILct8IkkA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+        Math for Finance
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+        <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i>
+        <span class="menu-toggle-text">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a></li>
+          <li><a href="index.html#foundations"><i class="fa-solid fa-dice" aria-hidden="true"></i>Foundations</a></li>
+          <li><a href="index.html#risk"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Risk &amp; Time Series</a></li>
+          <li><a href="index.html#portfolios"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Portfolios</a></li>
+          <li><a href="index.html#options"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Options</a></li>
+          <li><a href="math-appendix.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math Refresher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#foundations">Foundations: Randomness &amp; Fair Games</a></li>
+          <li aria-current="page">Log-Normal Prices</li>
+        </ol>
+      </nav>
+      <header class="article-head">
+        <p class="eyebrow"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>Topic 1 of 12 · Foundations: Randomness &amp; Fair Games</p>
+        <h1 id="page-title">Log-Normal Prices</h1>
+        <p class="lead">Prices can’t go below zero, but they can double, triple or more. The log-normal model captures exactly that shape, and it is the starting point for almost every pricing model in finance.</p>
+        <p class="prereqs"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Brush up on:</span> <a href="math-appendix.html#calculus">Exponentials and logs</a> <a href="math-appendix.html#probability">The normal distribution</a></p>
+      </header>
+      <div class="article-layout">
+      <details class="toc" open>
+        <summary><i class="fa-solid fa-list" aria-hidden="true"></i>On this page</summary>
+        <nav aria-label="On this page">
+        <ol>
+          <li><a href="#big-idea">The big idea</a></li>
+          <li><a href="#formula">The math</a></li>
+          <li><a href="#properties">Why it works: key properties</a></li>
+          <li><a href="#finance">Where it shows up in finance</a></li>
+          <li><a href="#python">Try it in Python</a></li>
+          <li><a href="#practice">Practice problems</a></li>
+          <li><a href="#takeaways">Key takeaways</a></li>
+        </ol>
+        </nav>
+      </details>
+        <article class="article-body" aria-labelledby="page-title">
+<section id="big-idea" aria-labelledby="big-idea-h">
+  <h2 id="big-idea-h"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>The big idea</h2>
+  <p>Suppose a stock goes up 10% one day and down 10% the next. You don’t end up where you started: \(1.10 \times 0.90 = 0.99\). Returns <em>multiply</em>, they don’t add. Taking logs turns that multiplication into addition, and sums of many small random pieces tend to be normally distributed.</p>
+  <p>So the model says: the <strong>log return</strong> \(\ln(S_T/S_0)\) is normal. The price itself is then \(S_0\) times \(e\) raised to a normal number, which is always positive and has a long right tail. That shape is called <strong>log-normal</strong>.</p>
+  <div class="callout tip">
+    <p class="callout-title"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Why not just use a normal distribution for prices?</p>
+    <p>A normal distribution would give a real chance of a negative price, which is impossible for a stock. It is also symmetric, while real price outcomes are lopsided: you can lose at most 100%, but gains have no ceiling.</p>
+  </div>
+</section>
+
+<section id="formula" aria-labelledby="formula-h">
+  <h2 id="formula-h"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>The math</h2>
+  <p>Over a horizon of \(T\) years, the log return is normal with mean \(\mu T\) and variance \(\sigma^2 T\):</p>
+  <div class="formula">
+    <span class="formula-label">Log returns are normal</span>
+    <div class="math-block">\[\ln\!\left(\frac{S_T}{S_0}\right) \sim \mathcal{N}\!\left(\mu T,\ \sigma^2 T\right)\]</div>
+  </div>
+  <p>Writing the normal variable as \(\mu T + \sigma\sqrt{T}\,Z\) with \(Z \sim \mathcal{N}(0,1)\) and exponentiating gives the price directly:</p>
+  <div class="formula">
+    <span class="formula-label">Terminal price</span>
+    <div class="math-block">\[S_T = S_0 \exp\!\left(\mu T + \sigma\sqrt{T}\,Z\right)\]</div>
+  </div>
+  <p>In continuous time, the same model is written as <strong>geometric Brownian motion</strong> (GBM) with arithmetic drift \(a\):</p>
+  <div class="math-block">\[dS_t = a\,S_t\,dt + \sigma S_t\,dB_t \quad\Longrightarrow\quad S_T = S_0 \exp\!\left(\left(a - \tfrac{1}{2}\sigma^2\right)T + \sigma\sqrt{T}\,Z\right)\]</div>
+  <p>The two drifts are linked by \(\mu = a - \tfrac12\sigma^2\). That \(-\tfrac12\sigma^2\) correction comes from <a href="itos-lemma.html">Itô’s lemma</a>, and it is the reason the average return and the “typical” return are different.</p>
+
+  <div class="table-wrap" role="region" aria-labelledby="sym-01" tabindex="0">
+    <table>
+      <caption id="sym-01">Symbols used on this page</caption>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>\(S_0,\ S_T\)</td><td>Price today and price at time \(T\) (both positive)</td></tr>
+        <tr><td>\(\mu\)</td><td>Average log return per year (the “typical” growth rate)</td></tr>
+        <tr><td>\(a\)</td><td>Average arithmetic return per year, \(a = \mu + \tfrac12\sigma^2\)</td></tr>
+        <tr><td>\(\sigma\)</td><td>Volatility: standard deviation of log returns per year</td></tr>
+        <tr><td>\(T\)</td><td>Time horizon in years</td></tr>
+        <tr><td>\(Z\)</td><td>A standard normal random variable, \(Z \sim \mathcal{N}(0,1)\)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="properties" aria-labelledby="properties-h">
+  <h2 id="properties-h"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Why it works: key properties</h2>
+  <h3>Always positive, skewed to the right</h3>
+  <p>Because \(S_T = S_0 e^{X}\) and \(e^{X} > 0\) for every real \(X\), the price can never be zero or negative. The exponential stretches large positive values of \(X\) much more than it squeezes negative ones, so the distribution has a long right tail.</p>
+  <h3>Median versus mean</h3>
+  <p>The median of \(Z\) is \(0\), so half of all outcomes land below</p>
+  <div class="math-block">\[\operatorname{Median}(S_T) = S_0\,e^{\mu T}.\]</div>
+  <p>The mean is pulled up by the right tail. Using \(\mathbb{E}[e^{X}] = e^{m + v/2}\) for \(X \sim \mathcal{N}(m, v)\):</p>
+  <div class="math-block">\[\mathbb{E}[S_T] = S_0\,e^{\mu T + \frac12\sigma^2 T} = S_0\,e^{aT}.\]</div>
+  <p>The gap between them, the factor \(e^{\frac12\sigma^2 T}\), grows with volatility. A few huge winners lift the average above what most outcomes look like.</p>
+  <h3>Variance of the price</h3>
+  <div class="math-block">\[\operatorname{Var}(S_T) = \left(\mathbb{E}[S_T]\right)^2\left(e^{\sigma^2 T} - 1\right)\]</div>
+  <h3>Log returns add up over time</h3>
+  <p>Daily log returns simply add: \(\ln(S_T/S_0) = \sum_{t=1}^{T} \ln(S_t/S_{t-1})\). Sums of independent normals are normal, so the model is consistent whether you look at days, months or years.</p>
+</section>
+
+<section id="finance" aria-labelledby="finance-h">
+  <h2 id="finance-h"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Where it shows up in finance</h2>
+  <ul class="uses">
+    <li><h3><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Option pricing</h3><p>The <a href="black-scholes.html">Black–Scholes model</a> assumes log-normal prices.</p></li>
+    <li><h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Risk and planning</h3><p>Simulations of future wealth stay realistic: no negative prices, and growth compounds naturally.</p></li>
+    <li><h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Combining periods</h3><p>Additive log returns make it easy to move between daily, monthly and yearly data.</p></li>
+  </ul>
+</section>
+
+<section id="python" aria-labelledby="python-h">
+  <h2 id="python-h"><i class="fa-solid fa-code" aria-hidden="true"></i>Try it in Python</h2>
+  <p>This script checks the mean and median formulas by simulating a million prices, then computes a probability with the normal CDF. It needs <code>numpy</code> (<code>pip install numpy</code>); <code>NormalDist</code> is part of Python’s standard library.</p>
+<div class="code-block">
+  <div class="code-toolbar"><span class="code-label"><i class="fa-solid fa-code" aria-hidden="true"></i>Python</span></div>
+  <pre class="source" tabindex="0" aria-label="Python code"><code class="language-python">import numpy as np
+from statistics import NormalDist
+
+S0, mu, sigma, T = 100.0, 0.06, 0.20, 1.0   # log-return drift mu, volatility sigma
+
+# Closed-form answers
+median = S0 * np.exp(mu * T)
+mean = S0 * np.exp(mu * T + 0.5 * sigma**2 * T)
+print(f"median = {median:.2f}, mean = {mean:.2f}")
+
+# Simulate one million terminal prices: S_T = S0 * exp(mu*T + sigma*sqrt(T)*Z)
+rng = np.random.default_rng(seed=42)
+Z = rng.standard_normal(1_000_000)
+S_T = S0 * np.exp(mu * T + sigma * np.sqrt(T) * Z)
+print(f"simulated median = {np.median(S_T):.2f}, simulated mean = {S_T.mean():.2f}")
+print(f"smallest simulated price = {S_T.min():.2f}  (never below zero)")
+
+# P(S_T &gt; K) for S0 = 50, mu = 0.10, sigma = 0.30, T = 0.5, K = 60
+S0, mu, sigma, T, K = 50.0, 0.10, 0.30, 0.5, 60.0
+z = (np.log(K / S0) - mu * T) / (sigma * np.sqrt(T))
+print(f"P(S_T &gt; {K:.0f}) = {1 - NormalDist().cdf(z):.4f}")
+</code></pre>
+  <div class="code-output">
+    <span class="code-output-label">Output</span>
+    <pre tabindex="0" aria-label="Program output"><samp>median = 106.18, mean = 108.33
+simulated median = 106.17, simulated mean = 108.33
+smallest simulated price = 39.63  (never below zero)
+P(S_T &gt; 60) = 0.2664</samp></pre>
+  </div>
+</div>
+  <p>The simulated mean and median match the formulas, and even the worst of a million draws stays above zero.</p>
+</section>
+
+<section id="practice" aria-labelledby="practice-h">
+  <h2 id="practice-h"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Practice problems</h2>
+
+  <div class="exercise">
+    <h3>1. Mean versus median</h3>
+    <p>An index trades at \(S_0 = \$100\), with log-return drift \(\mu = 0.06\) and volatility \(\sigma = 0.20\). After \(T = 1\) year, find (a) the median price, (b) the mean price, and (c) the arithmetic drift \(a\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>Median: \(100\,e^{0.06} \approx\) <span class="answer">$106.18</span></li>
+          <li>Mean: \(100\,e^{0.06 + \frac12(0.20)^2} = 100\,e^{0.08} \approx\) <span class="answer">$108.33</span></li>
+          <li>Arithmetic drift: \(a = 0.06 + \tfrac12(0.04) =\) <span class="answer">0.08 (8%)</span></li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>2. Probability of beating a price</h3>
+    <p>A stock is at \(S_0 = \$50\) with \(\mu = 0.10\) and \(\sigma = 0.30\). What is the probability that it is above \(K = \$60\) in \(T = 0.5\) years?</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>Rewrite as a log return: \(S_{0.5} > 60 \iff \ln(S_{0.5}/50) > \ln 1.2 \approx 0.18232\).</li>
+          <li>The log return is \(\mathcal{N}(0.10 \cdot 0.5,\ 0.30^2 \cdot 0.5) = \mathcal{N}(0.05,\ 0.045)\), so its standard deviation is \(\sqrt{0.045} \approx 0.21213\).</li>
+          <li>Standardize: \(z = (0.18232 - 0.05)/0.21213 \approx 0.6238\).</li>
+          <li>\(P(S_{0.5} > 60) = 1 - \Phi(0.6238) \approx 1 - 0.7336 =\) <span class="answer">0.2664 (26.6%)</span></li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>3. A 95% range for the price</h3>
+    <p>With \(S_0 = \$200\), \(T = 2\), \(\mu = 0.04\) and \(\sigma = 0.15\), build a 95% interval for \(S_2\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>Log-return mean \(m = 0.04 \cdot 2 = 0.08\); variance \(v = 0.15^2 \cdot 2 = 0.045\); standard deviation \(s \approx 0.21213\).</li>
+          <li>Log-return bounds: \(0.08 \pm 1.96(0.21213)\), which is \(-0.33577\) to \(0.49577\).</li>
+          <li>Exponentiate: \(200\,e^{-0.33577} \approx \$142.96\) and \(200\,e^{0.49577} \approx \$328.35\).</li>
+        </ol>
+        <p>There is a 95% probability that the price lands between <span class="answer">$142.96 and $328.35</span>. Notice the range is lopsided around $200: more room above than below.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="takeaways" aria-labelledby="takeaways-h">
+  <h2 id="takeaways-h"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>Key takeaways</h2>
+  <ul class="takeaways">
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Model the <strong>log</strong> of the price as normal; the price is then always positive and right-skewed.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Median \(= S_0 e^{\mu T}\), mean \(= S_0 e^{(\mu + \sigma^2/2)T}\): volatility pushes the mean above the typical outcome.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>To get probabilities about prices, convert to log returns, standardize, and use \(\Phi\).</span></li>
+  </ul>
+</section>
+        </article>
+      </div>
+      <nav aria-label="Previous and next topic">
+        <ul class="pager">
+          <li class="next-item"><a class="next" href="central-limit-theorem.html"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Central Limit Theorem</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Math for Finance</h2>
+        <p>Twelve short guides to the math behind modern finance, written for students who know some calculus, linear algebra and probability.</p>
+        <p>For learning only. Nothing here is investment advice.</p>
+      </div>
+      <div>
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="index.html#topics">All topics</a></li>
+          <li><a href="log-normal-prices.html">First topic: Log-Normal Prices</a></li>
+          <li><a href="math-appendix.html">Math Refresher</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li><a href="https://fontawesome.com/license/free">Icons: Font Awesome Free</a></li>
+          <li><a href="https://katex.org/">Math: KaTeX</a></li>
+          <li><a href="https://prismjs.com/">Code colors: Prism</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

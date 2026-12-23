@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math for Finance · Sakura theme preview</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Preview-only helpers for the palette grid */
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.75rem; margin: 1.25em 0; padding: 0; list-style: none; }
+    .swatch { background: var(--sakura-editor); border-radius: var(--sakura-radius); overflow: hidden; font-size: 0.85rem; box-shadow: 0 0 0 1px var(--sakura-surface); }
+    .swatch span { display: block; height: 3rem; }
+    .swatch div { padding: 0.4rem 0.6rem; }
+    .swatch code { background: none; padding: 0; color: var(--sakura-fg-muted); }
+    .row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="sakura-window">
+    <header class="sakura-header">
+      <nav aria-label="Sections">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#palette">Palette</a>
+        <a href="#code">Code</a>
+        <a href="#table">Table</a>
+        <a href="#components">Components</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1 id="overview">Math for Finance</h1>
+      <p class="muted">A preview page for <code>sakura.css</code>, a light theme built from a cherry blossom garden palette.</p>
+
+      <p>Asset prices are often modeled as <strong>log-normal</strong>: the log return over a short interval is roughly normal, so the price itself can never go negative. Select some of this text to see the <mark>full bloom</mark> selection color. Links look <a href="#palette">like this</a>, and shortcuts like <kbd>⌘</kbd> + <kbd>K</kbd> get a key style.</p>
+
+      <blockquote>
+        Volatility clusters: large moves tend to follow large moves, which is the idea behind the GARCH(1,1) model.
+      </blockquote>
+
+      <h2>Topics</h2>
+      <ol>
+        <li>Log-normal prices</li>
+        <li>Central limit theorem</li>
+        <li>Gambler’s ruin</li>
+        <li>Value at Risk</li>
+        <li>Markowitz optimization</li>
+        <li>Black–Scholes option pricing</li>
+      </ol>
+
+      <h2 id="palette">Palette</h2>
+      <h3>Surfaces &amp; states</h3>
+      <ul class="swatches">
+        <li class="swatch"><span style="background:#F8DBE6"></span><div>Surface<br><code>#F8DBE6</code></div></li>
+        <li class="swatch"><span style="background:#FCF4F7"></span><div>Window<br><code>#FCF4F7</code></div></li>
+        <li class="swatch"><span style="background:#FEFCFC"></span><div>Editor<br><code>#FEFCFC</code></div></li>
+        <li class="swatch"><span style="background:#FFC9DC"></span><div>Selection<br><code>#FFC9DC</code></div></li>
+        <li class="swatch"><span style="background:#DBEACB"></span><div>Active line<br><code>#DBEACB</code></div></li>
+      </ul>
+      <h3>Foreground &amp; syntax</h3>
+      <ul class="swatches">
+        <li class="swatch"><span style="background:#3D0013"></span><div>Cherry maroon<br><code>#3D0013</code></div></li>
+        <li class="swatch"><span style="background:#94667D"></span><div>Mauve shadow<br><code>#94667D</code></div></li>
+        <li class="swatch"><span style="background:#B54B66"></span><div>Deep sakura<br><code>#B54B66</code></div></li>
+        <li class="swatch"><span style="background:#CB6B91"></span><div>Rose garden<br><code>#CB6B91</code></div></li>
+        <li class="swatch"><span style="background:#EFA5BF"></span><div>Soft blush<br><code>#EFA5BF</code></div></li>
+        <li class="swatch"><span style="background:#98556C"></span><div>Plum wine<br><code>#98556C</code></div></li>
+        <li class="swatch"><span style="background:#618C71"></span><div>Tea leaf<br><code>#618C71</code></div></li>
+        <li class="swatch"><span style="background:#AEC09B"></span><div>New stem<br><code>#AEC09B</code></div></li>
+        <li class="swatch"><span style="background:#397FB7"></span><div>Clear sky<br><code>#397FB7</code></div></li>
+        <li class="swatch"><span style="background:#607FA9"></span><div>River stone<br><code>#607FA9</code></div></li>
+        <li class="swatch"><span style="background:#69A2BD"></span><div>Spring rain<br><code>#69A2BD</code></div></li>
+        <li class="swatch"><span style="background:#BC9C5C"></span><div>Pollen gold<br><code>#BC9C5C</code></div></li>
+      </ul>
+
+      <h2 id="code">Code</h2>
+      <p>Syntax colors come from the garden: sky blue keywords, tea-leaf strings, pollen-gold numbers and deep sakura functions. The highlighted row uses the active-line green.</p>
+<pre><code><span class="line"><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np</span>
+<span class="line"></span>
+<span class="line"><span class="tok-decorator">@np.vectorize</span></span>
+<span class="line"><span class="tok-keyword">def</span> <span class="tok-function">historical_var</span>(<span class="tok-variable">returns</span>, <span class="tok-variable">alpha</span><span class="tok-operator">=</span><span class="tok-number">0.99</span>):</span>
+<span class="line">    <span class="tok-comment"># Value at Risk: the loss not exceeded with probability alpha</span></span>
+<span class="line active">    <span class="tok-keyword">return</span> <span class="tok-operator">-</span>np.<span class="tok-builtin">quantile</span>(<span class="tok-variable">returns</span>, <span class="tok-number">1</span> <span class="tok-operator">-</span> <span class="tok-variable">alpha</span>)</span>
+<span class="line"></span>
+<span class="line"><span class="tok-builtin">print</span>(<span class="tok-string">f"99% VaR: </span>{<span class="tok-function">historical_var</span>(r)<span class="tok-operator">:</span><span class="tok-regex">.2%</span>}<span class="tok-string">"</span>)</span></code></pre>
+
+      <h2 id="table">Table</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Asset</th><th scope="col">Expected return</th><th scope="col">Volatility</th><th scope="col">Weight</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Equities</td><td>7.0%</td><td>16.0%</td><td>45%</td></tr>
+            <tr><td>Bonds</td><td>3.5%</td><td>6.0%</td><td>40%</td></tr>
+            <tr><td>Gold</td><td>4.0%</td><td>14.0%</td><td>15%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="components">Components</h2>
+      <div class="row">
+        <button class="btn" type="button">Run simulation</button>
+        <button class="btn secondary" type="button">Reset</button>
+        <span class="badge">Pricing</span>
+        <span class="badge leaf">Risk</span>
+        <span class="badge sky">Stochastic</span>
+        <span class="badge gold">Portfolio</span>
+      </div>
+
+      <div class="callout tip"><strong>Tip:</strong> Itô’s lemma is the chain rule for stochastic processes, with an extra second-order term.</div>
+      <div class="callout note"><strong>Note:</strong> Risk parity sets weights so each asset contributes the same risk.</div>
+      <div class="callout warn"><strong>Careful:</strong> VaR says nothing about how bad losses get beyond the threshold.</div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Option inputs</h3>
+        <div class="row">
+          <label>Spot <input type="number" value="100" size="6"></label>
+          <label>Strike <input type="number" value="105" size="6"></label>
+          <label>Model
+            <select><option>Black–Scholes</option><option>Binomial</option></select>
+          </label>
+        </div>
+      </div>
+    </main>
+
+    <footer class="sakura-footer">Palette from Codigrate’s “Anatomy of a Light Theme: Sakura”.</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math for Finance: How Calculus, Linear Algebra and Probability Power Finance</title>
+  <meta name="description" content="Twelve friendly guides to the math behind finance, from log-normal prices to Black–Scholes, with worked problems and Python examples for college students.">
+  <meta name="theme-color" content="#FCF4F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+        Math for Finance
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+        <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i>
+        <span class="menu-toggle-text">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a></li>
+          <li><a href="index.html#foundations"><i class="fa-solid fa-dice" aria-hidden="true"></i>Foundations</a></li>
+          <li><a href="index.html#risk"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Risk &amp; Time Series</a></li>
+          <li><a href="index.html#portfolios"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Portfolios</a></li>
+          <li><a href="index.html#options"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Options</a></li>
+          <li><a href="math-appendix.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math Refresher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="hero" aria-labelledby="hero-h">
+        <p class="eyebrow"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>Calculus · Linear Algebra · Probability</p>
+        <h1 id="hero-h">The math behind modern finance</h1>
+        <p class="lead">You already know derivatives, matrices and the normal distribution. Here is what finance does with them: twelve short guides to pricing, risk and portfolios, each with worked problems and runnable Python.</p>
+        <div class="hero-actions">
+          <a class="btn" href="log-normal-prices.html"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>Start with topic 1</a>
+          <a class="btn secondary" href="math-appendix.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math refresher</a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="how-h">
+        <div class="panel">
+          <div class="section-head">
+            <h2 id="how-h">How to use this site</h2>
+            <p>Written for high-school seniors through college juniors and seniors who have met calculus, linear algebra, probability and statistics.</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>Read the idea</h3>
+              <p>Each topic opens with the intuition in plain words, then the formulas, then why they work.</p>
+            </li>
+            <li>
+              <h3><i class="fa-solid fa-code" aria-hidden="true"></i>Run the code</h3>
+              <p>Short Python examples (numpy plus the standard library) check every result numerically.</p>
+            </li>
+            <li>
+              <h3><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Try the problems</h3>
+              <p>Work each practice problem first, then open the step-by-step solution to check.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="topics" aria-labelledby="topics-h">
+        <div class="section-head">
+          <h2 id="topics-h">Topics</h2>
+          <p>Four tracks, best read in order. Each page links back to the refresher wherever a math tool appears.</p>
+        </div>
+        <section class="track" id="foundations" aria-labelledby="foundations-h">
+          <div class="track-head">
+            <span class="track-icon" aria-hidden="true"><i class="fa-solid fa-dice"></i></span>
+            <div>
+              <h3 id="foundations-h">Foundations: Randomness &amp; Fair Games</h3>
+              <p>How prices move, why averages behave, and why you can’t beat a fair game.</p>
+            </div>
+          </div>
+          <ul class="card-grid cols-2" role="list">
+            <li>
+              <article class="topic-card">
+                <span class="topic-num">Topic 1</span>
+                <h4><a href="log-normal-prices.html">Log-Normal Prices</a></h4>
+                <p>Why stock prices are modeled with logs, and why the median sits below the mean.</p>
+                <div class="topic-meta"><span class="badge">Probability</span><span class="badge">Calculus</span></div>
+              </article>
+            </li>
+            <li>
+              <article class="topic-card">
+                <span class="topic-num">Topic 2</span>
+                <h4><a href="central-limit-theorem.html">Central Limit Theorem</a></h4>
+                <p>Why averages of many returns look normal, and how fast they get there.</p>
+                <div class="topic-meta"><span class="badge">Statistics</span></div>
+              </article>
+            </li>
+            <li>
+              <article class="topic-card">
+                <span class="topic-num">Topic 3</span>
+                <h4><a href="gamblers-ruin.html">Gambler’s Ruin</a></h4>
+                <p>Profit target or stop-loss: which do you hit first, and how long does it take?</p>
+                <div class="topic-meta"><span class="badge">Probability</span></div>
+              </article>
+            </li>
+            <li>
+              <article class="topic-card">
+                <span class="topic-num">Topic 4</span>
+                <h4><a href="optional-stopping-theorem.html">Optional Stopping Theorem</a></h4>
+                <p>No stopping rule turns a fair game into a winning one, if you play by the rules.</p>
+                <div class="topic-meta"><span class="badge">Martingales</span></div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section class="track" id="risk" aria-labelledby="risk-h">
+          <div class="track-head">
+            <span class="track-icon sky" aria-hidden="true"><i class="fa-solid fa-wave-square"></i></span>
+            <div>
+              <h3 id="risk-h">Risk &amp; Time Series</h3>
+              <p>Measuring losses and modeling series that remember their past.</p>
+            </div>
+          </div>
+          <ul class="card-grid" role="list">
+            <li>
+              <article class="topic-card">
+                <span class="topic-num">Topic 5</span>
+                <h4><a href="value-at-risk.html">Value at Risk</a></h4>
+                <p>One number for “how bad can a normal bad day get?”, and what it misses.</p>
+                <div class="topic-meta"><span class="badge">Quantiles</span></div>
+              </article>
+            </li>
+            <li>
+              <article class="topic-card">
+                <span class="topic-num">Topic 6</span>
+                <h4><a href="ar1-model.html">The AR(1) Model</a></h4>
+                <p>Series that drift but get pulled back toward a long-run level.</p>
+                <div class="topic-meta"><span class="badge">Time series</span></div>
+              </article>
+            </li>
+            <li>
+              <article class="topic-card">
+                <span class="topic-num">Topic 7</span>
+                <h4><a href="garch-model.html">The GARCH(1,1) Model</a></h4>
+                <p>Volatility that clusters: calm follows calm, storms follow storms.</p>
+                <div class="topic-meta"><span class="badge">Time series</span></div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section class="track" id="portfolios" aria-labelledby="portfolios-h">
+          <div class="track-head">
+            <span class="track-icon leaf" aria-hidden="true"><i class="fa-solid fa-chart-pie"></i></span>
+            <div>
+              <h3 id="portfolios-h">Building Portfolios</h3>
+              <p>Combining assets so their risks partly cancel.</p>
+            </div>
+          </div>
+          <ul class="card-grid" role="list">
+            <li>
+              <article class="topic-card">
+                <span class="topic-num">Topic 8</span>
+                <h4><a href="markowitz-optimization.html">Markowitz Optimization</a></h4>
+                <p>Minimum risk for a target return, solved with matrices and Lagrange multipliers.</p>
+                <div class="topic-meta"><span class="badge">Linear algebra</span></div>
+              </article>
+            </li>
+            <li>
+              <article class="topic-card">
+                <span class="topic-num">Topic 9</span>
+                <h4><a href="factor-models.html">Factor Models</a></h4>
+                <p>Split returns into market moves and company-specific noise.</p>
+                <div class="topic-meta"><span class="badge">Regression</span></div>
+              </article>
+            </li>
+            <li>
+              <article class="topic-card">
+                <span class="topic-num">Topic 10</span>
+                <h4><a href="risk-parity.html">Risk Parity</a></h4>
+                <p>Balance the risk, not the dollars, across every asset.</p>
+                <div class="topic-meta"><span class="badge">Linear algebra</span></div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section class="track" id="options" aria-labelledby="options-h">
+          <div class="track-head">
+            <span class="track-icon gold" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
+            <div>
+              <h3 id="options-h">Continuous Time &amp; Options</h3>
+              <p>Calculus for random paths, and the formula that prices options.</p>
+            </div>
+          </div>
+          <ul class="card-grid cols-2" role="list">
+            <li>
+              <article class="topic-card">
+                <span class="topic-num">Topic 11</span>
+                <h4><a href="itos-lemma.html">Itô’s Lemma</a></h4>
+                <p>The chain rule for Brownian motion, with its famous extra term.</p>
+                <div class="topic-meta"><span class="badge">Calculus</span><span class="badge">Stochastic</span></div>
+              </article>
+            </li>
+            <li>
+              <article class="topic-card">
+                <span class="topic-num">Topic 12</span>
+                <h4><a href="black-scholes.html">Black–Scholes Option Pricing</a></h4>
+                <p>Where everything comes together: a closed-form price for options.</p>
+                <div class="topic-meta"><span class="badge">Probability</span></div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section class="track" id="appendix" aria-labelledby="appendix-h">
+          <div class="track-head">
+            <span class="track-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+            <div>
+              <h3 id="appendix-h">Appendix</h3>
+              <p>A quick refresher on the math used throughout the site.</p>
+            </div>
+          </div>
+          <ul class="card-grid cols-2" role="list">
+            <li>
+              <article class="topic-card">
+                <span class="topic-num">Refresher</span>
+                <h4><a href="math-appendix.html">Math Refresher</a></h4>
+                <p>Logs, Taylor series, matrices, least squares, the normal distribution, martingales and more, with a Python cheat sheet.</p>
+                <div class="topic-meta"><span class="badge">Calculus</span><span class="badge">Linear algebra</span><span class="badge">Probability</span><span class="badge">Statistics</span></div>
+              </article>
+            </li>
+          </ul>
+        </section>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Math for Finance</h2>
+        <p>Twelve short guides to the math behind modern finance, written for students who know some calculus, linear algebra and probability.</p>
+        <p>For learning only. Nothing here is investment advice.</p>
+      </div>
+      <div>
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="index.html#topics">All topics</a></li>
+          <li><a href="log-normal-prices.html">First topic: Log-Normal Prices</a></li>
+          <li><a href="math-appendix.html">Math Refresher</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li><a href="https://fontawesome.com/license/free">Icons: Font Awesome Free</a></li>
+          <li><a href="https://katex.org/">Math: KaTeX</a></li>
+          <li><a href="https://prismjs.com/">Code colors: Prism</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

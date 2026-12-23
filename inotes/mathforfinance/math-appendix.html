@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math Refresher · Math for Finance</title>
+  <meta name="description" content="A short refresher on the calculus, linear algebra, probability and statistics used across the Math for Finance topics, with formulas and a Python cheat sheet.">
+  <meta name="theme-color" content="#FCF4F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha512-cY01S0EQUwBvX+qFNs77UQcmePAaTnsTKoipGYgOQUXwCdqtQcW+bnxg5r9iFnFgMUEoGapXXOWUw8WlSoIdZw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js" integrity="sha512-qce0j+v3Ze4WEtoxsx79Qa+yFoD/F9LWbkwpyTTl2+vdCcCX18J3yozpT++S5PzN7fhUUxZje+Qk+u1LRT8RYA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/contrib/auto-render.min.js" integrity="sha512-0HzJcHCD+wBh9kNUUcm3DWH9IbNDfudsYyMD5EHwSuFK6aEsaa/UEPqqk4t0pm4bbmwR6A11yNsD7Q+nz6XF+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-core.min.js" integrity="sha512-Uw06iFFf9hwoN77+kPl/1DZL66tKsvZg6EWm7n6QxInyptVuycfrO52hATXDRozk7KWeXnrSueiglILct8IkkA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+        Math for Finance
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+        <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i>
+        <span class="menu-toggle-text">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a></li>
+          <li><a href="index.html#foundations"><i class="fa-solid fa-dice" aria-hidden="true"></i>Foundations</a></li>
+          <li><a href="index.html#risk"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Risk &amp; Time Series</a></li>
+          <li><a href="index.html#portfolios"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Portfolios</a></li>
+          <li><a href="index.html#options"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Options</a></li>
+          <li><a href="math-appendix.html" aria-current="page"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math Refresher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          
+          <li aria-current="page">Math Refresher</li>
+        </ol>
+      </nav>
+      <header class="article-head">
+        <p class="eyebrow"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Appendix</p>
+        <h1 id="page-title">Math Refresher</h1>
+        <p class="lead">Every tool the twelve topics rely on, in one place. Skim it before you start, or jump here whenever a page says “Brush up on”. Each part lists the topics that use it.</p>
+        
+      </header>
+      <div class="article-layout">
+      <details class="toc" open>
+        <summary><i class="fa-solid fa-list" aria-hidden="true"></i>On this page</summary>
+        <nav aria-label="On this page">
+        <ol>
+          <li><a href="#calculus">Calculus</a></li>
+          <li><a href="#linear-algebra">Linear algebra</a></li>
+          <li><a href="#probability">Probability</a></li>
+          <li><a href="#statistics">Statistics</a></li>
+          <li><a href="#python">Python cheat sheet</a></li>
+        </ol>
+        </nav>
+      </details>
+        <article class="article-body" aria-labelledby="page-title">
+<section id="calculus" aria-labelledby="calculus-h">
+  <h2 id="calculus-h"><i class="fa-solid fa-infinity" aria-hidden="true"></i>Calculus</h2>
+  <p class="muted">Used in: <a href="log-normal-prices.html">Log-Normal Prices</a>, <a href="ar1-model.html">AR(1)</a>, <a href="markowitz-optimization.html">Markowitz</a>, <a href="risk-parity.html">Risk Parity</a>, <a href="itos-lemma.html">Itô’s Lemma</a>, <a href="black-scholes.html">Black–Scholes</a>.</p>
+  <h3>Exponentials and logarithms</h3>
+  <p>\(\ln\) and \(e^x\) undo each other. Logs turn products into sums, which is why finance prefers <em>log returns</em>:</p>
+  <div class="math-block">\[\ln(ab) = \ln a + \ln b, \qquad \ln\frac{S_T}{S_0} = \sum_{t=1}^{T}\ln\frac{S_t}{S_{t-1}}, \qquad e^{a}e^{b} = e^{a+b}\]</div>
+  <p>Continuous compounding: \$1 growing at rate \(r\) for \(T\) years becomes \(e^{rT}\); a payment of \(K\) at time \(T\) is worth \(Ke^{-rT}\) today.</p>
+  <h3>Derivatives, partial derivatives and the chain rule</h3>
+  <div class="math-block">\[\frac{d}{dx}e^{x} = e^{x}, \qquad \frac{d}{dx}\ln x = \frac1x, \qquad \frac{d}{dx}f(g(x)) = f'(g(x))\,g'(x)\]</div>
+  <p>For \(f(t, x)\), the partial derivative \(\partial f/\partial x\) treats \(t\) as a constant. The gradient collects all partials; for a quadratic form, \(\nabla_w\!\left(\tfrac12 w^\top\Sigma w\right) = \Sigma w\) when \(\Sigma\) is symmetric.</p>
+  <h3>Taylor series</h3>
+  <div class="math-block">\[f(x + h) = f(x) + f'(x)\,h + \tfrac12 f''(x)\,h^2 + \cdots, \qquad e^{x} \approx 1 + x + \tfrac12 x^2 \text{ for small } x\]</div>
+  <p>Itô’s lemma is this expansion with the rule \((dB_t)^2 = dt\), which keeps the \(h^2\) term alive.</p>
+  <h3>Geometric series</h3>
+  <div class="math-block">\[\sum_{j=0}^{k-1} q^{j} = \frac{1 - q^{k}}{1 - q}, \qquad \sum_{j=0}^{\infty} q^{j} = \frac{1}{1-q} \quad (|q| \lt 1)\]</div>
+  <h3>Lagrange multipliers</h3>
+  <p>To minimize \(f(w)\) subject to \(g(w) = c\), set the gradient of \(\mathcal L = f - \lambda\,(g - c)\) to zero and solve together with the constraint. At the optimum, \(\nabla f\) is parallel to \(\nabla g\).</p>
+  <h3>Homogeneous functions (Euler’s theorem)</h3>
+  <p>If \(f(kw) = k\,f(w)\) for all \(k \gt 0\), then \(f(w) = \sum_i w_i\,\partial f/\partial w_i\). Portfolio volatility is such a function.</p>
+</section>
+
+<section id="linear-algebra" aria-labelledby="linear-algebra-h">
+  <h2 id="linear-algebra-h"><i class="fa-solid fa-table-cells" aria-hidden="true"></i>Linear algebra</h2>
+  <p class="muted">Used in: <a href="markowitz-optimization.html">Markowitz</a>, <a href="factor-models.html">Factor Models</a>, <a href="risk-parity.html">Risk Parity</a>, <a href="ar1-model.html">AR(1)</a>.</p>
+  <h3>Vectors and matrix products</h3>
+  <p>A portfolio is a weight vector \(w = (w_1, \dots, w_N)^\top\). With the vector of ones \(\mathbf 1\), the budget constraint is \(\mathbf 1^\top w = \sum_i w_i = 1\), and the expected return is \(w^\top\mu = \sum_i w_i\mu_i\).</p>
+  <h3>The covariance matrix and quadratic forms</h3>
+  <div class="math-block">\[\Sigma_{ij} = \operatorname{Cov}(r_i, r_j) = \rho_{ij}\,\sigma_i\sigma_j, \qquad \sigma_p^2 = w^\top\Sigma w = \sum_{i}\sum_{j} w_i w_j \Sigma_{ij}\]</div>
+  <p>\(\Sigma\) is symmetric. It is <strong>positive definite</strong> when \(w^\top\Sigma w \gt 0\) for every nonzero \(w\) (all eigenvalues positive); then \(\Sigma^{-1}\) exists.</p>
+  <h3>Solving linear systems</h3>
+  <p>\(Ax = b\) has the unique solution \(x = A^{-1}b\) when \(A\) is invertible. In code, prefer <code>np.linalg.solve(A, b)</code> over forming the inverse.</p>
+  <h3>Least squares regression</h3>
+  <p>To fit \(y \approx X\beta\), minimize \(\lVert y - X\beta\rVert^2\). Setting the gradient to zero gives the <strong>normal equations</strong>:</p>
+  <div class="math-block">\[X^\top X\,\hat\beta = X^\top y \quad\Longrightarrow\quad \hat\beta = (X^\top X)^{-1}X^\top y\]</div>
+  <p>With one regressor plus an intercept, the slope is \(\hat\beta = \operatorname{Cov}(x, y)/\operatorname{Var}(x)\): exactly how a stock’s beta is estimated.</p>
+</section>
+
+<section id="probability" aria-labelledby="probability-h">
+  <h2 id="probability-h"><i class="fa-solid fa-dice" aria-hidden="true"></i>Probability</h2>
+  <p class="muted">Used in every topic, especially <a href="log-normal-prices.html">Log-Normal Prices</a>, <a href="value-at-risk.html">Value at Risk</a>, <a href="optional-stopping-theorem.html">Optional Stopping</a> and <a href="black-scholes.html">Black–Scholes</a>.</p>
+  <h3>Expectation and variance rules</h3>
+  <div class="math-block">\[\mathbb E[aX + bY] = a\,\mathbb E[X] + b\,\mathbb E[Y], \qquad \operatorname{Var}(aX + bY) = a^2\operatorname{Var}X + b^2\operatorname{Var}Y + 2ab\operatorname{Cov}(X, Y)\]</div>
+  <p>For independent variables the covariance is 0, so variances add. That is where every \(\sqrt{n}\) and \(\sqrt{T}\) in finance comes from.</p>
+  <h3>The normal distribution</h3>
+  <div class="math-block">\[\phi(z) = \frac{1}{\sqrt{2\pi}}e^{-z^2/2}, \qquad \Phi(z) = P(Z \le z), \qquad X \sim \mathcal N(\mu, \sigma^2) \Rightarrow Z = \frac{X - \mu}{\sigma} \sim \mathcal N(0, 1)\]</div>
+  <p>Handy values: \(\Phi(1.645) = 0.95\), \(\Phi(1.96) = 0.975\), \(\Phi(2.326) = 0.99\), \(\Phi(2.576) = 0.995\). By symmetry \(\Phi(-z) = 1 - \Phi(z)\). The inverse \(\Phi^{-1}(c)\) is the quantile \(z_c\).</p>
+  <p>The moment generating trick: if \(X \sim \mathcal N(m, v)\), then \(\mathbb E[e^{X}] = e^{m + v/2}\).</p>
+  <h3>Other distributions</h3>
+  <ul>
+    <li><strong>Uniform</strong> \(U(a, b)\): mean \((a+b)/2\), variance \((b-a)^2/12\).</li>
+    <li><strong>Exponential</strong>, rate \(\lambda\): mean \(1/\lambda\), variance \(1/\lambda^2\), strongly right-skewed.</li>
+    <li><strong>Log-normal</strong>: \(e^{X}\) with \(X\) normal; see <a href="log-normal-prices.html">Log-Normal Prices</a>.</li>
+  </ul>
+  <h3>Conditional expectation and martingales</h3>
+  <p>\(\mathbb E[X \mid \mathcal F_t]\) is the best guess of \(X\) given the information \(\mathcal F_t\) available at time \(t\). A process is a <strong>martingale</strong> if \(\mathbb E[X_{t+1} \mid \mathcal F_t] = X_t\): a fair game. The <strong>tower rule</strong> \(\mathbb E\big[\mathbb E[X \mid \mathcal F_t]\big] = \mathbb E[X]\) is used constantly.</p>
+  <h3>Random walks and Brownian motion</h3>
+  <p>A random walk adds independent \(\pm 1\) steps. Brownian motion is its continuous-time limit: \(B_0 = 0\), increments \(B_{t+s} - B_t \sim \mathcal N(0, s)\) independent of the past, and continuous but nowhere-smooth paths.</p>
+</section>
+
+<section id="statistics" aria-labelledby="statistics-h">
+  <h2 id="statistics-h"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i>Statistics</h2>
+  <p class="muted">Used in: <a href="central-limit-theorem.html">Central Limit Theorem</a>, <a href="ar1-model.html">AR(1)</a>, <a href="garch-model.html">GARCH</a>, <a href="factor-models.html">Factor Models</a>.</p>
+  <h3>Sample estimates</h3>
+  <div class="math-block">\[\bar x = \frac1n\sum_{i=1}^{n}x_i, \qquad s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar x)^2, \qquad r_{xy} = \frac{\sum (x_i - \bar x)(y_i - \bar y)}{\sqrt{\sum (x_i - \bar x)^2\,\sum (y_i - \bar y)^2}}\]</div>
+  <h3>Standard error and confidence intervals</h3>
+  <p>The standard error of a mean is \(\sigma/\sqrt{n}\). A 95% confidence interval is \(\bar x \pm 1.96\,\sigma/\sqrt{n}\).</p>
+  <h3>Skewness, fat tails and autocorrelation</h3>
+  <ul>
+    <li><strong>Skewness</strong> measures lopsidedness; positive means a long right tail.</li>
+    <li><strong>Fat tails</strong> (high kurtosis) mean extreme values are more common than the normal distribution predicts, which matters for <a href="value-at-risk.html">VaR</a>.</li>
+    <li><strong>Autocorrelation</strong> at lag \(k\) is \(\operatorname{Corr}(x_t, x_{t-k})\): how much a series remembers its past.</li>
+  </ul>
+  <h3>Annualizing</h3>
+  <p>With about 252 trading days a year and independent days: annual mean \(\approx 252 \times\) daily mean, annual volatility \(\approx \sqrt{252} \times\) daily volatility.</p>
+</section>
+
+<section id="python" aria-labelledby="python-h">
+  <h2 id="python-h"><i class="fa-solid fa-code" aria-hidden="true"></i>Python cheat sheet</h2>
+  <p>The examples on this site use Python 3 with <code>numpy</code> (install it with <code>pip install numpy</code>) and the standard library’s <code>statistics.NormalDist</code> for \(\Phi\), \(\phi\) and \(\Phi^{-1}\). This script touches each area above.</p>
+<div class="code-block">
+  <div class="code-toolbar"><span class="code-label"><i class="fa-solid fa-code" aria-hidden="true"></i>Python</span></div>
+  <pre class="source" tabindex="0" aria-label="Python code"><code class="language-python">import numpy as np
+from statistics import NormalDist
+
+# --- Calculus: derivatives and a Taylor approximation ---------------------
+f = np.exp
+x, h = 0.05, 1e-5
+print(f"numeric f'(x) = {(f(x + h) - f(x - h)) / (2 * h):.6f}, exact = {np.exp(x):.6f}")
+print(f"e^0.05 = {np.exp(0.05):.6f}, 1 + x + x^2/2 = {1 + x + x**2 / 2:.6f}")
+
+# --- Linear algebra: covariance matrix, quadratic form, solving Ax = b -----
+vol = np.array([0.10, 0.20]); corr = np.array([[1.0, 0.3], [0.3, 1.0]])
+Sigma = np.outer(vol, vol) * corr
+w = np.array([0.6, 0.4])
+print("Sigma =\n", Sigma)
+print(f"portfolio variance w' Sigma w = {w @ Sigma @ w:.5f}")
+print("solve Sigma x = 1:", np.round(np.linalg.solve(Sigma, np.ones(2)), 3))
+print("eigenvalues (all &gt; 0, so positive definite):", np.round(np.linalg.eigvalsh(Sigma), 5))
+
+# --- Probability: the standard normal distribution ------------------------
+N = NormalDist()
+print(f"Phi(1.96) = {N.cdf(1.96):.4f}, z for 99% = {N.inv_cdf(0.99):.4f}, phi(0) = {N.pdf(0):.4f}")
+
+# --- Statistics: sample mean, variance, correlation -----------------------
+rng = np.random.default_rng(seed=0)
+a = rng.normal(0, 1, 10_000)
+b = 0.5 * a + rng.normal(0, 1, 10_000)
+print(f"mean {a.mean():.3f}, sample variance (ddof=1) {a.var(ddof=1):.3f}, "
+      f"corr(a, b) {np.corrcoef(a, b)[0, 1]:.3f} (theory {0.5 / np.sqrt(1.25):.3f})")
+</code></pre>
+  <div class="code-output">
+    <span class="code-output-label">Output</span>
+    <pre tabindex="0" aria-label="Program output"><samp>numeric f'(x) = 1.051271, exact = 1.051271
+e^0.05 = 1.051271, 1 + x + x^2/2 = 1.051250
+Sigma =
+ [[0.01  0.006]
+ [0.006 0.04 ]]
+portfolio variance w' Sigma w = 0.01288
+solve Sigma x = 1: [93.407 10.989]
+eigenvalues (all &gt; 0, so positive definite): [0.00884 0.04116]
+Phi(1.96) = 0.9750, z for 99% = 2.3263, phi(0) = 0.3989
+mean 0.006, sample variance (ddof=1) 0.996, corr(a, b) 0.438 (theory 0.447)</samp></pre>
+  </div>
+</div>
+  <div class="table-wrap" role="region" aria-labelledby="py-ref" tabindex="0">
+    <table>
+      <caption id="py-ref">Math to Python</caption>
+      <thead><tr><th scope="col">Math</th><th scope="col">Python</th></tr></thead>
+      <tbody>
+        <tr><td>\(e^{x},\ \ln x,\ \sqrt x\)</td><td><code>np.exp(x)</code>, <code>np.log(x)</code>, <code>np.sqrt(x)</code></td></tr>
+        <tr><td>\(\Phi(z),\ \phi(z),\ \Phi^{-1}(c)\)</td><td><code>NormalDist().cdf(z)</code>, <code>.pdf(z)</code>, <code>.inv_cdf(c)</code></td></tr>
+        <tr><td>\(w^\top\Sigma w\)</td><td><code>w @ Sigma @ w</code></td></tr>
+        <tr><td>\(A^{-1}b\)</td><td><code>np.linalg.solve(A, b)</code></td></tr>
+        <tr><td>Least squares \(\hat\beta\)</td><td><code>np.linalg.lstsq(X, y, rcond=None)[0]</code></td></tr>
+        <tr><td>\(Z \sim \mathcal N(0, 1)\), \(n\) draws</td><td><code>np.random.default_rng(seed).standard_normal(n)</code></td></tr>
+        <tr><td>Sample mean, variance, correlation</td><td><code>x.mean()</code>, <code>x.var(ddof=1)</code>, <code>np.corrcoef(x, y)[0, 1]</code></td></tr>
+        <tr><td>Quantile (e.g. 99%)</td><td><code>np.quantile(x, 0.99)</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+        </article>
+      </div>
+      <nav aria-label="Previous and next topic">
+        <ul class="pager">
+          <li><a href="black-scholes.html"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Black–Scholes Option Pricing</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Math for Finance</h2>
+        <p>Twelve short guides to the math behind modern finance, written for students who know some calculus, linear algebra and probability.</p>
+        <p>For learning only. Nothing here is investment advice.</p>
+      </div>
+      <div>
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="index.html#topics">All topics</a></li>
+          <li><a href="log-normal-prices.html">First topic: Log-Normal Prices</a></li>
+          <li><a href="math-appendix.html">Math Refresher</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li><a href="https://fontawesome.com/license/free">Icons: Font Awesome Free</a></li>
+          <li><a href="https://katex.org/">Math: KaTeX</a></li>
+          <li><a href="https://prismjs.com/">Code colors: Prism</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

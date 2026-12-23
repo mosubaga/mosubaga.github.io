@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Black–Scholes Option Pricing · Math for Finance</title>
+  <meta name="description" content="The Black–Scholes formula for European calls and puts, what d1 and d2 mean, risk-neutral pricing, put-call parity, the Greeks, and a Python pricer checked by Monte Carlo.">
+  <meta name="theme-color" content="#FCF4F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha512-cY01S0EQUwBvX+qFNs77UQcmePAaTnsTKoipGYgOQUXwCdqtQcW+bnxg5r9iFnFgMUEoGapXXOWUw8WlSoIdZw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js" integrity="sha512-qce0j+v3Ze4WEtoxsx79Qa+yFoD/F9LWbkwpyTTl2+vdCcCX18J3yozpT++S5PzN7fhUUxZje+Qk+u1LRT8RYA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/contrib/auto-render.min.js" integrity="sha512-0HzJcHCD+wBh9kNUUcm3DWH9IbNDfudsYyMD5EHwSuFK6aEsaa/UEPqqk4t0pm4bbmwR6A11yNsD7Q+nz6XF+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-core.min.js" integrity="sha512-Uw06iFFf9hwoN77+kPl/1DZL66tKsvZg6EWm7n6QxInyptVuycfrO52hATXDRozk7KWeXnrSueiglILct8IkkA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+        Math for Finance
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+        <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i>
+        <span class="menu-toggle-text">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a></li>
+          <li><a href="index.html#foundations"><i class="fa-solid fa-dice" aria-hidden="true"></i>Foundations</a></li>
+          <li><a href="index.html#risk"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Risk &amp; Time Series</a></li>
+          <li><a href="index.html#portfolios"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Portfolios</a></li>
+          <li><a href="index.html#options"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Options</a></li>
+          <li><a href="math-appendix.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math Refresher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#options">Continuous Time &amp; Options</a></li>
+          <li aria-current="page">Black–Scholes Option Pricing</li>
+        </ol>
+      </nav>
+      <header class="article-head">
+        <p class="eyebrow"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Topic 12 of 12 · Continuous Time &amp; Options</p>
+        <h1 id="page-title">Black–Scholes Option Pricing</h1>
+        <p class="lead">The Black–Scholes formula prices an option from five inputs, and it is where the earlier topics come together: log-normal prices, Itô’s lemma, martingales and the normal CDF.</p>
+        <p class="prereqs"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Brush up on:</span> <a href="math-appendix.html#probability">The normal CDF</a> <a href="math-appendix.html#calculus">Exponentials and logs</a></p>
+      </header>
+      <div class="article-layout">
+      <details class="toc" open>
+        <summary><i class="fa-solid fa-list" aria-hidden="true"></i>On this page</summary>
+        <nav aria-label="On this page">
+        <ol>
+          <li><a href="#big-idea">The big idea</a></li>
+          <li><a href="#formula">The math</a></li>
+          <li><a href="#properties">Why it works: reading the formula</a></li>
+          <li><a href="#finance">Where it shows up in finance</a></li>
+          <li><a href="#python">Try it in Python</a></li>
+          <li><a href="#practice">Practice problems</a></li>
+          <li><a href="#takeaways">Key takeaways</a></li>
+        </ol>
+        </nav>
+      </details>
+        <article class="article-body" aria-labelledby="page-title">
+<section id="big-idea" aria-labelledby="big-idea-h">
+  <h2 id="big-idea-h"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>The big idea</h2>
+  <p>A <strong>European call</strong> gives you the right, but not the obligation, to buy a stock for the strike price \(K\) on the expiry date \(T\). At expiry it pays \(\max(S_T - K, 0)\). What is that worth today?</p>
+  <p>Black, Scholes and Merton showed that you can copy the option’s payoff by continuously trading the stock and a bond. If a copy can be built, the option must cost what the copy costs, whatever anyone’s view of the stock’s future. The answer is a closed-form formula.</p>
+</section>
+
+<section id="formula" aria-labelledby="formula-h">
+  <h2 id="formula-h"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>The math</h2>
+  <div class="formula">
+    <span class="formula-label">European call and put (no dividends)</span>
+    <div class="math-block">\[C = S\,\Phi(d_1) - K e^{-rT}\,\Phi(d_2), \qquad P = K e^{-rT}\,\Phi(-d_2) - S\,\Phi(-d_1)\]</div>
+  </div>
+  <div class="formula">
+    <span class="formula-label">Where</span>
+    <div class="math-block">\[d_1 = \frac{\ln(S/K) + \left(r + \tfrac12\sigma^2\right)T}{\sigma\sqrt T}, \qquad d_2 = d_1 - \sigma\sqrt T\]</div>
+  </div>
+  <div class="table-wrap" role="region" aria-labelledby="sym-12" tabindex="0">
+    <table>
+      <caption id="sym-12">Symbols used on this page</caption>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>\(C,\ P\)</td><td>Call and put prices</td></tr>
+        <tr><td>\(S\)</td><td>Current stock price</td></tr>
+        <tr><td>\(K\)</td><td>Strike price</td></tr>
+        <tr><td>\(r\)</td><td>Continuously compounded risk-free rate</td></tr>
+        <tr><td>\(T\)</td><td>Time to expiry, in years</td></tr>
+        <tr><td>\(\sigma\)</td><td>Volatility of log returns</td></tr>
+        <tr><td>\(\Phi,\ \phi\)</td><td>Standard normal CDF and PDF</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="properties" aria-labelledby="properties-h">
+  <h2 id="properties-h"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Why it works: reading the formula</h2>
+  <h3>Risk-neutral pricing</h3>
+  <p>Under the risk-neutral measure \(\mathbb Q\), the stock grows at the risk-free rate and discounted prices are martingales (see the <a href="optional-stopping-theorem.html">Optional Stopping Theorem</a>). The option price is the discounted expected payoff:</p>
+  <div class="math-block">\[C = e^{-rT}\,\mathbb{E}^{\mathbb Q}\!\left[\max(S_T - K, 0)\right],\]</div>
+  <p>where \(S_T\) is <a href="log-normal-prices.html">log-normal</a> with drift \(r\). Working out this integral gives the formula above.</p>
+  <h3>What the pieces mean</h3>
+  <ul>
+    <li>\(\Phi(d_2) = \mathbb Q(S_T \gt K)\): the risk-neutral probability of finishing in the money.</li>
+    <li>\(Ke^{-rT}\Phi(d_2)\): today’s value of paying the strike, if you exercise.</li>
+    <li>\(S\,\Phi(d_1)\): today’s value of receiving the stock, if you exercise.</li>
+    <li>\(\Phi(d_1) = \partial C/\partial S\): the <strong>delta</strong>, the number of shares needed to hedge one call.</li>
+  </ul>
+  <h3>Put–call parity</h3>
+  <div class="math-block">\[C - P = S - Ke^{-rT}\]</div>
+  <h3>The Greeks</h3>
+  <div class="math-block">\[\Delta_C = \Phi(d_1), \quad \Delta_P = \Phi(d_1) - 1, \quad \Gamma = \frac{\phi(d_1)}{S\sigma\sqrt T}, \quad \mathcal V = S\sqrt T\,\phi(d_1)\]</div>
+</section>
+
+<section id="finance" aria-labelledby="finance-h">
+  <h2 id="finance-h"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Where it shows up in finance</h2>
+  <ul class="uses">
+    <li><h3><i class="fa-solid fa-tags" aria-hidden="true"></i>Pricing options</h3><p>Exchange-traded and over-the-counter European options.</p></li>
+    <li><h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Delta hedging</h3><p>Market makers hold \(\Delta\) shares per option and adjust as prices move.</p></li>
+    <li><h3><i class="fa-solid fa-face-smile" aria-hidden="true"></i>Implied volatility</h3><p>Invert the formula from market prices to read off the market’s \(\sigma\), and its “smile”.</p></li>
+  </ul>
+</section>
+
+<section id="python" aria-labelledby="python-h">
+  <h2 id="python-h"><i class="fa-solid fa-code" aria-hidden="true"></i>Try it in Python</h2>
+  <p>A complete pricer in a few lines, with a put–call parity check, the Greeks, and a Monte Carlo price from two million simulated risk-neutral paths.</p>
+<div class="code-block">
+  <div class="code-toolbar"><span class="code-label"><i class="fa-solid fa-code" aria-hidden="true"></i>Python</span></div>
+  <pre class="source" tabindex="0" aria-label="Python code"><code class="language-python">import numpy as np
+from statistics import NormalDist
+
+N = NormalDist()
+
+def black_scholes(S, K, r, T, sigma):
+    d1 = (np.log(S / K) + (r + 0.5 * sigma**2) * T) / (sigma * np.sqrt(T))
+    d2 = d1 - sigma * np.sqrt(T)
+    call = S * N.cdf(d1) - K * np.exp(-r * T) * N.cdf(d2)
+    put = K * np.exp(-r * T) * N.cdf(-d2) - S * N.cdf(-d1)
+    greeks = {"delta_call": N.cdf(d1),
+              "gamma": N.pdf(d1) / (S * sigma * np.sqrt(T)),
+              "vega": S * np.sqrt(T) * N.pdf(d1)}
+    return call, put, greeks
+
+S, K, r, T, sigma = 100, 100, 0.05, 1.0, 0.20
+call, put, g = black_scholes(S, K, r, T, sigma)
+print(f"call = {call:.4f}, put = {put:.4f}")
+print(f"put-call parity check: C - P = {call - put:.4f}, S - K e^(-rT) = {S - K*np.exp(-r*T):.4f}")
+print({k: round(float(v), 5) for k, v in g.items()})
+
+# Monte Carlo under the risk-neutral measure gives the same call price
+rng = np.random.default_rng(seed=17)
+Z = rng.standard_normal(2_000_000)
+S_T = S * np.exp((r - 0.5 * sigma**2) * T + sigma * np.sqrt(T) * Z)
+mc_call = np.exp(-r * T) * np.maximum(S_T - K, 0).mean()
+print(f"Monte Carlo call = {mc_call:.4f}")
+</code></pre>
+  <div class="code-output">
+    <span class="code-output-label">Output</span>
+    <pre tabindex="0" aria-label="Program output"><samp>call = 10.4506, put = 5.5735
+put-call parity check: C - P = 4.8771, S - K e^(-rT) = 4.8771
+{'delta_call': 0.63683, 'gamma': 0.01876, 'vega': 37.52403}
+Monte Carlo call = 10.4655</samp></pre>
+  </div>
+</div>
+  <p>The Monte Carlo price lands within a few cents of the formula; its error shrinks like \(1/\sqrt{\text{paths}}\), as the <a href="central-limit-theorem.html">CLT</a> predicts. (The code’s prices differ from the problems below in the last digit because it uses exact \(\Phi\) values.)</p>
+</section>
+
+<section id="practice" aria-labelledby="practice-h">
+  <h2 id="practice-h"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Practice problems</h2>
+
+  <div class="exercise">
+    <h3>1. An at-the-money call</h3>
+    <p>\(S = K = \$100\), \(r = 5\%\), \(T = 1\), \(\sigma = 20\%\). Find \(d_1\), \(d_2\) and the call price, using \(\Phi(0.35) \approx 0.63683\) and \(\Phi(0.15) \approx 0.55962\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(\ln(S/K) = 0\) and \(r + \sigma^2/2 = 0.07\), so \(d_1 = 0.07/0.20 =\) <span class="answer">0.35</span> and \(d_2 = 0.35 - 0.20 =\) <span class="answer">0.15</span>.</li>
+          <li>\(Ke^{-rT} = 100e^{-0.05} \approx 95.1229\).</li>
+          <li>\(C = 100(0.63683) - 95.1229(0.55962) = 63.683 - 53.2327 \approx\) <span class="answer">$10.45</span></li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>2. The matching put</h3>
+    <p>Use put–call parity to price the put with the same inputs, then check with the put formula (\(\Phi(-d_1) = 0.36317\), \(\Phi(-d_2) = 0.44038\)).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>Parity: \(P = C - S + Ke^{-rT} = 10.4503 - 100 + 95.1229 \approx\) <span class="answer">$5.57</span></li>
+          <li>Formula: \(95.1229(0.44038) - 100(0.36317) = 41.8892 - 36.3170 \approx \$5.57\). \(\blacksquare\)</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>3. Hedging with delta and gamma</h3>
+    <p>For the same call, find delta and explain how a bank that sold 100 contracts (10,000 calls) hedges. Then find gamma, given \(\phi(0.35) \approx 0.37524\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(\Delta_C = \Phi(0.35) =\) <span class="answer">0.63683</span>. To hedge 10,000 short calls, buy \(0.63683 \times 10{,}000 \approx\) <span class="answer">6,368 shares</span>.</li>
+          <li>\(\Gamma = 0.37524/(100 \times 0.20 \times 1) =\) <span class="answer">0.018762</span></li>
+        </ol>
+        <p>If the stock rises \$1, delta rises by about 0.0188 to 0.6556, so the bank must buy roughly 188 more shares to stay hedged.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="takeaways" aria-labelledby="takeaways-h">
+  <h2 id="takeaways-h"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>Key takeaways</h2>
+  <ul class="takeaways">
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>\(C = S\Phi(d_1) - Ke^{-rT}\Phi(d_2)\): the value of getting the stock minus the value of paying the strike.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Prices come from replication and risk-neutral expectation, not from forecasts of the stock.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Delta tells you how to hedge; gamma tells you how fast that hedge goes stale.</span></li>
+  </ul>
+</section>
+        </article>
+      </div>
+      <nav aria-label="Previous and next topic">
+        <ul class="pager">
+          <li><a href="itos-lemma.html"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Itô’s Lemma</span></a></li>
+          <li><a class="next" href="math-appendix.html"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Math Refresher</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Math for Finance</h2>
+        <p>Twelve short guides to the math behind modern finance, written for students who know some calculus, linear algebra and probability.</p>
+        <p>For learning only. Nothing here is investment advice.</p>
+      </div>
+      <div>
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="index.html#topics">All topics</a></li>
+          <li><a href="log-normal-prices.html">First topic: Log-Normal Prices</a></li>
+          <li><a href="math-appendix.html">Math Refresher</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li><a href="https://fontawesome.com/license/free">Icons: Font Awesome Free</a></li>
+          <li><a href="https://katex.org/">Math: KaTeX</a></li>
+          <li><a href="https://prismjs.com/">Code colors: Prism</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

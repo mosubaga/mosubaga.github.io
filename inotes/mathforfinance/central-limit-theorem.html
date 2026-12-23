@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Central Limit Theorem · Math for Finance</title>
+  <meta name="description" content="How averages of almost any random data become bell-shaped, why errors shrink like one over root n, and how finance uses this for confidence intervals and Monte Carlo.">
+  <meta name="theme-color" content="#FCF4F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha512-cY01S0EQUwBvX+qFNs77UQcmePAaTnsTKoipGYgOQUXwCdqtQcW+bnxg5r9iFnFgMUEoGapXXOWUw8WlSoIdZw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js" integrity="sha512-qce0j+v3Ze4WEtoxsx79Qa+yFoD/F9LWbkwpyTTl2+vdCcCX18J3yozpT++S5PzN7fhUUxZje+Qk+u1LRT8RYA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/contrib/auto-render.min.js" integrity="sha512-0HzJcHCD+wBh9kNUUcm3DWH9IbNDfudsYyMD5EHwSuFK6aEsaa/UEPqqk4t0pm4bbmwR6A11yNsD7Q+nz6XF+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-core.min.js" integrity="sha512-Uw06iFFf9hwoN77+kPl/1DZL66tKsvZg6EWm7n6QxInyptVuycfrO52hATXDRozk7KWeXnrSueiglILct8IkkA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+        Math for Finance
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+        <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i>
+        <span class="menu-toggle-text">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a></li>
+          <li><a href="index.html#foundations"><i class="fa-solid fa-dice" aria-hidden="true"></i>Foundations</a></li>
+          <li><a href="index.html#risk"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Risk &amp; Time Series</a></li>
+          <li><a href="index.html#portfolios"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Portfolios</a></li>
+          <li><a href="index.html#options"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Options</a></li>
+          <li><a href="math-appendix.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math Refresher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#foundations">Foundations: Randomness &amp; Fair Games</a></li>
+          <li aria-current="page">Central Limit Theorem</li>
+        </ol>
+      </nav>
+      <header class="article-head">
+        <p class="eyebrow"><i class="fa-solid fa-chart-column" aria-hidden="true"></i>Topic 2 of 12 · Foundations: Randomness &amp; Fair Games</p>
+        <h1 id="page-title">The Central Limit Theorem</h1>
+        <p class="lead">Average enough independent random numbers and a bell curve appears, almost no matter what you started with. That one fact is why the normal distribution is everywhere in finance, and it also tells you how much data you need to trust an average.</p>
+        <p class="prereqs"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Brush up on:</span> <a href="math-appendix.html#statistics">Mean and variance</a> <a href="math-appendix.html#probability">The normal distribution</a></p>
+      </header>
+      <div class="article-layout">
+      <details class="toc" open>
+        <summary><i class="fa-solid fa-list" aria-hidden="true"></i>On this page</summary>
+        <nav aria-label="On this page">
+        <ol>
+          <li><a href="#big-idea">The big idea</a></li>
+          <li><a href="#formula">The math</a></li>
+          <li><a href="#properties">Why it works: key properties</a></li>
+          <li><a href="#finance">Where it shows up in finance</a></li>
+          <li><a href="#python">Try it in Python</a></li>
+          <li><a href="#practice">Practice problems</a></li>
+          <li><a href="#takeaways">Key takeaways</a></li>
+        </ol>
+        </nav>
+      </details>
+        <article class="article-body" aria-labelledby="page-title">
+<section id="big-idea" aria-labelledby="big-idea-h">
+  <h2 id="big-idea-h"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>The big idea</h2>
+  <p>A single day’s stock return can look like anything: skewed, spiky, lumpy. But the <em>average</em> of 100 days is much better behaved. Extreme days on the high side tend to be offset by extreme days on the low side, and what is left is a smooth, symmetric bell shape around the true mean.</p>
+  <p>The <strong>Central Limit Theorem</strong> (CLT) makes this precise. It also says exactly how tight the bell gets: its width shrinks like \(1/\sqrt{n}\). That square root is the reason more data helps, but more slowly than you might hope.</p>
+</section>
+
+<section id="formula" aria-labelledby="formula-h">
+  <h2 id="formula-h"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>The math</h2>
+  <p>Let \(X_1, \dots, X_n\) be independent and identically distributed (IID) with mean \(\mu\) and finite variance \(\sigma^2 > 0\). The sample mean is</p>
+  <div class="math-block">\[\bar X_n = \frac{1}{n}\sum_{i=1}^{n} X_i .\]</div>
+  <p>As \(n \to \infty\), the standardized mean converges in distribution to a standard normal:</p>
+  <div class="formula">
+    <span class="formula-label">Central Limit Theorem</span>
+    <div class="math-block">\[Z_n = \frac{\bar X_n - \mu}{\sigma/\sqrt{n}} \xrightarrow{\ d\ } \mathcal{N}(0,1)\]</div>
+  </div>
+  <p>In practice, for a large but finite \(n\) we use the approximation</p>
+  <div class="formula">
+    <span class="formula-label">Working approximation</span>
+    <div class="math-block">\[\bar X_n \approx \mathcal{N}\!\left(\mu,\ \frac{\sigma^2}{n}\right), \qquad \operatorname{SE}(\bar X_n) = \frac{\sigma}{\sqrt n}\]</div>
+  </div>
+
+  <div class="table-wrap" role="region" aria-labelledby="sym-02" tabindex="0">
+    <table>
+      <caption id="sym-02">Symbols used on this page</caption>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>\(X_i\)</td><td>One observation, for example the return on day \(i\)</td></tr>
+        <tr><td>\(n\)</td><td>Sample size</td></tr>
+        <tr><td>\(\bar X_n\)</td><td>Sample mean of the \(n\) observations</td></tr>
+        <tr><td>\(\mu,\ \sigma^2\)</td><td>True (population) mean and variance</td></tr>
+        <tr><td>\(\operatorname{SE}\)</td><td>Standard error: the standard deviation of \(\bar X_n\)</td></tr>
+        <tr><td>\(\xrightarrow{d}\)</td><td>Convergence in distribution</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="properties" aria-labelledby="properties-h">
+  <h2 id="properties-h"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Why it works: key properties</h2>
+  <h3>The bell curve is universal</h3>
+  <p>The starting distribution can be uniform, exponential, a coin flip or a messy empirical histogram. Only its mean and variance survive into the limit; everything else (skewness, lumps) washes out as \(n\) grows.</p>
+  <h3>Errors shrink like \(1/\sqrt{n}\)</h3>
+  <p>Since \(\operatorname{Var}(\bar X_n) = \sigma^2/n\) for independent observations, the standard error is \(\sigma/\sqrt{n}\). To cut the error in half you need <strong>four times</strong> as much data; to cut it by 10 you need 100 times as much.</p>
+  <h3>When it breaks</h3>
+  <div class="callout warn">
+    <p class="callout-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>Two assumptions that markets don’t always respect</p>
+    <ul>
+      <li><strong>Finite variance.</strong> If tails are so heavy that the variance is infinite (for example the Cauchy distribution), averages never settle into a bell curve.</li>
+      <li><strong>Independence.</strong> Real returns show volatility clustering and correlation across assets. Generalized CLTs exist for weakly dependent data, but the effective sample size is smaller than \(n\).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="finance" aria-labelledby="finance-h">
+  <h2 id="finance-h"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Where it shows up in finance</h2>
+  <ul class="uses">
+    <li><h3><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>Estimating returns</h3><p>How precisely do 100 trading days pin down a strategy’s true average return?</p></li>
+    <li><h3><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i>Confidence intervals</h3><p>\(\bar X_n \pm z_{\alpha/2}\,\sigma/\sqrt{n}\) is the standard range for an unknown mean.</p></li>
+    <li><h3><i class="fa-solid fa-dice" aria-hidden="true"></i>Monte Carlo accuracy</h3><p>Simulation error falls like \(1/\sqrt{\text{paths}}\), which tells you how many paths to run.</p></li>
+  </ul>
+</section>
+
+<section id="python" aria-labelledby="python-h">
+  <h2 id="python-h"><i class="fa-solid fa-code" aria-hidden="true"></i>Try it in Python</h2>
+  <p>Start from a very lopsided distribution (exponential), take 100,000 samples of size 50, and look at the averages. Their spread matches \(\sigma/\sqrt{n}\), and their skewness drops sharply toward the bell curve’s zero.</p>
+<div class="code-block">
+  <div class="code-toolbar"><span class="code-label"><i class="fa-solid fa-code" aria-hidden="true"></i>Python</span></div>
+  <pre class="source" tabindex="0" aria-label="Python code"><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(seed=7)
+
+# A very non-normal population: exponential "losses" with mean 1 and sd 1
+n_obs, n_samples = 50, 100_000
+samples = rng.exponential(scale=1.0, size=(n_samples, n_obs))
+means = samples.mean(axis=1)                 # 100,000 sample means
+
+print(f"mean of sample means   = {means.mean():.4f}   (theory: 1)")
+print(f"sd of sample means     = {means.std():.4f}   (theory: 1/sqrt(50) = {1/np.sqrt(50):.4f})")
+
+# Skewness of one observation vs. skewness of the sample mean
+def skew(x):
+    return np.mean((x - x.mean())**3) / x.std()**3
+print(f"skew of raw data       = {skew(samples[:, 0]):.3f}")
+print(f"skew of sample means   = {skew(means):.3f}   (closer to 0 = more bell-shaped)")
+
+# Required sample size for a +/-2% margin at 99% with sigma = 24%
+z, sigma, E = 2.576, 0.24, 0.02
+print(f"required n = {int(np.ceil((z * sigma / E) ** 2))}")
+</code></pre>
+  <div class="code-output">
+    <span class="code-output-label">Output</span>
+    <pre tabindex="0" aria-label="Program output"><samp>mean of sample means   = 0.9996   (theory: 1)
+sd of sample means     = 0.1411   (theory: 1/sqrt(50) = 0.1414)
+skew of raw data       = 1.986
+skew of sample means   = 0.297   (closer to 0 = more bell-shaped)
+required n = 956</samp></pre>
+  </div>
+</div>
+</section>
+
+<section id="practice" aria-labelledby="practice-h">
+  <h2 id="practice-h"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Practice problems</h2>
+
+  <div class="exercise">
+    <h3>1. Standard error and a confidence interval</h3>
+    <p>A strategy averages \(\bar X = 0.12\%\) per day with daily standard deviation \(\sigma = 1.6\%\) over \(n = 100\) days. Find the standard error and a 95% confidence interval for the true daily mean \(\mu\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(\operatorname{SE} = 0.016/\sqrt{100} =\) <span class="answer">0.0016 (0.16%)</span></li>
+          <li>95% interval: \(0.0012 \pm 1.96(0.0016) = 0.0012 \pm 0.003136\), which is <span class="answer">−0.1936% to +0.4336%</span></li>
+        </ol>
+        <p>The interval includes zero, so 100 days of data can’t rule out that the strategy has no edge at all.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>2. How much data do you need?</h3>
+    <p>An asset has volatility \(\sigma = 24\%\). How many independent periods \(n\) are needed so the sample mean is within \(\pm 2\%\) of the true mean with 99% probability?</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>For 99%, \(z_{0.005} \approx 2.576\). We need \(2.576 \cdot 0.24/\sqrt{n} \le 0.02\).</li>
+          <li>So \(\sqrt{n} \ge 0.61824/0.02 = 30.912\), giving \(n \ge 955.55\).</li>
+          <li>Round up: <span class="answer">n = 956 periods</span>. With yearly data, that is centuries. This is why expected returns are so hard to estimate.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>3. Adding up uniform losses</h3>
+    <p>A desk has \(n = 50\) independent daily losses, each uniform on \([0, 1000]\) dollars. (a) Find the mean and variance of one loss. (b) Approximate \(P(S_{50} > 27{,}000)\) where \(S_{50}\) is the total.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>For \(U(0,1000)\): \(\mu = 500\), \(\sigma^2 = 1000^2/12 \approx 83{,}333.33\).</li>
+          <li>Total: \(\mathbb{E}[S_{50}] = 25{,}000\), \(\operatorname{Var}(S_{50}) = 50 \cdot 83{,}333.33 \approx 4{,}166{,}667\), so \(\operatorname{SD} \approx 2{,}041.24\).</li>
+          <li>\(z = (27{,}000 - 25{,}000)/2{,}041.24 \approx 0.9798\), and \(1 - \Phi(0.9798) \approx\) <span class="answer">0.1636 (16.4%)</span></li>
+        </ol>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="takeaways" aria-labelledby="takeaways-h">
+  <h2 id="takeaways-h"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>Key takeaways</h2>
+  <ul class="takeaways">
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Averages of IID data with finite variance are approximately \(\mathcal{N}(\mu, \sigma^2/n)\).</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Precision improves like \(\sqrt{n}\): four times the data halves the error.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Heavy tails and dependence in market data weaken the CLT, so treat normal-based intervals as approximations.</span></li>
+  </ul>
+</section>
+        </article>
+      </div>
+      <nav aria-label="Previous and next topic">
+        <ul class="pager">
+          <li><a href="log-normal-prices.html"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Log-Normal Prices</span></a></li>
+          <li><a class="next" href="gamblers-ruin.html"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Gambler’s Ruin</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Math for Finance</h2>
+        <p>Twelve short guides to the math behind modern finance, written for students who know some calculus, linear algebra and probability.</p>
+        <p>For learning only. Nothing here is investment advice.</p>
+      </div>
+      <div>
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="index.html#topics">All topics</a></li>
+          <li><a href="log-normal-prices.html">First topic: Log-Normal Prices</a></li>
+          <li><a href="math-appendix.html">Math Refresher</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li><a href="https://fontawesome.com/license/free">Icons: Font Awesome Free</a></li>
+          <li><a href="https://katex.org/">Math: KaTeX</a></li>
+          <li><a href="https://prismjs.com/">Code colors: Prism</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

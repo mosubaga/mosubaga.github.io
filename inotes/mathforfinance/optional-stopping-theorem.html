@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Optional Stopping Theorem · Math for Finance</title>
+  <meta name="description" content="Why no stopping rule can beat a fair game, the conditions that make that true, a famous counterexample, and why American calls are not exercised early.">
+  <meta name="theme-color" content="#FCF4F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha512-cY01S0EQUwBvX+qFNs77UQcmePAaTnsTKoipGYgOQUXwCdqtQcW+bnxg5r9iFnFgMUEoGapXXOWUw8WlSoIdZw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js" integrity="sha512-qce0j+v3Ze4WEtoxsx79Qa+yFoD/F9LWbkwpyTTl2+vdCcCX18J3yozpT++S5PzN7fhUUxZje+Qk+u1LRT8RYA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/contrib/auto-render.min.js" integrity="sha512-0HzJcHCD+wBh9kNUUcm3DWH9IbNDfudsYyMD5EHwSuFK6aEsaa/UEPqqk4t0pm4bbmwR6A11yNsD7Q+nz6XF+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-core.min.js" integrity="sha512-Uw06iFFf9hwoN77+kPl/1DZL66tKsvZg6EWm7n6QxInyptVuycfrO52hATXDRozk7KWeXnrSueiglILct8IkkA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+        Math for Finance
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+        <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i>
+        <span class="menu-toggle-text">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a></li>
+          <li><a href="index.html#foundations"><i class="fa-solid fa-dice" aria-hidden="true"></i>Foundations</a></li>
+          <li><a href="index.html#risk"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Risk &amp; Time Series</a></li>
+          <li><a href="index.html#portfolios"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Portfolios</a></li>
+          <li><a href="index.html#options"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Options</a></li>
+          <li><a href="math-appendix.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math Refresher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#foundations">Foundations: Randomness &amp; Fair Games</a></li>
+          <li aria-current="page">Optional Stopping Theorem</li>
+        </ol>
+      </nav>
+      <header class="article-head">
+        <p class="eyebrow"><i class="fa-solid fa-hand" aria-hidden="true"></i>Topic 4 of 12 · Foundations: Randomness &amp; Fair Games</p>
+        <h1 id="page-title">The Optional Stopping Theorem</h1>
+        <p class="lead">Can you beat a fair game just by choosing when to quit? The Optional Stopping Theorem says no, as long as a few sensible conditions hold. Knowing those conditions is just as important as knowing the theorem.</p>
+        <p class="prereqs"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Brush up on:</span> <a href="math-appendix.html#probability">Conditional expectation</a> <a href="math-appendix.html#probability">Martingales</a></p>
+      </header>
+      <div class="article-layout">
+      <details class="toc" open>
+        <summary><i class="fa-solid fa-list" aria-hidden="true"></i>On this page</summary>
+        <nav aria-label="On this page">
+        <ol>
+          <li><a href="#big-idea">The big idea</a></li>
+          <li><a href="#formula">The math</a></li>
+          <li><a href="#properties">Why it works, and when it doesn’t</a></li>
+          <li><a href="#finance">Where it shows up in finance</a></li>
+          <li><a href="#python">Try it in Python</a></li>
+          <li><a href="#practice">Practice problems</a></li>
+          <li><a href="#takeaways">Key takeaways</a></li>
+        </ol>
+        </nav>
+      </details>
+        <article class="article-body" aria-labelledby="page-title">
+<section id="big-idea" aria-labelledby="big-idea-h">
+  <h2 id="big-idea-h"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>The big idea</h2>
+  <p>A <strong>martingale</strong> is the math version of a fair game: given everything you know today, your expected fortune tomorrow equals your fortune today. A <strong>stopping time</strong> is a rule for quitting that only uses information you already have, like “stop the first time I’m up \$100”.</p>
+  <p>The Optional Stopping Theorem (OST) says that if you stop a fair game with a reasonable rule, your expected final fortune equals your starting fortune. Clever exit rules can reshape the distribution of outcomes, but not the average.</p>
+</section>
+
+<section id="formula" aria-labelledby="formula-h">
+  <h2 id="formula-h"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>The math</h2>
+  <p>Let \(\{X_t\}\) be a martingale with respect to the information flow (filtration) \(\{\mathcal F_t\}\):</p>
+  <div class="math-block">\[\mathbb{E}[X_{t+1} \mid \mathcal F_t] = X_t \quad \text{for all } t \ge 0.\]</div>
+  <p>If \(\tau\) is a stopping time and one of the regularity conditions below holds, then</p>
+  <div class="formula">
+    <span class="formula-label">Optional Stopping Theorem</span>
+    <div class="math-block">\[\mathbb{E}[X_\tau] = \mathbb{E}[X_0]\]</div>
+  </div>
+  <p>For a <strong>submartingale</strong> (\(\mathbb{E}[X_{t+1}\mid\mathcal F_t] \ge X_t\), a favorable game) the conclusion becomes \(\mathbb{E}[X_\tau] \ge \mathbb{E}[X_0]\); for a <strong>supermartingale</strong> (unfavorable) it becomes \(\mathbb{E}[X_\tau] \le \mathbb{E}[X_0]\).</p>
+  <div class="table-wrap" role="region" aria-labelledby="sym-04" tabindex="0">
+    <table>
+      <caption id="sym-04">Symbols used on this page</caption>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>\(X_t\)</td><td>Fortune or price at time \(t\)</td></tr>
+        <tr><td>\(\mathcal F_t\)</td><td>Everything known up to time \(t\) (the filtration)</td></tr>
+        <tr><td>\(\tau\)</td><td>Stopping time: \(\{\tau = t\}\) is decided using only \(\mathcal F_t\)</td></tr>
+        <tr><td>\(X_\tau\)</td><td>The value of the process at the moment you stop</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="properties" aria-labelledby="properties-h">
+  <h2 id="properties-h"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Why it works, and when it doesn’t</h2>
+  <h3>What counts as a stopping time?</h3>
+  <p>“Stop the first time the price hits \$100” is a stopping time: you can tell when it happens. “Stop one day before the price peaks” is not, because it needs knowledge of the future.</p>
+  <h3>The conditions (any one is enough)</h3>
+  <ol>
+    <li><strong>Bounded time:</strong> \(\tau \le M\) for some fixed number \(M\).</li>
+    <li><strong>Bounded process:</strong> \(\tau &lt; \infty\) almost surely and \(|X_{\min(t,\tau)}| \le K\) for all \(t\).</li>
+    <li><strong>Bounded steps, finite expected time:</strong> \(\mathbb{E}[\tau] &lt; \infty\) and \(|X_{t+1} - X_t| \le c\).</li>
+  </ol>
+  <h3>A counterexample</h3>
+  <div class="callout warn">
+    <p class="callout-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>“Just wait until I’m ahead”</p>
+    <p>Take a fair \(\pm 1\) walk from 0 and stop the first time it reaches \(+1\). This happens eventually with probability 1, and then \(X_\tau = 1\), so \(\mathbb{E}[X_\tau] = 1 \ne 0\). The catch: \(\mathbb{E}[\tau] = \infty\) and the walk can sink arbitrarily far below zero first, which breaks all three conditions. In real life you would run out of money or time long before.</p>
+  </div>
+</section>
+
+<section id="finance" aria-labelledby="finance-h">
+  <h2 id="finance-h"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Where it shows up in finance</h2>
+  <ul class="uses">
+    <li><h3><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>No-arbitrage pricing</h3><p>Under the risk-neutral measure, discounted prices are martingales, so no timing rule earns excess expected return.</p></li>
+    <li><h3><i class="fa-solid fa-robot" aria-hidden="true"></i>Trading rules</h3><p>Stop-loss and take-profit rules can’t create profit from a fair or efficient market.</p></li>
+    <li><h3><i class="fa-solid fa-clock" aria-hidden="true"></i>Optimal stopping</h3><p>When to exercise American options or real options, such as building a factory.</p></li>
+  </ul>
+</section>
+
+<section id="python" aria-labelledby="python-h">
+  <h2 id="python-h"><i class="fa-solid fa-code" aria-hidden="true"></i>Try it in Python</h2>
+  <p>First we stop a fair walk at \(\pm 5\): the average stopped value is about 0 and the average stopping time is about \(5^2 = 25\). Then we try the “wait until I’m ahead” rule and see what goes wrong.</p>
+<div class="code-block">
+  <div class="code-toolbar"><span class="code-label"><i class="fa-solid fa-code" aria-hidden="true"></i>Python</span></div>
+  <pre class="source" tabindex="0" aria-label="Python code"><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(seed=3)
+n_paths, a = 200_000, 5
+
+# Fair +/-1 random walk, stopped the first time |X| reaches a
+x = np.zeros(n_paths, dtype=int)
+tau = np.zeros(n_paths, dtype=int)
+alive = np.ones(n_paths, dtype=bool)
+while alive.any():
+    steps = rng.choice([-1, 1], size=alive.sum())
+    x[alive] += steps
+    tau[alive] += 1
+    alive &amp;= np.abs(x) &lt; a
+
+print(f"E[X_tau] ~ {x.mean():+.4f}   (OST says 0)")
+print(f"E[tau]   ~ {tau.mean():.2f}    (OST on X^2 - n says a^2 = {a*a})")
+
+# A rule that breaks OST: stop the first time X hits +1 (no lower boundary).
+# Every finished path ends at +1, but many paths take enormously long.
+x1 = np.zeros(20_000, dtype=int); t1 = np.zeros(20_000, dtype=int)
+alive = np.ones(20_000, dtype=bool)
+for _ in range(10_000):                       # cap the experiment at 10,000 steps
+    x1[alive] += rng.choice([-1, 1], size=alive.sum())
+    t1[alive] += 1
+    alive &amp;= x1 &lt; 1
+print(f"share stopped at +1 within 10,000 steps: {(~alive).mean():.3f}")
+print(f"average X among paths still running:   {x1[alive].mean():.1f}")
+</code></pre>
+  <div class="code-output">
+    <span class="code-output-label">Output</span>
+    <pre tabindex="0" aria-label="Program output"><samp>E[X_tau] ~ -0.0008   (OST says 0)
+E[tau]   ~ 25.09    (OST on X^2 - n says a^2 = 25)
+share stopped at +1 within 10,000 steps: 0.993
+average X among paths still running:   -122.1</samp></pre>
+  </div>
+</div>
+  <p>Almost every path eventually reaches \(+1\), but the few still running are, on average, more than 100 steps <em>under water</em>. Those paths are exactly what the theorem’s conditions protect against.</p>
+</section>
+
+<section id="practice" aria-labelledby="practice-h">
+  <h2 id="practice-h"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Practice problems</h2>
+
+  <div class="exercise">
+    <h3>1. A bounded stopping rule</h3>
+    <p>\(X_n\) is a fair \(\pm 1\) walk from 0. A trader stops at \(\tau = \min\{n : X_n = \pm 2 \text{ or } n = 4\}\). Which OST condition applies, and what is \(\mathbb{E}[X_\tau]\)?</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <p>Every path stops by step 4, so \(\tau \le 4\): condition 1 (bounded time) holds. Therefore \(\mathbb{E}[X_\tau] = \mathbb{E}[X_0] =\) <span class="answer">0</span>.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>2. Expected time to exit a band</h3>
+    <p>For a fair walk \(B_n\) from 0, \(M_n = B_n^2 - n\) is a martingale. Let \(\tau = \min\{n : |B_n| = a\}\). Find \(B_\tau^2\) and use OST to find \(\mathbb{E}[\tau]\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>When the walk stops, \(|B_\tau| = a\), so \(B_\tau^2 = a^2\).</li>
+          <li>The stopped walk stays in \([-a, a]\), so OST applies: \(\mathbb{E}[B_\tau^2 - \tau] = 0\).</li>
+          <li>Hence \(a^2 - \mathbb{E}[\tau] = 0\), so \(\mathbb{E}[\tau] =\) <span class="answer">\(a^2\)</span>. For \(a = 5\), that is 25 steps.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>3. Never exercise an American call early</h3>
+    <p>For a non-dividend stock, the discounted call payoff \(X_t = e^{-rt}\max(S_t - K, 0)\) is a submartingale. Use OST to compare exercising at any \(\tau \le T\) with waiting until \(T\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <p>For a submartingale and a bounded stopping time \(\tau \le T\):</p>
+        <div class="math-block">\[\mathbb{E}\!\left[e^{-r\tau}\max(S_\tau - K, 0)\right] \le \mathbb{E}\!\left[e^{-rT}\max(S_T - K, 0)\right].\]</div>
+        <p>Waiting is always at least as good, so it is <span class="answer">never optimal to exercise early</span>. An American call on a non-dividend stock is worth the same as a European call.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="takeaways" aria-labelledby="takeaways-h">
+  <h2 id="takeaways-h"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>Key takeaways</h2>
+  <ul class="takeaways">
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Stopping a martingale with a reasonable rule keeps the expected value unchanged.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>The conditions matter: unlimited time plus unlimited losses can fake a “sure win”.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Pick a clever martingale (like \(B_n^2 - n\)) and OST computes expected times for free.</span></li>
+  </ul>
+</section>
+        </article>
+      </div>
+      <nav aria-label="Previous and next topic">
+        <ul class="pager">
+          <li><a href="gamblers-ruin.html"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Gambler’s Ruin</span></a></li>
+          <li><a class="next" href="value-at-risk.html"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Value at Risk</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Math for Finance</h2>
+        <p>Twelve short guides to the math behind modern finance, written for students who know some calculus, linear algebra and probability.</p>
+        <p>For learning only. Nothing here is investment advice.</p>
+      </div>
+      <div>
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="index.html#topics">All topics</a></li>
+          <li><a href="log-normal-prices.html">First topic: Log-Normal Prices</a></li>
+          <li><a href="math-appendix.html">Math Refresher</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li><a href="https://fontawesome.com/license/free">Icons: Font Awesome Free</a></li>
+          <li><a href="https://katex.org/">Math: KaTeX</a></li>
+          <li><a href="https://prismjs.com/">Code colors: Prism</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1208 @@
+/* ==========================================================================
+   Math for Finance — site stylesheet
+   --------------------------------------------------------------------------
+   Theme: Sakura — a light, cherry-blossom-garden theme.
+   Palette taken from Codigrate's "Anatomy of a Light Theme: Sakura".
+   Blossom whites for surfaces, a cherry-maroon foreground, and garden
+   greens / sky blues / pollen gold as accents. Usage (backgrounds, current
+   line, syntax roles) is tuned to match the theme's published screenshots.
+
+   Contents
+     1. Design tokens (palette, text inks, type, spacing, radii, shadows)
+     2. Base and page backdrop
+     3. Theme components (.sakura-window, cards, buttons, badges, callouts)
+     4. Typography, code and syntax colors, tables
+     5. Site layout: header, navigation, mobile menu, footer
+     6. Home page: hero, tracks, topic cards
+     7. Article pages: layout, contents, formulas, exercises, pager
+     8. Utilities and reduced motion
+
+   Mobile-first: base rules target small screens; @media (min-width: …)
+   blocks add tablet (48rem) and desktop (64rem) layouts.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* ==========================================================================
+   1. Design tokens
+   ========================================================================== */
+
+:root {
+  /* Surfaces: stepped blossom tones instead of hard lines */
+  --sakura-surface: #F8DBE6;   /* petal veil — outer frame */
+  --sakura-window:  #FCF4F7;   /* pale petal — panels, tabs, cards */
+  --sakura-editor:  #FEFCFC;   /* blossom white — main reading area */
+
+  /* States (sampled from the screenshots) */
+  --sakura-selection:          #FFC9DC; /* full bloom pink: selected row, text selection */
+  --sakura-selection-inactive: #E6D0D7; /* dusty pink: selected row in an unfocused panel */
+  --sakura-current-line:       #F1ECF0; /* lavender grey: caret line in the editor */
+  --sakura-cursor:             #C263A5; /* magenta caret (Ghostty) */
+  --sakura-spring:             #DBEACB; /* spring leaf green: soft green wash */
+  --sakura-active-line: var(--sakura-current-line); /* kept for backwards compatibility */
+
+  /* Foreground */
+  --sakura-fg:       #3D0013;  /* deep cherry maroon */
+  --sakura-fg-muted: #94667D;  /* mauve shadow */
+  --sakura-fg-faint: #B89AA8;  /* quieter still (derived) */
+  --sakura-comment:  #857E82;  /* neutral grey, as comments appear in the screenshots */
+
+  /* Blossom pinks */
+  --sakura-accent:  #B54B66;   /* deep sakura */
+  --sakura-rose:    #CB6B91;   /* rose garden */
+  --sakura-blush:   #EFA5BF;   /* soft blush pink */
+  --sakura-plum:    #98556C;   /* plum wine */
+
+  /* Garden */
+  --sakura-leaf:    #618C71;   /* tea leaf */
+  --sakura-stem:    #AEC09B;   /* new stem */
+
+  /* Sky */
+  --sakura-sky:     #397FB7;   /* clear sky blue */
+  --sakura-stone:   #607FA9;   /* river stone */
+  --sakura-rain:    #69A2BD;   /* spring rain */
+
+  /* Warm accent */
+  --sakura-gold:    #BC9C5C;   /* soft pollen gold */
+
+  /* Text inks: the palette colors above, darkened just enough to reach
+     WCAG AA contrast (4.5:1) for body-size text on the light surfaces.
+     Use these for text; use the palette colors for fills and borders. */
+  --ink-muted:   #7E5A6C;  /* for --sakura-fg-muted (5.4:1 on window) */
+  --ink-link:    #A8405B;  /* for --sakura-accent   (5.5:1 on window) */
+  --ink-rose:    #A24C72;  /* for --sakura-rose     (5.1:1) */
+  --ink-leaf:    #4F7A5F;  /* for --sakura-leaf     (4.5:1) */
+  --ink-stone:   #4F6E99;  /* for --sakura-stone    (4.8:1) */
+  --ink-gold:    #8A6D2F;  /* for --sakura-gold     (4.5:1) */
+  --ink-comment: #6E686C;  /* for --sakura-comment  (5.0:1) */
+
+  /* Backdrop: spring sky at the top of the page, fading to blossom pink,
+     holding pink through the middle, then back to sky near the footer.
+       --sakura-fade-end:    distance from the top where it becomes fully pink
+       --sakura-fade-bottom: distance from the bottom where blue starts again */
+  --sakura-sky-wash:     #EAF3FA;  /* pale spring sky */
+  --sakura-blossom-wash: var(--sakura-window);  /* pale petal #FCF4F7 */
+  --sakura-fade-end:     900px;
+  --sakura-fade-bottom:  600px;
+  --sakura-backdrop:
+    /* bottom: sky rising back up from the footer */
+    linear-gradient(
+      to top,
+      var(--sakura-sky-wash) 0,
+      rgb(234 243 250 / 0.6) calc(var(--sakura-fade-bottom) * 0.35),
+      rgb(234 243 250 / 0) var(--sakura-fade-bottom)
+    ),
+    /* top: sky to white to blossom */
+    linear-gradient(
+      to bottom,
+      var(--sakura-sky-wash) 0,
+      #F6F9FC calc(var(--sakura-fade-end) * 0.2),
+      var(--sakura-editor) calc(var(--sakura-fade-end) * 0.45),
+      var(--sakura-blossom-wash) var(--sakura-fade-end)
+    );
+  /* Faint dot grid behind the top of the page */
+  --sakura-dots: radial-gradient(circle, rgb(96 127 169 / 0.16) 1px, transparent 1.3px);
+  --sakura-dots-height: 32rem;
+
+  /* Typography */
+  --sakura-font: "Noto Sans", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", sans-serif;
+  --sakura-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+  --step-0:  clamp(1rem, 0.97rem + 0.15vw, 1.075rem);
+  --step-1:  clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
+  --step-2:  clamp(1.35rem, 1.22rem + 0.65vw, 1.65rem);
+  --step-3:  clamp(1.6rem, 1.38rem + 1.1vw, 2.2rem);
+  --step-4:  clamp(1.95rem, 1.55rem + 2vw, 3rem);
+  --leading: 1.7;
+  --measure: 46rem;          /* comfortable reading width */
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Radii */
+  --sakura-radius: 8px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgb(61 0 19 / 0.05);
+  --shadow-md: 0 1px 2px rgb(61 0 19 / 0.05), 0 12px 32px -14px rgb(152 85 108 / 0.22);
+  --shadow-lg: 0 1px 2px rgb(61 0 19 / 0.05), 0 16px 44px -14px rgb(152 85 108 / 0.18);
+
+  /* Layout */
+  --container: 74rem;
+  --header-h: 4rem;
+  --tap: 44px;               /* minimum touch target */
+
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   2. Base and page backdrop
+   ========================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  min-height: 100%;
+  background-color: var(--sakura-blossom-wash);
+  background-image: var(--sakura-backdrop);
+  background-attachment: scroll; /* gradient covers the full page height, not the viewport */
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--sakura-fg);
+  font-family: var(--sakura-font);
+  font-size: 100%;
+  line-height: var(--leading);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + var(--space-4));
+}
+
+body {
+  position: relative;
+  margin: 0;
+  font-size: var(--step-0);
+  overflow-wrap: break-word;
+}
+
+/* Dot grid that fades out toward the middle of the page */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--sakura-dots-height);
+  background-image: var(--sakura-dots);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+img, svg, video { max-width: 100%; height: auto; }
+
+::selection {
+  background: var(--sakura-selection);
+  color: var(--sakura-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sakura-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   3. Theme components
+   ========================================================================== */
+
+.sakura-window {
+  max-width: 60rem;
+  margin: var(--space-6) auto;
+  background: var(--sakura-window);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Optional: put .sakura-gradient on any element to give it the backdrop */
+.sakura-gradient {
+  background-color: var(--sakura-window);
+  background-image: var(--sakura-backdrop);
+}
+
+.sakura-header,
+.sakura-footer {
+  padding: 1rem 1.5rem;
+  background: var(--sakura-window);
+}
+
+.sakura-header nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+
+.sakura-header nav a {
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.sakura-header nav a:hover { background: var(--sakura-surface); color: var(--ink-link); }
+.sakura-header nav a[aria-current="page"] { background: var(--sakura-selection); color: var(--sakura-fg); }
+
+.sakura-editor {
+  background: var(--sakura-editor);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.sakura-footer { color: var(--ink-muted); font-size: 0.875rem; }
+
+.card {
+  background: var(--sakura-window);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  margin: var(--space-5) 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: var(--tap);
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5em 1.2em;
+  border-radius: var(--radius-pill);
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--ink-link);
+  color: #fff;
+}
+
+.btn:hover { background: var(--sakura-plum); color: #fff; }
+
+.btn.secondary {
+  background: var(--sakura-editor);
+  color: var(--ink-link);
+  box-shadow: inset 0 0 0 1.5px var(--sakura-blush);
+}
+
+.btn.secondary:hover { background: var(--sakura-window); color: var(--sakura-plum); }
+
+.badge {
+  display: inline-block;
+  font-size: 0.8em;
+  font-weight: 500;
+  padding: 0.1em 0.65em;
+  border-radius: var(--radius-pill);
+  background: var(--sakura-surface);
+  color: var(--sakura-fg);
+}
+
+.badge.leaf { background: var(--sakura-spring); }
+.badge.sky  { background: #DCE8F3; }
+.badge.gold { background: #F3EBD9; }
+
+.callout {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  margin: var(--space-5) 0;
+  background: var(--sakura-window);
+  border-left: 4px solid var(--sakura-accent);
+}
+
+.callout > :last-child { margin-bottom: 0; }
+.callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 700;
+  margin: 0 0 var(--space-2);
+}
+
+.callout.tip  { background: #F1F6EC; border-color: var(--sakura-leaf); }
+.callout.note { background: #EEF3F9; border-color: var(--sakura-stone); }
+.callout.warn { background: #FAF5EA; border-color: var(--sakura-gold); }
+.callout.tip  .callout-title i { color: var(--ink-leaf); }
+.callout.note .callout-title i { color: var(--ink-stone); }
+.callout.warn .callout-title i { color: var(--ink-gold); }
+
+input, select, textarea {
+  font: inherit;
+  color: var(--sakura-fg);
+  caret-color: var(--sakura-cursor);
+  background: var(--sakura-editor);
+  border: 1px solid var(--sakura-blush);
+  border-radius: var(--radius-sm);
+  padding: 0.45em 0.7em;
+}
+
+/* ==========================================================================
+   4. Typography, code, tables
+   ========================================================================== */
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  margin: 1.8em 0 0.6em;
+  color: var(--sakura-fg);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--step-4); margin-top: 0; letter-spacing: -0.01em; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); color: var(--sakura-plum); }
+h4 { font-size: var(--step-0); }
+
+p { margin: 0 0 1em; text-wrap: pretty; }
+
+small,
+.muted { color: var(--ink-muted); }
+
+a {
+  color: var(--ink-link);
+  text-decoration-color: var(--sakura-blush);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover { color: var(--sakura-plum); text-decoration-color: currentColor; }
+
+strong { color: var(--sakura-fg); font-weight: 700; }
+
+mark {
+  background: var(--sakura-selection);
+  color: var(--sakura-fg);
+  padding: 0 0.2em;
+  border-radius: 3px;
+}
+
+hr {
+  border: 0;
+  height: 2px;
+  background: var(--sakura-surface);
+  margin: var(--space-6) 0;
+}
+
+blockquote {
+  margin: 1.5em 0;
+  padding: 0.75em 1.25em;
+  background: var(--sakura-window);
+  border-left: 4px solid var(--sakura-blush);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--ink-muted);
+}
+
+ul, ol { padding-left: 1.4em; }
+li { margin-bottom: 0.35em; }
+li::marker { color: var(--sakura-rose); }
+
+/* ---------- Code ---------- */
+
+code, kbd, pre { font-family: var(--sakura-mono); font-size: 0.88em; }
+
+:not(pre) > code {
+  background: var(--sakura-window);
+  color: var(--sakura-plum);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+
+kbd {
+  background: var(--sakura-editor);
+  border: 1px solid var(--sakura-blush);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0.05em 0.4em;
+}
+
+pre {
+  margin: 0;
+  background: var(--sakura-editor);
+  padding: var(--space-4) var(--space-5);
+  overflow-x: auto;
+  line-height: 1.6;
+  tab-size: 4;
+  caret-color: var(--sakura-cursor);
+}
+
+pre code { font-size: inherit; color: var(--sakura-fg); }
+
+/* Highlight a line by wrapping it in <span class="line active"> */
+pre .line.active {
+  display: inline-block;
+  min-width: calc(100% + 2.5rem);
+  margin: 0 -1.25rem;
+  padding: 0 1.25rem;
+  background: var(--sakura-current-line);
+}
+
+/* Syntax tokens (hand-written .tok-* spans, or Prism / highlight.js classes).
+   Roles follow the screenshots: muted plum keywords, near-black types and
+   calls, rose parameters, slate-blue fields and strings, grey comments.
+   Text uses the AA inks so code stays readable. */
+.tok-keyword,  .token.keyword,  .hljs-keyword                        { color: var(--sakura-plum); }
+.tok-builtin,  .token.builtin,  .hljs-built_in, .hljs-type           { color: var(--sakura-fg); }
+.tok-class,    .token.class-name, .hljs-title.class_                 { color: var(--sakura-fg); }
+.tok-function, .token.function, .hljs-title.function_               { color: var(--sakura-fg); }
+.tok-param,    .token.parameter, .hljs-params                        { color: var(--ink-rose); }
+.tok-property, .token.property, .hljs-property, .hljs-attr           { color: var(--ink-stone); }
+.tok-constant, .token.constant, .hljs-variable.constant_             { color: var(--ink-stone); font-style: italic; }
+.tok-variable, .token.variable, .hljs-variable                       { color: var(--ink-leaf); }
+.tok-string,   .token.string,   .token.string-interpolation, .hljs-string { color: var(--ink-stone); }
+.token.interpolation                                                 { color: var(--sakura-fg); }
+.token.format-spec                                                   { color: var(--ink-rose); }
+.tok-regex,    .token.regex,    .hljs-regexp                         { color: var(--ink-leaf); }
+.tok-number,   .token.number,   .hljs-number, .token.boolean, .hljs-literal { color: var(--ink-gold); }
+.tok-operator, .token.operator, .token.punctuation                   { color: var(--ink-muted); }
+.tok-comment,  .token.comment,  .hljs-comment                        { color: var(--ink-comment); font-style: italic; }
+.tok-doctag,   .token.triple-quoted-string, .hljs-doctag             { color: var(--ink-comment); font-style: italic; }
+.tok-decorator,.token.decorator, .token.annotation, .hljs-meta       { color: var(--ink-rose); }
+
+/* Code block with a toolbar (label + copy button) and optional output */
+.code-block {
+  margin: var(--space-5) 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--sakura-editor);
+  box-shadow: inset 0 0 0 1px var(--sakura-surface), var(--shadow-sm);
+}
+
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
+  background: var(--sakura-window);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+
+.code-label { display: inline-flex; align-items: center; gap: 0.5em; font-weight: 600; }
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 0.8em;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-link);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copy-btn:hover { background: var(--sakura-surface); }
+
+.code-output {
+  border-top: 1px dashed var(--sakura-selection-inactive);
+  background: var(--sakura-window);
+}
+
+.code-output-label {
+  display: block;
+  padding: var(--space-2) var(--space-5) 0;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.code-output pre { background: transparent; padding-top: var(--space-2); }
+
+/* ---------- Tables ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+  margin: var(--space-5) 0;
+  border-radius: var(--radius-md);
+  background: var(--sakura-editor);
+  box-shadow: inset 0 0 0 1px var(--sakura-surface);
+}
+
+.table-wrap table { margin: 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-5) 0;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  text-align: left;
+  padding: var(--space-3) var(--space-4) 0;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+th, td {
+  padding: 0.6em 0.9em;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--sakura-surface);
+}
+
+th {
+  background: var(--sakura-window);
+  color: var(--sakura-plum);
+  font-weight: 600;
+}
+
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--sakura-current-line); }
+td:first-child { white-space: nowrap; }
+
+/* ==========================================================================
+   5. Site layout: header, navigation, footer
+   ========================================================================== */
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--sakura-fg);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+}
+
+.skip-link:focus { top: var(--space-3); color: #fff; }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: max(var(--space-4), env(safe-area-inset-left)) max(var(--space-4), env(safe-area-inset-right));
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(254 252 252 / 0.86);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+          backdrop-filter: saturate(1.4) blur(12px);
+  box-shadow: 0 1px 0 rgb(152 85 108 / 0.12);
+  padding-top: env(safe-area-inset-top);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--tap);
+  color: var(--sakura-fg);
+  font-weight: 700;
+  font-size: var(--step-1);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.brand:hover { color: var(--sakura-fg); }
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--sakura-selection), #DCE8F3);
+  color: var(--sakura-plum);
+  font-size: 1rem;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 0.85em;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--sakura-window);
+  color: var(--sakura-fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-toggle:hover { background: var(--sakura-surface); }
+.menu-toggle .icon-close { display: none; }
+.menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+.menu-toggle[aria-expanded="true"] .icon-close { display: inline; }
+
+/* Mobile: the menu is a panel under the header, hidden until opened.
+   Without JavaScript (no .js class) the links simply stay visible. */
+.site-nav { width: 100%; }
+
+.js .site-nav {
+  position: absolute;
+  inset: 100% 0 auto;
+  max-height: calc(100dvh - var(--header-h));
+  overflow-y: auto;
+  padding: var(--space-3) max(var(--space-4), env(safe-area-inset-left)) var(--space-5);
+  background: var(--sakura-editor);
+  box-shadow: var(--shadow-md);
+}
+
+.js .site-nav:not(.is-open) { display: none; }
+.no-js .menu-toggle { display: none; }
+.no-js .header-inner { flex-wrap: wrap; padding-block: var(--space-2); }
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.nav-list li { margin: 0; }
+
+.nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  color: var(--sakura-fg);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-list a i { width: 1.1em; text-align: center; color: var(--sakura-plum); }
+.nav-list a:hover { background: var(--sakura-window); color: var(--sakura-fg); }
+.nav-list a[aria-current="page"] { background: var(--sakura-selection); }
+
+.site-footer {
+  margin-top: var(--space-8);
+  padding: var(--space-6) 0 calc(var(--space-6) + env(safe-area-inset-bottom));
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgb(152 85 108 / 0.18);
+}
+
+.footer-grid h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--step-0);
+  color: var(--sakura-fg);
+}
+
+.footer-grid ul { list-style: none; padding: 0; margin: 0; }
+.footer-grid li { margin: 0; }
+.footer-grid a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.footer-grid p { margin-bottom: 0.5em; }
+
+/* ==========================================================================
+   6. Home page
+   ========================================================================== */
+
+.hero {
+  padding: var(--space-7) 0 var(--space-6);
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: var(--space-4);
+  padding: 0.35em 1em;
+  border-radius: var(--radius-pill);
+  background: rgb(254 252 252 / 0.9);
+  box-shadow: inset 0 0 0 1px rgb(152 85 108 / 0.18);
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--sakura-fg);
+}
+
+.hero h1 { max-width: 20ch; margin-inline: auto; }
+
+.hero .lead {
+  max-width: 40rem;
+  margin: var(--space-4) auto var(--space-5);
+  font-size: var(--step-1);
+  color: var(--ink-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.section { padding: var(--space-6) 0; }
+
+.section-head { max-width: var(--measure); margin-bottom: var(--space-5); }
+.section-head h2 { margin-top: 0; }
+.section-head p { color: var(--ink-muted); }
+
+.panel {
+  background: var(--sakura-editor);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: clamp(var(--space-5), 4vw, var(--space-7));
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+
+.steps li {
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--sakura-window);
+}
+
+.steps h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0 0 var(--space-2);
+  font-size: var(--step-0);
+  color: var(--sakura-fg);
+}
+
+.steps h3 i { color: var(--sakura-plum); }
+.steps p { margin: 0; }
+
+.track { margin-top: var(--space-7); }
+.track:first-of-type { margin-top: 0; }
+
+.track-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.track-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  background: var(--sakura-selection);
+  color: var(--sakura-plum);
+  font-size: 1.1rem;
+}
+
+.track-icon.sky  { background: #DCE8F3; color: var(--ink-stone); }
+.track-icon.leaf { background: var(--sakura-spring); color: var(--ink-leaf); }
+.track-icon.gold { background: #F3EBD9; color: var(--ink-gold); }
+
+.track-head h3 { margin: 0; font-size: var(--step-2); color: var(--sakura-fg); }
+.track-head p { margin: var(--space-1) 0 0; color: var(--ink-muted); }
+
+.card-grid {
+  display: grid;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card-grid > li { margin: 0; display: flex; }
+
+.topic-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--sakura-editor);
+  box-shadow: inset 0 0 0 1px rgb(152 85 108 / 0.1), var(--shadow-sm);
+}
+
+.topic-card:hover,
+.topic-card:focus-within { box-shadow: inset 0 0 0 1.5px var(--sakura-blush), var(--shadow-md); }
+
+.topic-num {
+  font-family: var(--sakura-mono);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+
+.topic-card h4 { margin: var(--space-1) 0 var(--space-2); font-size: var(--step-1); }
+
+/* The whole card is clickable through the heading link */
+.topic-card h4 a { color: var(--sakura-fg); text-decoration: none; }
+.topic-card h4 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.topic-card h4 a:focus-visible { outline: none; }
+.topic-card:has(a:focus-visible) { outline: 2px solid var(--sakura-accent); outline-offset: 2px; }
+
+.topic-card p { margin: 0 0 var(--space-4); color: var(--ink-muted); font-size: var(--step--1); }
+
+.topic-meta {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ==========================================================================
+   7. Article pages
+   ========================================================================== */
+
+.breadcrumbs { padding-top: var(--space-5); font-size: var(--step--1); }
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumbs li { margin: 0; color: var(--ink-muted); }
+.breadcrumbs li + li::before { content: "/"; margin-right: 0.4em; color: var(--sakura-fg-faint); }
+
+.article-head { padding: var(--space-5) 0 var(--space-5); max-width: 52rem; }
+.article-head .eyebrow { margin-bottom: var(--space-3); }
+.article-head .lead { font-size: var(--step-1); color: var(--ink-muted); margin: var(--space-3) 0 var(--space-4); }
+
+.prereqs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+
+.prereqs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 0.8em;
+  border-radius: var(--radius-pill);
+  background: rgb(254 252 252 / 0.9);
+  box-shadow: inset 0 0 0 1px var(--sakura-surface);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.article-layout { display: grid; gap: var(--space-5); }
+
+.article-body {
+  min-width: 0;            /* lets wide formulas/code scroll instead of stretching the grid */
+  background: var(--sakura-editor);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-5) var(--space-4);
+}
+
+.article-body > section { max-width: var(--measure); }
+.article-body > section + section { margin-top: var(--space-7); }
+
+.article-body h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin-top: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--sakura-window);
+  font-size: var(--step-2);
+}
+
+.article-body h2 i { font-size: 0.8em; color: var(--sakura-plum); }
+
+/* Contents (table of contents): a disclosure on mobile, a sticky list on desktop */
+.toc {
+  background: var(--sakura-editor);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm), inset 0 0 0 1px rgb(152 85 108 / 0.1);
+}
+
+.toc summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after {
+  content: "";
+  margin-left: auto;
+  width: 0.55em;
+  height: 0.55em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+.toc[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.toc li { margin: 0; }
+
+.toc a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0.3em var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--sakura-fg);
+  text-decoration: none;
+  font-size: var(--step--1);
+}
+
+.toc a:hover { background: var(--sakura-window); }
+
+/* Display math: scroll sideways on small screens instead of overflowing */
+.math-block,
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--space-1) 0;
+}
+
+.math-block { margin: var(--space-4) 0; }
+.katex-display { margin: var(--space-4) 0; }
+.katex { font-size: 1.08em; }
+
+.formula {
+  margin: var(--space-5) 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--sakura-window);
+  box-shadow: inset 3px 0 0 var(--sakura-blush);
+}
+
+.formula > .formula-label {
+  display: block;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.formula .math-block { margin: var(--space-2) 0; }
+
+/* Key takeaways */
+.takeaways { display: grid; gap: var(--space-3); list-style: none; padding: 0; margin: 0; }
+.takeaways li {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--sakura-window);
+}
+.takeaways li i { margin-top: 0.35em; color: var(--sakura-plum); }
+
+/* Applications */
+.uses { display: grid; gap: var(--space-3); list-style: none; padding: 0; margin: 0; }
+.uses li { margin: 0; padding: var(--space-4); border-radius: var(--radius-md); background: var(--sakura-window); }
+.uses h3 { display: flex; align-items: center; gap: 0.5em; margin: 0 0 var(--space-1); font-size: var(--step-0); color: var(--sakura-fg); }
+.uses h3 i { color: var(--sakura-plum); }
+.uses p { margin: 0; }
+
+/* Exercises: question visible, solution in a native disclosure */
+.exercise {
+  margin: var(--space-5) 0;
+  padding: var(--space-4) var(--space-4) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--sakura-window);
+}
+
+.exercise h3 { margin: 0 0 var(--space-2); font-size: var(--step-1); color: var(--sakura-fg); }
+
+.solution { margin: var(--space-3) 0 var(--space-2); }
+
+.solution summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: var(--tap);
+  padding: 0 1em;
+  border-radius: var(--radius-pill);
+  background: var(--sakura-editor);
+  box-shadow: inset 0 0 0 1.5px var(--sakura-blush);
+  color: var(--ink-link);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.solution summary::-webkit-details-marker { display: none; }
+.solution summary:hover { background: var(--sakura-surface); }
+.solution .when-open { display: none; }
+.solution[open] .when-open { display: inline; }
+.solution[open] .when-closed { display: none; }
+
+.solution-body {
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--sakura-editor);
+}
+
+.solution-body > :last-child { margin-bottom: 0; }
+.solution-body ol { margin: 0; }
+
+.answer {
+  display: inline-block;
+  padding: 0 0.4em;
+  border-radius: 4px;
+  background: var(--sakura-selection);
+  font-weight: 700;
+}
+
+/* Previous / next */
+.pager {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+  padding: 0;
+  list-style: none;
+}
+
+.pager li { margin: 0; display: flex; }
+
+.pager a {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--sakura-window);
+  text-decoration: none;
+}
+
+.pager a:hover { background: var(--sakura-surface); }
+.pager .pager-dir { font-size: var(--step--1); color: var(--ink-muted); }
+.pager .pager-title { font-weight: 600; color: var(--sakura-fg); }
+.pager .next { text-align: right; align-items: flex-end; }
+
+/* Appendix: quick-reference grid */
+.ref-grid { display: grid; gap: var(--space-3); }
+.ref-grid .formula { margin: 0; }
+
+/* ==========================================================================
+   Tablet and wider
+   ========================================================================== */
+
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: max(var(--space-6), env(safe-area-inset-left)) max(var(--space-6), env(safe-area-inset-right));
+  }
+
+  .hero { padding: var(--space-8) 0 var(--space-7); }
+
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .uses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ref-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+  .pager { grid-template-columns: 1fr 1fr; }
+  .pager li:only-child.next-item { grid-column: 2; }
+
+  .article-body { padding: var(--space-6) var(--space-7); }
+  .exercise { padding: var(--space-5) var(--space-5) var(--space-3); }
+}
+
+/* ==========================================================================
+   Desktop and wider
+   ========================================================================== */
+
+@media (min-width: 64rem) {
+  .menu-toggle { display: none; }
+
+  .js .site-nav,
+  .site-nav {
+    position: static;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .js .site-nav:not(.is-open) { display: block; }
+
+  .nav-list { display: flex; gap: var(--space-1); }
+  .nav-list a { padding: 0 var(--space-3); font-size: var(--step--1); }
+
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .article-layout {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .toc {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-4));
+    max-height: calc(100vh - var(--header-h) - var(--space-6));
+    overflow-y: auto;
+  }
+
+  /* On desktop the contents list is always shown (main.js keeps it open) */
+  .js .toc summary { pointer-events: none; }
+  .js .toc summary::after { display: none; }
+}
+
+/* ==========================================================================
+   8. Utilities and reduced motion
+   ========================================================================== */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  a, .btn, .copy-btn, .menu-toggle, .nav-list a, .solution summary, .topic-card, .pager a {
+    transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
+  }
+}

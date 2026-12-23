@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gambler’s Ruin · Math for Finance</title>
+  <meta name="description" content="The probability of hitting a profit target before a stop-loss in a random walk, for fair and biased games, plus how long the game lasts, with Python simulation.">
+  <meta name="theme-color" content="#FCF4F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha512-cY01S0EQUwBvX+qFNs77UQcmePAaTnsTKoipGYgOQUXwCdqtQcW+bnxg5r9iFnFgMUEoGapXXOWUw8WlSoIdZw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js" integrity="sha512-qce0j+v3Ze4WEtoxsx79Qa+yFoD/F9LWbkwpyTTl2+vdCcCX18J3yozpT++S5PzN7fhUUxZje+Qk+u1LRT8RYA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/contrib/auto-render.min.js" integrity="sha512-0HzJcHCD+wBh9kNUUcm3DWH9IbNDfudsYyMD5EHwSuFK6aEsaa/UEPqqk4t0pm4bbmwR6A11yNsD7Q+nz6XF+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-core.min.js" integrity="sha512-Uw06iFFf9hwoN77+kPl/1DZL66tKsvZg6EWm7n6QxInyptVuycfrO52hATXDRozk7KWeXnrSueiglILct8IkkA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+        Math for Finance
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+        <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i>
+        <span class="menu-toggle-text">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a></li>
+          <li><a href="index.html#foundations"><i class="fa-solid fa-dice" aria-hidden="true"></i>Foundations</a></li>
+          <li><a href="index.html#risk"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Risk &amp; Time Series</a></li>
+          <li><a href="index.html#portfolios"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Portfolios</a></li>
+          <li><a href="index.html#options"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Options</a></li>
+          <li><a href="math-appendix.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math Refresher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#foundations">Foundations: Randomness &amp; Fair Games</a></li>
+          <li aria-current="page">Gambler’s Ruin</li>
+        </ol>
+      </nav>
+      <header class="article-head">
+        <p class="eyebrow"><i class="fa-solid fa-dice" aria-hidden="true"></i>Topic 3 of 12 · Foundations: Randomness &amp; Fair Games</p>
+        <h1 id="page-title">Gambler’s Ruin</h1>
+        <p class="lead">You set a profit target and a stop-loss, then let a coin-flip strategy run. Which line do you hit first, and how long does it take? Gambler’s ruin answers both, and the answer explains why high win rates can still lose money.</p>
+        <p class="prereqs"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Brush up on:</span> <a href="math-appendix.html#probability">Probability basics</a> <a href="math-appendix.html#calculus">Geometric series</a></p>
+      </header>
+      <div class="article-layout">
+      <details class="toc" open>
+        <summary><i class="fa-solid fa-list" aria-hidden="true"></i>On this page</summary>
+        <nav aria-label="On this page">
+        <ol>
+          <li><a href="#big-idea">The big idea</a></li>
+          <li><a href="#formula">The math</a></li>
+          <li><a href="#properties">Why it works</a></li>
+          <li><a href="#finance">Where it shows up in finance</a></li>
+          <li><a href="#python">Try it in Python</a></li>
+          <li><a href="#practice">Practice problems</a></li>
+          <li><a href="#takeaways">Key takeaways</a></li>
+        </ol>
+        </nav>
+      </details>
+        <article class="article-body" aria-labelledby="page-title">
+<section id="big-idea" aria-labelledby="big-idea-h">
+  <h2 id="big-idea-h"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>The big idea</h2>
+  <p>Picture a token on a number line starting at 0. Each step it moves up 1 with probability \(p\) or down 1 with probability \(q = 1-p\). Two walls stand at \(+A\) (your profit target) and \(-B\) (your stop-loss, or simply running out of money). The game ends at whichever wall is hit first.</p>
+  <p>In a fair game the answer is beautifully simple: the chance of winning is \(B/(A+B)\). A big cushion \(B\) and a small target \(A\) make winning very likely, but when you lose, you lose big, and the two effects cancel exactly.</p>
+</section>
+
+<section id="formula" aria-labelledby="formula-h">
+  <h2 id="formula-h"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>The math</h2>
+  <p>Let \(X_0 = 0\) and \(X_n = X_{n-1} \pm 1\). The game stops at</p>
+  <div class="math-block">\[\tau = \min\{\, n \ge 0 : X_n = +A \ \text{or}\ X_n = -B \,\}.\]</div>
+  <div class="formula">
+    <span class="formula-label">Fair game, \(p = q = \tfrac12\)</span>
+    <div class="math-block">\[P(+A \text{ before } -B) = \frac{B}{A+B}, \qquad P(-B \text{ before } +A) = \frac{A}{A+B}\]</div>
+  </div>
+  <div class="formula">
+    <span class="formula-label">Biased game, \(p \ne \tfrac12\)</span>
+    <div class="math-block">\[P(+A \text{ before } -B) = \frac{1 - (q/p)^{B}}{1 - (q/p)^{A+B}}\]</div>
+  </div>
+  <div class="table-wrap" role="region" aria-labelledby="sym-03" tabindex="0">
+    <table>
+      <caption id="sym-03">Symbols used on this page</caption>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>\(A\)</td><td>Profit target, in steps</td></tr>
+        <tr><td>\(B\)</td><td>Maximum loss (capital buffer), in steps</td></tr>
+        <tr><td>\(p,\ q\)</td><td>Probabilities of an up step and a down step, \(q = 1-p\)</td></tr>
+        <tr><td>\(\tau\)</td><td>Stopping time: the step when a wall is first hit</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="properties" aria-labelledby="properties-h">
+  <h2 id="properties-h"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Why it works</h2>
+  <h3>A one-line proof with martingales</h3>
+  <p>When \(p = \tfrac12\), the walk is a <strong>martingale</strong>: \(\mathbb{E}[X_{n+1} \mid X_n] = X_n\). The <a href="optional-stopping-theorem.html">Optional Stopping Theorem</a> then says the expected value when we stop equals where we started:</p>
+  <div class="math-block">\[\mathbb{E}[X_\tau] = 0 \;\Longrightarrow\; A\,P_{\text{win}} - B\,(1 - P_{\text{win}}) = 0 \;\Longrightarrow\; P_{\text{win}} = \frac{B}{A+B}.\]</div>
+  <h3>High win rate, zero edge</h3>
+  <p>The expected payoff is \(A\cdot\frac{B}{A+B} - B\cdot\frac{A}{A+B} = 0\). Strategies that “win 90% of the time” by risking a lot to make a little are not automatically good; the rare loss pays for all the wins.</p>
+  <h3>How long the game lasts</h3>
+  <div class="math-block">\[\text{fair: } \mathbb{E}[\tau] = A\,B, \qquad \text{biased: } \mathbb{E}[\tau] = \frac{B}{q-p} - \frac{A+B}{q-p}\cdot\frac{1-(q/p)^B}{1-(q/p)^{A+B}}\]</div>
+</section>
+
+<section id="finance" aria-labelledby="finance-h">
+  <h2 id="finance-h"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Where it shows up in finance</h2>
+  <ul class="uses">
+    <li><h3><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Trade exits</h3><p>Odds of hitting take-profit \(A\) before stop-loss \(B\).</p></li>
+    <li><h3><i class="fa-solid fa-building-columns" aria-hidden="true"></i>Solvency</h3><p>A firm with capital \(B\) chasing a growth goal \(A\): what is the chance of ruin?</p></li>
+    <li><h3><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i>Statistical arbitrage</h3><p>Will a price spread converge before the drawdown limit is breached?</p></li>
+  </ul>
+</section>
+
+<section id="python" aria-labelledby="python-h">
+  <h2 id="python-h"><i class="fa-solid fa-code" aria-hidden="true"></i>Try it in Python</h2>
+  <p>We compare the formula with 20,000 simulated games, for a fair game (\(A = 10\), \(B = 30\)) and for betting on red at roulette (\(p = 18/38\)).</p>
+<div class="code-block">
+  <div class="code-toolbar"><span class="code-label"><i class="fa-solid fa-code" aria-hidden="true"></i>Python</span></div>
+  <pre class="source" tabindex="0" aria-label="Python code"><code class="language-python">import numpy as np
+
+def win_probability(p, A, B):
+    """P(hit +A before -B) for a +/-1 random walk starting at 0."""
+    if p == 0.5:
+        return B / (A + B)
+    r = (1 - p) / p
+    return (1 - r**B) / (1 - r**(A + B))
+
+def simulate(p, A, B, n_games=20_000, seed=1):
+    rng = np.random.default_rng(seed)
+    wins, steps = 0, 0
+    for _ in range(n_games):
+        x = 0
+        while -B &lt; x &lt; A:
+            x += 1 if rng.random() &lt; p else -1
+            steps += 1
+        wins += (x == A)
+    return wins / n_games, steps / n_games
+
+for p, A, B in [(0.5, 10, 30), (18 / 38, 2, 3)]:
+    sim_win, sim_len = simulate(p, A, B)
+    print(f"p={p:.4f} A={A} B={B}: formula {win_probability(p, A, B):.4f}, "
+          f"simulated {sim_win:.4f}, average length {sim_len:.1f} steps")
+</code></pre>
+  <div class="code-output">
+    <span class="code-output-label">Output</span>
+    <pre tabindex="0" aria-label="Program output"><samp>p=0.5000 A=10 B=30: formula 0.7500, simulated 0.7529, average length 299.8 steps
+p=0.4737 A=2 B=3: formula 0.5360, simulated 0.5383, average length 6.0 steps</samp></pre>
+  </div>
+</div>
+  <p>The simulated win rates match the formulas, and the fair game lasts about \(A \cdot B = 300\) steps on average.</p>
+</section>
+
+<section id="practice" aria-labelledby="practice-h">
+  <h2 id="practice-h"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Practice problems</h2>
+
+  <div class="exercise">
+    <h3>1. A fair day-trading plan</h3>
+    <p>A trader has \$3,000 of risk capital, a \$1,000 daily goal, and bets \$100 per trade with \(p = 0.5\). In steps, \(A = 10\) and \(B = 30\). Find (a) the probability of reaching the goal, (b) the expected dollar payoff, (c) the expected number of trades.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(P_{\text{win}} = 30/40 =\) <span class="answer">0.75</span></li>
+          <li>\(1000(0.75) - 3000(0.25) =\) <span class="answer">$0</span></li>
+          <li>\(\mathbb{E}[\tau] = 10 \cdot 30 =\) <span class="answer">300 trades</span></li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>2. Betting on red</h3>
+    <p>At roulette, red wins with \(p = 18/38\) and loses with \(q = 20/38\). A player has \(B = 3\) units and wants to win \(A = 2\). Find \(q/p\) and the probability of reaching \(+2\) first.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(q/p = 20/18 = 10/9 \approx 1.1111\).</li>
+          <li>\((10/9)^3 \approx 1.37174\) and \((10/9)^5 \approx 1.69351\).</li>
+          <li>\(P_{\text{win}} = \dfrac{1 - 1.37174}{1 - 1.69351} = \dfrac{-0.37174}{-0.69351} \approx\) <span class="answer">0.5360</span></li>
+        </ol>
+        <p>A fair game would give \(3/5 = 60\%\). The small house edge already costs more than six percentage points.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>3. Widening the stop-loss</h3>
+    <p>In Problem 1, the trader moves the stop-loss to \(B = 50\) (\$5,000). Find the new win probability and expected number of trades.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(P_{\text{win}} = 50/60 \approx\) <span class="answer">0.8333</span></li>
+          <li>\(\mathbb{E}[\tau] = 10 \cdot 50 =\) <span class="answer">500 trades</span></li>
+        </ol>
+        <p>The win rate rises, but the expected payoff is still exactly zero.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="takeaways" aria-labelledby="takeaways-h">
+  <h2 id="takeaways-h"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>Key takeaways</h2>
+  <ul class="takeaways">
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>In a fair game, \(P(\text{target first}) = B/(A+B)\) and the expected profit is zero.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>A tiny negative edge (\(p\) slightly below \(\tfrac12\)) noticeably lowers your odds.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Exit rules change <em>how</em> you win or lose, not whether a fair game has positive expected value.</span></li>
+  </ul>
+</section>
+        </article>
+      </div>
+      <nav aria-label="Previous and next topic">
+        <ul class="pager">
+          <li><a href="central-limit-theorem.html"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Central Limit Theorem</span></a></li>
+          <li><a class="next" href="optional-stopping-theorem.html"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Optional Stopping Theorem</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Math for Finance</h2>
+        <p>Twelve short guides to the math behind modern finance, written for students who know some calculus, linear algebra and probability.</p>
+        <p>For learning only. Nothing here is investment advice.</p>
+      </div>
+      <div>
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="index.html#topics">All topics</a></li>
+          <li><a href="log-normal-prices.html">First topic: Log-Normal Prices</a></li>
+          <li><a href="math-appendix.html">Math Refresher</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li><a href="https://fontawesome.com/license/free">Icons: Font Awesome Free</a></li>
+          <li><a href="https://katex.org/">Math: KaTeX</a></li>
+          <li><a href="https://prismjs.com/">Code colors: Prism</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

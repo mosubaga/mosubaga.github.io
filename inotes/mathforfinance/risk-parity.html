@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk Parity · Math for Finance</title>
+  <meta name="description" content="Building portfolios where every asset contributes the same share of risk: risk contributions, Euler’s theorem, inverse-volatility weights, the 60/40 problem and a Python solver.">
+  <meta name="theme-color" content="#FCF4F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha512-cY01S0EQUwBvX+qFNs77UQcmePAaTnsTKoipGYgOQUXwCdqtQcW+bnxg5r9iFnFgMUEoGapXXOWUw8WlSoIdZw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js" integrity="sha512-qce0j+v3Ze4WEtoxsx79Qa+yFoD/F9LWbkwpyTTl2+vdCcCX18J3yozpT++S5PzN7fhUUxZje+Qk+u1LRT8RYA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/contrib/auto-render.min.js" integrity="sha512-0HzJcHCD+wBh9kNUUcm3DWH9IbNDfudsYyMD5EHwSuFK6aEsaa/UEPqqk4t0pm4bbmwR6A11yNsD7Q+nz6XF+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-core.min.js" integrity="sha512-Uw06iFFf9hwoN77+kPl/1DZL66tKsvZg6EWm7n6QxInyptVuycfrO52hATXDRozk7KWeXnrSueiglILct8IkkA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+        Math for Finance
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+        <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i>
+        <span class="menu-toggle-text">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a></li>
+          <li><a href="index.html#foundations"><i class="fa-solid fa-dice" aria-hidden="true"></i>Foundations</a></li>
+          <li><a href="index.html#risk"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Risk &amp; Time Series</a></li>
+          <li><a href="index.html#portfolios"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Portfolios</a></li>
+          <li><a href="index.html#options"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Options</a></li>
+          <li><a href="math-appendix.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math Refresher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#portfolios">Building Portfolios</a></li>
+          <li aria-current="page">Risk Parity</li>
+        </ol>
+      </nav>
+      <header class="article-head">
+        <p class="eyebrow"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>Topic 10 of 12 · Building Portfolios</p>
+        <h1 id="page-title">Risk Parity</h1>
+        <p class="lead">A classic 60/40 stock/bond portfolio sounds balanced, but almost all of its risk comes from the stocks. Risk parity balances the risk instead of the dollars.</p>
+        <p class="prereqs"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Brush up on:</span> <a href="math-appendix.html#linear-algebra">Matrix–vector products</a> <a href="math-appendix.html#calculus">Partial derivatives</a></p>
+      </header>
+      <div class="article-layout">
+      <details class="toc" open>
+        <summary><i class="fa-solid fa-list" aria-hidden="true"></i>On this page</summary>
+        <nav aria-label="On this page">
+        <ol>
+          <li><a href="#big-idea">The big idea</a></li>
+          <li><a href="#formula">The math</a></li>
+          <li><a href="#properties">Why it works</a></li>
+          <li><a href="#finance">Where it shows up in finance</a></li>
+          <li><a href="#python">Try it in Python</a></li>
+          <li><a href="#practice">Practice problems</a></li>
+          <li><a href="#takeaways">Key takeaways</a></li>
+        </ol>
+        </nav>
+      </details>
+        <article class="article-body" aria-labelledby="page-title">
+<section id="big-idea" aria-labelledby="big-idea-h">
+  <h2 id="big-idea-h"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>The big idea</h2>
+  <p>Stocks are roughly three times as volatile as bonds. Put 60% of your money in stocks and they end up driving about 95% of the portfolio’s ups and downs. The “diversified” portfolio is really a stock portfolio with some bonds attached.</p>
+  <p><strong>Risk parity</strong> (also called Equal Risk Contribution) chooses weights so each asset is responsible for the same share of the total variance. Calmer assets get more money; wilder assets get less.</p>
+</section>
+
+<section id="formula" aria-labelledby="formula-h">
+  <h2 id="formula-h"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>The math</h2>
+  <p>With weights \(w\) (summing to 1) and covariance matrix \(\Sigma\), asset \(i\)’s contribution to portfolio variance is \(w_i(\Sigma w)_i\). Risk parity asks for all of them to be equal:</p>
+  <div class="formula">
+    <span class="formula-label">Equal risk contribution</span>
+    <div class="math-block">\[w_i\,(\Sigma w)_i = \frac{1}{N}\, w^\top \Sigma w \quad \text{for every } i, \qquad (\Sigma w)_i = \sum_{j=1}^{N}\sigma_{ij}\,w_j\]</div>
+  </div>
+  <div class="table-wrap" role="region" aria-labelledby="sym-10" tabindex="0">
+    <table>
+      <caption id="sym-10">Symbols used on this page</caption>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>\(w_i\)</td><td>Capital weight of asset \(i\) (positive)</td></tr>
+        <tr><td>\(\Sigma\)</td><td>Covariance matrix of returns</td></tr>
+        <tr><td>\(\sigma_p = \sqrt{w^\top\Sigma w}\)</td><td>Portfolio volatility</td></tr>
+        <tr><td>\(\operatorname{MCR}_i = \partial\sigma_p/\partial w_i = (\Sigma w)_i/\sigma_p\)</td><td>Marginal contribution to risk</td></tr>
+        <tr><td>\(\operatorname{TRC}_i = w_i(\Sigma w)_i/\sigma_p\)</td><td>Total risk contribution (adds up to \(\sigma_p\))</td></tr>
+        <tr><td>\(\%\operatorname{RC}_i = w_i(\Sigma w)_i/\sigma_p^2\)</td><td>Percentage risk contribution (adds up to 1)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="properties" aria-labelledby="properties-h">
+  <h2 id="properties-h"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Why it works</h2>
+  <h3>Euler’s theorem splits risk exactly</h3>
+  <p>Volatility is homogeneous of degree 1: doubling every weight doubles \(\sigma_p\). For such functions, Euler’s theorem says the function equals the sum of “weight × partial derivative”:</p>
+  <div class="math-block">\[\sigma_p = \sum_{i} w_i\,\frac{\partial\sigma_p}{\partial w_i} = \sum_i w_i\,\frac{(\Sigma w)_i}{\sigma_p} \quad\Longrightarrow\quad \sigma_p^2 = \sum_i w_i\,(\Sigma w)_i\]</div>
+  <p>So the contributions \(w_i(\Sigma w)_i\) really do add up to the whole variance, and risk parity makes them equal.</p>
+  <h3>Uncorrelated assets: inverse volatility</h3>
+  <p>If \(\Sigma\) is diagonal, \((\Sigma w)_i = w_i\sigma_i^2\), so the condition becomes \(w_i^2\sigma_i^2 = \text{const}\), i.e. \(w_i\sigma_i\) is the same for all assets:</p>
+  <div class="formula">
+    <span class="formula-label">Inverse-volatility weights</span>
+    <div class="math-block">\[w_i = \frac{1/\sigma_i}{\sum_{j} 1/\sigma_j}\]</div>
+  </div>
+</section>
+
+<section id="finance" aria-labelledby="finance-h">
+  <h2 id="finance-h"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Where it shows up in finance</h2>
+  <ul class="uses">
+    <li><h3><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Fixing 60/40</h3><p>Rebalancing to a genuine 50/50 split of risk between stocks and bonds.</p></li>
+    <li><h3><i class="fa-solid fa-cloud-sun-rain" aria-hidden="true"></i>All-weather portfolios</h3><p>Balancing risk across stocks, bonds, commodities and inflation-linked bonds.</p></li>
+    <li><h3><i class="fa-solid fa-arrow-up-right-dots" aria-hidden="true"></i>Using leverage</h3><p>Levering up low-volatility assets so their risk matches equities while raising expected return.</p></li>
+  </ul>
+</section>
+
+<section id="python" aria-labelledby="python-h">
+  <h2 id="python-h"><i class="fa-solid fa-code" aria-hidden="true"></i>Try it in Python</h2>
+  <p>We measure the risk shares of a 60/40 portfolio, then solve for risk parity weights with a short fixed-point loop. It works for correlated assets too, where there is no simple formula.</p>
+<div class="code-block">
+  <div class="code-toolbar"><span class="code-label"><i class="fa-solid fa-code" aria-hidden="true"></i>Python</span></div>
+  <pre class="source" tabindex="0" aria-label="Python code"><code class="language-python">import numpy as np
+
+def risk_contributions(w, Sigma):
+    """Share of portfolio variance coming from each asset: w_i (Sigma w)_i / w' Sigma w."""
+    marginal = Sigma @ w
+    return w * marginal / (w @ marginal)
+
+def risk_parity(Sigma, iters=200):
+    """Equal risk contribution weights.
+    Fixed-point idea: if w_i (Sigma w)_i must be the same for every i,
+    move each w_i toward 1 / (Sigma w)_i. The square root damps the steps."""
+    w = np.ones(len(Sigma)) / len(Sigma)
+    for _ in range(iters):
+        w = np.sqrt(w / (Sigma @ w))
+        w /= w.sum()
+    return w
+
+bonds, stocks = 0.05, 0.15
+Sigma = np.diag([bonds**2, stocks**2])           # uncorrelated
+print("60/40 risk shares:   ", np.round(risk_contributions(np.array([0.4, 0.6]), Sigma), 4))
+
+w_rp = risk_parity(Sigma)
+print("risk parity weights: ", np.round(w_rp, 4))
+print("risk parity shares:  ", np.round(risk_contributions(w_rp, Sigma), 4))
+
+# Correlated case from Exercise 3: vols 10% and 20%, correlation 0.5
+v = np.array([0.10, 0.20]); rho = 0.5
+Sigma2 = np.outer(v, v) * np.array([[1, rho], [rho, 1]])
+w2 = risk_parity(Sigma2)
+print("correlated weights:  ", np.round(w2, 4), "shares", np.round(risk_contributions(w2, Sigma2), 4))
+</code></pre>
+  <div class="code-output">
+    <span class="code-output-label">Output</span>
+    <pre tabindex="0" aria-label="Program output"><samp>60/40 risk shares:    [0.0471 0.9529]
+risk parity weights:  [0.75 0.25]
+risk parity shares:   [0.5 0.5]
+correlated weights:   [0.6667 0.3333] shares [0.5 0.5]</samp></pre>
+  </div>
+</div>
+</section>
+
+<section id="practice" aria-labelledby="practice-h">
+  <h2 id="practice-h"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Practice problems</h2>
+
+  <div class="exercise">
+    <h3>1. Where does a 60/40 portfolio’s risk come from?</h3>
+    <p>Bonds: \(\sigma_1 = 5\%\), \(w_1 = 0.40\). Stocks: \(\sigma_2 = 15\%\), \(w_2 = 0.60\). Uncorrelated. Find the portfolio volatility and each asset’s percentage risk contribution.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>Contributions: bonds \(0.16 \times 0.0025 = 0.0004\); stocks \(0.36 \times 0.0225 = 0.0081\).</li>
+          <li>\(\sigma_p^2 = 0.0085\), \(\sigma_p \approx\) <span class="answer">9.22%</span></li>
+          <li>Shares: bonds \(4/85 \approx\) <span class="answer">4.71%</span>, stocks \(81/85 \approx\) <span class="answer">95.29%</span></li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>2. True risk parity weights</h3>
+    <p>For the same two assets, find the inverse-volatility weights, the new portfolio volatility, and check the risk shares.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(1/0.05 = 20\), \(1/0.15 = 20/3\); total \(80/3\). So \(w_1 =\) <span class="answer">0.75</span>, \(w_2 =\) <span class="answer">0.25</span>.</li>
+          <li>\(\sigma_p^2 = 0.5625(0.0025) + 0.0625(0.0225) = 0.00140625 + 0.00140625 = 0.0028125\), \(\sigma_p \approx\) <span class="answer">5.30%</span></li>
+          <li>Each asset contributes \(0.00140625/0.0028125 = 50\%\). \(\blacksquare\)</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>3. Checking a correlated solution</h3>
+    <p>\(\sigma_1 = 10\%\), \(\sigma_2 = 20\%\), \(\rho = 0.5\) (so \(\sigma_{12} = 0.01\)). Show that \(w = (2/3,\ 1/3)\) gives equal risk contributions.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\((\Sigma w)_1 = \tfrac23(0.01) + \tfrac13(0.01) = 0.010\); \((\Sigma w)_2 = \tfrac23(0.01) + \tfrac13(0.04) = 0.020\).</li>
+          <li>Contributions: \(\tfrac23(0.010) = \tfrac13(0.020) \approx 0.006667\) each.</li>
+          <li>Total variance \(0.013333\), so each asset contributes <span class="answer">50%</span>.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="takeaways" aria-labelledby="takeaways-h">
+  <h2 id="takeaways-h"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>Key takeaways</h2>
+  <ul class="takeaways">
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Asset \(i\)’s share of variance is \(w_i(\Sigma w)_i / w^\top\Sigma w\); these shares add to 100% (Euler).</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Risk parity sets all shares equal; for uncorrelated assets that means \(w_i \propto 1/\sigma_i\).</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Unlike Markowitz, it doesn’t need expected returns, only the covariance matrix.</span></li>
+  </ul>
+</section>
+        </article>
+      </div>
+      <nav aria-label="Previous and next topic">
+        <ul class="pager">
+          <li><a href="factor-models.html"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Factor Models</span></a></li>
+          <li><a class="next" href="itos-lemma.html"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Itô’s Lemma</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Math for Finance</h2>
+        <p>Twelve short guides to the math behind modern finance, written for students who know some calculus, linear algebra and probability.</p>
+        <p>For learning only. Nothing here is investment advice.</p>
+      </div>
+      <div>
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="index.html#topics">All topics</a></li>
+          <li><a href="log-normal-prices.html">First topic: Log-Normal Prices</a></li>
+          <li><a href="math-appendix.html">Math Refresher</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li><a href="https://fontawesome.com/license/free">Icons: Font Awesome Free</a></li>
+          <li><a href="https://katex.org/">Math: KaTeX</a></li>
+          <li><a href="https://prismjs.com/">Code colors: Prism</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Factor Models · Math for Finance</title>
+  <meta name="description" content="Single-factor and multi-factor models of returns, alpha and beta, splitting risk into systematic and idiosyncratic parts, diversification, Fama–French, and regression in Python.">
+  <meta name="theme-color" content="#FCF4F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css" integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha512-cY01S0EQUwBvX+qFNs77UQcmePAaTnsTKoipGYgOQUXwCdqtQcW+bnxg5r9iFnFgMUEoGapXXOWUw8WlSoIdZw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.js" integrity="sha512-qce0j+v3Ze4WEtoxsx79Qa+yFoD/F9LWbkwpyTTl2+vdCcCX18J3yozpT++S5PzN7fhUUxZje+Qk+u1LRT8RYA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/contrib/auto-render.min.js" integrity="sha512-0HzJcHCD+wBh9kNUUcm3DWH9IbNDfudsYyMD5EHwSuFK6aEsaa/UEPqqk4t0pm4bbmwR6A11yNsD7Q+nz6XF+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-core.min.js" integrity="sha512-Uw06iFFf9hwoN77+kPl/1DZL66tKsvZg6EWm7n6QxInyptVuycfrO52hATXDRozk7KWeXnrSueiglILct8IkkA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-square-root-variable"></i></span>
+        Math for Finance
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+        <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i>
+        <span class="menu-toggle-text">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a></li>
+          <li><a href="index.html#foundations"><i class="fa-solid fa-dice" aria-hidden="true"></i>Foundations</a></li>
+          <li><a href="index.html#risk"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Risk &amp; Time Series</a></li>
+          <li><a href="index.html#portfolios"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i>Portfolios</a></li>
+          <li><a href="index.html#options"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Options</a></li>
+          <li><a href="math-appendix.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Math Refresher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#portfolios">Building Portfolios</a></li>
+          <li aria-current="page">Factor Models</li>
+        </ol>
+      </nav>
+      <header class="article-head">
+        <p class="eyebrow"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Topic 9 of 12 · Building Portfolios</p>
+        <h1 id="page-title">Factor Models</h1>
+        <p class="lead">Why did a stock go up today? Partly because the whole market went up, partly for reasons of its own. Factor models split every return into those pieces, which tells you what risk you are really taking and whether a manager has real skill.</p>
+        <p class="prereqs"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Brush up on:</span> <a href="math-appendix.html#linear-algebra">Linear regression</a> <a href="math-appendix.html#statistics">Variance of sums</a></p>
+      </header>
+      <div class="article-layout">
+      <details class="toc" open>
+        <summary><i class="fa-solid fa-list" aria-hidden="true"></i>On this page</summary>
+        <nav aria-label="On this page">
+        <ol>
+          <li><a href="#big-idea">The big idea</a></li>
+          <li><a href="#formula">The math</a></li>
+          <li><a href="#properties">Why it works: splitting risk</a></li>
+          <li><a href="#finance">Where it shows up in finance</a></li>
+          <li><a href="#python">Try it in Python</a></li>
+          <li><a href="#practice">Practice problems</a></li>
+          <li><a href="#takeaways">Key takeaways</a></li>
+        </ol>
+        </nav>
+      </details>
+        <article class="article-body" aria-labelledby="page-title">
+<section id="big-idea" aria-labelledby="big-idea-h">
+  <h2 id="big-idea-h"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>The big idea</h2>
+  <p>A factor model writes an asset’s return as “sensitivity × common factor + its own noise”. The sensitivity is called <strong>beta</strong>. A beta of 1.4 means the stock tends to move 1.4% when the market moves 1%.</p>
+  <p>Anything the factors can’t explain is <strong>idiosyncratic</strong>: company news, one-off events. The good news: idiosyncratic risk mostly cancels out in a big portfolio. Factor risk doesn’t.</p>
+</section>
+
+<section id="formula" aria-labelledby="formula-h">
+  <h2 id="formula-h"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>The math</h2>
+  <div class="formula">
+    <span class="formula-label">Single factor (CAPM-style), in excess returns</span>
+    <div class="math-block">\[R_{i,t} = \alpha_i + \beta_i F_t + \varepsilon_{i,t}, \qquad R_{i,t} = r_{i,t} - r_{f,t}, \quad F_t = r_{m,t} - r_{f,t}\]</div>
+  </div>
+  <div class="formula">
+    <span class="formula-label">Many assets, many factors</span>
+    <div class="math-block">\[r_t = \alpha + B f_t + \varepsilon_t, \qquad \operatorname{Cov}(f_t, \varepsilon_t) = 0, \quad \operatorname{Cov}(\varepsilon_t) = D = \operatorname{diag}(\sigma_{\varepsilon_1}^2, \dots, \sigma_{\varepsilon_N}^2)\]</div>
+  </div>
+  <p>In practice \(\alpha_i\) and \(\beta_i\) are estimated by regressing the asset’s excess returns on the factor(s) with ordinary least squares.</p>
+  <div class="table-wrap" role="region" aria-labelledby="sym-09" tabindex="0">
+    <table>
+      <caption id="sym-09">Symbols used on this page</caption>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>\(r_{i,t},\ R_{i,t}\)</td><td>Return and excess return (over the risk-free rate) of asset \(i\)</td></tr>
+        <tr><td>\(\alpha_i\)</td><td>Jensen’s alpha: return not explained by the factors</td></tr>
+        <tr><td>\(\beta_i,\ B\)</td><td>Factor loading(s): sensitivity to each factor</td></tr>
+        <tr><td>\(f_t,\ F_t\)</td><td>Factor value(s), e.g. market excess return, SMB, HML</td></tr>
+        <tr><td>\(\varepsilon_{i,t}\)</td><td>Idiosyncratic return, uncorrelated across assets</td></tr>
+        <tr><td>\(\sigma_f^2,\ \sigma_{\varepsilon_i}^2\)</td><td>Factor variance and idiosyncratic variance</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="properties" aria-labelledby="properties-h">
+  <h2 id="properties-h"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Why it works: splitting risk</h2>
+  <h3>Systematic plus idiosyncratic</h3>
+  <p>Because the factor and the residual are uncorrelated, variances simply add:</p>
+  <div class="math-block">\[\sigma_i^2 = \underbrace{\beta_i^2\sigma_f^2}_{\text{systematic}} + \underbrace{\sigma_{\varepsilon_i}^2}_{\text{idiosyncratic}}, \qquad R^2 = \frac{\beta_i^2\sigma_f^2}{\sigma_i^2}\]</div>
+  <h3>Diversification kills only one part</h3>
+  <p>For an equal-weight portfolio of \(N\) assets with average beta \(\bar\beta\), the residuals are independent, so their average has variance \(\bar\sigma_\varepsilon^2/N\):</p>
+  <div class="math-block">\[\sigma_p^2 = \bar\beta^2\sigma_f^2 + \frac{1}{N}\,\bar\sigma_\varepsilon^2 \;\xrightarrow{N\to\infty}\; \bar\beta^2\sigma_f^2\]</div>
+  <p>That leftover market risk is why investors expect to be paid for beta, but not for idiosyncratic risk they could have diversified away.</p>
+</section>
+
+<section id="finance" aria-labelledby="finance-h">
+  <h2 id="finance-h"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Where it shows up in finance</h2>
+  <ul class="uses">
+    <li><h3><i class="fa-solid fa-medal" aria-hidden="true"></i>Judging managers</h3><p>Alpha separates skill from simply holding high-beta stocks.</p></li>
+    <li><h3><i class="fa-solid fa-sliders" aria-hidden="true"></i>Risk reports</h3><p>Exposure to rates, growth, inflation, value, momentum and other factors.</p></li>
+    <li><h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Fama–French</h3><p>Market plus size (SMB), value (HML), profitability (RMW) and investment (CMA).</p></li>
+  </ul>
+</section>
+
+<section id="python" aria-labelledby="python-h">
+  <h2 id="python-h"><i class="fa-solid fa-code" aria-hidden="true"></i>Try it in Python</h2>
+  <p>We simulate 50 years of monthly returns for a fund with known alpha and beta, recover them with least squares, then show how idiosyncratic risk shrinks as a portfolio grows.</p>
+<div class="code-block">
+  <div class="code-toolbar"><span class="code-label"><i class="fa-solid fa-code" aria-hidden="true"></i>Python</span></div>
+  <pre class="source" tabindex="0" aria-label="Python code"><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(seed=9)
+months = 600
+rf = 0.002
+
+# Simulate a market factor and a fund with alpha = 0.15%, beta = 1.25
+market_excess = rng.normal(0.006, 0.045, months)
+true_alpha, true_beta = 0.0015, 1.25
+fund_excess = true_alpha + true_beta * market_excess + rng.normal(0, 0.02, months)
+
+# Estimate alpha and beta with ordinary least squares
+X = np.column_stack([np.ones(months), market_excess])
+(alpha_hat, beta_hat), *_ = np.linalg.lstsq(X, fund_excess, rcond=None)
+resid = fund_excess - X @ np.array([alpha_hat, beta_hat])
+r2 = 1 - resid.var() / fund_excess.var()
+print(f"alpha = {alpha_hat:.4f}, beta = {beta_hat:.3f}, R^2 = {r2:.3f}")
+
+# Risk decomposition from Exercise 2
+beta, vol_m, vol_e = 1.40, 0.16, 0.18
+systematic, idio = beta**2 * vol_m**2, vol_e**2
+print(f"total vol = {np.sqrt(systematic + idio):.4f}, R^2 = {systematic / (systematic + idio):.4f}")
+
+# Idiosyncratic risk shrinks like 1/N in an equal-weight portfolio
+for N in (1, 10, 100, 1000):
+    var_p = beta**2 * vol_m**2 + vol_e**2 / N
+    print(f"N = {N:&gt;4}: portfolio vol = {np.sqrt(var_p):.4f}")
+</code></pre>
+  <div class="code-output">
+    <span class="code-output-label">Output</span>
+    <pre tabindex="0" aria-label="Program output"><samp>alpha = 0.0015, beta = 1.248, R^2 = 0.893
+total vol = 0.2874, R^2 = 0.6076
+N =    1: portfolio vol = 0.2874
+N =   10: portfolio vol = 0.2311
+N =  100: portfolio vol = 0.2247
+N = 1000: portfolio vol = 0.2241</samp></pre>
+  </div>
+</div>
+  <p>Going from 1 to 1,000 stocks cuts volatility from 28.7% to 22.4%, but no further: \(1.4 \times 16\% = 22.4\%\) is the market risk that remains.</p>
+</section>
+
+<section id="practice" aria-labelledby="practice-h">
+  <h2 id="practice-h"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Practice problems</h2>
+
+  <div class="exercise">
+    <h3>1. Fitted return and residual</h3>
+    <p>A fund’s model is \(R_{p,t} = 0.0015 + 1.25\,F_{m,t} + \varepsilon_{p,t}\). This month \(r_f = 0.2\%\), \(r_m = 3.2\%\), and the fund returned 4.5%. Find the market excess return, the fitted excess return, and the residual.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>\(F_m = 0.032 - 0.002 =\) <span class="answer">3.0%</span></li>
+          <li>\(\hat R_p = 0.0015 + 1.25(0.03) =\) <span class="answer">3.90%</span> (4.10% in total return).</li>
+          <li>Actual excess return \(0.045 - 0.002 = 4.30\%\), so \(\varepsilon_p = 4.30\% - 3.90\% =\) <span class="answer">+0.40%</span></li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>2. Risk decomposition and \(R^2\)</h3>
+    <p>A tech stock has \(\beta = 1.40\), the market volatility is 16%, and the idiosyncratic volatility is 18%. Find the systematic volatility, the total volatility, and \(R^2\).</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>Systematic variance \(1.96 \times 0.0256 = 0.050176\); volatility \(1.4 \times 16\% =\) <span class="answer">22.40%</span></li>
+          <li>Total variance \(0.050176 + 0.0324 = 0.082576\); volatility \(\approx\) <span class="answer">28.74%</span></li>
+          <li>\(R^2 = 0.050176/0.082576 \approx\) <span class="answer">0.6076</span>: about 61% of the stock’s variance comes from the market.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <h3>3. Fama–French expected return</h3>
+    <p>A fund has \(\alpha = 0.10\%\) per month, \(\beta_{MKT} = 1.10\), \(\beta_{SMB} = 0.45\), \(\beta_{HML} = -0.30\). Expected factor returns are 0.60%, 0.20% and 0.30% per month, and \(r_f = 0.15\%\). Find the fund’s expected monthly return.</p>
+    <details class="solution">
+      <summary><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+      <div class="solution-body">
+        <ol>
+          <li>Excess: \(0.0010 + 1.10(0.0060) + 0.45(0.0020) - 0.30(0.0030) = 0.0010 + 0.0066 + 0.0009 - 0.0009 = 0.76\%\).</li>
+          <li>Total: \(0.15\% + 0.76\% =\) <span class="answer">0.91% per month</span></li>
+        </ol>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="takeaways" aria-labelledby="takeaways-h">
+  <h2 id="takeaways-h"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>Key takeaways</h2>
+  <ul class="takeaways">
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Return = alpha + beta × factor + residual; estimate it with linear regression.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Total variance = \(\beta^2\sigma_f^2\) + idiosyncratic variance.</span></li>
+    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Diversification removes idiosyncratic risk like \(1/N\), but never the factor risk.</span></li>
+  </ul>
+</section>
+        </article>
+      </div>
+      <nav aria-label="Previous and next topic">
+        <ul class="pager">
+          <li><a href="markowitz-optimization.html"><span class="pager-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span><span class="pager-title">Markowitz Optimization</span></a></li>
+          <li><a class="next" href="risk-parity.html"><span class="pager-dir">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span><span class="pager-title">Risk Parity</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Math for Finance</h2>
+        <p>Twelve short guides to the math behind modern finance, written for students who know some calculus, linear algebra and probability.</p>
+        <p>For learning only. Nothing here is investment advice.</p>
+      </div>
+      <div>
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="index.html#topics">All topics</a></li>
+          <li><a href="log-normal-prices.html">First topic: Log-Normal Prices</a></li>
+          <li><a href="math-appendix.html">Math Refresher</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <ul>
+          <li><a href="https://fontawesome.com/license/free">Icons: Font Awesome Free</a></li>
+          <li><a href="https://katex.org/">Math: KaTeX</a></li>
+          <li><a href="https://prismjs.com/">Code colors: Prism</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
